@@ -40,6 +40,11 @@ blockquote{margin:0;background:var(--surface);border-left:4px solid var(--leaf);
 .banner .brand{margin:0 0 10px}
 .claim{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.35rem;font-weight:700;margin:0 0 4px}
 .sub{color:var(--muted);margin:0}
+ol.path{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:p}
+ol.path li{counter-increment:p;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ol.path b{display:block;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.05rem;margin-bottom:4px}
+ol.path b::before{content:counter(p) ". ";color:var(--pollen)}
+ol.path span{font-size:.95rem}
 .themes li{margin:6px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--leaf-soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.95rem}
 .brand{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:clamp(2.2rem,7vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin:28px 0 4px;line-height:1}
@@ -69,7 +74,7 @@ footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 </div>
 
 <h2>Über mich</h2>
-<p class="lead">Ich bin Michael Berning, Master of Education und seit vielen Jahren in der Bildung zu Hause: an Schulen, in der Erwachsenenbildung und als BAMF-Dozent für Deutsch als Fremd- und Zweitsprache. Im November 2026 habe ich den IHK-Zertifikatslehrgang KI-Manager besucht.</p>
+<p class="lead">Ich bin Michael Berning, Master of Education und seit vielen Jahren in der Bildung zu Hause: an Schulen, in der Erwachsenenbildung und als BAMF-Dozent für Deutsch als Fremd- und Zweitsprache. Im November 2026 habe ich den IHK-Zertifikatslehrgang KI-Manager besucht. Dort ging es um KI-Strategie, Use Cases, Daten, Recht und die Einführung von KI-Projekten in Unternehmen.</p>
 <p>KI nutze ich jeden Tag selbst: Mit ChatGPT, Claude und Claude Code entwickle ich Lernmaterial und eigene Lern-Apps. Dabei habe ich gelernt, wo KI wirklich Zeit spart und wo man genau hinschauen muss. Genau diese Erfahrung gebe ich in meinen Workshops weiter.</p>
 
 <h2>Was ich anbiete</h2>
@@ -80,7 +85,8 @@ footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 <li>KI-Kompetenz für Mitarbeitende nach Art. 4 der EU-KI-Verordnung</li>
 <li>KI in der Erwachsenenbildung, in Sprach- und Integrationskursen</li>
 <li>Ergebnisse prüfen: Fehler, Verzerrungen und Datenschutz im Blick</li>
-<li>KI-Leitlinien für das eigene Team oder Haus</li>
+<li>KI-Potenziale finden: welche Aufgaben sich für KI lohnen und welche nicht</li>
+<li>KI-Regeln und Verantwortung: EU-KI-Verordnung, Datenschutz, klare Zuständigkeiten</li>
 </ul>
 <p>Ihr Team hat ganz andere Fragen? Dann entwickeln wir gemeinsam ein Format, das passt.</p>
 <p><strong>Für Personal- und Weiterbildungsverantwortliche,</strong> die KI-Kompetenz in ihrer Organisation nachweisbar aufbauen wollen: Ich plane mit Ihnen, welche Teams was brauchen, und dokumentiere, was am Ende im Arbeitsalltag angekommen ist.</p>
@@ -89,14 +95,30 @@ footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 <blockquote>Nach dem Workshop soll niemand nur staunen, was KI alles kann. Jede und jeder soll wissen, wofür sie im eigenen Job taugt und was man vor dem Weitergeben prüft.</blockquote>
 <p>Deshalb arbeiten wir nicht mit möglichst vielen Tools, sondern mit Aufgaben, die die Teilnehmenden mitbringen. Als Pädagoge weiß ich: Verstanden ist erst, was man selbst ausprobiert hat.</p>
 
+<h2>Vom Workshop zum KI-Projekt</h2>
+<p>Schulung ist der Anfang, nicht das Ziel. Aus dem IHK-Lehrgang KI-Manager bringe ich Methoden mit, um KI in einer Organisation Schritt für Schritt einzuführen. Ich verbinde sie mit dem, was ich als Pädagoge kann: Menschen so begleiten, dass Neues im Alltag ankommt.</p>
+<ol class="path">
+<li><b>Orientieren</b><span>Wo steht Ihre Organisation? Wir schätzen den KI-Reifegrad ein und klären, was das Team schon nutzt.</span></li>
+<li><b>Priorisieren</b><span>Wir sammeln Ideen und bewerten sie nach Nutzen und Umsetzbarkeit. Schnelle Erfolge kommen zuerst, größere Vorhaben werden geplant.</span></li>
+<li><b>Befähigen</b><span>Die Mitarbeitenden lernen an ihren eigenen Aufgaben, mit Prompt-Vorlagen und klaren Prüfregeln.</span></li>
+<li><b>Verankern</b><span>Regeln, Zuständigkeiten und Nachweise werden festgehalten, Fragen und Bedenken offen besprochen.</span></li>
+</ol>
+
 <h2>Workshop-Formate</h2>
 <ul class="cards">
-<li class="wide"><span class="meta">4–6 Wochen · Begleitung</span><h3>KI-Einführung im Team</h3><p>Ein Workshop allein ändert selten etwas am Arbeitsalltag. Deshalb begleite ich Teams über mehrere Wochen: Auftakt-Workshop, zwei kurze Praxis-Sprechstunden mit den Fragen, die beim Arbeiten auftauchen, und eine gemeinsame Auswertung.</p><p class="res">Ergebnis: eine Prompt-Sammlung des Teams, Teamregeln und eine Übersicht, welche Aufgaben das Team jetzt mit KI erledigt.</p></li>
+<li class="wide"><span class="meta">4–6 Wochen · Begleitung</span><h3>KI-Einführung im Team</h3><p>Ein Workshop allein ändert selten etwas am Arbeitsalltag. Deshalb begleite ich Teams über mehrere Wochen: Auftakt-Workshop, zwei kurze Praxis-Sprechstunden mit den Fragen, die beim Arbeiten auftauchen, und eine gemeinsame Auswertung. Vorher legen wir fest, woran das Team den Erfolg erkennt.</p><p class="res">Ergebnis: eine Prompt-Sammlung des Teams, Teamregeln und eine Übersicht, welche Aufgaben das Team jetzt mit KI erledigt.</p></li>
+<li><span class="meta">½ Tag · Orientieren &amp; Priorisieren</span><h3>KI-Potenzial-Workshop</h3><p>Für Leitung und Schlüsselpersonen: KI-Reifegrad einschätzen, Ideen sammeln (automatisieren, unterstützen, Neues schaffen) und nach Nutzen und Umsetzbarkeit ordnen. Dazu die Fragen, die oft vergessen werden: Sind die Daten da? Kaufen oder selbst bauen?</p><p class="res">Ergebnis: eine priorisierte Liste mit Steckbriefen für die ersten zwei bis drei Vorhaben.</p></li>
 <li><span class="meta">3–4 Std. · Einstieg</span><h3>KI im Arbeitsalltag</h3><p>Was KI kann und was nicht, die wichtigsten Werkzeuge im Vergleich und erste Anwendungen mit Aufgaben aus dem eigenen Job.</p><p class="res">Ergebnis: drei erprobte Anwendungsfälle pro Person.</p></li>
 <li><span class="meta">½ Tag · EU-KI-Verordnung</span><h3>KI-Kompetenz für Mitarbeitende</h3><p>Seit Februar 2025 verlangt Art. 4 der EU-KI-Verordnung ausreichende KI-Kompetenz bei Beschäftigten, die mit KI arbeiten. Grundlagen, Risiken und Praxis mit eigenen Aufgaben.</p><p class="res">Ergebnis: Teamregeln und Teilnahmebestätigung als Nachweis.</p></li>
-<li><span class="meta">3 Std. · Praxis</span><h3>Prompt-Werkstatt</h3><p>Gute Anweisungen schreiben, Ergebnisse prüfen und verbessern: Entwurf mit einer KI, Kritik mit einer zweiten, Entscheidung beim Menschen.</p><p class="res">Ergebnis: eigene Prompt-Vorlagen für wiederkehrende Aufgaben.</p></li>
+<li><span class="meta">3 Std. · Praxis</span><h3>Prompt-Werkstatt</h3><p>Gute Anweisungen nach einem festen Aufbau schreiben (Rolle, Aufgabe, Kontext, Format, Zielgruppe, Ton), Ergebnisse auf Fakten, Vollständigkeit und Verzerrungen prüfen und verbessern. Entwurf mit einer KI, Kritik mit einer zweiten, Entscheidung beim Menschen.</p><p class="res">Ergebnis: eine Prompt-Bibliothek des Teams, jede Vorlage getestet und mit Zweck und Prüfhinweis versehen.</p></li>
+<li><span class="meta">3 Std. · Verankern</span><h3>KI-Regeln und Verantwortung</h3><p>Welche Pflichten gelten nach der EU-KI-Verordnung für Ihre Anwendungen, was verlangt der Datenschutz, wer gibt frei? Statt langer Richtlinien entstehen wenige klare Regeln: Wann gilt sie, wer ist zuständig, wie wird es nachgewiesen.</p><p class="res">Ergebnis: ein Regelblatt für den KI-Einsatz und eine Übersicht der eingesetzten Werkzeuge.</p><p class="note">Keine Rechtsberatung; bei Bedarf ziehen Sie Datenschutz oder Rechtsberatung hinzu.</p></li>
 <li><span class="meta">3 Std. · Bildungsträger</span><h3>KI in Kurs und Unterricht</h3><p>Für Dozent:innen und Lehrkräfte: Material mit KI vorbereiten, fachlich prüfen und so einsetzen, dass Lernende selbst denken.</p><p class="res">Ergebnis: geprüftes Material für den eigenen Kurs.</p></li>
 </ul>
+
+<h2>Arbeitsprobe: mein KI-Lernkompass</h2>
+<p>Für den IHK-Lehrgang KI-Manager habe ich mir mit Claude Code eine eigene Lernplattform gebaut. Sie bereitet die Lehrgangsinhalte Modul für Modul auf: Lernziele, Karteikarten, Quiz, Mind-Maps, ein Glossar mit über 80 Fachbegriffen und die Lernbegleiterin „KIrsten“, die Fragen zu den Inhalten beantwortet.</p>
+<p>Fehler in den Kursfolien habe ich dabei nicht übernommen, sondern mit Quelle dokumentiert und korrigiert, etwa zum aktuellen Stand der EU-KI-Verordnung. Genau so arbeite ich auch in Workshops: KI nutzen, Ergebnisse prüfen, Verantwortung behalten.</p>
+<p class="note">Die Plattform ist nicht öffentlich, weil sie Kursmaterial enthält. Gern zeige ich sie im Gespräch.</p>
 
 <h2>So läuft die Zusammenarbeit</h2>
 <ol class="steps">

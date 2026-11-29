@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diskret am Praxisempfang – Lernmodul | Michael Berning</title>
+<meta name="description" content="Interaktives Lernmodul für Medizinische Fachangestellte: Datenschutz und Schweigepflicht am Tresen, am Telefon und am Bildschirm. Arbeitsprobe von Michael Berning.">
+<link rel="canonical" href="https://michaelberning.com/arbeitsproben/praxisempfang/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+/* VOICE everyday learning, calm and clinical, warm enough for a busy MFA
+   IDEA a micro-lesson card from a practice's training folder: one goal, five short steps
+   PICTURE the reception desk drawn large, with three tappable spots: desk, phone, screen
+   COLOUR white ground, deep practice green #2e6b4f leads, coral #e8604c marks what to avoid
+   TYPE Bricolage Grotesque (site font) for the title, Atkinson Hyperlegible for everything read (built for legibility)
+   LAYOUT stepper on top, lesson card below; picture beside text on a laptop, stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14201a,#e7efe9);--mute:light-dark(#566159,#a7b5ac);--g:light-dark(#2e6b4f,#7cc8a0);--gl:light-dark(#e6f1eb,#173126);--c:light-dark(#c9452f,#ff8a73);--cl:light-dark(#fbe9e5,#3a1e19);--line:light-dark(#d5ded8,#2a3a32);--card:light-dark(#ffffff,#13221b);--desk:light-dark(#c8a679,#6e5a40);--deskd:light-dark(#a8875c,#54452f);--wall:light-dark(#f3f6f4,#16251e);--floor:light-dark(#e9ece6,#1c2b24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.back{margin:0 0 14px;font-size:15px}.back a{color:var(--g)}
+h1{font:600 clamp(30px,4.4vw,46px)/1.05 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.goal{color:var(--mute);margin:0 0 18px;max-width:62ch}
+.goal b{color:var(--ink)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;padding:0;list-style:none}
+.steps button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer}
+.steps button.done{border-color:var(--g);color:var(--g)}
+.steps button[aria-current=step]{background:var(--g);border-color:var(--g);color:var(--bg);font-weight:700}
+.steps button:focus-visible,.btn:focus-visible,.opt:focus-visible,.spot:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.bar{height:6px;background:var(--gl);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--g);width:20%;transition:width .4s}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:clamp(18px,3vw,32px)}
+.pane{display:none}.pane.on{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+h2{font:700 24px/1.2 "Atkinson Hyperlegible",sans-serif;margin:0 0 10px}
+p{margin:0 0 12px}
+.fig{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--wall)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.spot{cursor:pointer}
+.spot:focus{outline:none}.spot:focus-visible circle{stroke:var(--c);stroke-width:5}
+.spot circle{fill:var(--c);stroke:var(--bg);stroke-width:3}
+.spot text{fill:#fff;font:700 18px "Atkinson Hyperlegible",sans-serif}
+.spot.seen circle{fill:var(--g)}
+.rule{border-left:4px solid var(--g);background:var(--gl);border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:12px}
+.rule h3{margin:0 0 6px;font-size:18px}
+.rule ul{margin:0;padding-left:20px}
+.hint{color:var(--mute);font-size:15px}
+.case{background:var(--wall);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.case q{font-style:italic}
+.opts{display:grid;gap:10px;margin:0 0 12px}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:44px;cursor:pointer}
+.opt:hover{border-color:var(--g)}
+.opt.ok{border-color:var(--g);background:var(--gl)}
+.opt.no{border-color:var(--c);background:var(--cl)}
+.fb{border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.fb.ok{background:var(--gl)}.fb.no{background:var(--cl)}
+.fb:empty{display:none}
+.q{margin-bottom:22px}
+.q h3{font-size:18px;margin:0 0 10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{font:700 16px "Atkinson Hyperlegible",sans-serif;border:0;border-radius:10px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--g);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.btn[disabled]{opacity:.4;cursor:default}
+.score{font:600 clamp(40px,7vw,64px)/1 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;color:var(--g);margin:6px 0 10px}
+.check{list-style:none;padding:0;margin:0 0 14px}
+.check li{padding:8px 0 8px 32px;border-bottom:1px solid var(--line);position:relative}
+.check li::before{content:"";position:absolute;left:4px;top:13px;width:14px;height:8px;border-left:3px solid var(--g);border-bottom:3px solid var(--g);transform:rotate(-45deg)}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.foot{color:var(--mute);font-size:14px;margin-top:22px}
+kbd{font:600 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps button{padding:8px 11px;font-size:14px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<p class="back"><a href="/#projekte">← Zur Startseite</a></p>
+<h1>Diskret am Praxisempfang</h1>
+<p class="goal"><b>Lernziel:</b> Nach zehn Minuten schützen Sie Patientendaten am Tresen, am Telefon und am Bildschirm sicher. Für Medizinische Fachangestellte und neue Teammitglieder.</p>
+
+<ol class="steps" id="steps"></ol>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<div class="card">
+<section class="pane" data-t="Warum">
+ <div class="two">
+  <div>
+   <h2>Warum das zählt</h2>
+   <p>Am Empfang hören, sehen und lesen viele Menschen mit. Ein Name mit Diagnose, laut ausgesprochen, ist schon eine Datenpanne.</p>
+   <p><b>Gesundheitsdaten</b> gehören nach Art. 9 DSGVO zu den besonders geschützten Daten.</p>
+   <p>Die <b>Schweigepflicht</b> nach § 203 StGB gilt nicht nur für Ärztinnen und Ärzte. Sie gilt für das ganze Praxisteam.</p>
+   <p class="hint">Dauer: etwa 10 Minuten · 5 kurze Schritte · mit Praxisfall und Quiz</p>
+  </div>
+  <div class="fig" aria-hidden="true"><svg id="scene0" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg></div>
+ </div>
+</section>
+
+<section class="pane" data-t="Drei Orte">
+ <div class="two">
+  <div class="fig"><svg id="scene1" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Praxisempfang mit drei Stellen: Tresen, Telefon, Bildschirm"></svg></div>
+  <div>
+   <h2>Drei Orte, drei Regeln</h2>
+   <p class="hint" id="spotHint">Tippen Sie auf die Punkte 1 bis 3 im Bild. Alle drei ansehen, dann geht es weiter.</p>
+   <div id="ruleBox"></div>
+  </div>
+ </div>
+</section>
+
+<section class="pane" data-t="Praxisfall">
+ <h2>Praxisfall: ein Anruf am Montagmorgen</h2>
+ <div class="case">Das Telefon klingelt. <q>Hallo, hier ist die Tochter von Frau Schulz. Sind die Laborwerte meiner Mutter schon da? Ist alles in Ordnung?</q></div>
+ <p><b>Wie antworten Sie?</b></p>
+ <div class="opts" id="caseOpts"></div>
+ <div class="fb" id="caseFb" aria-live="polite"></div>
+</section>
+
+<section class="pane" data-t="Quiz">
+ <h2>Kurz-Quiz</h2>
+ <p class="hint">Drei Fragen. Sie sehen sofort, ob Ihre Antwort stimmt.</p>
+ <div id="quiz"></div>
+</section>
+
+<section class="pane" data-t="Abschluss">
+ <div class="two">
+  <div>
+   <h2>Geschafft</h2>
+   <div class="score" id="score">0 von 3</div>
+   <p id="scoreTxt"></p>
+   <p class="hint">Für den Alltag: Welche der drei Regeln setzen Sie in Ihrer nächsten Schicht zuerst um?</p>
+  </div>
+  <div>
+   <h3>Zum Mitnehmen</h3>
+   <ul class="check">
+    <li>Leise sprechen, Diskretionsabstand, Unterlagen verdeckt</li>
+    <li>Am Telefon erst die Person sicher erkennen, dann Auskunft geben</li>
+    <li>Keine Auskunft an Angehörige ohne Einwilligung der Patientin</li>
+    <li>Bildschirm sperren, sobald Sie den Platz verlassen</li>
+   </ul>
+   <button class="btn ghost" id="restart">Modul neu starten</button>
+  </div>
+ </div>
+ <details>
+  <summary>So würde ich das Modul auf Moodle umsetzen</summary>
+  <table>
+   <tr><th>Schritt</th><th>Moodle-Aktivität</th></tr>
+   <tr><td>Warum das zählt</td><td>Textseite mit Grafik oder Kurzvideo</td></tr>
+   <tr><td>Drei Orte</td><td>H5P „Image Hotspots“</td></tr>
+   <tr><td>Praxisfall</td><td>H5P „Branching Scenario“ oder Multiple Choice mit Feedback</td></tr>
+   <tr><td>Quiz</td><td>Moodle-Test mit Sofort-Feedback, beliebig oft wiederholbar</td></tr>
+   <tr><td>Abschluss</td><td>Aktivitätsabschluss, Kurzumfrage, Teilnahmebestätigung</td></tr>
+  </table>
+ </details>
+</section>
+
+<div class="nav">
+ <button class="btn ghost" id="prev">Zurück</button>
+ <button class="btn" id="next">Weiter</button>
+</div>
+</div>
+
+<p class="foot">Arbeitsprobe, November 2026: konzipiert von Michael Berning, umgesetzt mit KI-Unterstützung. Kein offizielles Schulungsmaterial und keine Rechtsberatung; die praxiseigenen Datenschutzregeln gehen vor.</p>
+</div></main>
+
+<script>
+{
+const panes=[...document.querySelectorAll('.pane')];
+const stepsEl=document.getElementById('steps');
+let cur=0;const done=new Set();const seen=new Set();let caseOk=false;const answers={};
+
+/* ---------- scene ---------- */
+const scene=(withSpots)=>`
+<rect width="400" height="300" fill="var(--wall)"/>
+<rect y="215" width="400" height="85" fill="var(--floor)"/>
+<line x1="250" y1="226" x2="250" y2="300" stroke="var(--c)" stroke-width="5" stroke-dasharray="12 9"/>
+<text x="258" y="292" font-size="12" font-family="Atkinson Hyperlegible,sans-serif" fill="var(--mute)">Abstand</text>
+<rect x="30" y="40" width="120" height="70" rx="6" fill="var(--gl)" stroke="var(--line)"/>
+<path d="M60 60h60M60 75h45M60 90h52" stroke="var(--g)" stroke-width="5" stroke-linecap="round"/>
+<g>
+ <rect x="80" y="150" width="70" height="46" rx="4" fill="#1d2b25"/>
+ <rect x="84" y="154" width="62" height="38" rx="2" fill="var(--g)" opacity=".85"/>
+ <rect x="110" y="196" width="10" height="12" fill="#1d2b25"/>
+</g>
+<circle cx="60" cy="150" r="17" fill="#e7b89a"/>
+<path d="M43 146a17 17 0 0 1 34 0c-6-9-28-9-34 0z" fill="#3b2a22"/>
+<path d="M30 215c0-30 12-44 30-44s30 14 30 44z" fill="var(--g)"/>
+<path d="M0 205h235v95H0z" fill="var(--desk)"/>
+<path d="M0 205h235v10H0z" fill="var(--deskd)"/>
+<rect x="160" y="190" width="40" height="16" rx="4" fill="#1d2b25"/>
+<path d="M164 190c2-12 30-12 32 0" stroke="#1d2b25" stroke-width="6" fill="none"/>
+<rect x="20" y="196" width="34" height="9" fill="#fff" stroke="var(--line)"/>
+<g transform="translate(355 0)">
+ <circle cx="0" cy="140" r="19" fill="#c98f6b"/>
+ <path d="M-19 132a19 19 0 0 1 38 0c-8-8-30-8-38 0z" fill="#6b4a2f"/>
+ <path d="M-34 300v-110c0-18 14-30 34-30s34 12 34 30v110z" fill="var(--c)" opacity=".85"/>
+</g>
+${withSpots?`
+<g class="spot" data-k="0" tabindex="0" role="button" aria-label="1: Am Tresen"><circle cx="210" cy="232" r="17"/><text x="210" y="238" text-anchor="middle">1</text></g>
+<g class="spot" data-k="1" tabindex="0" role="button" aria-label="2: Am Telefon"><circle cx="180" cy="168" r="17"/><text x="180" y="174" text-anchor="middle">2</text></g>
+<g class="spot" data-k="2" tabindex="0" role="button" aria-label="3: Am Bildschirm"><circle cx="115" cy="130" r="17"/><text x="115" y="136" text-anchor="middle">3</text></g>`:''}`;
+document.getElementById('scene0').innerHTML=scene(false);
+document.getElementById('scene1').innerHTML=scene(true);
+
+const rules=[
+ {h:'1 · Am Tresen',li:['Leise sprechen, keine Diagnosen oder Befunde laut nennen.','Wartende hinter der Abstandslinie lassen.','Rezepte, Befunde und Karteiausdrucke verdeckt ablegen.']},
+ {h:'2 · Am Telefon',li:['Erst prüfen, wer anruft, etwa mit Geburtsdatum oder Rückruf an die hinterlegte Nummer.','Keine Auskunft an Dritte, auch nicht an Angehörige, ohne Einwilligung der Patientin oder des Patienten.','Im Zweifel: zurückrufen statt sofort antworten.']},
+ {h:'3 · Am Bildschirm',li:['Bildschirm vom Wartebereich wegdrehen oder Sichtschutz nutzen.','Beim Verlassen des Platzes sperren: am Mac mit <kbd>Ctrl</kbd> + <kbd>⌘</kbd> + <kbd>Q</kbd>.','Keine Patientendaten auf Zetteln am Monitor.']}
+];
+const ruleBox=document.getElementById('ruleBox');
+const showRule=k=>{
+ seen.add(k);
+ ruleBox.innerHTML=[...seen].sort().map(i=>`<div class="rule"><h3>${rules[i].h}</h3><ul>${rules[i].li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ document.querySelectorAll('#scene1 .spot').forEach(s=>s.classList.toggle('seen',seen.has(+s.dataset.k)));
+ document.getElementById('spotHint').textContent=seen.size<3?`${seen.size} von 3 angesehen.`:'Alle drei Regeln angesehen.';
+ update();
+};
+document.querySelectorAll('#scene1 .spot').forEach(s=>{
+ s.addEventListener('click',()=>showRule(+s.dataset.k));
+ s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showRule(+s.dataset.k)}});
+});
+
+/* ---------- case ---------- */
+const caseO=[
+ {t:'„Ja, die Werte sind da. Der Blutzucker ist etwas erhöht, sonst ist alles gut.“',ok:false,f:'Das ist eine Auskunft an eine Dritte. Ohne Einwilligung von Frau Schulz verletzt sie die Schweigepflicht, auch wenn die Tochter es gut meint.'},
+ {t:'„Dazu darf ich Ihnen ohne Einwilligung Ihrer Mutter keine Auskunft geben. Ihre Mutter kann uns gern selbst anrufen oder Sie schriftlich bevollmächtigen.“',ok:true,f:'Genau richtig. Freundlich, klar und mit einem Weg, wie die Tochter zur Information kommt.'},
+ {t:'„Die Werte sind schon da, ich kann aber nichts dazu sagen.“',ok:false,f:'Fast. Doch schon die Aussage, dass Laborwerte da sind, verrät, dass Frau Schulz in Behandlung ist. Besser gar nichts bestätigen.'}
+];
+const co=document.getElementById('caseOpts'),cf=document.getElementById('caseFb');
+co.innerHTML=caseO.map((o,i)=>`<button class="opt" data-i="${i}">${o.t}</button>`).join('');
+co.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const o=caseO[+b.dataset.i];
+ co.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));b.classList.add(o.ok?'ok':'no');
+ cf.className='fb '+(o.ok?'ok':'no');cf.textContent=o.f;if(o.ok)caseOk=true;update();});
+
+/* ---------- quiz ---------- */
+const Q=[
+ {q:'Wer unterliegt in der Praxis der Schweigepflicht?',o:['Nur Ärztinnen und Ärzte','Das ganze Praxisteam, auch MFA und Auszubildende','Nur wer eine Erklärung unterschrieben hat'],a:1,f:'Die Schweigepflicht nach § 203 StGB erfasst auch alle, die in der Praxis mitarbeiten.'},
+ {q:'Sie verlassen kurz den Empfang. Was tun Sie zuerst?',o:['Bildschirm sperren','Bildschirm ausschalten lassen, das reicht','Einer Patientin sagen, sie soll kurz aufpassen'],a:0,f:'Sperren geht in einer Sekunde und schützt sofort. Am Mac: Ctrl + ⌘ + Q.'},
+ {q:'Ein Patient sagt am Tresen: „Ich komme wegen meines Befunds.“ Was ist am besten?',o:['Laut nachfragen, welcher Befund gemeint ist','Leise antworten und ihn bitten, im Wartezimmer Platz zu nehmen','Den Befund kurz am Tresen vorlesen'],a:1,f:'Leise sprechen und Details dorthin verlegen, wo niemand mithört.'}
+];
+const qz=document.getElementById('quiz');
+qz.innerHTML=Q.map((x,i)=>`<div class="q"><h3>${i+1}. ${x.q}</h3><div class="opts" data-q="${i}">${x.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" id="qf${i}" aria-live="polite"></div></div>`).join('');
+qz.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const g=b.parentElement,i=+g.dataset.q,j=+b.dataset.j;
+ if(answers[i]!==undefined)return;answers[i]=j;const ok=j===Q[i].a;
+ b.classList.add(ok?'ok':'no');if(!ok)g.children[Q[i].a].classList.add('ok');
+ const f=document.getElementById('qf'+i);f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Richtig. ':'Nicht ganz. ')+Q[i].f;update();});
+
+/* ---------- navigation ---------- */
+const canGo=i=>i===0||(i===1&&seen.size===3)||(i===2&&caseOk)||(i===3&&Object.keys(answers).length===3);
+const render=()=>{
+ stepsEl.innerHTML=panes.map((p,i)=>`<li><button data-i="${i}" ${i===cur?'aria-current="step"':''} class="${done.has(i)?'done':''}" ${i>0&&!done.has(i-1)?'disabled':''}>${i+1} ${p.dataset.t}</button></li>`).join('');
+ panes.forEach((p,i)=>p.classList.toggle('on',i===cur));
+ document.getElementById('bar').style.width=((cur+1)/panes.length*100)+'%';
+ document.getElementById('prev').disabled=cur===0;
+ const n=document.getElementById('next');n.hidden=cur===panes.length-1;n.disabled=!canGo(cur);
+ if(cur===4){const s=Q.reduce((a,x,i)=>a+(answers[i]===x.a?1:0),0);document.getElementById('score').textContent=`${s} von 3`;
+  document.getElementById('scoreTxt').textContent=s===3?'Alle Fragen richtig. Sie sind am Empfang gut aufgestellt.':'Sehen Sie sich die markierten Antworten im Quiz noch einmal an. Sie können das Modul jederzeit neu starten.';}
+};
+const update=()=>{if(canGo(cur))done.add(cur);render();};
+const go=i=>{cur=Math.max(0,Math.min(panes.length-1,i));render();document.querySelector('.card').scrollIntoView({block:'nearest',behavior:'smooth'});};
+document.getElementById('next').addEventListener('click',()=>{if(canGo(cur)){done.add(cur);go(cur+1)}});
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+stepsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)go(+b.dataset.i)});
+document.getElementById('restart').addEventListener('click',()=>{done.clear();seen.clear();caseOk=false;for(const k in answers)delete answers[k];
+ ruleBox.innerHTML='';cf.textContent='';cf.className='fb';co.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));
+ qz.innerHTML=qz.innerHTML;document.querySelectorAll('#quiz .opt').forEach(x=>x.classList.remove('ok','no'));document.querySelectorAll('#quiz .fb').forEach(x=>{x.textContent='';x.className='fb'});
+ document.querySelectorAll('#scene1 .spot').forEach(s=>s.classList.remove('seen'));document.getElementById('spotHint').textContent='Tippen Sie auf die Punkte 1 bis 3 im Bild. Alle drei ansehen, dann geht es weiter.';done.add(0);go(0);});
+done.add(0);render();
+}
+</script>
+</body>
+</html>

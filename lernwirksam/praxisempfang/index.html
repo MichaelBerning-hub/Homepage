@@ -84,7 +84,7 @@ kbd{font:600 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
 <main class="band"><div class="wrap">
 <p class="back"><a href="/lernwirksam/#praxisempfang">← Lernwirksam – KI &amp; Didaktik</a> · <a href="/">Michael Berning</a></p>
 <h1>Diskret am Praxisempfang</h1>
-<p class="goal"><b>Lernziel:</b> Nach zehn Minuten schützen Sie Patientendaten am Tresen, am Telefon und am Bildschirm sicher. Für Medizinische Fachangestellte und neue Teammitglieder.</p>
+<p class="goal"><b>Lernziel:</b> Nach etwa fünf Minuten kennen Sie drei Regeln, mit denen Sie Patientendaten am Tresen, am Telefon und am Bildschirm schützen, und wenden sie in einem Praxisfall an. Für Medizinische Fachangestellte und neue Teammitglieder.</p>
 
 <ol class="steps" id="steps"></ol>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div>
@@ -94,10 +94,10 @@ kbd{font:600 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
  <div class="two">
   <div>
    <h2>Warum das zählt</h2>
-   <p>Am Empfang hören, sehen und lesen viele Menschen mit. Ein Name mit Diagnose, laut ausgesprochen, ist schon eine Datenpanne.</p>
+   <p>Am Empfang hören, sehen und lesen viele Menschen mit. Ein Name mit Diagnose, laut ausgesprochen, kann schon gegen Schweigepflicht und Datenschutz verstoßen.</p>
    <p><b>Gesundheitsdaten</b> gehören nach Art. 9 DSGVO zu den besonders geschützten Daten.</p>
    <p>Die <b>Schweigepflicht</b> nach § 203 StGB gilt nicht nur für Ärztinnen und Ärzte. Sie gilt für das ganze Praxisteam.</p>
-   <p class="hint">Dauer: etwa 10 Minuten · 5 kurze Schritte · mit Praxisfall und Quiz</p>
+   <p class="hint">Dauer: etwa 5 Minuten · 5 kurze Schritte · mit Praxisfall und Quiz</p>
   </div>
   <div class="fig" aria-hidden="true"><svg id="scene0" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"></svg></div>
  </div>
@@ -209,9 +209,9 @@ document.getElementById('scene0').innerHTML=scene(false);
 document.getElementById('scene1').innerHTML=scene(true);
 
 const rules=[
- {h:'1 · Am Tresen',li:['Leise sprechen, keine Diagnosen oder Befunde laut nennen.','Wartende hinter der Abstandslinie lassen.','Rezepte, Befunde und Karteiausdrucke verdeckt ablegen.']},
- {h:'2 · Am Telefon',li:['Erst prüfen, wer anruft, etwa mit Geburtsdatum oder Rückruf an die hinterlegte Nummer.','Keine Auskunft an Dritte, auch nicht an Angehörige, ohne Einwilligung der Patientin oder des Patienten.','Im Zweifel: zurückrufen statt sofort antworten.']},
- {h:'3 · Am Bildschirm',li:['Bildschirm vom Wartebereich wegdrehen oder Sichtschutz nutzen.','Beim Verlassen des Platzes sperren: am Mac mit <kbd>Ctrl</kbd> + <kbd>⌘</kbd> + <kbd>Q</kbd>.','Keine Patientendaten auf Zetteln am Monitor.']}
+ {h:'1 · Am Tresen',li:['Leise sprechen, keine Diagnosen oder Befunde laut nennen.','Im Wartezimmer nur mit Namen aufrufen, nie mit dem Grund des Besuchs.','Wartende hinter der Abstandslinie lassen.','Rezepte, Befunde und Karteiausdrucke verdeckt ablegen.']},
+ {h:'2 · Am Telefon',li:['Erst sicher sein, wer anruft, am besten durch Rückruf unter der hinterlegten Nummer. Das Geburtsdatum allein reicht oft nicht.','Keine Auskunft an Dritte, auch nicht an Angehörige, ohne Einwilligung oder Schweigepflichtentbindung der Patientin oder des Patienten.','Im Zweifel: zurückrufen statt sofort antworten.']},
+ {h:'3 · Am Bildschirm',li:['Bildschirm vom Wartebereich wegdrehen oder Sichtschutz nutzen.','Beim Verlassen des Platzes sperren: am Mac mit <kbd>Ctrl</kbd> + <kbd>⌘</kbd> + <kbd>Q</kbd>.','Keine Patientendaten und keine Passwörter auf Zetteln am Monitor.']}
 ];
 const ruleBox=document.getElementById('ruleBox');
 const showRule=k=>{
@@ -229,7 +229,7 @@ document.querySelectorAll('#scene1 .spot').forEach(s=>{
 /* ---------- case ---------- */
 const caseO=[
  {t:'„Ja, die Werte sind da. Der Blutzucker ist etwas erhöht, sonst ist alles gut.“',ok:false,f:'Das ist eine Auskunft an eine Dritte. Ohne Einwilligung von Frau Schulz verletzt sie die Schweigepflicht, auch wenn die Tochter es gut meint.'},
- {t:'„Dazu darf ich Ihnen ohne Einwilligung Ihrer Mutter keine Auskunft geben. Ihre Mutter kann uns gern selbst anrufen oder Sie schriftlich bevollmächtigen.“',ok:true,f:'Genau richtig. Freundlich, klar und mit einem Weg, wie die Tochter zur Information kommt.'},
+ {t:'„Dazu darf ich Ihnen ohne Einwilligung Ihrer Mutter keine Auskunft geben. Ihre Mutter kann uns gern selbst anrufen oder uns Ihnen gegenüber schriftlich von der Schweigepflicht entbinden.“',ok:true,f:'Genau richtig. Freundlich, klar und mit einem Weg, wie die Tochter zur Information kommt.'},
  {t:'„Die Werte sind schon da, ich kann aber nichts dazu sagen.“',ok:false,f:'Fast. Doch schon die Aussage, dass Laborwerte da sind, verrät, dass Frau Schulz in Behandlung ist. Besser gar nichts bestätigen.'}
 ];
 const co=document.getElementById('caseOpts'),cf=document.getElementById('caseFb');
@@ -241,7 +241,7 @@ co.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;co
 /* ---------- quiz ---------- */
 const Q=[
  {q:'Wer unterliegt in der Praxis der Schweigepflicht?',o:['Nur Ärztinnen und Ärzte','Das ganze Praxisteam, auch MFA und Auszubildende','Nur wer eine Erklärung unterschrieben hat'],a:1,f:'Die Schweigepflicht nach § 203 StGB erfasst auch alle, die in der Praxis mitarbeiten.'},
- {q:'Sie verlassen kurz den Empfang. Was tun Sie zuerst?',o:['Bildschirm sperren','Bildschirm ausschalten lassen, das reicht','Einer Patientin sagen, sie soll kurz aufpassen'],a:0,f:'Sperren geht in einer Sekunde und schützt sofort. Am Mac: Ctrl + ⌘ + Q.'},
+ {q:'Sie verlassen kurz den Empfang. Was tun Sie zuerst?',o:['Bildschirm sperren','Nur den Monitor ausschalten','Einer Patientin sagen, sie soll kurz aufpassen'],a:0,f:'Sperren geht in einer Sekunde und schützt sofort. Ein ausgeschalteter Monitor lässt sich einfach wieder einschalten. Am Mac: Ctrl + ⌘ + Q.'},
  {q:'Ein Patient sagt am Tresen: „Ich komme wegen meines Befunds.“ Was ist am besten?',o:['Laut nachfragen, welcher Befund gemeint ist','Leise antworten und ihn bitten, im Wartezimmer Platz zu nehmen','Den Befund kurz am Tresen vorlesen'],a:1,f:'Leise sprechen und Details dorthin verlegen, wo niemand mithört.'}
 ];
 const qz=document.getElementById('quiz');

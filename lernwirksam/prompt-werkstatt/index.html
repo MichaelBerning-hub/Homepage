@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt-Werkstatt für Lehrende | Lernwirksam – KI &amp; Didaktik</title>
+  <meta name="description" content="90-minütige Prompt-Werkstatt für Lehrkräfte und Kursleitende. Eigene Prompts schreiben, testen und mit ACTION+, Meta-Prompting und sokratischem Prompting weiterentwickeln.">
+  <link rel="canonical" href="https://michaelberning.com/lernwirksam/prompt-werkstatt/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17241d;
+      --green: #2e6a4e;
+      --paper: #f3f5ef;
+      --tint: #e2ece4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.6 "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.5rem, 8vw, 4.75rem); margin: 0 0 1rem; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 1rem; }
+    h3 { font-size: 1.125rem; margin: 0; }
+    p { margin: 0 0 1rem; }
+    .shell { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1.25rem; top: .75rem; padding: .5rem .75rem; background: white; }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .breadcrumbs { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; padding-block: 1rem; }
+    .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); background: #172e22; color: white; }
+    .hero p { max-width: 40rem; }
+    .meta { color: #cce7d4; font-weight: 700; }
+    .lead { font-size: clamp(1.125rem, 2.5vw, 1.4rem); }
+    .button {
+      display: inline-block;
+      min-height: 44px;
+      padding: .55rem 1rem;
+      border-radius: .5rem;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { text-decoration: underline; }
+    .hero .button { color: #172e22; background: #d9eddf; }
+    section { padding-block: clamp(2rem, 5vw, 3.5rem); }
+    .agenda {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: .85rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .agenda li { padding: 1.15rem; border: 1px solid #c9d8ce; border-radius: .75rem; background: white; }
+    .agenda p { margin: .5rem 0 0; }
+    .duration { display: block; margin-top: .25rem; color: var(--green); font-weight: 700; }
+    .example { background: var(--tint); }
+    .example p, .example blockquote { max-width: 45rem; }
+    blockquote { margin: 0 0 1rem; padding: .8rem 1rem; border-inline-start: 4px solid var(--green); background: white; }
+    footer { padding-block: 1.25rem; border-top: 1px solid #c9d8ce; }
+    footer p { margin: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header>
+    <nav class="shell breadcrumbs" aria-label="Navigation">
+      <a href="/">Michael Berning</a>
+      <a href="/lernwirksam/#ki-fortbildungen">Lernwirksam · KI-Fortbildungen</a>
+    </nav>
+  </header>
+  <main id="inhalt">
+    <section class="hero" aria-labelledby="titel">
+      <div class="shell">
+        <p class="meta">90 Minuten · Für Lehrkräfte und Kursleitende</p>
+        <h1 id="titel">Prompt-Werkstatt</h1>
+        <p class="lead">Schreiben, testen und verbessern Sie einen KI-Prompt für eine Aufgabe aus Ihrem Unterricht oder Kurs.</p>
+        <p>Sie nehmen einen getesteten Prompt mit und können anhand der KI-Antworten erklären, welche Änderungen geholfen haben.</p>
+        <a class="button" href="#anfrage">Workshop anfragen</a>
+      </div>
+    </section>
+    <section class="shell" aria-labelledby="ablauf">
+      <h2 id="ablauf">So läuft die Werkstatt ab</h2>
+      <ol class="agenda" role="list">
+        <li><h3>Ausgangsprompt testen</h3><span class="duration">10 Min.</span><p>Markieren, was an der ersten KI-Antwort hilft und welche Angaben fehlen.</p></li>
+        <li><h3>ACTION+-Prinzip anwenden</h3><span class="duration">20 Min.</span><p>Rolle, Kontext, Aufgabe, Ausgabeformat und Umgangston festlegen. Ein Beispiel oder eine Abfolge von Arbeitsschritten erproben.</p></li>
+        <li><h3>Meta-Prompting ausprobieren</h3><span class="duration">15 Min.</span><p>Die KI den eigenen Prompt prüfen lassen und begründet entscheiden, welche Änderungen man übernimmt.</p></li>
+        <li><h3>Sokratische Fragen formulieren</h3><span class="duration">15 Min.</span><p>Die KI stellt jeweils eine Frage und wartet auf die Antwort. Die lernende Person formuliert den nächsten Schritt selbst.</p></li>
+        <li><h3>Prompt Cowboy einsetzen</h3><span class="duration">10 Min.</span><p>Den Vorschlag des Prompt-Generators mit dem eigenen Entwurf vergleichen und prüfen, welche Annahmen er ergänzt.</p></li>
+        <li><h3>Ergebnisse vergleichen</h3><span class="duration">20 Min.</span><p>Die erste und die überarbeitete Fassung im selben KI-Modell testen und anhand derselben Kriterien bewerten.</p></li>
+      </ol>
+    </section>
+    <section class="example" aria-labelledby="praxis">
+      <div class="shell">
+        <h2 id="praxis">Praxisbeispiel aus dem DaF-/DaZ-Kurs</h2>
+        <blockquote>„Ich interessiere mich für die Stelle. Ich habe schon in einem Restaurant gearbeitet.“</blockquote>
+        <p>Wie muss der Auftrag an die KI lauten, damit ihre Rückmeldung der lernenden Person hilft, selbst einen konkreten Satz über ihre Berufserfahrung zu schreiben?</p>
+        <p>Beim Vergleich prüfen wir drei Dinge. Bezieht sich die Rückmeldung auf den Text? Ist der nächste Schritt konkret? Kann die lernende Person ihn selbst ausführen?</p>
+      </div>
+    </section>
+    <section class="shell" id="anfrage" aria-labelledby="anfrage-titel">
+      <h2 id="anfrage-titel">Workshop für Ihre Einrichtung anfragen</h2>
+      <p>Schreiben Sie mir, für wen Sie die Fortbildung planen und welche Aufgaben Ihr Team mit KI bearbeiten möchte.</p>
+      <a class="button" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20zur%20Prompt-Werkstatt">E-Mail an Michael Berning</a>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <p><a href="https://www.leadersofai.com/action-prinzip">ACTION+-Prinzip von Leaders of AI</a> · <a href="https://www.promptcowboy.ai/">Prompt Cowboy</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
+    </div>
+  </footer>
+</body>
+</html>

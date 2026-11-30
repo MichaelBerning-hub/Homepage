@@ -88,7 +88,8 @@
         <p class="meta">90 Minuten · Für Lehrkräfte und Kursleitende</p>
         <h1 id="titel">Prompt-Werkstatt</h1>
         <p class="lead">Schreiben, testen und verbessern Sie einen KI-Prompt für eine Aufgabe aus Ihrem Unterricht oder Kurs.</p>
-        <p>Sie nehmen einen getesteten Prompt mit und können anhand der KI-Antworten erklären, welche Änderungen geholfen haben.</p>
+        <p><b>Lernziel:</b> Nach der Werkstatt können Sie einen Prompt für eine Aufgabe aus Ihrem Kurs so überarbeiten, dass die KI-Rückmeldung Lernende zu einem eigenen nächsten Schritt führt. Die Wirkung begründen Sie an drei Kriterien.</p>
+        <a class="button" href="#uebung">Übung ausprobieren (ca. 5 Min.)</a> 
         <a class="button" href="#anfrage">Workshop anfragen</a>
       </div>
     </section>
@@ -103,14 +104,103 @@
         <li><h3>Ergebnisse vergleichen</h3><span class="duration">20 Min.</span><p>Die erste und die überarbeitete Fassung im selben KI-Modell testen und anhand derselben Kriterien bewerten. Eine Prüffrage dabei: Welche Entscheidungen lässt der Prompt den Lernenden, etwa beim Lösungsweg, beim Tempo oder bei der Art der Rückmeldung? (<a href="/lernwirksam/#selbststeuerung">sieben Dimensionen des selbstgesteuerten Lernens</a>)</p></li>
       </ol>
     </section>
-    <section class="example" aria-labelledby="praxis">
+    <section class="example" id="uebung" aria-labelledby="praxis">
       <div class="shell">
-        <h2 id="praxis">Praxisbeispiel aus dem DaF-/DaZ-Kurs</h2>
+        <p class="meta">Übung · ca. 5 Minuten · ohne Anmeldung</p>
+        <h2 id="praxis">Zwei Prompts, zwei Rückmeldungen: Welche hilft beim Lernen?</h2>
+        <p>Eine Teilnehmerin aus einem DaF-/DaZ-Kurs hat diesen Satz für eine Bewerbung geschrieben:</p>
         <blockquote>„Ich interessiere mich für die Stelle. Ich habe schon in einem Restaurant gearbeitet.“</blockquote>
-        <p>Wie muss der Auftrag an die KI lauten, damit ihre Rückmeldung der lernenden Person hilft, selbst einen konkreten Satz über ihre Berufserfahrung zu schreiben?</p>
-        <p>Beim Vergleich prüfen wir drei Dinge. Bezieht sich die Rückmeldung auf den Text? Ist der nächste Schritt konkret? Kann die lernende Person ihn selbst ausführen?</p>
+        <p>Ziel: Die KI soll ihr helfen, <b>selbst</b> einen konkreteren Satz über ihre Berufserfahrung zu schreiben.</p>
+
+        <ol class="ex-steps">
+          <li>
+            <h3>Schritt 1 · Bewerten Sie beide Rückmeldungen</h3>
+            <p class="small-note">Prüfen Sie jede Antwort an drei Kriterien. Die Antworten sind Beispiele, wie sie ein KI-Tool typischerweise liefert.</p>
+            <div class="ex-grid" id="exCards"></div>
+            <button class="button" type="button" id="exCheck" disabled>Mit meiner Einschätzung vergleichen</button>
+            <p class="small-note" id="exHint" aria-live="polite">Bewerten Sie zuerst alle sechs Kriterien.</p>
+            <div id="exResult" aria-live="polite"></div>
+          </li>
+          <li>
+            <h3>Schritt 2 · Schreiben Sie einen Prompt für Ihren Kurs</h3>
+            <p>Nehmen Sie eine echte Aufgabe aus Ihrem Unterricht. Die Bausteine von Prompt B helfen dabei.</p>
+            <label for="exOwn" class="small-note">Mein Prompt</label>
+            <textarea id="exOwn" rows="6" placeholder="Du bist … (Rolle). Meine Lernenden … (Niveau, Situation). Ziel: Sie sollen selbst … Schreibe keine fertige Lösung. Stelle eine Frage und nenne einen konkreten nächsten Schritt. Höchstens … Sätze."></textarea>
+            <fieldset class="ex-check">
+              <legend>Selbstcheck: Mein Prompt …</legend>
+              <label><input type="checkbox"> <span>nennt eine Rolle für die KI</span></label>
+              <label><input type="checkbox"> <span>beschreibt Niveau und Situation der Lernenden</span></label>
+              <label><input type="checkbox"> <span>sagt, was die Lernenden <b>selbst</b> tun sollen</span></label>
+              <label><input type="checkbox"> <span>verbietet die fertige Lösung</span></label>
+              <label><input type="checkbox"> <span>begrenzt Länge oder Format der Antwort</span></label>
+            </fieldset>
+            <button class="button" type="button" id="exCopy">Prompt kopieren</button>
+            <p class="small-note" id="exMsg" aria-live="polite"></p>
+            <p class="small-note">Testen Sie den Prompt danach in Ihrem KI-Tool und prüfen Sie die Antwort mit denselben drei Kriterien. Ihr Text bleibt nur auf diesem Gerät.</p>
+          </li>
+        </ol>
       </div>
     </section>
+    <style>
+      .ex-steps{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:2rem}
+      .ex-steps>li{padding:1.25rem;border:1px solid #2c2c30;border-radius:.75rem;background:#1b1b1d}
+      .ex-steps h3{margin-bottom:.6rem}
+      .small-note{font-size:.95rem;opacity:.9}
+      .ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1rem 0}
+      .ex-card{padding:1rem;border:1px solid #2c2c30;border-radius:.6rem;background:#131315}
+      .ex-card h4{margin:0 0 .4rem;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.05rem}
+      .ex-prompt,.ex-answer{margin:.4rem 0 .8rem;padding:.6rem .75rem;border-radius:.4rem;font-size:.95rem}
+      .ex-prompt{background:#222226;font-family:ui-monospace,Menlo,monospace;white-space:pre-wrap}
+      .ex-answer{border-inline-start:3px solid var(--green);background:#1b1b1d}
+      .ex-crit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;padding:.4rem 0;border-top:1px solid #2c2c30}
+      .ex-crit span{flex:1 1 12rem}
+      .ex-yn{display:flex;gap:.4rem}
+      .ex-yn button{min-height:44px;min-width:4.2rem;border:1px solid #3a3a40;border-radius:.4rem;background:#1b1b1d;color:inherit;font:inherit;cursor:pointer}
+      .ex-yn button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+      .ex-yn button:focus-visible,.button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ffb37a;outline-offset:2px}
+      button.button{border:0;cursor:pointer;font:inherit;font-weight:700}
+      button.button[disabled]{opacity:.5;cursor:not-allowed}
+      .ex-fb{margin-top:1rem;padding:1rem;border-radius:.6rem;background:#131315;border:1px solid #2c2c30}
+      .ex-fb ul{margin:.4rem 0 0;padding-left:1.2rem}
+      .ex-fb .ok{color:#7bd88f}.ex-fb .no{color:#ff9b8a}
+      textarea{width:100%;margin:.3rem 0 1rem;padding:.75rem;border:1px solid #3a3a40;border-radius:.5rem;background:#131315;color:#f4f4f5;font:inherit}
+      .ex-check{border:1px solid #2c2c30;border-radius:.6rem;padding:.75rem 1rem;margin:0 0 1rem}
+      .ex-check label{display:flex;gap:.6rem;align-items:center;min-height:36px}
+      .ex-check input{width:1.2rem;height:1.2rem;accent-color:var(--green)}
+    </style>
+    <script>
+    (()=>{
+      const CRIT=["Bezieht sich die Rückmeldung auf den Text?","Nennt sie einen konkreten nächsten Schritt?","Kann die lernende Person diesen Schritt selbst ausführen?"];
+      const ITEMS=[
+        {t:"Prompt A",prompt:"Verbessere diesen Text: „Ich interessiere mich für die Stelle. Ich habe schon in einem Restaurant gearbeitet.“",
+         answer:"Hier ist eine verbesserte Version: „Mit großem Interesse habe ich Ihre Stellenanzeige gelesen. Ich verfüge über mehrjährige Erfahrung in der Gastronomie, wo ich zuverlässig im Service tätig war.“",
+         key:[1,0,0],
+         why:["Ja, sie greift den Satz auf, schreibt ihn aber komplett neu.","Nein. Es gibt keinen nächsten Schritt, nur eine fertige Lösung.","Nein. Die Lernende kann den Text nur abschreiben. Er ist sprachlich zu schwer und erfindet sogar „mehrjährige Erfahrung“."]},
+        {t:"Prompt B",prompt:"Du bist DaF-Lehrkraft in einem Berufssprachkurs (Niveau A2–B1). Eine Teilnehmerin hat diesen Satz für eine Bewerbung geschrieben: „Ich interessiere mich für die Stelle. Ich habe schon in einem Restaurant gearbeitet.“\nZiel: Sie soll selbst einen konkreteren Satz über ihre Berufserfahrung schreiben. Schreibe keine fertige Lösung. Stelle eine Frage zu ihrer Erfahrung und nenne einen konkreten nächsten Schritt mit einem Redemittel. Höchstens drei kurze Sätze, Sie-Form.",
+         answer:"Gut, Sie nennen schon Ihre Erfahrung im Restaurant. Was genau haben Sie dort gemacht, und wie lange? Schreiben Sie einen Satz mit: „Dort habe ich … Jahre als … gearbeitet und war für … zuständig.“",
+         key:[1,1,1],
+         why:["Ja, sie lobt, was schon da ist, und fragt gezielt nach.","Ja: ein Satz mit einem vorgegebenen Redemittel.","Ja. Die Lückenvorlage passt zum Niveau, die Inhalte kommen von der Lernenden selbst."]}
+      ];
+      const pick={};
+      const cards=document.getElementById('exCards'),check=document.getElementById('exCheck'),hint=document.getElementById('exHint'),res=document.getElementById('exResult');
+      const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+      cards.innerHTML=ITEMS.map((it,i)=>`<div class="ex-card"><h4>${it.t}</h4><div class="ex-prompt" aria-label="${it.t}">${esc(it.prompt)}</div><b>Rückmeldung der KI</b><div class="ex-answer">${esc(it.answer)}</div>${CRIT.map((c,k)=>`<div class="ex-crit"><span id="c${i}${k}">${c}</span><div class="ex-yn" role="group" aria-labelledby="c${i}${k}"><button type="button" data-i="${i}" data-k="${k}" data-v="1" aria-pressed="false">Ja</button><button type="button" data-i="${i}" data-k="${k}" data-v="0" aria-pressed="false">Nein</button></div></div>`).join('')}</div>`).join('');
+      cards.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;
+        const id=b.dataset.i+'-'+b.dataset.k;pick[id]=+b.dataset.v;
+        b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+        const n=Object.keys(pick).length;check.disabled=n<6;hint.textContent=n<6?`${n} von 6 bewertet.`:'Alles bewertet.';res.innerHTML='';});
+      check.addEventListener('click',()=>{let same=0;
+        const html=ITEMS.map((it,i)=>`<p><b>${it.t}</b></p><ul>${CRIT.map((c,k)=>{const m=pick[i+'-'+k]===it.key[k];if(m)same++;return `<li><span class="${m?'ok':'no'}">${m?'Gleiche Einschätzung':'Andere Einschätzung'}:</span> ${it.why[k]}</li>`}).join('')}</ul>`).join('');
+        res.innerHTML=`<div class="ex-fb" role="status"><p><b>${same} von 6 Einschätzungen stimmen mit meiner überein.</b></p>${html}<p><b>Was hat den Unterschied gemacht?</b> Prompt B nennt Rolle, Niveau, das Lernziel, eine Grenze („keine fertige Lösung“) und ein Format. Genau diese Bausteine üben wir in der Werkstatt.</p></div>`;});
+      const own=document.getElementById('exOwn'),msg=document.getElementById('exMsg'),K='lw-prompt-werkstatt-v1';
+      try{own.value=localStorage.getItem(K)||'';}catch(e){}
+      own.addEventListener('input',()=>{try{localStorage.setItem(K,own.value)}catch(e){}});
+      document.getElementById('exCopy').addEventListener('click',async()=>{
+        if(!own.value.trim()){msg.textContent='Schreiben Sie zuerst Ihren Prompt.';return;}
+        try{await navigator.clipboard.writeText(own.value);msg.textContent='Kopiert. Fügen Sie den Prompt in Ihr KI-Tool ein.';}
+        catch(e){own.select();msg.textContent='Kopieren ging nicht automatisch. Der Text ist markiert, kopieren Sie ihn mit Strg + C bzw. ⌘ + C.';}});
+    })();
+    </script>
     <section class="shell" id="anfrage" aria-labelledby="anfrage-titel">
       <h2 id="anfrage-titel">Workshop für Ihre Einrichtung anfragen</h2>
       <p>Schreiben Sie mir, für wen Sie die Fortbildung planen und welche Aufgaben Ihr Team mit KI bearbeiten möchte.</p>

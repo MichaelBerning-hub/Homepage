@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI sicher im Arbeitsalltag nutzen – Lernmodul | Michael Berning</title>
+<meta name="description" content="Interaktives Lernmodul (ca. 12 Min.) zur sicheren Nutzung von KI am Arbeitsplatz: Daten-Ampel, Praxisfall, Prompt-Werkstatt, Wissenscheck. Mit didaktischem Konzept. Arbeitsprobe von Michael Berning.">
+<link rel="canonical" href="https://michaelberning.com/lernwirksam/ki-sicher-nutzen/">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+/* VOICE everyday learning, calm and clear, for employees and for a hiring panel
+   IDEA a real corporate e-learning player: chapter rail, one screen at a time, feedback after every action
+   PICTURE the live interaction of each screen (traffic light sorter, decision path, prompt builder with meter)
+   COLOUR white ground, black ink, one mint field, traffic light colours only where they carry meaning
+   TYPE Bricolage Grotesque for titles + Atkinson Hyperlegible for text (site fonts, self-hosted)
+   LAYOUT mint header band with title and chapter rail; stage below with text left and interaction right; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f0f);--ink:light-dark(#111312,#eef1ef);--muted:light-dark(#545a57,#a7afab);--field:light-dark(#b8f5d0,#13261b);--fieldink:light-dark(#0c2a19,#c9f7da);--accent:light-dark(#0b6b3a,#8ee8b4);--line:light-dark(#d9dedb,#2b302d);--panel:light-dark(#f4f7f5,#171a19);--g:#1e8e4e;--y:#c98a00;--r:#cf2e27}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);text-wrap:balance;margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(22px,3.4vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--field);color:var(--fieldink)}
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.meta{font-size:15px;margin-top:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font-weight:600;font-size:15px}
+.tabs a[aria-current=page]{background:var(--fieldink);color:var(--field)}
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:24px;list-style:none;padding:0}
+.rail button{width:100%;min-height:44px;border:0;border-top:5px solid color-mix(in srgb,var(--fieldink) 25%,transparent);background:none;color:inherit;font:600 13px/1.25 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;padding:8px 2px 0;cursor:pointer}
+.rail button.done{border-top-color:var(--fieldink)}
+.rail button[aria-current=step]{border-top-color:var(--accent);border-top-width:8px;padding-top:5px}
+.rail button:disabled{cursor:default;opacity:.55}
+main{min-height:60vh}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.stage.single{grid-template-columns:minmax(0,1fr)}
+.lead{font-size:17px}
+.kicker{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+button,.btn{font:600 16px "Atkinson Hyperlegible",system-ui,sans-serif;min-height:44px;border-radius:10px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:none;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:28px;padding-top:18px}
+.goals{padding-left:20px;margin:0 0 18px}.goals li{margin-bottom:6px}
+.hero svg{width:100%;height:auto;display:block}
+.cards{display:grid;gap:12px}
+.card{border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.card>button{width:100%;text-align:left;background:none;border:0;color:inherit;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:17px}
+.card>button span:last-child{font-size:22px;line-height:1}
+.card .body{padding:0 18px 16px;display:none}
+.card.open{border-color:var(--accent)}.card.open .body{display:block}
+.count{font-size:15px;color:var(--muted);margin-top:12px}
+.item{border-bottom:1px solid var(--line);padding:14px 0}
+.item:last-child{border-bottom:0}
+.item p{margin-bottom:10px;font-weight:500}
+.lights{display:flex;gap:8px;flex-wrap:wrap}
+.lights button{flex:1 1 90px;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.lights button.picked{border-color:var(--ink)}
+.fb{font-size:15px;margin-top:10px;padding:10px 12px;border-radius:8px;border-left:4px solid var(--line);background:var(--panel)}
+.fb.ok{border-left-color:var(--g)}.fb.no{border-left-color:var(--r)}.fb.mid{border-left-color:var(--y)}
+.legend{display:grid;gap:8px;margin:14px 0;font-size:15px}
+.legend div{display:flex;gap:10px;align-items:flex-start}.legend .dot{margin-top:4px}
+.choice{display:grid;gap:10px;margin-top:14px}
+.choice button{text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:12px 16px;font-weight:500;line-height:1.4}
+.choice button:hover:not(:disabled){border-color:var(--ink)}
+.choice button.sel{border-color:var(--accent);border-width:3px}
+.mail{font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.mail b{display:block;margin-bottom:4px}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.blocks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;font-size:15px;background:var(--bg)}
+.blocks input{width:18px;height:18px;accent-color:var(--accent)}
+.blocks label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--field) 55%,var(--bg))}
+.prompt{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:120px}
+.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:16px 0 6px}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .35s}
+.mrow{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.score{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(56px,9vw,88px);line-height:1;font-weight:700;color:var(--accent)}
+textarea{width:100%;font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:110px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:18px 0}
+.rules div{border-top:4px solid var(--accent);padding-top:10px}
+.small{font-size:14px;color:var(--muted)}
+.qn{font-size:15px;color:var(--muted);margin-bottom:6px}
+/* concept view */
+.doc{max-width:900px}
+.doc h2{margin-top:34px}
+.doc section:first-child h2{margin-top:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.kp div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kp b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:18px;margin-bottom:4px}
+.note{background:var(--field);color:var(--fieldink);border-radius:12px;padding:14px 16px;font-size:15px;margin:16px 0}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rail{grid-template-columns:repeat(7,minmax(0,1fr))}.rail button{font-size:0;padding:0}.rail button::after{content:attr(data-n);font-size:13px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:600}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>KI sicher im Arbeitsalltag nutzen</h1>
+        <div class="meta">Lernmodul für alle Mitarbeitenden · ca. 12 Minuten · Arbeitsprobe von Michael Berning</div>
+      </div>
+      <nav class="tabs" aria-label="Ansicht">
+        <a href="#modul" id="t-modul">Lernmodul</a>
+        <a href="#konzept" id="t-konzept">Didaktisches Konzept</a>
+      </nav>
+    </div>
+    <ol class="rail" id="rail" aria-label="Kapitel"></ol>
+  </div>
+</header>
+
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<footer class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap small">Beispielmodul für die fiktive „Beispiel GmbH“. Die Inhalte sind allgemein gehalten; verbindlich ist jeweils die KI-Richtlinie des eigenen Unternehmens. Konzept und Umsetzung: Michael Berning · <a href="/" style="color:inherit">Zur Startseite</a> · <a href="/impressum.html" style="color:inherit">Impressum</a> · <a href="/datenschutz.html" style="color:inherit">Datenschutz</a></div>
+</footer>
+
+<template id="konzept">
+<div class="doc">
+<section>
+  <h2>Konzept in einem Satz</h2>
+  <p class="lead">Ein 12-minütiges, szenariobasiertes Micro-Learning, das alle Mitarbeitenden befähigt, generative KI im Job nützlich und regelkonform einzusetzen. Es ist der Einstieg in ein Qualifizierungspaket, mit dem das Unternehmen seine Pflicht zur KI-Kompetenz nach Art. 4 EU AI Act (gilt seit 2. Februar 2025) nachweisbar erfüllt.</p>
+  <div class="kp">
+    <div><b>Zielgruppe</b>Alle Mitarbeitenden, ohne Vorwissen</div>
+    <div><b>Dauer</b>ca. 12 Min., in Etappen nutzbar</div>
+    <div><b>Format</b>WBT, responsiv, SCORM-fähig</div>
+    <div><b>Methode</b>Szenarien, Sofort-Feedback, Transfer</div>
+  </div>
+</section>
+<section>
+  <h2>Ausgangslage und Bedarf</h2>
+  <p>Viele Beschäftigte nutzen KI-Tools bereits, oft ohne klare Regeln. Typische Risiken sind ungeprüfte Fehlinformationen und personenbezogene oder vertrauliche Daten in öffentlichen Diensten. Gleichzeitig verlangt der EU AI Act von Unternehmen, die KI einsetzen, ein ausreichendes Maß an KI-Kompetenz ihres Personals.</p>
+  <p class="small">Annahme für diese Arbeitsprobe: Das Unternehmen hat ein freigegebenes KI-Tool und eine KI-Richtlinie. Im echten Projekt würde ich den Bedarf vorab mit einer Kurzumfrage und Gesprächen mit Fachbereichen, Datenschutz und Betriebsrat klären.</p>
+</section>
+<section>
+  <h2>Lernziele</h2>
+  <p>Nach dem Modul können die Teilnehmenden …</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Lernziel</th><th>Stufe</th><th>Wo geübt</th></tr></thead>
+    <tbody>
+      <tr><td>drei typische Schwächen generativer KI benennen</td><td>Wissen</td><td>Kapitel 2</td></tr>
+      <tr><td>Daten nach dem Ampelprinzip einordnen, bevor sie in ein KI-Tool gelangen</td><td>Anwenden</td><td>Kapitel 3</td></tr>
+      <tr><td>KI-Ergebnisse vor der Weitergabe prüfen und kennzeichnen</td><td>Bewerten</td><td>Kapitel 4</td></tr>
+      <tr><td>einen strukturierten Prompt für eine eigene Aufgabe formulieren</td><td>Erschaffen</td><td>Kapitel 5 und 7</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Didaktisches Design</h2>
+  <p>Das Modul folgt dem Prinzip „erst handeln, dann Feedback“: Jede Einheit endet mit einer Entscheidung, die sofort erklärt wird. Fehler sind ausdrücklich erlaubt und werden als Lernanlass genutzt. Theorie kommt nur so viel vor, wie die nächste Entscheidung braucht.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Kapitel</th><th>Methode</th><th>Begründung</th></tr></thead>
+    <tbody>
+      <tr><td>1 Start</td><td>Lernziele, Zeitangabe</td><td>Orientierung, Relevanz klar machen</td></tr>
+      <tr><td>2 Grenzen</td><td>Aufklappkarten mit Alltagsbeispielen</td><td>Aktive Erkundung statt Textwand</td></tr>
+      <tr><td>3 Daten-Ampel</td><td>Zuordnungsübung, 6 Fälle</td><td>Eine einfache Faustregel, die im Alltag hängen bleibt</td></tr>
+      <tr><td>4 Szenario</td><td>Verzweigte Entscheidung</td><td>Realistischer Fall, Konsequenzen statt richtig/falsch</td></tr>
+      <tr><td>5 Prompt-Werkstatt</td><td>Bausteine kombinieren, Live-Vorschau</td><td>Erfolgserlebnis, sofort nutzbares Muster</td></tr>
+      <tr><td>6 Wissenscheck</td><td>4 Fragen mit Erklärung</td><td>Sicherung, Nachweis für die Dokumentation</td></tr>
+      <tr><td>7 Transfer</td><td>Persönlicher Umsetzungsplan</td><td>Brücke in den Arbeitsalltag</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Evaluation</h2>
+  <p>Angelehnt an die vier Ebenen nach Kirkpatrick:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Ebene</th><th>Messung</th></tr></thead>
+    <tbody>
+      <tr><td>Reaktion</td><td>Zwei Fragen am Ende: Nutzen für meinen Job, Verständlichkeit</td></tr>
+      <tr><td>Lernen</td><td>Ergebnis im Wissenscheck, Auswertung pro Frage über das LMS</td></tr>
+      <tr><td>Verhalten</td><td>Erinnerung nach 4 Wochen mit Frage zum Transferplan; Rückmeldungen aus dem Datenschutz</td></tr>
+      <tr><td>Ergebnis</td><td>Nutzung des freigegebenen KI-Tools, weniger Datenschutzvorfälle mit KI-Bezug</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Umsetzung im Unternehmen</h2>
+  <ul class="goals">
+    <li><b>Technik:</b> Diese Arbeitsprobe ist als Web-Prototyp gebaut. Für den Betrieb würde ich sie im eingesetzten Autorentool (z. B. Articulate Rise oder Storyline) umsetzen und als SCORM-Paket ins LMS stellen.</li>
+    <li><b>Barrierearm:</b> Tastaturbedienung, klare Kontraste, keine reinen Farbinformationen (Ampel immer mit Text), Untertitel bei späteren Videos.</li>
+    <li><b>Abstimmung:</b> Datenschutz, IT-Sicherheit und Betriebsrat früh einbinden, da es um Tools und ggf. Lernstandsdaten geht.</li>
+    <li><b>Pflege:</b> KI-Tools ändern sich schnell. Inhalte deshalb modular halten und halbjährlich prüfen.</li>
+    <li><b>Ausbau:</b> Vertiefungsmodule für einzelne Bereiche (z. B. HR, Vertrieb), Prompt-Sammlung im Intranet, Austauschformat „KI-Sprechstunde“.</li>
+  </ul>
+</section>
+<section>
+  <h2>Mein Vorgehen bei neuen Lernangeboten</h2>
+  <p>Bedarf klären, Lernziele mit dem Fachbereich festlegen, Prototyp früh testen (z. B. mit 5 Mitarbeitenden), überarbeiten, ausrollen, evaluieren. Den Aufwand für ein Modul dieser Größe schätze ich auf 4 bis 6 Arbeitstage inklusive Abstimmungen.</p>
+  <p class="small">Die Aufwandsschätzung ist eine Einschätzung, keine Messung, und hängt stark vom Abstimmungsbedarf ab.</p>
+</section>
+</div>
+</template>
+
+<script>
+{
+const S=[
+ {n:"Start",t:"Start"},
+ {n:"Grenzen",t:"Was KI kann"},
+ {n:"Ampel",t:"Daten-Ampel"},
+ {n:"Fall",t:"Praxisfall"},
+ {n:"Prompt",t:"Prompt-Werkstatt"},
+ {n:"Check",t:"Wissenscheck"},
+ {n:"Transfer",t:"Abschluss"}
+];
+const LIMITS=[
+ ["Sie erfindet überzeugend klingende Fakten","Sprachmodelle berechnen wahrscheinliche Wortfolgen. Sie können Zahlen, Zitate oder Quellen erzeugen, die es nicht gibt (sogenannte Halluzinationen). Beispiel: Eine Studie wird mit Autor und Jahr genannt, existiert aber nicht."],
+ ["Sie weiß nicht, was in Ihrem Unternehmen gilt","Interne Abläufe, aktuelle Preise oder neue Regeln kennt das Tool nur, wenn Sie sie mitgeben. Antworten wirken trotzdem sicher. Prüfen Sie Aussagen zu Fristen, Recht und internen Regeln immer an der Quelle."],
+ ["Sie übernimmt Verzerrungen aus ihren Trainingsdaten","KI kann Klischees wiederholen, etwa bei Berufsbildern oder Formulierungen in Stellenanzeigen. Lesen Sie Texte über Menschen besonders kritisch, bevor Sie sie verwenden."]
+];
+const AMP=[
+ ["Eine bereits veröffentlichte Pressemitteilung kürzer formulieren lassen","g","Öffentlich zugängliche Inhalte sind unkritisch."],
+ ["Eine Kunden-E-Mail mit Name, Anschrift und Vertragsnummer verbessern lassen","r","Personenbezogene Daten gehören nicht in öffentliche KI-Dienste. Tipp: Daten durch Platzhalter wie [Kunde] ersetzen, dann ist es Gelb oder Grün."],
+ ["Eine Gliederung für eine interne Schulung erstellen lassen, ohne Interna","g","Allgemeine Aufgaben ohne vertrauliche Details sind unbedenklich."],
+ ["Ein Teamprotokoll mit Namen und Krankmeldungen zusammenfassen lassen","r","Gesundheitsdaten zählen nach DSGVO zu den besonders geschützten Daten. Sie haben in KI-Tools nichts zu suchen."],
+ ["Interne Umsatzzahlen des nächsten Quartals in eine Tabelle umwandeln lassen","y","Vertrauliche Geschäftsdaten nur im freigegebenen Unternehmens-Tool und nur, wenn die Richtlinie es erlaubt."],
+ ["Anonyme Umfrageergebnisse eines Teams mit 4 Personen auswerten lassen","y","Bei kleinen Gruppen lassen sich Antworten oft einzelnen Personen zuordnen. Nur im freigegebenen Tool und mit Vorsicht."]
+];
+const LBL={g:["Grün","var(--g)"],y:["Gelb","var(--y)"],r:["Rot","var(--r)"]};
+const CASE=[
+ {q:"Ihre Abteilungsleitung bittet bis morgen um eine Zusammenfassung eines 40-seitigen Fachberichts. Das KI-Tool liefert in Sekunden eine gute Zusammenfassung. Darin steht: „73 % der Unternehmen planen, ihre Weiterbildungsbudgets für KI zu verdoppeln.“ Was tun Sie?",
+  a:[["Ich leite die Zusammenfassung direkt weiter. Sie klingt schlüssig.","no","Riskant. Die Zahl ist auffällig und ungeprüft. Landet sie in einer Präsentation, wird sie zur „Tatsache“. Sie bleiben für das Ergebnis verantwortlich, nicht das Tool."],
+     ["Ich suche die 73 % im Originalbericht, bevor ich etwas weitergebe.","ok","Genau richtig. Auffällige Zahlen, Namen und Zitate prüfen Sie immer an der Quelle. Der Rest der Zusammenfassung spart Ihnen trotzdem viel Zeit."],
+     ["Ich lese lieber alle 40 Seiten selbst und lasse die KI weg.","mid","Sicher, aber unnötig aufwendig. KI darf entlasten. Entscheidend ist der Prüfschritt, nicht der Verzicht."]]},
+ {q:"Sie finden die 73 % nicht im Bericht. Dort steht nur: „Viele Unternehmen wollen mehr in KI-Weiterbildung investieren.“ Wie geht es weiter?",
+  a:[["Ich runde ab und schreibe „rund 70 %“. Das kommt ungefähr hin.","no","Leider nein. Die Zahl hat keine Grundlage, auch gerundet nicht. Das ist eine typische Halluzination."],
+     ["Ich streiche die Zahl, übernehme die Aussage aus dem Bericht und vermerke: „Zusammenfassung mit KI-Unterstützung erstellt und geprüft.“","ok","Vorbildlich. Sie korrigieren den Fehler und machen transparent, wie der Text entstanden ist. So kann Ihre Leitung das Ergebnis richtig einordnen."],
+     ["Ich frage die KI, ob die Zahl stimmt.","mid","Verständlich, aber nicht verlässlich. Das Tool kann die eigene Angabe bestätigen oder eine neue Quelle erfinden. Maßstab ist das Original."]]}
+];
+const BL=[
+ ["rolle","Rolle","Du bist eine erfahrene Assistenz im Team Personalentwicklung.",15],
+ ["kontext","Kontext","Wir laden 12 Kolleginnen und Kollegen zu einem halbtägigen Workshop „Feedback geben“ ein. Termin: 14. Januar, 9 bis 13 Uhr, Raum 2.04.",30],
+ ["aufgabe","Aufgabe","Schreibe eine freundliche Einladungs-E-Mail.",25],
+ ["format","Format","Maximal 120 Wörter, Betreffzeile vorschlagen, Du-Form, drei kurze Absätze.",20],
+ ["grenze","Grenzen","Erfinde keine Inhalte zum Workshop, die hier nicht stehen. Markiere offene Punkte mit [prüfen].",10]
+];
+const QZ=[
+ ["Welche Aussage über KI-Antworten stimmt?",["Wenn eine Antwort Quellen nennt, ist sie geprüft.","KI kann sicher formulierte, aber falsche Angaben machen.","Neuere Tools machen keine Fehler mehr."],1,"KI-Antworten können flüssig und trotzdem falsch sein. Quellenangaben können ebenfalls erfunden sein."],
+ ["Sie möchten eine Beschwerde-Mail verbessern lassen. Was ist der beste erste Schritt?",["Name und Kundennummer durch Platzhalter ersetzen.","Die Mail komplett einfügen, damit der Kontext stimmt.","Die Mail ausdrucken und abtippen lassen."],0,"Mit Platzhaltern bleibt der Inhalt nutzbar, personenbezogene Daten bleiben aber draußen."],
+ ["Was gehört nicht in einen guten Prompt?",["Das gewünschte Format","Eine klare Rolle und der Kontext","Vertrauliche Daten aus der Personalakte"],2,"Format, Rolle und Kontext verbessern das Ergebnis. Vertrauliche Personaldaten haben im Prompt nichts zu suchen."],
+ ["Wer ist für einen mit KI erstellten Text verantwortlich, den Sie weitergeben?",["Der Anbieter des KI-Tools","Ich selbst","Niemand, weil es automatisch erzeugt wurde"],1,"Wer einen Text weitergibt, verantwortet ihn. KI ist ein Werkzeug, keine Instanz."]
+];
+let st={step:0,max:0,open:[],amp:{},cs:{},bl:{rolle:0,kontext:0,aufgabe:1,format:0,grenze:0},qz:{},plan:""};
+try{const d=JSON.parse(localStorage.getItem("ki-wbt")||"null");if(d)st=Object.assign(st,d)}catch(e){}
+const save=()=>{try{localStorage.setItem("ki-wbt",JSON.stringify(st))}catch(e){}};
+const V=document.getElementById("view"),R=document.getElementById("rail");
+const done=i=>[true,st.open.length===3,Object.keys(st.amp).length===AMP.length,Object.keys(st.cs).length===CASE.length,BL.filter(b=>st.bl[b[0]]).length>=4,Object.keys(st.qz).length===QZ.length,true][i];
+
+function rail(){
+ const k=location.hash==="#konzept";
+ R.style.display=k?"none":"";
+ R.innerHTML=S.map((s,i)=>`<li><button data-go="${i}" data-n="${i+1}" class="${i<=st.max&&done(i)&&i!==st.step?"done":""}" ${i===st.step?'aria-current="step"':""} ${i>st.max?"disabled":""}>${i+1} ${s.n}</button></li>`).join("");
+ document.getElementById("t-modul").setAttribute("aria-current",k?"false":"page");
+ document.getElementById("t-konzept").setAttribute("aria-current",k?"page":"false");
+}
+const navBar=(ok,label)=>`<div class="nav"><button class="btn ghost" data-act="back" ${st.step===0?"disabled":""}>Zurück</button><button class="btn" data-act="next" ${ok?"":"disabled"}>${label||"Weiter"}</button></div>`;
+
+const hero=`<svg viewBox="0 0 520 380" role="img" aria-label="Chatfenster eines KI-Tools mit Prüfhaken">
+ <rect x="20" y="24" width="460" height="320" rx="22" fill="var(--field)"/>
+ <rect x="44" y="52" width="412" height="264" rx="14" fill="var(--bg)" stroke="var(--line)"/>
+ <circle cx="66" cy="74" r="6" fill="var(--r)"/><circle cx="86" cy="74" r="6" fill="var(--y)"/><circle cx="106" cy="74" r="6" fill="var(--g)"/>
+ <rect x="210" y="104" width="222" height="44" rx="12" fill="var(--ink)"/><rect x="226" y="120" width="150" height="10" rx="5" fill="var(--bg)" opacity=".8"/>
+ <rect x="68" y="166" width="262" height="96" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+ <rect x="86" y="184" width="200" height="10" rx="5" fill="var(--muted)" opacity=".55"/><rect x="86" y="204" width="222" height="10" rx="5" fill="var(--muted)" opacity=".55"/><rect x="86" y="224" width="120" height="10" rx="5" fill="var(--r)" opacity=".8"/><rect x="214" y="224" width="70" height="10" rx="5" fill="var(--muted)" opacity=".55"/>
+ <circle cx="400" cy="262" r="46" fill="var(--accent)"/><path d="M380 262l14 14 26-30" fill="none" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="68" y="282" width="250" height="18" rx="9" fill="none" stroke="var(--line)"/>
+</svg>`;
+
+const views=[
+ ()=>`<div class="stage"><div><div class="kicker">Willkommen</div><h2>Mit KI schneller arbeiten, ohne Risiken einzugehen</h2><p class="lead">KI-Tools schreiben Texte, fassen Berichte zusammen und liefern Ideen. In diesem Modul üben Sie an Fällen aus dem Arbeitsalltag, wie Sie das sicher tun.</p><p><b>Nach etwa 12 Minuten können Sie:</b></p><ul class="goals"><li>typische Fehler von KI-Antworten erkennen,</li><li>entscheiden, welche Daten in ein KI-Tool dürfen,</li><li>Ergebnisse prüfen, bevor Sie sie weitergeben,</li><li>einen guten Prompt für Ihre eigene Aufgabe schreiben.</li></ul><p class="small">Ihr Fortschritt wird in diesem Browser gespeichert. Sie können jederzeit pausieren.</p></div><div class="hero">${hero}</div></div>${navBar(true,"Los geht’s")}`,
+ ()=>`<div class="stage"><div><div class="kicker">Kapitel 2 · Grenzen kennen</div><h2>Klingt richtig, ist aber nicht immer richtig</h2><p class="lead">KI-Tools sind stark beim Formulieren, Strukturieren und Zusammenfassen. Drei Schwächen sollten Sie trotzdem kennen.</p><p>Öffnen Sie alle drei Karten, um weiterzugehen.</p></div><div><div class="cards">${LIMITS.map((l,i)=>`<div class="card ${st.open.includes(i)?"open":""}"><button data-card="${i}" aria-expanded="${st.open.includes(i)}"><span>${l[0]}</span><span aria-hidden="true">${st.open.includes(i)?"–":"+"}</span></button><div class="body"><p>${l[1]}</p></div></div>`).join("")}</div><div class="count" aria-live="polite">${st.open.length} von 3 geöffnet</div></div></div>${navBar(done(1))}`,
+ ()=>`<div class="stage"><div><div class="kicker">Kapitel 3 · Die Daten-Ampel</div><h2>Was darf in ein KI-Tool?</h2><p class="lead">Bevor Sie etwas einfügen, fragen Sie sich: Welche Daten stecken darin?</p><div class="legend"><div><span class="dot" style="background:var(--g)"></span><span><b>Grün:</b> öffentlich oder allgemein. In jedem Tool unbedenklich.</span></div><div><span class="dot" style="background:var(--y)"></span><span><b>Gelb:</b> intern oder vertraulich. Nur im freigegebenen Unternehmens-Tool.</span></div><div><span class="dot" style="background:var(--r)"></span><span><b>Rot:</b> personenbezogene oder besonders sensible Daten. Nicht eingeben.</span></div></div><p class="small">Ordnen Sie alle sechs Fälle ein. Richtig: ${AMP.filter((a,i)=>st.amp[i]===a[1]).length} von ${Object.keys(st.amp).length}</p></div><div class="panel">${AMP.map((a,i)=>{const p=st.amp[i];return `<div class="item"><p>${a[0]}</p><div class="lights" role="group" aria-label="Einordnung">${["g","y","r"].map(c=>`<button data-amp="${i}" data-c="${c}" class="${p===c?"picked":""}" aria-pressed="${p===c}"><span class="dot" style="background:${LBL[c][1]}"></span>${LBL[c][0]}</button>`).join("")}</div>${p?`<div class="fb ${p===a[1]?"ok":"no"}" role="status">${p===a[1]?"Richtig.":"Nicht ganz, richtig wäre "+LBL[a[1]][0]+"."} ${a[2]}</div>`:""}</div>`}).join("")}</div></div>${navBar(done(2))}`,
+ ()=>{let h="";for(let i=0;i<CASE.length;i++){if(i>0&&st.cs[i-1]===undefined)break;const c=CASE[i],s=st.cs[i];h+=`<div class="panel" style="margin-bottom:14px"><div class="qn">Entscheidung ${i+1} von ${CASE.length}</div><p>${c.q}</p><div class="choice">${c.a.map((a,j)=>`<button data-cs="${i}" data-j="${j}" class="${s===j?"sel":""}" aria-pressed="${s===j}">${a[0]}</button>`).join("")}</div>${s!==undefined?`<div class="fb ${c.a[s][1]}" role="status">${c.a[s][2]}${c.a[s][1]!=="ok"?" Probieren Sie gern eine andere Antwort.":""}</div>`:""}</div>`}
+  return `<div class="stage"><div><div class="kicker">Kapitel 4 · Praxisfall</div><h2>Die Zahl, die zu gut klingt</h2><p class="lead">Sie sind Sachbearbeiterin oder Sachbearbeiter in der Personalentwicklung der Beispiel GmbH. Treffen Sie zwei Entscheidungen.</p><div class="mail"><b>Von: Abteilungsleitung</b>Kannst du mir bis morgen die wichtigsten Punkte aus dem Bericht „Weiterbildung 2026“ zusammenfassen? Ich brauche sie für die Budgetrunde. Danke!</div><p class="small">Fiktiver Fall zu Übungszwecken.</p></div><div>${h}</div></div>${navBar(done(3))}`},
+ ()=>{const on=BL.filter(b=>st.bl[b[0]]),q=on.reduce((a,b)=>a+b[3],0);const verdict=q>=90?"Sehr gut. Das Tool weiß, wer es ist, worum es geht und was Sie erwarten.":q>=60?"Schon brauchbar. Ein, zwei Bausteine mehr machen das Ergebnis deutlich passgenauer.":"Zu dünn. Das Tool muss raten, und Sie müssen nacharbeiten.";
+  return `<div class="stage"><div><div class="kicker">Kapitel 5 · Prompt-Werkstatt</div><h2>Gute Ergebnisse beginnen mit einer guten Anweisung</h2><p class="lead">Ein Prompt ist wie ein Arbeitsauftrag an eine neue Kollegin: Je klarer, desto besser.</p><p>Schalten Sie Bausteine zu und beobachten Sie, wie der Prompt wächst. Für das Weitergehen brauchen Sie mindestens vier Bausteine.</p><p class="small">Merkhilfe: <b>R</b>olle, <b>K</b>ontext, <b>A</b>ufgabe, <b>F</b>ormat, <b>G</b>renzen.</p></div><div class="panel"><div class="blocks">${BL.map(b=>`<label><input type="checkbox" data-bl="${b[0]}" ${st.bl[b[0]]?"checked":""}>${b[1]}</label>`).join("")}</div><div class="prompt" aria-live="polite">${on.length?on.map(b=>b[2]).join("\n\n"):"Wählen Sie mindestens einen Baustein."}</div><div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${q}" aria-label="Qualität des Prompts"><i style="width:${q}%"></i></div><div class="mrow"><span>Qualität des Prompts</span><b>${q} %</b></div><div class="fb ${q>=90?"ok":q>=60?"mid":"no"}">${verdict}</div></div></div>${navBar(done(4))}`},
+ ()=>`<div class="stage"><div><div class="kicker">Kapitel 6 · Wissenscheck</div><h2>Vier Fragen zum Abschluss</h2><p class="lead">Jede Frage wird sofort erklärt. Sie können Ihre Antwort ändern.</p><p class="small">Beantwortet: ${Object.keys(st.qz).length} von ${QZ.length}</p></div><div>${QZ.map((q,i)=>{const s=st.qz[i];return `<div class="panel" style="margin-bottom:12px"><div class="qn">Frage ${i+1}</div><p><b>${q[0]}</b></p><div class="choice">${q[1].map((o,j)=>`<button data-qz="${i}" data-j="${j}" class="${s===j?"sel":""}" aria-pressed="${s===j}">${o}</button>`).join("")}</div>${s!==undefined?`<div class="fb ${s===q[2]?"ok":"no"}" role="status">${s===q[2]?"Richtig.":"Nicht ganz."} ${q[3]}</div>`:""}</div>`}).join("")}</div></div>${navBar(done(5),"Zum Abschluss")}`,
+ ()=>{const sc=QZ.filter((q,i)=>st.qz[i]===q[2]).length,am=AMP.filter((a,i)=>st.amp[i]===a[1]).length;
+  return `<div class="stage"><div><div class="kicker">Kapitel 7 · Geschafft</div><h2>Ihr Ergebnis</h2><div class="score">${sc}/${QZ.length}</div><p>Fragen im Wissenscheck richtig · Daten-Ampel: ${am} von ${AMP.length} richtig eingeordnet</p><div class="rules"><div><b>Prüfen</b><br>Zahlen, Namen und Zitate immer an der Quelle prüfen.</div><div><b>Schützen</b><br>Keine personenbezogenen Daten in öffentliche Tools.</div><div><b>Kennzeichnen</b><br>Transparent machen, wo KI geholfen hat.</div></div></div><div class="panel"><h3>Ihr Transferplan</h3><p>Wo setzen Sie KI in den nächsten zwei Wochen ein, und was prüfen Sie dabei? Notieren Sie eine konkrete Aufgabe.</p><label for="plan" class="small">Meine Aufgabe und mein Prüfschritt</label><textarea id="plan" placeholder="Zum Beispiel: Protokoll vom Teammeeting zusammenfassen lassen, vorher Namen durch Rollen ersetzen, Beschlüsse mit meinen Notizen abgleichen.">${(st.plan||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" data-act="copy">Plan kopieren</button><button class="btn ghost" data-act="reset">Modul neu starten</button></div><p class="small" id="msg" aria-live="polite" style="margin-top:10px"></p></div></div>${navBar(false,"Ende")}`}
+];
+
+function render(){
+ rail();
+ if(location.hash==="#konzept"){V.innerHTML=document.getElementById("konzept").innerHTML;return}
+ V.innerHTML=views[st.step]();
+}
+function go(i){st.step=i;st.max=Math.max(st.max,i);save();render();window.scrollTo({top:0})}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go!==undefined){if(location.hash==="#konzept")history.replaceState(null,"","#modul");go(+d.go);return}
+ if(d.act==="next"&&st.step<S.length-1)return go(st.step+1);
+ if(d.act==="back"&&st.step>0)return go(st.step-1);
+ if(d.card!==undefined){const i=+d.card;if(!st.open.includes(i))st.open.push(i);else st.open=st.open.filter(x=>x!==i);save();render();return}
+ if(d.amp!==undefined){st.amp[d.amp]=d.c;save();render();return}
+ if(d.cs!==undefined){st.cs[d.cs]=+d.j;save();render();return}
+ if(d.qz!==undefined){st.qz[d.qz]=+d.j;save();render();return}
+ if(d.act==="copy"){const t=document.getElementById("plan").value;navigator.clipboard?.writeText("Mein KI-Transferplan: "+t).then(()=>{document.getElementById("msg").textContent="Kopiert."},()=>{document.getElementById("msg").textContent="Kopieren nicht möglich. Bitte Text markieren und kopieren."});return}
+ if(d.act==="reset"){st={step:0,max:0,open:[],amp:{},cs:{},bl:{rolle:0,kontext:0,aufgabe:1,format:0,grenze:0},qz:{},plan:""};save();render();return}
+});
+document.addEventListener("change",e=>{const c=e.target;if(c.dataset.bl){st.bl[c.dataset.bl]=c.checked?1:0;save();render()}});
+document.addEventListener("input",e=>{if(e.target.id==="plan"){st.plan=e.target.value;save()}});
+window.addEventListener("hashchange",render);
+render();
+}
+</script>
+</body>
+</html>

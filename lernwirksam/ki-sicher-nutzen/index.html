@@ -8,112 +8,117 @@
 <link rel="canonical" href="https://michaelberning.com/lernwirksam/ki-sicher-nutzen/">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
 <style>
-/* VOICE everyday learning, calm and clear, for employees and for a hiring panel
-   IDEA a real corporate e-learning player: chapter rail, one screen at a time, feedback after every action
-   PICTURE the live interaction of each screen (traffic light sorter, decision path, prompt builder with meter)
-   COLOUR white ground, black ink, one mint field, traffic light colours only where they carry meaning
-   TYPE Bricolage Grotesque for titles + Atkinson Hyperlegible for text (site fonts, self-hosted)
-   LAYOUT mint header band with title and chapter rail; stage below with text left and interaction right; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f0f);--ink:light-dark(#111312,#eef1ef);--muted:light-dark(#545a57,#a7afab);--field:light-dark(#b8f5d0,#13261b);--fieldink:light-dark(#0c2a19,#c9f7da);--accent:light-dark(#0b6b3a,#8ee8b4);--line:light-dark(#d9dedb,#2b302d);--panel:light-dark(#f4f7f5,#171a19);--g:#1e8e4e;--y:#c98a00;--r:#cf2e27}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Stil wie michaelberning.com: dunkel, Orange, Bricolage Grotesque + Atkinson Hyperlegible (über /assets/css/site.css) */
+:root{color-scheme:dark;--bg:#050505;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--g:#22c55e;--y:#eab308;--r:#ef4444;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
-h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}
-h2{font-size:clamp(24px,3vw,32px);text-wrap:balance;margin-bottom:12px}
-h3{font-size:19px;margin-bottom:6px}
+body{color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0}
+main h1{font-size:clamp(2rem,5vw,3.4rem);text-wrap:balance}
+main h2{font-size:clamp(1.5rem,3vw,2.1rem);text-wrap:balance;margin-bottom:14px}
+h3{font-size:1.15rem;margin-bottom:6px}
 p{margin:0 0 12px;max-width:66ch}
-.band{padding-block:clamp(22px,3.4vw,44px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-header{background:var(--field);color:var(--fieldink)}
-.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
-.meta{font-size:15px;margin-top:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap}
-.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid currentColor;color:inherit;text-decoration:none;font-weight:600;font-size:15px}
-.tabs a[aria-current=page]{background:var(--fieldink);color:var(--field)}
-.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:24px;list-style:none;padding:0}
-.rail button{width:100%;min-height:44px;border:0;border-top:5px solid color-mix(in srgb,var(--fieldink) 25%,transparent);background:none;color:inherit;font:600 13px/1.25 "Atkinson Hyperlegible",system-ui,sans-serif;text-align:left;padding:8px 2px 0;cursor:pointer}
-.rail button.done{border-top-color:var(--fieldink)}
-.rail button[aria-current=step]{border-top-color:var(--accent);border-top-width:8px;padding-top:5px}
-.rail button:disabled{cursor:default;opacity:.55}
-main{min-height:60vh}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hero-band{padding:clamp(36px,6vw,72px) 0 8px}
+.tag{display:inline-block;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between}
+.meta{color:var(--muted);margin-top:12px;font-size:1.02rem}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#d4d4d8;text-decoration:none;font-weight:700;font-size:.9rem;transition:border-color .15s,transform .15s}
+.tabs a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tabs a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff!important}
+.tabs a:not([aria-current=page]){color:#d4d4d8!important}
+main h1{hyphens:manual;-webkit-hyphens:manual}
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:30px 0 0;list-style:none;padding:0}
+.rail button{width:100%;min-height:44px;border:0;border-top:4px solid var(--line);background:none;color:var(--muted);font:700 .82rem/1.25 "Atkinson Hyperlegible",sans-serif;letter-spacing:.04em;text-align:left;padding:10px 2px 0;cursor:pointer}
+.rail button.done{border-top-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:#d4d4d8}
+.rail button[aria-current=step]{border-top-color:var(--accent);color:#fff}
+.rail button:disabled{cursor:default;opacity:.5}
+.content{padding:clamp(28px,4vw,48px) 0 clamp(40px,6vw,80px)}
 .stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
-.stage.single{grid-template-columns:minmax(0,1fr)}
-.lead{font-size:17px}
-.kicker{color:var(--accent);font-weight:600;font-size:15px;margin-bottom:8px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
-button,.btn{font:600 16px "Atkinson Hyperlegible",system-ui,sans-serif;min-height:44px;border-radius:10px;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg)}
-.btn.ghost{background:none;color:var(--ink)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:28px;padding-top:18px}
-.goals{padding-left:20px;margin:0 0 18px}.goals li{margin-bottom:6px}
+.lead{font-size:1.1rem;color:#e4e4e7}
+.kicker{color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.6vw,28px)}
+button,.btn{font:700 .95rem "Atkinson Hyperlegible",sans-serif;min-height:44px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){background:var(--accent2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:var(--line);color:#d4d4d8}
+.btn.ghost:hover:not(:disabled){border-color:#fff;color:#fff;background:transparent}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:32px;padding-top:20px}
+.goals{padding-left:20px;margin:0 0 18px}.goals li{margin-bottom:6px}.goals li::marker{color:var(--accent)}
 .hero svg{width:100%;height:auto;display:block}
 .cards{display:grid;gap:12px}
-.card{border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
-.card>button{width:100%;text-align:left;background:none;border:0;color:inherit;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:17px}
-.card>button span:last-child{font-size:22px;line-height:1}
-.card .body{padding:0 18px 16px;display:none}
-.card.open{border-color:var(--accent)}.card.open .body{display:block}
-.count{font-size:15px;color:var(--muted);margin-top:12px}
-.item{border-bottom:1px solid var(--line);padding:14px 0}
-.item:last-child{border-bottom:0}
-.item p{margin-bottom:10px;font-weight:500}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .15s}
+.card>button{width:100%;text-align:left;background:none;border:0;color:inherit;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--display);font-size:1.08rem}
+.card>button span:last-child{font-size:24px;line-height:1;color:var(--accent)}
+.card .body{padding:0 20px 18px;display:none;color:#d4d4d8}
+.card:hover{border-color:#3f3f46}.card.open{border-color:var(--accent)}.card.open .body{display:block}
+.count{font-size:.92rem;color:var(--muted);margin-top:12px}
+.item{border-bottom:1px solid var(--line);padding:16px 0}
+.item:first-child{padding-top:0}.item:last-child{border-bottom:0;padding-bottom:0}
+.item p{margin-bottom:10px;font-weight:700}
 .lights{display:flex;gap:8px;flex-wrap:wrap}
-.lights button{flex:1 1 90px;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
-.dot{width:14px;height:14px;border-radius:50%;flex:none}
-.lights button.picked{border-color:var(--ink)}
-.fb{font-size:15px;margin-top:10px;padding:10px 12px;border-radius:8px;border-left:4px solid var(--line);background:var(--panel)}
+.lights button{flex:1 1 90px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.lights button:hover{border-color:#52525b}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.lights button.picked{border-color:#fff;background:#2a2a2f}
+.fb{font-size:.95rem;margin-top:10px;padding:10px 14px;border-radius:12px;border-left:4px solid var(--line);background:var(--card2);color:#e4e4e7}
 .fb.ok{border-left-color:var(--g)}.fb.no{border-left-color:var(--r)}.fb.mid{border-left-color:var(--y)}
-.legend{display:grid;gap:8px;margin:14px 0;font-size:15px}
-.legend div{display:flex;gap:10px;align-items:flex-start}.legend .dot{margin-top:4px}
+.legend{display:grid;gap:8px;margin:16px 0;font-size:.97rem}
+.legend div{display:flex;gap:10px;align-items:flex-start}.legend .dot{margin-top:6px}
 .choice{display:grid;gap:10px;margin-top:14px}
-.choice button{text-align:left;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:12px 16px;font-weight:500;line-height:1.4}
-.choice button:hover:not(:disabled){border-color:var(--ink)}
-.choice button.sel{border-color:var(--accent);border-width:3px}
-.mail{font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
-.mail b{display:block;margin-bottom:4px}
-.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.blocks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;font-size:15px;background:var(--bg)}
+.choice button{text-align:left;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:400;line-height:1.45;transition:border-color .15s}
+.choice button:hover:not(:disabled){border-color:#71717a}
+.choice button.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mail{font-size:.97rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:14px 18px;margin:14px 0;color:#d4d4d8}
+.mail b{display:block;margin-bottom:4px;color:#fff}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.blocks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700;font-size:.92rem;background:var(--card2)}
 .blocks input{width:18px;height:18px;accent-color:var(--accent)}
-.blocks label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--field) 55%,var(--bg))}
-.prompt{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-height:120px}
-.meter{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:16px 0 6px}
-.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .35s}
-.mrow{display:flex;justify-content:space-between;gap:12px;font-size:15px}
-.score{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(56px,9vw,88px);line-height:1;font-weight:700;color:var(--accent)}
-textarea{width:100%;font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:110px}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:18px 0}
-.rules div{border-top:4px solid var(--accent);padding-top:10px}
-.small{font-size:14px;color:var(--muted)}
-.qn{font-size:15px;color:var(--muted);margin-bottom:6px}
-/* concept view */
+.blocks label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--card2))}
+.prompt{font:.9rem/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0e0e10;border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:120px;color:#e4e4e7}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .35s}
+.mrow{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;color:#d4d4d8}
+.score{font-family:var(--display);font-size:clamp(64px,10vw,104px);line-height:1;font-weight:700;color:var(--accent);margin:6px 0 10px}
+textarea{width:100%;font:16px/1.5 "Atkinson Hyperlegible",sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0e0e10;color:var(--ink);min-height:110px}
+textarea:focus{border-color:var(--accent);outline:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:20px 0}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rules b{font-family:var(--display);color:var(--accent);font-size:1.05rem}
+.small{font-size:.88rem;color:var(--muted)}
+.qn{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:8px}
 .doc{max-width:900px}
-.doc h2{margin-top:34px}
+.doc h2{margin-top:40px}
 .doc section:first-child h2{margin-top:0}
+.doc p,.doc li{color:#d4d4d8}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 6px}
-th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
-th{font-weight:600}
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
-.kp div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
-.kp b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:18px;margin-bottom:4px}
-.note{background:var(--field);color:var(--fieldink);border-radius:12px;padding:14px 16px;font-size:15px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0 6px;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:700;color:var(--accent);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:#d4d4d8}
+.kp b{display:block;font-family:var(--display);color:#fff;font-size:1.1rem;margin-bottom:4px}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.rail{grid-template-columns:repeat(7,minmax(0,1fr))}.rail button{font-size:0;padding:0}.rail button::after{content:attr(data-n);font-size:13px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:600}}
+@media(max-width:600px){.wrap{padding:0 18px}.rail button{font-size:0;padding:8px 0 0}.rail button::after{content:attr(data-n);font-size:13px}table{font-size:.85rem}th,td{padding:8px 10px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700;color:var(--accent)}}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 </style>
 </head>
 <body>
-<header class="band">
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>KI sicher nutzen</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
+
+<main>
+<section class="hero-band">
   <div class="wrap">
     <div class="top">
       <div>
+        <span class="tag">E-Learning · Arbeitsprobe</span>
         <h1>KI sicher im Arbeitsalltag nutzen</h1>
-        <div class="meta">Lernmodul für alle Mitarbeitenden · ca. 12 Minuten · Arbeitsprobe von Michael Berning</div>
+        <div class="meta">Lernmodul für alle Mitarbeitenden · ca. 12 Minuten · Konzept und Umsetzung: Michael Berning</div>
       </div>
       <nav class="tabs" aria-label="Ansicht">
         <a href="#modul" id="t-modul">Lernmodul</a>
@@ -122,13 +127,12 @@ th{font-weight:600}
     </div>
     <ol class="rail" id="rail" aria-label="Kapitel"></ol>
   </div>
-</header>
+</section>
+<section class="content"><div class="wrap" id="view"></div></section>
+<section class="wrap"><p class="small" style="padding-bottom:40px">Beispielmodul für die fiktive „Beispiel GmbH“. Die Inhalte sind allgemein gehalten; verbindlich ist jeweils die KI-Richtlinie des eigenen Unternehmens. Der Lernfortschritt wird nur in Ihrem Browser gespeichert.</p></section>
+</main>
 
-<main class="band"><div class="wrap" id="view"></div></main>
-
-<footer class="band" style="border-top:1px solid var(--line)">
-  <div class="wrap small">Beispielmodul für die fiktive „Beispiel GmbH“. Die Inhalte sind allgemein gehalten; verbindlich ist jeweils die KI-Richtlinie des eigenen Unternehmens. Konzept und Umsetzung: Michael Berning · <a href="/" style="color:inherit">Zur Startseite</a> · <a href="/impressum.html" style="color:inherit">Impressum</a> · <a href="/datenschutz.html" style="color:inherit">Datenschutz</a></div>
-</footer>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
 
 <template id="konzept">
 <div class="doc">
@@ -271,12 +275,12 @@ function rail(){
 const navBar=(ok,label)=>`<div class="nav"><button class="btn ghost" data-act="back" ${st.step===0?"disabled":""}>Zurück</button><button class="btn" data-act="next" ${ok?"":"disabled"}>${label||"Weiter"}</button></div>`;
 
 const hero=`<svg viewBox="0 0 520 380" role="img" aria-label="Chatfenster eines KI-Tools mit Prüfhaken">
- <rect x="20" y="24" width="460" height="320" rx="22" fill="var(--field)"/>
- <rect x="44" y="52" width="412" height="264" rx="14" fill="var(--bg)" stroke="var(--line)"/>
+ <rect x="20" y="24" width="460" height="320" rx="22" fill="var(--card2)"/>
+ <rect x="44" y="52" width="412" height="264" rx="14" fill="#0e0e10" stroke="var(--line)"/>
  <circle cx="66" cy="74" r="6" fill="var(--r)"/><circle cx="86" cy="74" r="6" fill="var(--y)"/><circle cx="106" cy="74" r="6" fill="var(--g)"/>
  <rect x="210" y="104" width="222" height="44" rx="12" fill="var(--ink)"/><rect x="226" y="120" width="150" height="10" rx="5" fill="var(--bg)" opacity=".8"/>
- <rect x="68" y="166" width="262" height="96" rx="12" fill="var(--panel)" stroke="var(--line)"/>
- <rect x="86" y="184" width="200" height="10" rx="5" fill="var(--muted)" opacity=".55"/><rect x="86" y="204" width="222" height="10" rx="5" fill="var(--muted)" opacity=".55"/><rect x="86" y="224" width="120" height="10" rx="5" fill="var(--r)" opacity=".8"/><rect x="214" y="224" width="70" height="10" rx="5" fill="var(--muted)" opacity=".55"/>
+ <rect x="68" y="166" width="262" height="96" rx="12" fill="var(--card)" stroke="var(--line)"/>
+ <rect x="86" y="184" width="200" height="10" rx="5" fill="#52525b"/><rect x="86" y="204" width="222" height="10" rx="5" fill="#52525b"/><rect x="86" y="224" width="120" height="10" rx="5" fill="var(--r)" opacity=".8"/><rect x="214" y="224" width="70" height="10" rx="5" fill="#52525b"/>
  <circle cx="400" cy="262" r="46" fill="var(--accent)"/><path d="M380 262l14 14 26-30" fill="none" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
  <rect x="68" y="282" width="250" height="18" rx="9" fill="none" stroke="var(--line)"/>
 </svg>`;

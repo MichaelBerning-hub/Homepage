@@ -48,9 +48,9 @@ T = [
     ('<a href="#projekte">Projekte</a>', '<a href="#projekte">Proyectos</a>', '<a href="#projekte">Projects</a>'),
     ('<a href="#werdegang">Werdegang</a>', '<a href="#werdegang">Trayectoria</a>', '<a href="#werdegang">Career</a>'),
     ('<a href="#kompetenzen">Kompetenzen</a>', '<a href="#kompetenzen">Competencias</a>', '<a href="#kompetenzen">Skills</a>'),
-    ('<a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261127">Lebenslauf</a>',
-     '<a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261127">CV</a>',
-     '<a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261127">CV</a>'),
+    ('<a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf</a>',
+     '<a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261130">CV</a>',
+     '<a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261130">CV</a>'),
     ('<a class="btn btn-accent" href="#kontakt">Kontakt</a>', '<a class="btn btn-accent" href="#kontakt">Contacto</a>', '<a class="btn btn-accent" href="#kontakt">Contact</a>'),
     ('aria-label="Menü öffnen"', 'aria-label="Abrir menú"', 'aria-label="Open menu"'),
     # Hero
@@ -288,9 +288,9 @@ T = [
     ('<b>Orientierungsstudium Bioingenieurwesen</b><span>TU Braunschweig</span>',
      '<b>Estudios de orientación en Bioingeniería</b><span>TU Braunschweig</span>',
      '<b>Orientation studies in bioengineering</b><span>TU Braunschweig</span>'),
-    ('href="/lebenslauf_michael_berning.pdf?v=20261127">Lebenslauf (PDF)</a>',
-     'href="/lebenslauf_michael_berning.pdf?v=20261127">CV (PDF, en inglés)</a>',
-     'href="/lebenslauf_michael_berning.pdf?v=20261127">CV (PDF)</a>'),
+    ('href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf (PDF)</a>',
+     'href="/lebenslauf_michael_berning.pdf?v=20261130">CV (PDF, en inglés)</a>',
+     'href="/lebenslauf_michael_berning.pdf?v=20261130">CV (PDF)</a>'),
     # Kompetenzen
     ('<p class="eyebrow">Kompetenzen</p>', '<p class="eyebrow">Competencias</p>', '<p class="eyebrow">Skills</p>'),
     ('Werkzeugkasten</h2>', 'Caja de herramientas</h2>', 'Toolkit</h2>'),
@@ -347,7 +347,7 @@ T = [
     (' Bildungskoordinator und BAMF-Dozent DaF/DaZ</p>', ' coordinador educativo y profesor de alemán (BAMF)</p>', ' education coordinator and BAMF teacher of German</p>'),
     ('<a class="more" href="#leb-kurskoordination">Fallbeispiel</a>', '<a class="more" href="#leb-kurskoordination">Caso práctico</a>', '<a class="more" href="#leb-kurskoordination">Case study</a>'),
     # zuletzt: Lebenslauf-Datei je Sprache
-    ('/lebenslauf_michael_berning.pdf?v=20261127', '/cv_michael_berning_en.pdf', '/cv_michael_berning_en.pdf'),
+    ('/lebenslauf_michael_berning.pdf?v=20261130', '/cv_michael_berning_en.pdf?v=20261130', '/cv_michael_berning_en.pdf?v=20261130'),
 ]
 
 

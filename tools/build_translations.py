@@ -65,10 +65,6 @@ T = [
      'I develop <strong>digital learning offers</strong>, coordinate <strong>education projects</strong> and run <strong>AI workshops</strong>, drawing on experience in schools, universities and adult education.'),
     ('>Projekte ansehen</a>', '>Ver proyectos</a>', '>View projects</a>'),
     ('<a class="btn btn-ghost" href="#berning-ai">KI-Workshops</a>', '<a class="btn btn-ghost" href="#berning-ai">Talleres de IA</a>', '<a class="btn btn-ghost" href="#berning-ai">AI workshops</a>'),
-    ('alt="Porträt von Michael Berning"', 'alt="Retrato de Michael Berning"', 'alt="Portrait of Michael Berning"'),
-    ('<b>M.Ed. Biologie &amp; Spanisch</b>BAMF-zertifizierter Dozent DaF/DaZ · IHK-Lehrgang KI-Manager',
-     '<b>M.Ed. Biología y Español</b>Profesor de alemán como lengua extranjera certificado por la BAMF · Curso IHK de KI-Manager',
-     '<b>M.Ed. Biology &amp; Spanish</b>BAMF-certified teacher of German as a foreign language · IHK course “AI Manager”'),
     ('Scrollen ↓', 'Desplazar ↓', 'Scroll ↓'),
     # Ticker
     ('<span>Digitales Lernen</span><i>✦</i><span>KI-Kompetenz</span><i>✦</i><span>DaF / DaZ</span><i>✦</i><span>Bildungsprojekte</span><i>✦</i><span>Prompt-Werkstatt</span><i>✦</i><span>Lern-Apps</span><i>✦</i><span>Moodle</span><i>✦</i><span>Erwachsenenbildung</span><i>✦</i>',
@@ -332,6 +328,11 @@ T = [
      'aria-label="Aviso legal"><a href="/impressum">Aviso legal (Impressum)</a><a href="/datenschutz">Privacidad</a>',
      'aria-label="Legal"><a href="/impressum">Legal notice (Impressum)</a><a href="/datenschutz">Privacy</a>'),
     ('aria-label="Nach oben"', 'aria-label="Volver arriba"', 'aria-label="Back to top"'),
+    # 3D-Würfel
+    ('</svg>KI</div>', '</svg>IA</div>', '</svg>AI</div>'),
+    ('</svg>DaF · DaZ</div>', '</svg>Alemán L2</div>', '</svg>German L2</div>'),
+    ('</svg>Lern-Apps</div>', '</svg>Apps</div>', '</svg>Apps</div>'),
+    ('</svg>Workshops</div>', '</svg>Talleres</div>', '</svg>Workshops</div>'),
     # Ergänzungen aus der alten Startseite
     ('href="/lernwirksam/#ki-feedback">Arbeitsprobe: KI-Feedback</a>', 'href="/lernwirksam/es/#ki-feedback">Muestra: feedback de IA</a>', 'href="/lernwirksam/en/#ki-feedback">Work sample: AI feedback</a>'),
     ('href="/lernwirksam/#ki-feedback">', 'href="/lernwirksam/es/#ki-feedback">', 'href="/lernwirksam/en/#ki-feedback">'),

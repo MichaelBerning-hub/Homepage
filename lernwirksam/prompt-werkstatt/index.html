@@ -10,11 +10,11 @@
   <link rel="stylesheet" href="/fonts.css">
   <style>
     :root {
-      color-scheme: light;
-      --ink: #17241d;
-      --green: #2e6a4e;
-      --paper: #f3f5ef;
-      --tint: #e2ece4;
+      color-scheme:dark;
+      --ink: #ff8a3d;
+      --green: #e85a0c;
+      --paper: #161618;
+      --tint: #111113;
     }
     * { box-sizing: border-box; }
     body {
@@ -31,12 +31,12 @@
     h3 { font-size: 1.125rem; margin: 0; }
     p { margin: 0 0 1rem; }
     .shell { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
-    .skip { position: absolute; left: 1.25rem; top: .75rem; padding: .5rem .75rem; background: white; }
+    .skip { position: absolute; left: 1.25rem; top: .75rem; padding: .5rem .75rem; background: #1b1b1d; }
     .skip:not(:focus) { clip-path: inset(50%); }
     .breadcrumbs { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; padding-block: 1rem; }
-    .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); background: #172e22; color: white; }
+    .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); background: #131315; color: #ffffff; }
     .hero p { max-width: 40rem; }
-    .meta { color: #cce7d4; font-weight: 700; }
+    .meta { color: #ff8a3d; font-weight: 700; }
     .lead { font-size: clamp(1.125rem, 2.5vw, 1.4rem); }
     .button {
       display: inline-block;
@@ -44,12 +44,12 @@
       padding: .55rem 1rem;
       border-radius: .5rem;
       background: var(--green);
-      color: white;
+      color: #ffffff;
       font-weight: 700;
       text-decoration: none;
     }
     .button:hover { text-decoration: underline; }
-    .hero .button { color: #172e22; background: #d9eddf; }
+    .hero .button { color: #ff8a3d; background: #111113; }
     section { padding-block: clamp(2rem, 5vw, 3.5rem); }
     .agenda {
       display: grid;
@@ -59,24 +59,20 @@
       margin: 0;
       list-style: none;
     }
-    .agenda li { padding: 1.15rem; border: 1px solid #c9d8ce; border-radius: .75rem; background: white; }
+    .agenda li { padding: 1.15rem; border: 1px solid #2c2c30; border-radius: .75rem; background: #1b1b1d; }
     .agenda p { margin: .5rem 0 0; }
     .duration { display: block; margin-top: .25rem; color: var(--green); font-weight: 700; }
     .example { background: var(--tint); }
     .example p, .example blockquote { max-width: 45rem; }
-    blockquote { margin: 0 0 1rem; padding: .8rem 1rem; border-inline-start: 4px solid var(--green); background: white; }
-    footer { padding-block: 1.25rem; border-top: 1px solid #c9d8ce; }
+    blockquote { margin: 0 0 1rem; padding: .8rem 1rem; border-inline-start: 4px solid var(--green); background: #1b1b1d; }
+    footer { padding-block: 1.25rem; border-top: 1px solid #2c2c30; }
     footer p { margin: 0; }
   </style>
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
-  <header>
-    <nav class="shell breadcrumbs" aria-label="Navigation">
-      <a href="/">Michael Berning</a>
-      <a href="/lernwirksam/#ki-fortbildungen">Lernwirksam · KI-Fortbildungen</a>
-    </nav>
-  </header>
+  <header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Prompt-Werkstatt für Lehrende | Lernwirksam</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
   <main id="inhalt">
     <section class="hero" aria-labelledby="titel">
       <div class="shell">
@@ -112,10 +108,6 @@
       <a class="button" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20zur%20Prompt-Werkstatt">E-Mail an Michael Berning</a>
     </section>
   </main>
-  <footer>
-    <div class="shell">
-      <p><a href="https://www.leadersofai.com/action-prinzip">ACTION+-Prinzip von Leaders of AI</a> · <a href="https://www.promptcowboy.ai/">Prompt Cowboy</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
-    </div>
-  </footer>
+  <footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav><p class="mb-extra"><a href="https://www.leadersofai.com/action-prinzip">ACTION+-Prinzip von Leaders of AI</a> · <a href="https://www.promptcowboy.ai/">Prompt Cowboy</a></p></div></footer>
 </body>
 </html>

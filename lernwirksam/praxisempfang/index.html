@@ -12,11 +12,11 @@
 /* VOICE everyday learning, calm and clinical, warm enough for a busy MFA
    IDEA a micro-lesson card from a practice's training folder: one goal, five short steps
    PICTURE the reception desk drawn large, with three tappable spots: desk, phone, screen
-   COLOUR white ground, deep practice green #2e6b4f leads, coral #e8604c marks what to avoid
+   COLOUR #1b1b1d ground, deep practice green #ff6a13 leads, coral #e8604c marks what to avoid
    TYPE Bricolage Grotesque (site font) for the title, Atkinson Hyperlegible for everything read (built for legibility)
    LAYOUT stepper on top, lesson card below; picture beside text on a laptop, stacked on a phone */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14201a,#e7efe9);--mute:light-dark(#566159,#a7b5ac);--g:light-dark(#2e6b4f,#7cc8a0);--gl:light-dark(#e6f1eb,#173126);--c:light-dark(#c9452f,#ff8a73);--cl:light-dark(#fbe9e5,#3a1e19);--line:light-dark(#d5ded8,#2a3a32);--card:light-dark(#ffffff,#13221b);--desk:light-dark(#c8a679,#6e5a40);--deskd:light-dark(#a8875c,#54452f);--wall:light-dark(#f3f6f4,#16251e);--floor:light-dark(#e9ece6,#1c2b24)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#121214;--ink:#e7efe9;--mute:#a7b5ac;--g:#ff8a3d;--gl:rgba(255,106,19,.12);--c:#ff8a73;--cl:#3a1e19;--line:#2f2f35;--card:#131315;--desk:#6e5a40;--deskd:#54452f;--wall:#131315;--floor:#131315}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 "Ziffern","Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -43,7 +43,7 @@ p{margin:0 0 12px}
 .spot{cursor:pointer}
 .spot:focus{outline:none}.spot:focus-visible circle{stroke:var(--c);stroke-width:5}
 .spot circle{fill:var(--c);stroke:var(--bg);stroke-width:3}
-.spot text{fill:#fff;font:700 18px "Atkinson Hyperlegible",sans-serif}
+.spot text{fill:#1b1b1d;font:700 18px "Atkinson Hyperlegible",sans-serif}
 .spot.seen circle{fill:var(--g)}
 .rule{border-left:4px solid var(--g);background:var(--gl);border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:12px}
 .rule h3{margin:0 0 6px;font-size:18px}
@@ -54,7 +54,7 @@ p{margin:0 0 12px}
 .opts{display:grid;gap:10px;margin:0 0 12px}
 .opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;min-height:44px;cursor:pointer}
 .opt:hover{border-color:var(--g)}
-.opt.ok{border-color:var(--g);background:var(--gl)}
+.opt.ok{border-color:#5fd08f;background:rgba(95,208,143,.12)}
 .opt.no{border-color:var(--c);background:var(--cl)}
 .fb{border-radius:10px;padding:12px 14px;margin-bottom:14px}
 .fb.ok{background:var(--gl)}.fb.no{background:var(--cl)}
@@ -79,8 +79,10 @@ kbd{font:600 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
 @media(max-width:600px){.steps button{padding:8px 11px;font-size:14px}table{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
 </head>
 <body>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Diskret am Praxisempfang</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
 <main class="band"><div class="wrap">
 <p class="back"><a href="/lernwirksam/#arbeitsproben">← Lernwirksam – KI &amp; Didaktik</a> · <a href="/">Michael Berning</a></p>
 <h1>Diskret am Praxisempfang</h1>
@@ -184,21 +186,21 @@ const scene=(withSpots)=>`
 <rect x="30" y="40" width="120" height="70" rx="6" fill="var(--gl)" stroke="var(--line)"/>
 <path d="M60 60h60M60 75h45M60 90h52" stroke="var(--g)" stroke-width="5" stroke-linecap="round"/>
 <g>
- <rect x="80" y="150" width="70" height="46" rx="4" fill="#1d2b25"/>
+ <rect x="80" y="150" width="70" height="46" rx="4" fill="#d9d9dc"/>
  <rect x="84" y="154" width="62" height="38" rx="2" fill="var(--g)" opacity=".85"/>
- <rect x="110" y="196" width="10" height="12" fill="#1d2b25"/>
+ <rect x="110" y="196" width="10" height="12" fill="#d9d9dc"/>
 </g>
 <circle cx="60" cy="150" r="17" fill="#e7b89a"/>
-<path d="M43 146a17 17 0 0 1 34 0c-6-9-28-9-34 0z" fill="#3b2a22"/>
+<path d="M43 146a17 17 0 0 1 34 0c-6-9-28-9-34 0z" fill="#c9aa9c"/>
 <path d="M30 215c0-30 12-44 30-44s30 14 30 44z" fill="var(--g)"/>
 <path d="M0 205h235v95H0z" fill="var(--desk)"/>
 <path d="M0 205h235v10H0z" fill="var(--deskd)"/>
-<rect x="160" y="190" width="40" height="16" rx="4" fill="#1d2b25"/>
-<path d="M164 190c2-12 30-12 32 0" stroke="#1d2b25" stroke-width="6" fill="none"/>
-<rect x="20" y="196" width="34" height="9" fill="#fff" stroke="var(--line)"/>
+<rect x="160" y="190" width="40" height="16" rx="4" fill="#d9d9dc"/>
+<path d="M164 190c2-12 30-12 32 0" stroke="#d9d9dc" stroke-width="6" fill="none"/>
+<rect x="20" y="196" width="34" height="9" fill="#1b1b1d" stroke="var(--line)"/>
 <g transform="translate(355 0)">
  <circle cx="0" cy="140" r="19" fill="#c98f6b"/>
- <path d="M-19 132a19 19 0 0 1 38 0c-8-8-30-8-38 0z" fill="#6b4a2f"/>
+ <path d="M-19 132a19 19 0 0 1 38 0c-8-8-30-8-38 0z" fill="#d3af92"/>
  <path d="M-34 300v-110c0-18 14-30 34-30s34 12 34 30v110z" fill="var(--c)" opacity=".85"/>
 </g>
 ${withSpots?`
@@ -274,5 +276,6 @@ document.getElementById('restart').addEventListener('click',()=>{done.clear();se
 done.add(0);render();
 }
 </script>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
 </body>
 </html>

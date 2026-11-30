@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://michaelberning.com/oekoambulanz/">
 <link rel="stylesheet" href="/fonts.css">
 <style>
-:root{--paper:#F3F5EF;--surface:#fff;--ink:#17241D;--muted:#5A6A61;--line:#D5DDD3;--leaf:#2E6A4E;--pollen:#B87912;--leaf-soft:#E2ECE4}
-@media (prefers-color-scheme:dark){:root{--paper:#111A15;--surface:#18231D;--ink:#E7EEE8;--muted:#9DAEA4;--line:#2C3A32;--leaf:#7CC4A0;--pollen:#E2A748;--leaf-soft:#1F3229}}
+:root{--paper:#161618;--surface:#1b1b1d;--ink:#ff8a3d;--muted:#a5a5ad;--line:#2c2c30;--leaf:#e85a0c;--pollen:#b87912;--leaf-soft:#111113}
+@media (min-width:0px){:root{--paper:#121214;--surface:#151517;--ink:#e7eee8;--muted:#9daea4;--line:#303036;--leaf:#ff6a13;--pollen:#e2a748;--leaf-soft:#131315}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;line-height:1.65}
 a{color:var(--leaf)}
@@ -34,15 +34,16 @@ blockquote{margin:0;background:var(--surface);border-left:4px solid var(--leaf);
 .modules p{margin:0}
 .num{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
 @media (max-width:520px){.hero{flex-direction:column;align-items:flex-start}}
-.dl{display:inline-block;background:var(--leaf);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
-@media (prefers-color-scheme:dark){.dl{color:#111A15}}
+.dl{display:inline-block;background:var(--leaf);color:#ffffff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+@media (min-width:0px){.dl{color:#e5e5e7}}
 footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 </style>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
 </head>
 <body>
-<header><a class="back" href="/#projekte">← Zurück zu den Projekten</a></header>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Ökoambulanz</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
 <main>
 <div class="hero"><img src="/assets/projekte/oekoambulanz-logo-gross.png" alt="Logo der Öko-Ambulanz: grünes Kreuz mit Blatt" width="140" height="140"><div><h1>Ökoambulanz</h1><span class="status">Biodiversität · Schule · BNE</span></div></div>
 
@@ -86,6 +87,6 @@ footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 <h2>Was ich daraus mitnehme</h2>
 <p>Das Projekt verbindet Fachwissen mit Verantwortung: Die Schüler:innen übernehmen eine Rolle und lernen an ihrer eigenen Umgebung. Diesen Ansatz greife ich in meinen Ideen zur KI-Kompetenz auf, etwa im Format <a href="/ki-kompetenz/">„Naturforscher mit Bilderkennung“</a>, bei dem Kinder Pflanzen per App bestimmen und das Ergebnis mit einem Bestimmungsbuch prüfen.</p>
 </main>
-<footer>Michael Berning · <a href="/">Startseite</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
 </body>
 </html>

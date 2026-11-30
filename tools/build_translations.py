@@ -196,9 +196,9 @@ T = [
     # Berning AI
     ('<span class="pill">im Aufbau</span>', '<span class="pill">en desarrollo</span>', '<span class="pill">in development</span>'),
     ('KI, die im Arbeitsalltag ankommt.</h2>', 'IA que llega al trabajo diario.</h2>', 'AI that works in everyday work.</h2>'),
-    ('<p>Praxisnahe KI-Workshops für Unternehmen und Bildungsträger – vor Ort in Lingen (Ems), im Emsland, in der Grafschaft Bentheim und im Raum Osnabrück oder bundesweit online.</p>',
-     '<p>Talleres prácticos de IA para empresas e instituciones educativas: presenciales en Lingen (Ems), Emsland, el condado de Bentheim y la región de Osnabrück, o en línea en toda Alemania. Los talleres se imparten en alemán.</p>',
-     '<p>Practical AI workshops for companies and education providers – on site in Lingen (Ems), Emsland, Grafschaft Bentheim and the Osnabrück area, or online across Germany. Workshops are held in German.</p>'),
+    ('<p>Praxisnahe KI-Workshops für Unternehmen und Bildungsträger – vor Ort in Lingen (Ems), im Emsland, in der Grafschaft Bentheim und im Raum Osnabrück oder bundesweit online. Auf Deutsch, Englisch oder Spanisch.</p>',
+     '<p>Talleres prácticos de IA para empresas e instituciones educativas: presenciales en Lingen (Ems), Emsland, el condado de Bentheim y la región de Osnabrück, o en línea en toda Alemania. En alemán, inglés o español.</p>',
+     '<p>Practical AI workshops for companies and education providers – on site in Lingen (Ems), Emsland, Grafschaft Bentheim and the Osnabrück area, or online across Germany. In German, English or Spanish.</p>'),
     ('<span>Erst absichern</span><span>Kompetenz statt Teilnahme</span><span>Entscheiden nach Nachweisen</span>',
      '<span>Primero asegurar</span><span>Competencia, no solo asistencia</span><span>Decidir con evidencias</span>',
      '<span>Secure first</span><span>Competence over attendance</span><span>Decide on evidence</span>'),

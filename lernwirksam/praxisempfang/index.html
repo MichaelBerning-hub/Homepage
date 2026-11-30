@@ -119,7 +119,7 @@ kbd{font:600 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
   <div class="fig"><svg id="scene1" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Praxisempfang mit drei Stellen: Tresen, Telefon, Bildschirm"></svg></div>
   <div>
    <h2>Drei Orte, drei Regeln</h2>
-   <p class="hint" id="spotHint">Tippen Sie auf die Punkte 1 bis 3 im Bild. Alle drei ansehen, dann geht es weiter.</p>
+   <p class="hint" id="spotHint">Ca. 1 Minute. Tippen Sie auf die Punkte 1 bis 3 im Bild. Alle drei ansehen, dann geht es weiter.</p>
    <div id="ruleBox"></div>
   </div>
  </div>
@@ -135,7 +135,7 @@ kbd{font:600 14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line
 
 <section class="pane" data-t="Quiz">
  <h2>Kurz-Quiz</h2>
- <p class="hint">Drei Fragen. Sie sehen sofort, ob Ihre Antwort stimmt.</p>
+ <p class="hint">Drei Fragen, ca. 2 Minuten. Sie sehen sofort, ob Ihre Antwort stimmt.</p>
  <div id="quiz"></div>
 </section>
 
@@ -222,7 +222,7 @@ document.getElementById('scene1').innerHTML=scene(true);
 const rules=[
  {h:'1 · Am Tresen',li:['Leise sprechen, keine Diagnosen oder Befunde laut nennen.','Im Wartezimmer nur mit Namen aufrufen, nie mit dem Grund des Besuchs.','Wartende hinter der Abstandslinie lassen.','Rezepte, Befunde und Karteiausdrucke verdeckt ablegen.']},
  {h:'2 · Am Telefon',li:['Erst sicher sein, wer anruft, am besten durch Rückruf unter der hinterlegten Nummer. Das Geburtsdatum allein reicht oft nicht.','Keine Auskunft an Dritte, auch nicht an Angehörige, ohne Einwilligung oder Schweigepflichtentbindung der Patientin oder des Patienten.','Im Zweifel: zurückrufen statt sofort antworten.']},
- {h:'3 · Am Bildschirm',li:['Bildschirm vom Wartebereich wegdrehen oder Sichtschutz nutzen.','Beim Verlassen des Platzes sperren: am Mac mit <kbd>Ctrl</kbd> + <kbd>⌘</kbd> + <kbd>Q</kbd>.','Keine Patientendaten und keine Passwörter auf Zetteln am Monitor.']}
+ {h:'3 · Am Bildschirm',li:['Bildschirm vom Wartebereich wegdrehen oder Sichtschutz nutzen.','Beim Verlassen des Platzes sperren: am Windows-PC mit <kbd>Win</kbd> + <kbd>L</kbd>, am Mac mit <kbd>Ctrl</kbd> + <kbd>⌘</kbd> + <kbd>Q</kbd>.','Keine Patientendaten und keine Passwörter auf Zetteln am Monitor.']}
 ];
 const ruleBox=document.getElementById('ruleBox');
 const showRule=k=>{
@@ -252,7 +252,7 @@ co.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;co
 /* ---------- quiz ---------- */
 const Q=[
  {q:'Wer unterliegt in der Praxis der Schweigepflicht?',o:['Nur Ärztinnen und Ärzte','Das ganze Praxisteam, auch MFA und Auszubildende','Nur wer eine Erklärung unterschrieben hat'],a:1,f:'Die Schweigepflicht nach § 203 StGB erfasst auch alle, die in der Praxis mitarbeiten.'},
- {q:'Sie verlassen kurz den Empfang. Was tun Sie zuerst?',o:['Bildschirm sperren','Nur den Monitor ausschalten','Einer Patientin sagen, sie soll kurz aufpassen'],a:0,f:'Sperren geht in einer Sekunde und schützt sofort. Ein ausgeschalteter Monitor lässt sich einfach wieder einschalten. Am Mac: Ctrl + ⌘ + Q.'},
+ {q:'Sie verlassen kurz den Empfang. Was tun Sie zuerst?',o:['Bildschirm sperren','Nur den Monitor ausschalten','Einer Patientin sagen, sie soll kurz aufpassen'],a:0,f:'Sperren geht in einer Sekunde und schützt sofort. Ein ausgeschalteter Monitor lässt sich einfach wieder einschalten. Windows: Win + L, Mac: Ctrl + ⌘ + Q.'},
  {q:'Ein Patient sagt am Tresen: „Ich komme wegen meines Befunds.“ Was ist am besten?',o:['Laut nachfragen, welcher Befund gemeint ist','Leise antworten und ihn bitten, im Wartezimmer Platz zu nehmen','Den Befund kurz am Tresen vorlesen'],a:1,f:'Leise sprechen und Details dorthin verlegen, wo niemand mithört.'}
 ];
 const qz=document.getElementById('quiz');
@@ -281,7 +281,7 @@ stepsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b
 document.getElementById('restart').addEventListener('click',()=>{done.clear();seen.clear();caseOk=false;for(const k in answers)delete answers[k];
  ruleBox.innerHTML='';cf.textContent='';cf.className='fb';co.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));
  qz.innerHTML=qz.innerHTML;document.querySelectorAll('#quiz .opt').forEach(x=>x.classList.remove('ok','no'));document.querySelectorAll('#quiz .fb').forEach(x=>{x.textContent='';x.className='fb'});
- document.querySelectorAll('#scene1 .spot').forEach(s=>s.classList.remove('seen'));document.getElementById('spotHint').textContent='Tippen Sie auf die Punkte 1 bis 3 im Bild. Alle drei ansehen, dann geht es weiter.';done.add(0);go(0);});
+ document.querySelectorAll('#scene1 .spot').forEach(s=>s.classList.remove('seen'));document.getElementById('spotHint').textContent='Ca. 1 Minute. Tippen Sie auf die Punkte 1 bis 3 im Bild. Alle drei ansehen, dann geht es weiter.';done.add(0);go(0);});
 done.add(0);render();
 }
 </script>

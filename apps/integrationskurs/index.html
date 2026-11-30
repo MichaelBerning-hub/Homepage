@@ -444,7 +444,7 @@ const cid = (d,w) => d + ":" + w.w;
 function due(d){ const now = Date.now(); return deckWords(d).filter(w => { const c = S.cards[cid(d,w)]; return !c || c.due <= now; }); }
 function known(d){ return deckWords(d).filter(w => { const c = S.cards[cid(d,w)]; return c && c.box >= 3; }).length; }
 function allDue(){ return Object.keys(DECKS).reduce((a,d) => a + due(d).length, 0); }
-function grade(d, w, ok){ const id = cid(d,w); const c = S.cards[id] || {box:1, due:0}; c.box = ok ? Math.min(5, c.box + 1) : 1; c.due = Date.now() + INTERVAL[c.box] * 864e5; S.cards[id] = c; tick(); save(); }
+function grade(d, w, ok){ const id = cid(d,w); const c = S.cards[id] || {box:1, due:0}; c.box = ok ? Math.min(5, c.box + 1) : Math.max(1, c.box - 1); c.due = ok ? Date.now() + INTERVAL[c.box] * 864e5 : Date.now(); S.cards[id] = c; tick(); save(); }
 
 /* ---------- Routing ---------- */
 const NAV = {

@@ -1,3 +1,4 @@
+/* mb-theme */
 .learning-cycle {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
@@ -11,7 +12,7 @@
   list-style: none;
   counter-increment: learning-step;
   padding: 1rem;
-  background: #fff;
+  background: #1b1b1d;
   border: 1px solid var(--line);
   border-top: 3px solid var(--teal);
   border-radius: 0.75rem;
@@ -32,7 +33,7 @@
   max-width: 48rem;
   padding: clamp(1rem, 3vw, 1.75rem);
   border: 1px solid var(--line);
-  background: #fff;
+  background: #1b1b1d;
   border-radius: 0.75rem;
 }
 
@@ -71,7 +72,7 @@
 }
 
 /* Sieben Dimensionen des selbstgesteuerten Lernens */
-#selbststeuerung { background: #fff; }
+#selbststeuerung { background: #1b1b1d; }
 .sdl { list-style: none; margin: 1.75rem 0 0; padding: 0; border-top: 1px solid var(--line); }
 .sdl li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 5fr); gap: 0.5rem 2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
 .sdl-dim { display: flex; gap: 0.75rem; align-items: baseline; }
@@ -79,9 +80,9 @@
 .sdl h3 { margin: 0; font-size: 1.12rem; line-height: 1.35; }
 .sdl-label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
 .sdl-ki .sdl-label { color: var(--teal); }
-.sdl p { margin: 0; color: #455365; }
+.sdl p { margin: 0; color: #b0b0b7; }
 .sdl .sdl-proof { margin-top: 0.4rem; font-size: 0.92rem; }
 .sdl-proof a { color: var(--teal); font-weight: 700; }
-.sdl-takeaway { margin-top: 1.5rem; max-width: 48rem; padding: 1rem 1.25rem; border-left: 4px solid #E2A748; background: var(--surface); border-radius: 0.5rem; }
+.sdl-takeaway { margin-top: 1.5rem; max-width: 48rem; padding: 1rem 1.25rem; border-left: 4px solid #e2a748; background: var(--surface); border-radius: 0.5rem; }
 .sdl-takeaway p { margin: 0.35rem 0 0; }
 @media (max-width: 800px) { .sdl li { grid-template-columns: 1fr; } .sdl-ki, .sdl-human { padding-left: 2rem; } }

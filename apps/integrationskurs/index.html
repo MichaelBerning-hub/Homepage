@@ -8,18 +8,18 @@
 <style>
 /* Gleiches System wie die Berufssprachkurs-App: eine Spalte, mobil zuerst, Kontext oben, Navigation unten. Akzent Petrol statt Blau. */
 :root{
-  --paper:#edf3f3; --surface:#ffffff; --ink:#122628; --muted:#53676a; --line:#d3dfe0;
-  --accent:#0b6477; --accent-soft:#dcecef; --accent-ink:#ffffff; --signal:#e9a91e; --signal-soft:#fcf1d8;
+  --paper:#151518; --surface:#1b1b1d; --ink:#ff8a3d; --muted:#a8a8b0; --line:#2c2c30;
+  --accent:#e85a0c; --accent-soft:#111113; --accent-ink:#ffffff; --signal:#e9a91e; --signal-soft:#3e3114;
   --der:#2459c4; --die:#c2334a; --das:#1c8048;
   --good:#1c8048; --warn:#b77905; --crit:#c2334a;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --r:14px; color-scheme: light;
+  --r:14px; color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){
+@media (min-width:0px){
   :root{
-    --paper:#0d1718; --surface:#152426; --ink:#e6f0f0; --muted:#98abad; --line:#28393b;
-    --accent:#5cc3d6; --accent-soft:#183339; --accent-ink:#071618; --signal:#f2bd4b; --signal-soft:#3a2f17;
+    --paper:#111113; --surface:#131315; --ink:#ff8a3d; --muted:#98abad; --line:#2f2f34;
+    --accent:#ff6a13; --accent-soft:#131315; --accent-ink:#eaeaec; --signal:#f2bd4b; --signal-soft:#3a2f17;
     --der:#7ea6ff; --die:#ff8a9b; --das:#5fd08f; --good:#5fd08f; --warn:#f2bd4b; --crit:#ff8a9b; color-scheme: dark;
   }
 }
@@ -121,7 +121,7 @@ table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 td .bar{width:70px;display:inline-block;vertical-align:middle;margin-right:6px}
-.sheet-bg{position:fixed;inset:0;background:rgba(8,18,20,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:fixed;inset:0;background:rgba(16,16,18,0.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--surface);width:100%;max-width:780px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-height:88%;overflow:auto}
 .opt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .opt button{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:10px;text-align:left;font-size:.92rem}
@@ -139,6 +139,8 @@ details summary{cursor:pointer;font-weight:700}
 .demo{max-width:780px;margin:0 auto;padding:6px 16px;font-size:.8rem;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
 .demo a{color:var(--accent);font-weight:700}
 </style>
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="demo"><span>Prototyp mit Beispieldaten · Eingaben bleiben nur in diesem Browser</span><a href="/">← Zur Homepage · Impressum &amp; Datenschutz</a></div>

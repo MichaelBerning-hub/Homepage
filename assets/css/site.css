@@ -1,0 +1,80 @@
+/* Gemeinsames Design für alle Unterseiten von michaelberning.com
+   (passend zur Startseite: dunkel, Orange, Bricolage Grotesque + Atkinson Hyperlegible) */
+:root{
+  --mb-bg:#050505;--mb-bg2:#0e0e10;--mb-card:#18181b;--mb-card2:#202024;--mb-line:#2a2a2f;
+  --mb-text:#f4f4f5;--mb-muted:#a1a1aa;--mb-accent:#ff6a13;--mb-accent2:#ff8a3d;
+  --mb-display:"Bricolage Grotesque","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --mb-sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:dark;
+}
+html{background:var(--mb-bg)}
+body{background:var(--mb-bg)!important;color:var(--mb-text);font-family:var(--mb-sans)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 40% at 85% 0%,rgba(255,106,19,.16),transparent 70%),radial-gradient(40% 40% at 0% 100%,rgba(99,102,241,.10),transparent 70%)}
+main h1,main h2{font-family:var(--mb-display);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;font-weight:700}
+main h1{font-size:clamp(2rem,5vw,3.6rem)}
+main h3{font-family:var(--mb-display);letter-spacing:.01em}
+::selection{background:var(--mb-accent);color:#fff}
+:focus-visible{outline:2px solid var(--mb-accent)!important;outline-offset:3px}
+
+/* Kopfbereich */
+.mb-header{all:unset;box-sizing:border-box;display:block;position:sticky;top:0;z-index:100;background:rgba(5,5,5,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--mb-line);margin:0;padding:0;font-family:var(--mb-sans)}
+.mb-header .mb-wrap{max-width:1200px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;gap:22px}
+.mb-header a{color:var(--mb-text);text-decoration:none}
+.mb-logo{display:flex;align-items:center;gap:11px;flex:none}
+.mb-logo svg{width:34px;height:34px;overflow:visible}
+.mb-logo .lid{transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.mb-logo:hover .lid{transform:translateY(-5px)}
+.mb-logo b{display:block;font-family:var(--mb-display);text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;line-height:1.05;font-weight:700;white-space:nowrap}
+.mb-logo small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mb-accent);font-weight:700;margin-top:3px;white-space:nowrap}
+.mb-nav{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;font-weight:600;font-size:.9rem;white-space:nowrap;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.mb-nav::-webkit-scrollbar{display:none}
+.mb-nav a{position:relative;padding:6px 0;color:#d4d4d8!important}
+.mb-nav a:hover{color:#fff!important}
+.mb-nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--mb-accent);transition:width .2s}
+.mb-nav a:hover::after{width:100%}
+.mb-actions{display:flex;align-items:center;gap:14px;flex:none;margin-left:auto}
+.mb-langs{display:flex;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.06em}
+.mb-langs a{color:var(--mb-muted)!important}.mb-langs a[aria-current]{color:#fff!important}
+.mb-btn{display:inline-flex;align-items:center;gap:.4em;padding:.6em 1.25em;border-radius:999px;background:var(--mb-accent);color:#fff!important;font-weight:700;font-size:.88rem;white-space:nowrap;transition:transform .15s,background .15s}
+.mb-btn:hover{background:var(--mb-accent2);transform:translateY(-2px)}
+.mb-home{font-size:.88rem;font-weight:700;color:#d4d4d8!important;white-space:nowrap}
+@media (max-width:860px){
+  .mb-header .mb-wrap{height:auto;flex-wrap:wrap;padding:12px 18px;gap:10px 16px}
+  .mb-nav{order:3;flex-basis:100%;gap:18px;padding-bottom:2px}
+  .mb-home{display:none}
+}
+@media (max-width:420px){.mb-btn{padding:.55em 1em;font-size:.82rem}.mb-logo small{display:none}}
+
+/* Fußbereich */
+.mb-footer{all:unset;box-sizing:border-box;display:block;border-top:1px solid var(--mb-line);background:var(--mb-bg2);color:var(--mb-muted);font-family:var(--mb-sans);font-size:.88rem;margin:0;padding:40px 0 28px}
+.mb-footer .mb-wrap{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+.mb-footer a{color:#d4d4d8;text-decoration:none}.mb-footer a:hover{color:#fff}
+.mb-footer nav{display:flex;flex-wrap:wrap;gap:10px 20px}
+.mb-footer .mb-extra{flex-basis:100%;font-size:.8rem}
+.mb-footer .mb-extra a{color:var(--mb-muted);text-decoration:underline;text-underline-offset:3px}
+
+/* Inhalte vereinheitlichen */
+main a:not([class]){color:var(--mb-accent2);text-underline-offset:3px}
+main a:not([class]):hover{color:#fff}
+details>summary{cursor:pointer}
+details>summary::marker{color:var(--mb-accent)}
+table{border-color:var(--mb-line)}
+img{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main p,main li,main td,main dd{overflow-wrap:anywhere}
+main table{display:block;max-width:100%;overflow-x:auto}
+
+/* Überschriften auf schmalen Bildschirmen */
+main h1,main h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+@media (max-width:520px){main h1{font-size:clamp(1.6rem,8.2vw,2.2rem)}main h2{font-size:clamp(1.3rem,6.4vw,1.8rem)}}
+.mb-nav{flex-wrap:nowrap!important}
+
+/* Buttons wie auf der Startseite */
+main a.button,main a.cta,main a.dl,main .button.play,main button.btn,main a.btn{
+  display:inline-flex;align-items:center;gap:.5em;padding:.75em 1.4em!important;border-radius:999px!important;
+  background:var(--mb-accent)!important;color:#fff!important;border:1.5px solid var(--mb-accent)!important;
+  font-weight:700;text-decoration:none!important;box-shadow:none!important;transition:transform .15s,background .15s}
+main a.button:hover,main a.cta:hover,main a.dl:hover,main .button.play:hover,main button.btn:hover,main a.btn:hover{background:var(--mb-accent2)!important;transform:translateY(-2px)}
+main a.button.secondary,main a.button:not(.solid):not(.play)+a.button.secondary,main button.btn.ghost{background:transparent!important;border-color:#fff!important;color:#fff!important}
+main a.button.secondary:hover,main button.btn.ghost:hover{background:#fff!important;color:#000!important}

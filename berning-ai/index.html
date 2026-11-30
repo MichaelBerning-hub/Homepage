@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://michaelberning.com/berning-ai/">
 <link rel="stylesheet" href="/fonts.css">
 <style>
-:root{--paper:#F3F5EF;--surface:#fff;--ink:#17241D;--muted:#5A6A61;--line:#D5DDD3;--leaf:#2E6A4E;--pollen:#B87912;--leaf-soft:#E2ECE4}
-@media (prefers-color-scheme:dark){:root{--paper:#111A15;--surface:#18231D;--ink:#E7EEE8;--muted:#9DAEA4;--line:#2C3A32;--leaf:#7CC4A0;--pollen:#E2A748;--leaf-soft:#1F3229}}
+:root{--paper:#161618;--surface:#1b1b1d;--ink:#ff8a3d;--muted:#a5a5ad;--line:#2c2c30;--leaf:#e85a0c;--pollen:#b87912;--leaf-soft:#111113}
+@media (min-width:0px){:root{--paper:#121214;--surface:#151517;--ink:#e7eee8;--muted:#9daea4;--line:#303036;--leaf:#ff6a13;--pollen:#e2a748;--leaf-soft:#131315}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;line-height:1.65}
 a{color:var(--leaf)}
@@ -34,8 +34,8 @@ blockquote{margin:0;background:var(--surface);border-left:4px solid var(--leaf);
 .modules p{margin:0}
 .num{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
 @media (max-width:520px){.hero{flex-direction:column;align-items:flex-start}}
-.dl{display:inline-block;background:var(--leaf);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
-@media (prefers-color-scheme:dark){.dl{color:#111A15}}
+.dl{display:inline-block;background:var(--leaf);color:#ffffff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+@media (min-width:0px){.dl{color:#e5e5e7}}
 .banner{background:linear-gradient(135deg,var(--leaf-soft),var(--surface));border:1px solid var(--line);border-radius:18px;padding:26px 22px;margin:20px 0 8px}
 .banner .brand{margin:0 0 10px}
 .claim{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.35rem;font-weight:700;margin:0 0 4px}
@@ -57,15 +57,16 @@ ol.path span{font-size:.95rem}
 .meta{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
 .res{color:var(--muted);font-size:.95rem}
 ol.steps{padding-left:1.2em}ol.steps li{margin:6px 0}
-.cta{display:inline-block;background:var(--leaf);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;margin-top:6px}
-@media (prefers-color-scheme:dark){.cta{color:#111A15}}
+.cta{display:inline-block;background:var(--leaf);color:#ffffff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;margin-top:6px}
+@media (min-width:0px){.cta{color:#e5e5e7}}
 footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 </style>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
 </head>
 <body>
-<header><a class="back" href="/">← Zur Startseite</a></header>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Berning AI (im Aufbau)</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
 <main>
 <div class="banner">
 <p class="brand">Berning <span>AI</span> <small class="status">(im Aufbau)</small></p>
@@ -185,6 +186,6 @@ footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 <p><a class="cta" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20Berning%20AI%20Workshop">kontakt@michaelberning.com</a></p>
 <p class="note">Mehr zu meinen Ideen für KI-Kompetenz in der Bildung: <a href="/ki-kompetenz/">KI-Kompetenz fördern</a> · <a href="/lernwirksam/">Lernwirksam</a></p>
 </main>
-<footer>Michael Berning · <a href="/">Startseite</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
 </body>
 </html>

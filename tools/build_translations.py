@@ -348,7 +348,7 @@ T = [
     (' Bildungskoordinator und BAMF-Dozent DaF/DaZ</p>', ' coordinador educativo y profesor de alemán (BAMF)</p>', ' education coordinator and BAMF teacher of German</p>'),
     ('<a class="more" href="#leb-kurskoordination">Fallbeispiel</a>', '<a class="more" href="#leb-kurskoordination">Caso práctico</a>', '<a class="more" href="#leb-kurskoordination">Case study</a>'),
     # zuletzt: Lebenslauf-Datei je Sprache
-    ('/lebenslauf_michael_berning.pdf?v=20261130', '/cv_michael_berning_en.pdf?v=20261130', '/cv_michael_berning_en.pdf?v=20261130'),
+    ('/lebenslauf_michael_berning.pdf?v=20261130', '/cv_michael_berning_en.pdf?v=20261130b', '/cv_michael_berning_en.pdf?v=20261130b'),
 ]
 
 

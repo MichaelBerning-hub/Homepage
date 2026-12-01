@@ -269,6 +269,16 @@ footer{padding:64px 0 28px;font-size:.9rem;color:var(--muted)}
 .reveal.in{opacity:1;transform:none}
 
 /* Responsive */
+@media (min-width:1025px) and (max-width:1180px){
+  .menu{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:#0b0b0d;border-bottom:1px solid var(--line);padding:8px 24px 20px}
+  .menu.open a{padding:14px 0;border-bottom:1px solid var(--line)}
+}
+@media (min-width:1025px) and (max-width:1380px){
+  .menu{gap:16px;font-size:.9rem}
+  .nav-cta .btn-ghost{display:none}
+}
 @media (max-width:1024px){
   .cube-stage{justify-self:center;width:min(100%,360px)}
   .cube-tilt{width:150px;height:150px}
@@ -341,6 +351,7 @@ body{overflow-x:clip}
       <a href="#kompetenzen">Kompetenzen</a>
       <a href="/lernwirksam/">Lernwirksam</a>
       <a href="#berning-ai">Berning AI</a>
+      <a href="/learnings/">Learnings</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf</a>

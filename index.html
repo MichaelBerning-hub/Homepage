@@ -275,7 +275,7 @@ footer{padding:64px 0 28px;font-size:.9rem;color:var(--muted)}
   .menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:#0b0b0d;border-bottom:1px solid var(--line);padding:8px 24px 20px}
   .menu.open a{padding:14px 0;border-bottom:1px solid var(--line)}
 }
-@media (min-width:1025px) and (max-width:1380px){
+@media (min-width:1025px) and (max-width:1460px){
   .menu{gap:16px;font-size:.9rem}
   .nav-cta .btn-ghost{display:none}
 }
@@ -329,6 +329,12 @@ body{overflow-x:clip}
 @media(max-width:560px){.rc-grid{grid-template-columns:1fr}.rc-box{padding:22px 20px}}
 #hero-title{hyphens:manual;-webkit-hyphens:manual}
 @media(max-width:600px){.hero{min-height:auto;padding:36px 0 48px}#hero-title{font-size:clamp(2rem,9.2vw,2.6rem)}.hero .lead{margin-top:14px}.me{margin-bottom:14px}}
+
+/* Stationen: Beschreibung immer sichtbar, keine Überlappung */
+.tile{aspect-ratio:auto;min-height:240px;padding:30px 24px 48px}
+.tile p{opacity:1;transform:none;max-width:30ch}
+.tile .place{left:24px;right:24px}
+@media (max-width:720px){.tiles{grid-template-columns:1fr}.tile{min-height:0;padding:26px 20px 46px}.tile p{font-size:.88rem}.tile .place{left:20px;right:20px;font-size:.68rem;letter-spacing:.12em}}
 </style>
 </head>
 <body>

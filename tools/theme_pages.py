@@ -21,7 +21,7 @@ PAGES = [  # (Datei, Kopf/Fuß tauschen)
     ("lernwirksam/lernbegleiter-konzept.html", True), ("lernwirksam/praxisempfang/index.html", True),
     ("lernwirksam/prompt-werkstatt/index.html", True), ("oekoambulanz/index.html", True),
     ("quellen/index.html", True), ("quellen/en/index.html", True), ("quellen/es/index.html", True),
-    ("zukunftsakademie/index.html", True), ("impressum.html", True), ("datenschutz.html", True),
+    ("impressum.html", True), ("datenschutz.html", True),
     ("visitenkarte/index.html", False), ("apps/integrationskurs/index.html", False),
 ]
 CSS_FILES = ["legal.css", "lernwirksam/assets/foerderkreislauf.css"]

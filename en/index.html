@@ -305,6 +305,15 @@ body{overflow-x:clip}
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+.rc{padding:28px 0 8px}.rc-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.rc-box h2{font-family:var(--display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 16px;color:var(--accent)}
+.rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin:0}
+.rc-grid dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}.rc-grid dd{margin:0;line-height:1.45}
+.rc-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:860px){.rc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rc-grid{grid-template-columns:1fr}.rc-box{padding:22px 20px}}
+#hero-title{hyphens:manual;-webkit-hyphens:manual}
+@media(max-width:600px){.hero{min-height:auto;padding:36px 0 48px}#hero-title{font-size:clamp(2rem,9.2vw,2.6rem)}.hero .lead{margin-top:14px}.me{margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -312,7 +321,7 @@ body{overflow-x:clip}
 
 <div class="topbar">
   <div class="wrap">
-    <div class="status"><i class="dot" aria-hidden="true"></i> Available for a permanent position from December 2026 <span class="long">· Lingen (Ems), remote &amp; hybrid</span></div>
+    <div class="status"><i class="dot" aria-hidden="true"></i> Available for a permanent position now <span class="long">· Lingen (Ems), remote &amp; hybrid</span></div>
     <div class="lang" aria-label="Language"><a href="../" lang="de" hreflang="de">DE</a><a href="../es/" lang="es" hreflang="es">ES</a><a href="./" aria-current="true">EN</a></div>
   </div>
 </div>
@@ -323,10 +332,10 @@ body{overflow-x:clip}
     <nav class="menu" id="menu" aria-label="Main menu">
       <a href="#profil">Focus areas</a>
       <a href="#projekte">Projects</a>
-      <a href="#berning-ai">Berning AI</a>
       <a href="#werdegang">Career</a>
       <a href="#kompetenzen">Skills</a>
       <a href="/lernwirksam/en/">Lernwirksam</a>
+      <a href="#berning-ai">Berning AI</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="/cv_michael_berning_en.pdf?v=20261130">CV</a>
@@ -350,7 +359,7 @@ body{overflow-x:clip}
       <div class="ctas">
         <a class="btn btn-accent" href="/lernwirksam/en/#ki-feedback">Work sample: AI feedback</a>
         <a class="btn btn-ghost" href="#projekte">View projects</a>
-        <a class="btn btn-ghost" href="#berning-ai">AI workshops</a>
+        <a class="btn btn-ghost" href="/cv_michael_berning_en.pdf?v=20261130">CV (PDF)</a>
       </div>
     </div>
     <div class="cube-stage" id="cube-stage" aria-hidden="true">
@@ -375,6 +384,24 @@ body{overflow-x:clip}
   <span>Digital learning</span><i>✦</i><span>AI literacy</span><i>✦</i><span>German as a foreign language</span><i>✦</i><span>Education projects</span><i>✦</i><span>Prompt workshop</span><i>✦</i><span>Learning apps</span><i>✦</i><span>Moodle</span><i>✦</i><span>Adult education</span><i>✦</i>
   <span>Digital learning</span><i>✦</i><span>AI literacy</span><i>✦</i><span>German as a foreign language</span><i>✦</i><span>Education projects</span><i>✦</i><span>Prompt workshop</span><i>✦</i><span>Learning apps</span><i>✦</i><span>Moodle</span><i>✦</i><span>Adult education</span><i>✦</i>
 </div></div>
+
+<!-- FUER RECRUITER -->
+<section id="auf-einen-blick" aria-labelledby="rc-title" class="rc">
+  <div class="wrap">
+    <div class="rc-box reveal">
+      <h2 id="rc-title">At a glance for recruiters</h2>
+      <dl class="rc-grid">
+        <div><dt>Target roles</dt><dd>Digital education management, education project coordination, digital learning</dd></div>
+        <div><dt>Availability</dt><dd>Permanent position, available now</dd></div>
+        <div><dt>Location</dt><dd>Lingen (Ems) and surrounding area, remote across Germany, hybrid in larger cities by arrangement</dd></div>
+        <div><dt>Qualifications</dt><dd>M.Ed. Biology &amp; Spanish · BAMF-approved teacher of German as a second language · IHK course AI Manager (completion January 2027)</dd></div>
+        <div><dt>Tools</dt><dd>Moodle, Microsoft 365, Canva, ChatGPT, Claude, Fobizz</dd></div>
+        <div><dt>Languages</dt><dd>German (native), Spanish C1, English B2</dd></div>
+      </dl>
+      <div class="rc-cta"><a class="btn btn-accent" href="/cv_michael_berning_en.pdf?v=20261130">CV (PDF)</a><a class="btn btn-ghost" href="#kontakt">Get in touch</a></div>
+    </div>
+  </div>
+</section>
 
 <!-- SCHWERPUNKTE -->
 <section id="profil" aria-labelledby="sp-title">
@@ -521,38 +548,6 @@ body{overflow-x:clip}
   </div>
 </section>
 
-<!-- BERNING AI -->
-<section id="berning-ai" aria-labelledby="ai-title">
-  <div class="wrap ai-grid">
-    <div class="ai-intro reveal">
-      <p class="eyebrow">Berning AI <span class="pill">in development</span></p>
-      <h2 id="ai-title" class="h-display">AI that works in everyday work.</h2>
-      <p>Practical AI workshops for companies and education providers – on site in Lingen (Ems), Emsland, Grafschaft Bentheim and the Osnabrück area, or online across Germany. In German, English or Spanish.</p>
-      <div class="principles"><span>Secure first</span><span>Competence over attendance</span><span>Decide on evidence</span></div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-accent" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20Berning%20AI%20Workshop">Request a workshop</a>
-        <a class="btn btn-ghost" href="/berning-ai/">View concept (German)</a>
-      </div>
-      <p style="font-size:.8rem;color:var(--muted);margin-top:18px">Note: content on the EU AI Act is not legal advice.</p>
-    </div>
-    <div class="reveal">
-      <div class="formats">
-        <div class="fmt"><small>4–6 weeks</small><b>AI Adoption in the Team</b></div>
-        <div class="fmt"><small>½ day</small><b>AI Potential Workshop</b></div>
-        <div class="fmt"><small>3–4 h</small><b>AI in Everyday Work</b></div>
-        <div class="fmt"><small>½ day</small><b>AI Literacy for Staff</b></div>
-        <div class="fmt"><small>3 h</small><b>Prompt Workshop</b></div>
-        <div class="fmt"><small>2 × ½ day</small><b>Training AI Champions</b></div>
-        <div class="fmt"><small>3 h</small><b>AI Rules and Responsibility</b></div>
-        <div class="fmt"><small>3 h</small><b>AI in Courses and Teaching</b></div>
-      </div>
-      <div class="phases" aria-label="Adoption in five phases">
-        <div>Analysis</div><div>Basics</div><div>Pilot</div><div>Enablement</div><div>Routine operation</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- WERDEGANG -->
 <section id="werdegang" class="band" aria-labelledby="wg-title">
   <div class="wrap">
@@ -613,6 +608,38 @@ body{overflow-x:clip}
       <div class="skill reveal"><h3>AI tools</h3><div class="chips"><span>ChatGPT (incl. Codex)</span><span>Claude (incl. Claude Code)</span><span>Fobizz</span></div></div>
       <div class="skill reveal"><h3>Digital tools</h3><div class="chips"><span>Microsoft 365</span><span>Moodle</span><span>Canva</span></div></div>
       <div class="skill reveal"><h3>Languages</h3><div class="chips"><span>German – native</span><span>Spanish – C1</span><span>English – B2</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BERNING AI -->
+<section id="berning-ai" aria-labelledby="ai-title">
+  <div class="wrap ai-grid">
+    <div class="ai-intro reveal">
+      <p class="eyebrow">Berning AI <span class="pill">in development</span></p>
+      <h2 id="ai-title" class="h-display">AI that works in everyday work.</h2>
+      <p>Practical AI workshops for companies and education providers – on site in Lingen (Ems), Emsland, Grafschaft Bentheim and the Osnabrück area, or online across Germany. In German, English or Spanish.</p>
+      <div class="principles"><span>Secure first</span><span>Competence over attendance</span><span>Decide on evidence</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-accent" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20Berning%20AI%20Workshop">Request a workshop</a>
+        <a class="btn btn-ghost" href="/berning-ai/">View concept (German)</a>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:18px">Note: content on the EU AI Act is not legal advice.</p>
+    </div>
+    <div class="reveal">
+      <div class="formats">
+        <div class="fmt"><small>4–6 weeks</small><b>AI Adoption in the Team</b></div>
+        <div class="fmt"><small>½ day</small><b>AI Potential Workshop</b></div>
+        <div class="fmt"><small>3–4 h</small><b>AI in Everyday Work</b></div>
+        <div class="fmt"><small>½ day</small><b>AI Literacy for Staff</b></div>
+        <div class="fmt"><small>3 h</small><b>Prompt Workshop</b></div>
+        <div class="fmt"><small>2 × ½ day</small><b>Training AI Champions</b></div>
+        <div class="fmt"><small>3 h</small><b>AI Rules and Responsibility</b></div>
+        <div class="fmt"><small>3 h</small><b>AI in Courses and Teaching</b></div>
+      </div>
+      <div class="phases" aria-label="Adoption in five phases">
+        <div>Analysis</div><div>Basics</div><div>Pilot</div><div>Enablement</div><div>Routine operation</div>
+      </div>
     </div>
   </div>
 </section>

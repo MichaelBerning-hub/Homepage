@@ -305,6 +305,15 @@ body{overflow-x:clip}
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+.rc{padding:28px 0 8px}.rc-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.rc-box h2{font-family:var(--display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 16px;color:var(--accent)}
+.rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin:0}
+.rc-grid dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}.rc-grid dd{margin:0;line-height:1.45}
+.rc-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:860px){.rc-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rc-grid{grid-template-columns:1fr}.rc-box{padding:22px 20px}}
+#hero-title{hyphens:manual;-webkit-hyphens:manual}
+@media(max-width:600px){.hero{min-height:auto;padding:36px 0 48px}#hero-title{font-size:clamp(2rem,9.2vw,2.6rem)}.hero .lead{margin-top:14px}.me{margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -312,7 +321,7 @@ body{overflow-x:clip}
 
 <div class="topbar">
   <div class="wrap">
-    <div class="status"><i class="dot" aria-hidden="true"></i> Verfügbar für eine Festanstellung ab Dezember 2026 <span class="long">· Lingen (Ems), remote &amp; hybrid</span></div>
+    <div class="status"><i class="dot" aria-hidden="true"></i> Verfügbar für eine Festanstellung ab sofort <span class="long">· Lingen (Ems), remote &amp; hybrid</span></div>
     <div class="lang" aria-label="Sprache"><a href="./" aria-current="true">DE</a><a href="es/" lang="es" hreflang="es">ES</a><a href="en/" lang="en" hreflang="en">EN</a></div>
   </div>
 </div>
@@ -323,10 +332,10 @@ body{overflow-x:clip}
     <nav class="menu" id="menu" aria-label="Hauptmenü">
       <a href="#profil">Schwerpunkte</a>
       <a href="#projekte">Projekte</a>
-      <a href="#berning-ai">Berning AI</a>
       <a href="#werdegang">Werdegang</a>
       <a href="#kompetenzen">Kompetenzen</a>
       <a href="/lernwirksam/">Lernwirksam</a>
+      <a href="#berning-ai">Berning AI</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf</a>
@@ -350,7 +359,7 @@ body{overflow-x:clip}
       <div class="ctas">
         <a class="btn btn-accent" href="/lernwirksam/#ki-feedback">Arbeitsprobe: KI-Feedback</a>
         <a class="btn btn-ghost" href="#projekte">Projekte ansehen</a>
-        <a class="btn btn-ghost" href="#berning-ai">KI-Workshops</a>
+        <a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf (PDF)</a>
       </div>
     </div>
     <div class="cube-stage" id="cube-stage" aria-hidden="true">
@@ -375,6 +384,24 @@ body{overflow-x:clip}
   <span>Digitales Lernen</span><i>✦</i><span>KI-Kompetenz</span><i>✦</i><span>DaF / DaZ</span><i>✦</i><span>Bildungsprojekte</span><i>✦</i><span>Prompt-Werkstatt</span><i>✦</i><span>Lern-Apps</span><i>✦</i><span>Moodle</span><i>✦</i><span>Erwachsenenbildung</span><i>✦</i>
   <span>Digitales Lernen</span><i>✦</i><span>KI-Kompetenz</span><i>✦</i><span>DaF / DaZ</span><i>✦</i><span>Bildungsprojekte</span><i>✦</i><span>Prompt-Werkstatt</span><i>✦</i><span>Lern-Apps</span><i>✦</i><span>Moodle</span><i>✦</i><span>Erwachsenenbildung</span><i>✦</i>
 </div></div>
+
+<!-- FUER RECRUITER -->
+<section id="auf-einen-blick" aria-labelledby="rc-title" class="rc">
+  <div class="wrap">
+    <div class="rc-box reveal">
+      <h2 id="rc-title">Auf einen Blick für Recruiter</h2>
+      <dl class="rc-grid">
+        <div><dt>Zielrollen</dt><dd>Digitales Bildungsmanagement, Bildungsprojektkoordination, Digital Learning</dd></div>
+        <div><dt>Verfügbarkeit</dt><dd>Festanstellung, ab sofort</dd></div>
+        <div><dt>Arbeitsort</dt><dd>Lingen (Ems) und Umgebung, remote deutschlandweit, hybrid in Großstädten nach Absprache</dd></div>
+        <div><dt>Abschlüsse</dt><dd>M.Ed. Biologie &amp; Spanisch · BAMF-zugelassener Dozent DaF/DaZ · IHK-Lehrgang KI-Manager (Abschluss Januar 2027)</dd></div>
+        <div><dt>Werkzeuge</dt><dd>Moodle, Microsoft 365, Canva, ChatGPT, Claude, Fobizz</dd></div>
+        <div><dt>Sprachen</dt><dd>Deutsch (Muttersprache), Spanisch C1, Englisch B2</dd></div>
+      </dl>
+      <div class="rc-cta"><a class="btn btn-accent" href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf (PDF)</a><a class="btn btn-ghost" href="#kontakt">Kontakt aufnehmen</a></div>
+    </div>
+  </div>
+</section>
 
 <!-- SCHWERPUNKTE -->
 <section id="profil" aria-labelledby="sp-title">
@@ -521,38 +548,6 @@ body{overflow-x:clip}
   </div>
 </section>
 
-<!-- BERNING AI -->
-<section id="berning-ai" aria-labelledby="ai-title">
-  <div class="wrap ai-grid">
-    <div class="ai-intro reveal">
-      <p class="eyebrow">Berning AI <span class="pill">im Aufbau</span></p>
-      <h2 id="ai-title" class="h-display">KI, die im Arbeitsalltag ankommt.</h2>
-      <p>Praxisnahe KI-Workshops für Unternehmen und Bildungsträger – vor Ort in Lingen (Ems), im Emsland, in der Grafschaft Bentheim und im Raum Osnabrück oder bundesweit online. Auf Deutsch, Englisch oder Spanisch.</p>
-      <div class="principles"><span>Erst absichern</span><span>Kompetenz statt Teilnahme</span><span>Entscheiden nach Nachweisen</span></div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-accent" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20Berning%20AI%20Workshop">Workshop anfragen</a>
-        <a class="btn btn-ghost" href="/berning-ai/">Konzept ansehen</a>
-      </div>
-      <p style="font-size:.8rem;color:var(--muted);margin-top:18px">Hinweis: Inhalte zur KI-Verordnung sind keine Rechtsberatung.</p>
-    </div>
-    <div class="reveal">
-      <div class="formats">
-        <div class="fmt"><small>4–6 Wochen</small><b>KI-Einführung im Team</b></div>
-        <div class="fmt"><small>½ Tag</small><b>KI-Potenzial-Workshop</b></div>
-        <div class="fmt"><small>3–4 Std.</small><b>KI im Arbeitsalltag</b></div>
-        <div class="fmt"><small>½ Tag</small><b>KI-Kompetenz für Mitarbeitende</b></div>
-        <div class="fmt"><small>3 Std.</small><b>Prompt-Werkstatt</b></div>
-        <div class="fmt"><small>2 × ½ Tag</small><b>KI-Champions ausbilden</b></div>
-        <div class="fmt"><small>3 Std.</small><b>KI-Regeln und Verantwortung</b></div>
-        <div class="fmt"><small>3 Std.</small><b>KI in Kurs und Unterricht</b></div>
-      </div>
-      <div class="phases" aria-label="Einführung in fünf Phasen">
-        <div>Analyse</div><div>Grundlagen</div><div>Pilot</div><div>Befähigung</div><div>Regel&shy;betrieb</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- WERDEGANG -->
 <section id="werdegang" class="band" aria-labelledby="wg-title">
   <div class="wrap">
@@ -613,6 +608,38 @@ body{overflow-x:clip}
       <div class="skill reveal"><h3>KI-Werkzeuge</h3><div class="chips"><span>ChatGPT (inkl. Codex)</span><span>Claude (inkl. Claude Code)</span><span>Fobizz</span></div></div>
       <div class="skill reveal"><h3>Digitale Werkzeuge</h3><div class="chips"><span>Microsoft 365</span><span>Moodle</span><span>Canva</span></div></div>
       <div class="skill reveal"><h3>Sprachen</h3><div class="chips"><span>Deutsch – Muttersprache</span><span>Spanisch – C1</span><span>Englisch – B2</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BERNING AI -->
+<section id="berning-ai" aria-labelledby="ai-title">
+  <div class="wrap ai-grid">
+    <div class="ai-intro reveal">
+      <p class="eyebrow">Berning AI <span class="pill">im Aufbau</span></p>
+      <h2 id="ai-title" class="h-display">KI, die im Arbeitsalltag ankommt.</h2>
+      <p>Praxisnahe KI-Workshops für Unternehmen und Bildungsträger – vor Ort in Lingen (Ems), im Emsland, in der Grafschaft Bentheim und im Raum Osnabrück oder bundesweit online. Auf Deutsch, Englisch oder Spanisch.</p>
+      <div class="principles"><span>Erst absichern</span><span>Kompetenz statt Teilnahme</span><span>Entscheiden nach Nachweisen</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-accent" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20Berning%20AI%20Workshop">Workshop anfragen</a>
+        <a class="btn btn-ghost" href="/berning-ai/">Konzept ansehen</a>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:18px">Hinweis: Inhalte zur KI-Verordnung sind keine Rechtsberatung.</p>
+    </div>
+    <div class="reveal">
+      <div class="formats">
+        <div class="fmt"><small>4–6 Wochen</small><b>KI-Einführung im Team</b></div>
+        <div class="fmt"><small>½ Tag</small><b>KI-Potenzial-Workshop</b></div>
+        <div class="fmt"><small>3–4 Std.</small><b>KI im Arbeitsalltag</b></div>
+        <div class="fmt"><small>½ Tag</small><b>KI-Kompetenz für Mitarbeitende</b></div>
+        <div class="fmt"><small>3 Std.</small><b>Prompt-Werkstatt</b></div>
+        <div class="fmt"><small>2 × ½ Tag</small><b>KI-Champions ausbilden</b></div>
+        <div class="fmt"><small>3 Std.</small><b>KI-Regeln und Verantwortung</b></div>
+        <div class="fmt"><small>3 Std.</small><b>KI in Kurs und Unterricht</b></div>
+      </div>
+      <div class="phases" aria-label="Einführung in fünf Phasen">
+        <div>Analyse</div><div>Grundlagen</div><div>Pilot</div><div>Befähigung</div><div>Regel&shy;betrieb</div>
+      </div>
     </div>
   </div>
 </section>

@@ -59,6 +59,16 @@ ol.path span{font-size:.95rem}
 ol.steps{padding-left:1.2em}ol.steps li{margin:6px 0}
 .cta{display:inline-block;background:var(--leaf);color:#ffffff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;margin-top:6px}
 @media (min-width:0px){.cta{color:#e5e5e7}}
+.berg{margin:16px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.berg>div{padding:16px 18px 18px}
+.berg .above{background:linear-gradient(180deg,#1e1e22,#232328)}
+.berg .below{background:linear-gradient(180deg,#10202c,#0b141c);border-top:2px dashed #5aa9d6}
+.berg h3{margin:0 0 8px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.berg .below h3{color:#8cc8ea}
+.berg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.berg li{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.berg .below li{border-color:#1f3a4d}
+.berg .below li i{display:block;color:#9fb8c8;font-size:.9rem}
 footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 </style>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
@@ -158,7 +168,37 @@ footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
 <li><b>Ergebnis</b><span>Was hat sich für das Team verändert, etwa Zeit, Qualität oder Durchlaufzeit?</span></li>
 </ol>
 
-<h2>Workshop-Formate</h2>
+<h2 id="eisberg">Was unter der Oberfläche liegt</h2>
+<p>Bei einer KI-Einführung sieht man zuerst Lizenzen, Pilotprojekte und Richtlinien. Ob KI im Alltag ankommt, entscheidet sich aber meist darunter: bei dem, was Mitarbeitende denken, aber selten laut sagen.</p>
+<div class="berg" role="group" aria-label="Eisberg der KI-Einführung">
+<div class="above"><h3>Sichtbar</h3>
+<ul>
+<li>Neue Tools und Lizenzen</li>
+<li>Pilotprojekte, die nie in den Betrieb gehen</li>
+<li>Große Pläne und Effizienzversprechen</li>
+<li>Richtlinien, an die sich kaum jemand hält</li>
+<li>Eine einmalige Prompt-Schulung</li>
+</ul></div>
+<div class="below"><h3>Unter der Oberfläche</h3>
+<ul>
+<li>Sorge um die eigene Rolle<i>„Was ist meine Erfahrung noch wert?“</i></li>
+<li>Angst um den Arbeitsplatz<i>„Brauchen die mich in zwei Jahren noch?“</i></li>
+<li>Wunsch, mitzuentscheiden<i>„Ich will mitreden, wie ich arbeite.“</i></li>
+<li>Fehlendes Vertrauen<i>„Wer hat am Ende etwas davon?“</i></li>
+<li>Schweigen und Heimlich-Nutzung<i>„Ich sage lieber nichts und nutze privat ChatGPT.“</i></li>
+<li>Zurückgehaltenes Wissen<i>„Meine Tricks behalte ich für mich.“</i></li>
+</ul></div>
+</div>
+<p><strong>Was das für meine Workshops heißt:</strong></p>
+<ul class="themes">
+<li><strong>Bedenken zuerst:</strong> Jeder Workshop hat Zeit für die Fragen unter der Oberfläche, nicht nur für Funktionen.</li>
+<li><strong>Erfahrung sichtbar machen:</strong> Die Teilnehmenden zeigen, wo ihr Fachwissen die KI-Ergebnisse besser macht. KI ist Werkzeug, die Prüfung bleibt beim Menschen.</li>
+<li><strong>Mitgestalten statt verordnen:</strong> Teamregeln und Prompt-Sammlung entstehen gemeinsam. Wer gute Tricks teilt, wird dafür sichtbar.</li>
+<li><strong>Heimliche Nutzung ansprechen:</strong> Wir klären offen, was erlaubt ist. So gibt es weniger Grund, Werkzeuge heimlich zu nutzen.</li>
+<li><strong>Begleiten statt einmal schulen:</strong> Deshalb gibt es die <a href="#formate">KI-Einführung im Team</a> über mehrere Wochen.</li>
+</ul>
+
+<h2 id="formate">Workshop-Formate</h2>
 <ul class="cards">
 <li class="wide"><span class="meta">4–6 Wochen · Begleitung</span><h3>KI-Einführung im Team</h3><p>Ein Workshop allein ändert selten etwas am Arbeitsalltag. Deshalb begleite ich Teams über mehrere Wochen: Auftakt-Workshop, zwei kurze Praxis-Sprechstunden mit den Fragen, die beim Arbeiten auftauchen, und eine gemeinsame Auswertung. Vorher legen wir fest, woran das Team den Erfolg erkennt. Bedenken wie „Ersetzt mich das?“, „Keine Zeit dafür“ oder „Das macht doch Fehler“ kommen offen auf den Tisch und bekommen eine konkrete Antwort.</p><p class="res">Ergebnis: eine Prompt-Sammlung des Teams, Teamregeln und eine Übersicht, welche Aufgaben das Team jetzt mit KI erledigt.</p></li>
 <li><span class="meta">½ Tag · Orientieren, Priorisieren, Erproben</span><h3>KI-Potenzial-Workshop</h3><p>Für Leitung und Schlüsselpersonen: KI-Reifegrad einschätzen, Ideen sammeln (automatisieren, unterstützen, Neues schaffen) und nach Nutzen und Umsetzbarkeit ordnen. Dazu die Fragen, die oft vergessen werden: Sind die Daten da? Kaufen oder selbst bauen? Und wie testen wir das erste Vorhaben so, dass am Ende klar ist, ob es sich lohnt?</p><p class="res">Ergebnis: eine priorisierte Liste mit Steckbriefen für die ersten zwei bis drei Vorhaben.</p></li>

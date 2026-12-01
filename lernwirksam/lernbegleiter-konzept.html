@@ -18,6 +18,8 @@ header{padding-top:28px}
 .back{font-size:.95rem}
 .hero{display:flex;gap:20px;align-items:center;margin:26px 0 8px}
 .hero img{width:96px;height:96px;background:#1b1b1d;border-radius:16px;padding:8px;flex:none}
+.hero-ic{width:96px;height:96px;border-radius:16px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#26262b,#121214)}
+.hero-ic svg{width:46%;height:46%;fill:none;stroke:#ff6a13;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.2}
 h1{font-size:clamp(1.7rem,4vw,2.3rem);margin:0}
 .status{display:inline-block;margin-top:8px;color:var(--pollen);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
@@ -49,7 +51,7 @@ h3{font-size:1.05rem;margin:20px 0 6px}
 <body>
 <header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Sokratischer KI-Lernbegleiter</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
 <main>
-<div class="hero"><img src="/lernwirksam/assets/logo-lernbegleiter.svg" alt="Logo Sokratischer KI-Lernbegleiter"><div><h1>Sokratischer KI-Lernbegleiter</h1><span class="status">Konzeptentwurf · Stand November 2026</span></div></div>
+<div class="hero"><div class="hero-ic" role="img" aria-label="Symbol Sokratischer KI-Lernbegleiter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11H11l-5 4v-4H4z"/><path d="M10 8.6a2 2 0 113 1.7c-.7.4-1 .9-1 1.6"/><path d="M12 13.6v.1"/></svg></div><div><h1>Sokratischer KI-Lernbegleiter</h1><span class="status">Konzeptentwurf · Stand November 2026</span></div></div>
 
 <p class="lead">Der Lernbegleiter bringt Menschen den Umgang mit KI bei, indem er fragt statt antwortet. Wer lernt, formuliert selbst Prompts, prüft die Ergebnisse und leitet daraus eigene Regeln ab.</p>
 <p>KI-Werkzeuge liefern sofort fertige Antworten. Wer so arbeitet, lernt wenig darüber, wie gute Anfragen entstehen und wann man einem Ergebnis nicht trauen sollte. Der Lernbegleiter dreht das um: Er hält Lösungen zurück und führt mit Fragen zum eigenen Urteil. Er lässt sich an vier Bereiche anpassen: Schule, Erwachsenenbildung/DaF, Corporate Learning und Bildungsmanagement.</p>

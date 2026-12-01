@@ -163,6 +163,11 @@ section{padding:110px 0}
 .projects .card .media.icon-media{background:linear-gradient(135deg,#26262b,#121214)}
 .cards.five{grid-template-columns:repeat(5,1fr)}
 .cards.three{grid-template-columns:repeat(3,1fr)}
+.more-proj{grid-column:1/-1;margin-top:6px}
+.more-proj>summary{cursor:pointer;display:inline-block;padding:12px 22px;border:1px solid #3a3a40;border-radius:999px;font-weight:700;list-style:none}
+.more-proj>summary::-webkit-details-marker{display:none}
+.more-proj[open]>summary{margin-bottom:18px}
+.more-proj .reveal{opacity:1!important;transform:none!important}
 .card.wide{grid-column:1/-1;flex-direction:row}
 .card.wide .media{aspect-ratio:auto;width:min(32%,300px);flex:none;margin:10px}
 .card.wide .body{padding:28px}
@@ -353,11 +358,11 @@ body{overflow-x:clip}
   <div class="wrap">
     <div>
       <p class="me"><img src="/assets/img/michael-berning-linkedin.jpg" alt="" width="40" height="40"><span><b>Michael Berning</b> · Lingen (Ems)</span></p>
-      <p class="eyebrow">Digitales Bildungsmanagement · Bildungsprojektkoordination · Digital Learning</p>
+      <p class="eyebrow">KI-Training &amp; KI-Coaching · Learning Design · Digitales Bildungsmanagement</p>
       <h1 id="hero-title" class="h-display" style="margin-top:16px">Lernen gestalten.<br>Mit <em>KI</em>.<br>Für Menschen.</h1>
       <p class="lead">Ich entwickle <strong>digitale Lernangebote</strong>, koordiniere <strong>Bildungsprojekte</strong> und führe <strong>KI-Workshops</strong> durch – mit Erfahrung aus Schule, Hochschule und Erwachsenenbildung.</p>
       <div class="ctas">
-        <a class="btn btn-accent" href="/lernwirksam/#ki-feedback">Arbeitsprobe: KI-Feedback</a>
+        <a class="btn btn-accent" href="/lernwirksam/ki-sicher-nutzen/">KI-Lernmodul ausprobieren</a>
         <a class="btn btn-ghost" href="#projekte">Projekte ansehen</a>
         <a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf (PDF)</a>
       </div>
@@ -391,7 +396,7 @@ body{overflow-x:clip}
     <div class="rc-box reveal">
       <h2 id="rc-title">Auf einen Blick für Recruiter</h2>
       <dl class="rc-grid">
-        <div><dt>Zielrollen</dt><dd>Digitales Bildungsmanagement, Bildungsprojektkoordination, Digital Learning</dd></div>
+        <div><dt>Zielrollen</dt><dd>KI-Training &amp; KI-Coaching, Learning Design / E-Learning, Digitales Bildungsmanagement, Bildungsprojektkoordination</dd></div>
         <div><dt>Verfügbarkeit</dt><dd>Festanstellung, ab sofort</dd></div>
         <div><dt>Arbeitsort</dt><dd>Lingen (Ems) und Umgebung, remote deutschlandweit, hybrid in Großstädten nach Absprache</dd></div>
         <div><dt>Abschlüsse</dt><dd>M.Ed. Biologie &amp; Spanisch · BAMF-zugelassener Dozent DaF/DaZ · IHK-Lehrgang KI-Manager (Abschluss Januar 2027)</dd></div>
@@ -454,6 +459,13 @@ body{overflow-x:clip}
     </div>
     <div class="cards three">
       <article class="card reveal">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <div class="body"><span class="tag">E-Learning · Personalentwicklung</span><h3>KI sicher im Arbeitsalltag nutzen</h3>
+          <p>Klickbares Lernmodul für Mitarbeitende (ca. 12 Min.): Daten-Ampel, Praxisfall mit Entscheidungen, Prompt-Werkstatt, Wissenscheck. Bezug: KI-Kompetenzpflicht nach Art. 4 EU AI Act.</p>
+          <p class="role"><b>Meine Rolle:</b> Konzept, Lernziele, Szenarien, Umsetzung</p>
+          <div class="links"><a class="more" href="/lernwirksam/ki-sicher-nutzen/">Ausprobieren</a><a class="more" href="/lernwirksam/ki-sicher-nutzen/#konzept">Konzept</a></div></div>
+      </article>
+      <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M9.5 7h5.5v4h-3.2L9.5 12.8z"/></svg></div>
         <div class="body"><span class="tag">Eigene Apps · online &amp; Prototyp</span><h3>Lern-Apps für BAMF-Sprachkurse</h3>
           <p>Berufssprachkurs-App mit Fachwortschatz, Redemitteln, DTB-Training und KI-Rollenspielen; Integrationskurs-App (A1–B1, DTZ, „Leben in Deutschland“). Lehrkräfte sehen den Lernstand.</p>
@@ -467,13 +479,15 @@ body{overflow-x:clip}
           <p class="role"><b>Meine Rolle:</b> Konzept, Lernziele, Inhalte, Didaktik</p>
           <div class="links"><a class="more" href="/lernwirksam/praxisempfang/">Ansehen</a></div></div>
       </article>
-      <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-        <div class="body"><span class="tag">E-Learning · Personalentwicklung</span><h3>KI sicher im Arbeitsalltag nutzen</h3>
-          <p>Klickbares Lernmodul für Mitarbeitende (ca. 12 Min.): Daten-Ampel, Praxisfall mit Entscheidungen, Prompt-Werkstatt, Wissenscheck. Bezug: KI-Kompetenzpflicht nach Art. 4 EU AI Act.</p>
-          <p class="role"><b>Meine Rolle:</b> Konzept, Lernziele, Szenarien, Umsetzung</p>
-          <div class="links"><a class="more" href="/lernwirksam/ki-sicher-nutzen/">Ausprobieren</a><a class="more" href="/lernwirksam/ki-sicher-nutzen/#konzept">Konzept</a></div></div>
+      <article class="card wide reveal" id="leb-kurskoordination">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></div>
+        <div class="body"><span class="tag">Fallbeispiel · LEB Lingen · 2023–2025</span><h3>Sprachkurse für Erwachsene koordinieren</h3>
+          <p>Bei der Ländlichen Erwachsenenbildung in Lingen koordinierte ich Sprach- und Qualifizierungsangebote für Erwachsene: Kurse nach BAMF-Vorgaben organisiert, mit Dozent:innen und regionalen Partnern abgestimmt, Interessierte beraten, Teilnehmende gewonnen und Kurse verwaltet. Ab Mai 2024 unterrichtete ich selbst als BAMF-Lehrkraft, auch live online.</p>
+          <p class="role"><b>Meine Rolle:</b> Bildungskoordinator und BAMF-Dozent DaF/DaZ</p></div>
       </article>
+      <details class="more-proj">
+        <summary>Weitere Arbeitsproben anzeigen (7)</summary>
+        <div class="cards three">
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11H11l-5 4v-4H4z"/><path d="M10 8.6a2 2 0 113 1.7c-.7.4-1 .9-1 1.6"/><path d="M12 13.6v.1"/></svg></div>
         <div class="body"><span class="tag">Prototyp</span><h3>Sokratischer KI-Lernbegleiter</h3>
@@ -522,12 +536,8 @@ body{overflow-x:clip}
           <p class="role"><b>Meine Rolle:</b> Mitautor des Lehrerhandbuchs</p>
           <div class="links"><a class="more" href="https://mint-zirkel.de/unterrichtsmaterial/landyous-2/">Material</a></div></div>
       </article>
-      <article class="card wide reveal" id="leb-kurskoordination">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></div>
-        <div class="body"><span class="tag">Fallbeispiel · LEB Lingen · 2023–2025</span><h3>Sprachkurse für Erwachsene koordinieren</h3>
-          <p>Bei der Ländlichen Erwachsenenbildung in Lingen koordinierte ich Sprach- und Qualifizierungsangebote für Erwachsene: Kurse nach BAMF-Vorgaben organisiert, mit Dozent:innen und regionalen Partnern abgestimmt, Interessierte beraten, Teilnehmende gewonnen und Kurse verwaltet. Ab Mai 2024 unterrichtete ich selbst als BAMF-Lehrkraft, auch live online.</p>
-          <p class="role"><b>Meine Rolle:</b> Bildungskoordinator und BAMF-Dozent DaF/DaZ</p></div>
-      </article>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -616,9 +626,9 @@ body{overflow-x:clip}
 <section id="berning-ai" aria-labelledby="ai-title">
   <div class="wrap ai-grid">
     <div class="ai-intro reveal">
-      <p class="eyebrow">Berning AI <span class="pill">im Aufbau</span></p>
+      <p class="eyebrow">Berning AI <span class="pill">nebenberuflich · im Aufbau</span></p>
       <h2 id="ai-title" class="h-display">KI, die im Arbeitsalltag ankommt.</h2>
-      <p>Praxisnahe KI-Workshops für Unternehmen und Bildungsträger – vor Ort in Lingen (Ems), im Emsland, in der Grafschaft Bentheim und im Raum Osnabrück oder bundesweit online. Auf Deutsch, Englisch oder Spanisch.</p>
+      <p>Nebenberuflich biete ich praxisnahe KI-Workshops für Unternehmen und Bildungsträger an – vor Ort in Lingen (Ems), im Emsland, in der Grafschaft Bentheim und im Raum Osnabrück oder bundesweit online. Auf Deutsch, Englisch oder Spanisch.</p>
       <div class="principles"><span>Erst absichern</span><span>Kompetenz statt Teilnahme</span><span>Entscheiden nach Nachweisen</span></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-accent" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20Berning%20AI%20Workshop">Workshop anfragen</a>

@@ -332,6 +332,12 @@ body{overflow-x:clip}
 
 /* Erster Bildschirm am Desktop: Rolle, Text und Buttons ohne Scrollen sichtbar */
 @media (min-width:601px){.hero{min-height:auto;align-items:center;padding:36px 0 48px}.hero h1{font-size:clamp(2.2rem,3.9vw,3.6rem)}.hero .lead{margin:16px 0 22px}}
+/* Vereinfachte Startseite */
+#profil .card .media,#projekte .card .media{aspect-ratio:auto;height:96px}
+#profil .card .media svg,#projekte .card .media svg{width:40px;height:40px}
+#werdegang .cols{margin-top:28px}
+#projekte .more-proj{margin-top:18px}
+#projekte .center{margin-top:24px}
 /* Stationen: Beschreibung immer sichtbar, keine Überlappung */
 .tile{aspect-ratio:auto;min-height:240px;padding:30px 24px 48px}
 .tile p{opacity:1;transform:none;max-width:30ch}
@@ -356,9 +362,6 @@ body{overflow-x:clip}
       <a href="#profil">Focus areas</a>
       <a href="#projekte">Projects</a>
       <a href="#werdegang">Career</a>
-      <a href="#kompetenzen">Skills</a>
-      <a href="/lernwirksam/en/">Lernwirksam</a>
-      <a href="#berning-ai">Berning AI</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="/cv_michael_berning_en.pdf?v=20261130">CV</a>
@@ -403,10 +406,6 @@ body{overflow-x:clip}
   <span class="scroll-hint" aria-hidden="true">Scroll ↓</span>
 </section>
 
-<div class="ticker" aria-hidden="true"><div>
-  <span>Digital learning</span><i>✦</i><span>AI literacy</span><i>✦</i><span>German as a foreign language</span><i>✦</i><span>Education projects</span><i>✦</i><span>Prompt workshop</span><i>✦</i><span>Learning apps</span><i>✦</i><span>Adult education</span><i>✦</i>
-  <span>Digital learning</span><i>✦</i><span>AI literacy</span><i>✦</i><span>German as a foreign language</span><i>✦</i><span>Education projects</span><i>✦</i><span>Prompt workshop</span><i>✦</i><span>Learning apps</span><i>✦</i><span>Adult education</span><i>✦</i>
-</div></div>
 
 <!-- FUER RECRUITER -->
 <section id="auf-einen-blick" aria-labelledby="rc-title" class="rc">
@@ -430,38 +429,26 @@ body{overflow-x:clip}
 <section id="profil" aria-labelledby="sp-title">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">Profile</p>
+      <p class="eyebrow">Focus areas</p>
       <h2 id="sp-title" class="h-display">Education meets AI</h2>
       <p><strong>Teacher, education coordinator and developer of learning offers – with one clear principle: AI is a tool, not a replacement.</strong> Every piece of AI content is checked for subject accuracy and didactics before learners see it.</p>
     </div>
-    <div class="cards five">
-      <a class="card reveal" href="/lernwirksam/en/">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 10l2 2 4-4"/></svg></div>
-        <div class="body"><h3>Digital Learning &amp; AI</h3><p>Learning modules, exercises and prototypes – built with AI support, every change reviewed.</p><span class="more">Learn more</span></div>
-      </a>
-      <a class="card reveal" href="#werdegang">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
-        <div class="body"><h3>Education &amp; Project Management</h3><p>Coordinated BAMF-compliant language and qualification courses: planning, recruitment, administration, advice.</p><span class="more">Learn more</span></div>
-      </a>
-      <a class="card reveal" href="#projekte">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div>
-        <div class="body"><h3>German as a Foreign Language &amp; Integration</h3><p>BAMF-certified teacher, including live online courses. Own learning apps for job-related and integration courses.</p><span class="more">Learn more</span></div>
-      </a>
-      <a class="card reveal" href="#projekte">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 13h8M8 17h5"/></svg></div>
-        <div class="body"><h3>Educational Media &amp; Editing</h3><p>Guides, teaching units and teacher handbooks – from Klett MINT to an AI guide.</p><span class="more">Learn more</span></div>
-      </a>
-      <a class="card reveal" href="#berning-ai">
+    <div class="cards three">
+      <article class="card reveal" id="berning-ai">
         <div class="media icon-media alt"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></div>
-        <div class="body"><h3>AI Workshops &amp; AI Adoption</h3><p>Berning AI: practical workshops for companies and education providers.</p><span class="more">Learn more</span></div>
-      </a>
-    </div>
-
-    <div class="stats reveal">
-      <div class="stat"><b>M.Ed.</b><span>Biology &amp; Spanish, Osnabrück University</span></div>
-      <div class="stat"><b>BAMF</b><span>Certified teacher of German as a foreign language</span></div>
-      <div class="stat"><b>IHK</b><span>Certificate course “AI Manager” (completion in January 2027)</span></div>
-      <div class="stat"><b>DE · ES · EN</b><span>Native · C1 · B2</span></div>
+        <div class="body"><h3>AI training &amp; workshops</h3><p>AI competence for teams in companies and education providers: secure first, then use – competence rather than mere attendance. As a side business under Berning AI, compatible with a permanent position.</p>
+          <div class="links"><a class="more" href="/berning-ai/">Berning AI (German)</a><a class="more" href="/ki-kompetenz/">AI literacy (German)</a></div></div>
+      </article>
+      <article class="card reveal">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 10l2 2 4-4"/></svg></div>
+        <div class="body"><h3>Learning design &amp; digital learning</h3><p>Learning modules, learning apps and teaching material – starting from the learning problem, created with AI support and checked for accuracy.</p>
+          <div class="links"><a class="more" href="/lernwirksam/en/">Lernwirksam</a><a class="more" href="/learnings/">My learnings (German)</a></div></div>
+      </article>
+      <article class="card reveal">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div>
+        <div class="body"><h3>Education management &amp; German as a second language</h3><p>Coordinated language and qualification courses to BAMF rules and taught as a BAMF-approved teacher, including live online.</p>
+          <div class="links"><a class="more" href="#leb-kurskoordination">Case study</a></div></div>
+      </article>
     </div>
   </div>
 </section>
@@ -478,10 +465,10 @@ body{overflow-x:clip}
     <div class="cards three">
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-        <div class="body"><span class="tag">E-Learning · Personalentwicklung</span><h3>KI sicher im Arbeitsalltag nutzen</h3>
-          <p>Klickbares Lernmodul für Mitarbeitende (ca. 12 Min.): Daten-Ampel, Praxisfall mit Entscheidungen, Prompt-Werkstatt, Wissenscheck. Bezug: KI-Kompetenzpflicht nach Art. 4 EU AI Act.</p>
-          <p class="role"><b>My role:</b> Konzept, Lernziele, Szenarien, Umsetzung</p>
-          <div class="links"><a class="more" href="/lernwirksam/ki-sicher-nutzen/">Try it</a><a class="more" href="/lernwirksam/ki-sicher-nutzen/#konzept">Konzept</a></div></div>
+        <div class="body"><span class="tag">E-learning · Staff development</span><h3>Using AI safely at work</h3>
+          <p>Clickable learning module for employees (approx. 12 min., in German): data traffic light, case study with decisions, prompt workshop, knowledge check. Linked to the AI literacy obligation under Art. 4 of the EU AI Act.</p>
+          <p class="role"><b>My role:</b> concept, learning objectives, scenarios, implementation</p>
+          <div class="links"><a class="more" href="/lernwirksam/ki-sicher-nutzen/">Try it (German)</a><a class="more" href="/lernwirksam/ki-sicher-nutzen/#konzept">Concept (German)</a></div></div>
       </article>
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M9.5 7h5.5v4h-3.2L9.5 12.8z"/></svg></div>
@@ -490,6 +477,16 @@ body{overflow-x:clip}
           <p class="role"><b>My role:</b> idea, concept, implementation with AI coding tools</p>
           <div class="links"><a class="more" href="https://app.michaelberning.com/demo">Demo</a><a class="more" href="/apps/integrationskurs/">Integration course</a><a class="more" href="/assets/projekte/berufssprachkurs-app-praesentation.pdf">Presentation (German)</a></div></div>
       </article>
+      <article class="card reveal" id="leb-kurskoordination">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></div>
+        <div class="body"><span class="tag">Case study · LEB Lingen · 2023–2025</span><h3>Coordinating Language Courses for Adults</h3>
+          <p>Organised language and qualification courses to BAMF rules, worked with teachers and partners, advised prospective learners and ran course administration. From May 2024 I also taught as a BAMF teacher, including live online.</p>
+          <p class="role"><b>My role:</b> education coordinator and BAMF teacher of German</p></div>
+      </article>
+    </div>
+    <details class="more-proj">
+      <summary>Show more work samples (8)</summary>
+      <div class="cards three">
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><path d="M12 14.5v2.5"/></svg></div>
         <div class="body"><span class="tag">Learning module · 2026</span><h3>Discretion at the Practice Reception</h3>
@@ -497,15 +494,6 @@ body{overflow-x:clip}
           <p class="role"><b>My role:</b> concept, learning goals, content, didactics</p>
           <div class="links"><a class="more" href="/lernwirksam/praxisempfang/">View</a></div></div>
       </article>
-      <article class="card wide reveal" id="leb-kurskoordination">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></div>
-        <div class="body"><span class="tag">Case study · LEB Lingen · 2023–2025</span><h3>Coordinating Language Courses for Adults</h3>
-          <p>At the Ländliche Erwachsenenbildung in Lingen I coordinated language and qualification courses for adults: organised courses to BAMF rules, worked with teachers and regional partners, advised prospective learners, recruited participants and ran course administration. From May 2024 I also taught as a BAMF teacher, including live online.</p>
-          <p class="role"><b>My role:</b> education coordinator and BAMF teacher of German</p></div>
-      </article>
-      <details class="more-proj">
-        <summary>Show more work samples (7)</summary>
-        <div class="cards three">
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11H11l-5 4v-4H4z"/><path d="M10 8.6a2 2 0 113 1.7c-.7.4-1 .9-1 1.6"/><path d="M12 13.6v.1"/></svg></div>
         <div class="body"><span class="tag">Prototype</span><h3>Socratic AI Learning Companion</h3>
@@ -554,27 +542,12 @@ body{overflow-x:clip}
           <p class="role"><b>My role:</b> co-author of the teacher handbook</p>
           <div class="links"><a class="more" href="https://mint-zirkel.de/unterrichtsmaterial/landyous-2/">Materials</a></div></div>
       </article>
-        </div>
-      </details>
-    </div>
+      </div>
+    </details>
+    <div class="center"><a class="btn btn-ghost" href="/lernwirksam/en/#arbeitsproben">All Lernwirksam work samples</a></div>
   </div>
 </section>
 
-<!-- WARUM / CTA BAND -->
-<section class="band" aria-labelledby="why-title">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="why-title" class="h-display">Looking for someone who brings education and AI together?</h2>
-      <p>For a permanent position, a project or a workshop.</p>
-    </div>
-    <div class="why">
-      <div class="reveal"><h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg></span>Grounded in pedagogy</h3><p>Teacher training degree, research in biology education, teaching in schools and adult education.</p></div>
-      <div class="reveal"><h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>Responsible AI</h3><p>Secure first, then use: check results for errors, bias and data protection – and competence rather than mere attendance.</p></div>
-      <div class="reveal"><h3><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></span>Hands-on coordination</h3><p>Planned courses, advised participants, recruited teachers – BAMF-compliant and with people in mind.</p></div>
-    </div>
-    <div class="center"><a class="btn btn-accent" href="#kontakt">Get in touch</a></div>
-  </div>
-</section>
 
 <!-- WERDEGANG -->
 <section id="werdegang" class="band" aria-labelledby="wg-title">
@@ -584,19 +557,7 @@ body{overflow-x:clip}
       <h2 id="wg-title" class="h-display">Where I’ve worked</h2>
       <p>From research in Ecuador to course coordination in Emsland.</p>
     </div>
-    <div class="tiles reveal">
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#ff6a13,#7c2d12)"><span class="yr">2025–2026</span><h3>Rheine</h3><p>Teaching practice at schools: Biology &amp; Spanish, trialled digital learning concepts</p><span class="place">Grammar school</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#4f46e5,#1e1b4b)"><span class="yr">2023–2025</span><h3>Lingen (Ems)</h3><p>Education coordinator and BAMF teacher of German, LEB in Niedersachsen e.&nbsp;V.</p><span class="place">Adult education</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#0d9488,#042f2e)"><span class="yr">2023</span><h3>Meppen</h3><p>Substitute teacher: Biology, Health &amp; Social Care, German as a second language</p><span class="place">Secondary school</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#be123c,#4c0519)"><span class="yr">2019–2021</span><h3>Krefeld</h3><p>Teaching practice at schools: Biology &amp; Spanish</p><span class="place">Grammar school</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#2563eb,#172554)"><span class="yr">2017–2019</span><h3>Bremen</h3><p>Research associate in biology education: Delphi study designed, “Die Öko-Ambulanz”</p><span class="place">University</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#ca8a04,#422006)"><span class="yr">2015 · 2016 · 2018</span><h3>Ecuador</h3><p>Fieldwork and research stays on biodiversity and Buen Vivir</p><span class="place">Research</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#7c3aed,#2e1065)"><span class="yr">2016</span><h3>Halle (Saale)</h3><p>Research associate, LandYOUs teacher handbook, SciVis conference</p><span class="place">University</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#16a34a,#052e16)"><span class="yr">2009–2015</span><h3>Osnabrück</h3><p>B.A. and M.Ed. in Biology &amp; Spanish</p><span class="place">Studies</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#dc2626,#450a0a)"><span class="yr">2011–2012</span><h3>Valladolid</h3><p>ERASMUS year at the Universidad de Valladolid</p><span class="place">Year abroad</span></div>
-    </div>
-
-    <div class="cols">
+        <div class="cols">
       <div class="reveal">
         <h3>Work experience</h3>
         <ul class="tl">
@@ -625,66 +586,8 @@ body{overflow-x:clip}
   </div>
 </section>
 
-<!-- KOMPETENZEN -->
-<section id="kompetenzen" aria-labelledby="kp-title">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Skills</p>
-      <h2 id="kp-title" class="h-display">Toolkit</h2>
-    </div>
-    <div class="skills">
-      <div class="skill reveal"><h3>Subject &amp; pedagogy</h3><div class="chips"><span>Biology &amp; biodiversity</span><span>Subject didactics</span><span>Language-sensitive teaching</span><span>Socratic dialogue</span><span>Cooperative learning</span><span>Out-of-school learning</span><span>Serious games</span><span>Mediation</span><span>Conference organisation</span></div></div>
-      <div class="skill reveal"><h3>AI tools</h3><div class="chips"><span>ChatGPT (incl. Codex)</span><span>Claude (incl. Claude Code)</span><span>Fobizz</span></div></div>
-      <div class="skill reveal"><h3>Digital tools</h3><div class="chips"><span>Microsoft 365</span><span>Canva</span></div></div>
-      <div class="skill reveal"><h3>Languages</h3><div class="chips"><span>German – native</span><span>Spanish – C1</span><span>English – B2</span></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- BERNING AI -->
-<section id="berning-ai" aria-labelledby="ai-title">
-  <div class="wrap ai-grid">
-    <div class="ai-intro reveal">
-      <p class="eyebrow">Berning AI <span class="pill">side business · in development</span></p>
-      <h2 id="ai-title" class="h-display">AI that works in everyday work.</h2>
-      <p>Practical AI workshops for companies and education providers – on site in Lingen (Ems), Emsland, Grafschaft Bentheim and the Osnabrück area, or online across Germany. In German, English or Spanish. Berning AI can be combined with a permanent position and can be paused if needed.</p>
-      <div class="principles"><span>Secure first</span><span>Competence over attendance</span><span>Decide on evidence</span></div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-accent" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20Berning%20AI%20Workshop">Request a workshop</a>
-        <a class="btn btn-ghost" href="/berning-ai/">View concept (German)</a>
-      </div>
-      <p style="font-size:.8rem;color:var(--muted);margin-top:18px">Note: content on the EU AI Act is not legal advice.</p>
-    </div>
-    <div class="reveal">
-      <div class="formats">
-        <div class="fmt"><small>4–6 weeks</small><b>AI Adoption in the Team</b></div>
-        <div class="fmt"><small>½ day</small><b>AI Potential Workshop</b></div>
-        <div class="fmt"><small>3–4 h</small><b>AI in Everyday Work</b></div>
-        <div class="fmt"><small>½ day</small><b>AI Literacy for Staff</b></div>
-        <div class="fmt"><small>3 h</small><b>Prompt Workshop</b></div>
-        <div class="fmt"><small>2 × ½ day</small><b>Training AI Champions</b></div>
-        <div class="fmt"><small>3 h</small><b>AI Rules and Responsibility</b></div>
-        <div class="fmt"><small>3 h</small><b>AI in Courses and Teaching</b></div>
-      </div>
-      <div class="phases" aria-label="Adoption in five phases">
-        <div>Analysis</div><div>Basics</div><div>Pilot</div><div>Enablement</div><div>Routine operation</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- STATEMENT -->
-<section class="statement" aria-label="Principle">
-  <span class="float" style="width:70px;height:70px;left:12%;top:22%"></span>
-  <span class="float" style="width:40px;height:40px;right:18%;top:30%;animation-delay:-3s;border-radius:50%"></span>
-  <span class="float" style="width:90px;height:90px;right:9%;bottom:16%;animation-delay:-5s"></span>
-  <span class="float" style="width:34px;height:34px;left:22%;bottom:22%;animation-delay:-2s;border-radius:50%"></span>
-  <div class="wrap">
-    <h2 class="h-display reveal">AI as a tool.<br>Not a replacement.</h2>
-    <p class="reveal">New: ideas and formats for building AI literacy – for children, young people, adults and educators.</p>
-    <div class="center reveal" style="margin-top:28px"><a class="btn btn-ghost" href="/ki-kompetenz/">Explore (German)</a></div>
-  </div>
-</section>
 
 <!-- KONTAKT -->
 <section id="kontakt" class="contact" aria-labelledby="ct-title">
@@ -692,6 +595,7 @@ body{overflow-x:clip}
     <div class="contact-box reveal">
       <img src="/assets/img/michael-berning-linkedin.jpg" alt="" width="120" height="120" loading="lazy">
       <div>
+        <p class="eyebrow">AI as a tool. Not a replacement.</p>
         <h2 id="ct-title" class="h-display">Let’s talk.</h2>
         <p>Open to positions in and around Lingen (Ems), remote positions across Germany and – by arrangement – hybrid positions in larger cities. Also happy to talk about digital learning and AI in education.</p>
       </div>
@@ -713,7 +617,7 @@ body{overflow-x:clip}
         <p style="margin-top:14px;max-width:30ch">Digital education management, education projects and AI workshops from Lingen (Ems).</p>
         <div class="social"><a href="https://www.linkedin.com/in/michael-berning-01328186/" aria-label="LinkedIn" rel="noopener">in</a><a href="https://www.xing.com/profile/Michael_Berning3" aria-label="Xing" rel="noopener">X</a><a href="mailto:kontakt@michaelberning.com" aria-label="Email">@</a></div>
       </div>
-      <div><h4>Profile</h4><ul><li><a href="#profil">Focus areas</a></li><li><a href="#werdegang">Career</a></li><li><a href="#kompetenzen">Skills</a></li><li><a href="/cv_michael_berning_en.pdf?v=20261130">CV (PDF)</a></li></ul></div>
+      <div><h4>Profile</h4><ul><li><a href="#profil">Focus areas</a></li><li><a href="#werdegang">Career</a></li><li><a href="#projekte">Projects</a></li><li><a href="/cv_michael_berning_en.pdf?v=20261130">CV (PDF)</a></li></ul></div>
       <div><h4>Offers</h4><ul><li><a href="/lernwirksam/en/">Lernwirksam</a></li><li><a href="/berning-ai/">Berning AI</a></li><li><a href="/ki-kompetenz/">AI literacy</a></li><li><a href="https://app.michaelberning.com/demo">Berufssprachkurs-App</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:kontakt@michaelberning.com">kontakt@michaelberning.com</a></li><li>Lingen (Ems)</li><li><a href="/quellen/">Links &amp; sources</a></li></ul></div>
     </div>

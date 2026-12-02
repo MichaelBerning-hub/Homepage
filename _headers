@@ -5,3 +5,6 @@
 /visitenkarte/michael-berning.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: attachment; filename="michael-berning.vcf"
+
+/berning-ai/downloads/*
+  X-Robots-Tag: noindex

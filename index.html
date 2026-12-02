@@ -332,6 +332,12 @@ body{overflow-x:clip}
 
 /* Erster Bildschirm am Desktop: Rolle, Text und Buttons ohne Scrollen sichtbar */
 @media (min-width:601px){.hero{min-height:auto;align-items:center;padding:36px 0 48px}.hero h1{font-size:clamp(2.2rem,3.9vw,3.6rem)}.hero .lead{margin:16px 0 22px}}
+/* Vereinfachte Startseite */
+#profil .card .media,#projekte .card .media{aspect-ratio:auto;height:96px}
+#profil .card .media svg,#projekte .card .media svg{width:40px;height:40px}
+#werdegang .cols{margin-top:28px}
+#projekte .more-proj{margin-top:18px}
+#projekte .center{margin-top:24px}
 /* Stationen: Beschreibung immer sichtbar, keine Überlappung */
 .tile{aspect-ratio:auto;min-height:240px;padding:30px 24px 48px}
 .tile p{opacity:1;transform:none;max-width:30ch}
@@ -356,9 +362,6 @@ body{overflow-x:clip}
       <a href="#profil">Schwerpunkte</a>
       <a href="#projekte">Projekte</a>
       <a href="#werdegang">Werdegang</a>
-      <a href="#kompetenzen">Kompetenzen</a>
-      <a href="/lernwirksam/">Lernwirksam</a>
-      <a href="#berning-ai">Berning AI</a>
       <a href="/learnings/">Learnings</a>
     </nav>
     <div class="nav-cta">
@@ -404,10 +407,6 @@ body{overflow-x:clip}
   <span class="scroll-hint" aria-hidden="true">Scrollen ↓</span>
 </section>
 
-<div class="ticker" aria-hidden="true"><div>
-  <span>Digitales Lernen</span><i>✦</i><span>KI-Kompetenz</span><i>✦</i><span>DaF / DaZ</span><i>✦</i><span>Bildungsprojekte</span><i>✦</i><span>Prompt-Werkstatt</span><i>✦</i><span>Lern-Apps</span><i>✦</i><span>Erwachsenenbildung</span><i>✦</i>
-  <span>Digitales Lernen</span><i>✦</i><span>KI-Kompetenz</span><i>✦</i><span>DaF / DaZ</span><i>✦</i><span>Bildungsprojekte</span><i>✦</i><span>Prompt-Werkstatt</span><i>✦</i><span>Lern-Apps</span><i>✦</i><span>Erwachsenenbildung</span><i>✦</i>
-</div></div>
 
 <!-- FUER RECRUITER -->
 <section id="auf-einen-blick" aria-labelledby="rc-title" class="rc">
@@ -431,38 +430,26 @@ body{overflow-x:clip}
 <section id="profil" aria-labelledby="sp-title">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="eyebrow">Profil</p>
+      <p class="eyebrow">Schwerpunkte</p>
       <h2 id="sp-title" class="h-display">Bildung trifft KI</h2>
       <p><strong>Lehrer, Bildungskoordinator und Entwickler von Lernangeboten – mit einem klaren Prinzip: KI ist Werkzeug, kein Ersatz.</strong> Jeder KI-Inhalt wird fachlich und didaktisch geprüft, bevor Lernende ihn sehen.</p>
     </div>
-    <div class="cards five">
-      <a class="card reveal" href="/lernwirksam/">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 10l2 2 4-4"/></svg></div>
-        <div class="body"><h3>Digitales Lernen &amp; KI</h3><p>Lernmodule, Übungen und Prototypen – KI-gestützt erstellt, jede Änderung geprüft.</p><span class="more">Mehr anzeigen</span></div>
-      </a>
-      <a class="card reveal" href="#werdegang">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></div>
-        <div class="body"><h3>Bildungs- &amp; Projektmanagement</h3><p>BAMF-konforme Sprach- und Qualifizierungskurse koordiniert: Planung, Akquise, Verwaltung, Beratung.</p><span class="more">Mehr anzeigen</span></div>
-      </a>
-      <a class="card reveal" href="#projekte">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div>
-        <div class="body"><h3>DaF/DaZ &amp; Integration</h3><p>BAMF-zertifizierter Dozent, auch für Live-Onlinekurse. Eigene Lern-Apps für Berufs- und Integrationskurse.</p><span class="more">Mehr anzeigen</span></div>
-      </a>
-      <a class="card reveal" href="#projekte">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 13h8M8 17h5"/></svg></div>
-        <div class="body"><h3>Bildungsmedien &amp; Redaktion</h3><p>Handreichungen, Unterrichtseinheiten und Lehrerhandbücher – von Klett MINT bis KI-Leitfaden.</p><span class="more">Mehr anzeigen</span></div>
-      </a>
-      <a class="card reveal" href="#berning-ai">
+    <div class="cards three">
+      <article class="card reveal" id="berning-ai">
         <div class="media icon-media alt"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></div>
-        <div class="body"><h3>KI-Workshops &amp; KI-Einführung</h3><p>Berning AI: praxisnahe Workshops für Unternehmen und Bildungsträger.</p><span class="more">Mehr anzeigen</span></div>
-      </a>
-    </div>
-
-    <div class="stats reveal">
-      <div class="stat"><b>M.Ed.</b><span>Biologie &amp; Spanisch, Universität Osnabrück</span></div>
-      <div class="stat"><b>BAMF</b><span>Zertifizierter Dozent DaF/DaZ</span></div>
-      <div class="stat"><b>IHK</b><span>Zertifikatslehrgang KI-Manager (Abschluss im Januar 2027)</span></div>
-      <div class="stat"><b>DE · ES · EN</b><span>Muttersprache · C1 · B2</span></div>
+        <div class="body"><h3>KI-Training &amp; Workshops</h3><p>KI-Kompetenz für Teams in Unternehmen und Bildungseinrichtungen: erst absichern, dann einsetzen – Kompetenz statt bloßer Teilnahme. Nebenberuflich als Berning AI, vereinbar mit einer Festanstellung.</p>
+          <div class="links"><a class="more" href="/berning-ai/">Berning AI</a><a class="more" href="/ki-kompetenz/">KI-Kompetenz</a></div></div>
+      </article>
+      <article class="card reveal">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 10l2 2 4-4"/></svg></div>
+        <div class="body"><h3>Learning Design &amp; digitale Lernangebote</h3><p>Lernmodule, Lern-Apps und Unterrichtsmaterial – vom Lernproblem aus gedacht, KI-gestützt erstellt und fachlich geprüft.</p>
+          <div class="links"><a class="more" href="/lernwirksam/">Lernwirksam</a><a class="more" href="/learnings/">Meine Learnings</a></div></div>
+      </article>
+      <article class="card reveal">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div>
+        <div class="body"><h3>Bildungsmanagement &amp; DaF/DaZ</h3><p>Sprach- und Qualifizierungskurse nach BAMF-Vorgaben koordiniert und als BAMF-zugelassener Dozent unterrichtet, auch live online.</p>
+          <div class="links"><a class="more" href="#leb-kurskoordination">Fallbeispiel</a></div></div>
+      </article>
     </div>
   </div>
 </section>
@@ -491,6 +478,16 @@ body{overflow-x:clip}
           <p class="role"><b>Meine Rolle:</b> Idee, Konzept, Umsetzung mit KI-Coding-Werkzeugen</p>
           <div class="links"><a class="more" href="https://app.michaelberning.com/demo">Demo</a><a class="more" href="/apps/integrationskurs/">Integrationskurs</a><a class="more" href="/assets/projekte/berufssprachkurs-app-praesentation.pdf">Präsentation</a></div></div>
       </article>
+      <article class="card reveal" id="leb-kurskoordination">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></div>
+        <div class="body"><span class="tag">Fallbeispiel · LEB Lingen · 2023–2025</span><h3>Sprachkurse für Erwachsene koordinieren</h3>
+          <p>Sprach- und Qualifizierungsangebote nach BAMF-Vorgaben organisiert, mit Dozent:innen und Partnern abgestimmt, Interessierte beraten und Kurse verwaltet. Ab Mai 2024 selbst als BAMF-Lehrkraft unterrichtet, auch live online.</p>
+          <p class="role"><b>Meine Rolle:</b> Bildungskoordinator und BAMF-Dozent DaF/DaZ</p></div>
+      </article>
+    </div>
+    <details class="more-proj">
+      <summary>Weitere Arbeitsproben anzeigen (8)</summary>
+      <div class="cards three">
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><path d="M12 14.5v2.5"/></svg></div>
         <div class="body"><span class="tag">Lernmodul · 2026</span><h3>Diskret am Praxisempfang</h3>
@@ -498,15 +495,6 @@ body{overflow-x:clip}
           <p class="role"><b>Meine Rolle:</b> Konzept, Lernziele, Inhalte, Didaktik</p>
           <div class="links"><a class="more" href="/lernwirksam/praxisempfang/">Ansehen</a></div></div>
       </article>
-      <article class="card wide reveal" id="leb-kurskoordination">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></div>
-        <div class="body"><span class="tag">Fallbeispiel · LEB Lingen · 2023–2025</span><h3>Sprachkurse für Erwachsene koordinieren</h3>
-          <p>Bei der Ländlichen Erwachsenenbildung in Lingen koordinierte ich Sprach- und Qualifizierungsangebote für Erwachsene: Kurse nach BAMF-Vorgaben organisiert, mit Dozent:innen und regionalen Partnern abgestimmt, Interessierte beraten, Teilnehmende gewonnen und Kurse verwaltet. Ab Mai 2024 unterrichtete ich selbst als BAMF-Lehrkraft, auch live online.</p>
-          <p class="role"><b>Meine Rolle:</b> Bildungskoordinator und BAMF-Dozent DaF/DaZ</p></div>
-      </article>
-      <details class="more-proj">
-        <summary>Weitere Arbeitsproben anzeigen (7)</summary>
-        <div class="cards three">
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11H11l-5 4v-4H4z"/><path d="M10 8.6a2 2 0 113 1.7c-.7.4-1 .9-1 1.6"/><path d="M12 13.6v.1"/></svg></div>
         <div class="body"><span class="tag">Prototyp</span><h3>Sokratischer KI-Lernbegleiter</h3>
@@ -555,27 +543,12 @@ body{overflow-x:clip}
           <p class="role"><b>Meine Rolle:</b> Mitautor des Lehrerhandbuchs</p>
           <div class="links"><a class="more" href="https://mint-zirkel.de/unterrichtsmaterial/landyous-2/">Material</a></div></div>
       </article>
-        </div>
-      </details>
-    </div>
+      </div>
+    </details>
+    <div class="center"><a class="btn btn-ghost" href="/lernwirksam/#arbeitsproben">Alle Lernwirksam-Arbeitsproben</a></div>
   </div>
 </section>
 
-<!-- WARUM / CTA BAND -->
-<section class="band" aria-labelledby="why-title">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="why-title" class="h-display">Sie suchen jemanden, der Bildung und KI zusammenbringt?</h2>
-      <p>Für eine Festanstellung, ein Projekt oder einen Workshop.</p>
-    </div>
-    <div class="why">
-      <div class="reveal"><h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12v5c3 2 7 2 10 0v-5"/></svg></span>Pädagogisch fundiert</h3><p>Lehramtsstudium, Forschung in der Biologiedidaktik, Unterricht an Schulen und in der Erwachsenenbildung.</p></div>
-      <div class="reveal"><h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>KI verantwortungsvoll</h3><p>Erst absichern, dann einsetzen: Ergebnisse auf Fehler, Bias und Datenschutz prüfen – und Kompetenz statt bloßer Teilnahme.</p></div>
-      <div class="reveal"><h3><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></span>Praxis in der Koordination</h3><p>Kurse geplant, Teilnehmende beraten, Lehrkräfte gewonnen – BAMF-konform und mit Blick auf die Menschen.</p></div>
-    </div>
-    <div class="center"><a class="btn btn-accent" href="#kontakt">Kontakt aufnehmen</a></div>
-  </div>
-</section>
 
 <!-- WERDEGANG -->
 <section id="werdegang" class="band" aria-labelledby="wg-title">
@@ -585,19 +558,7 @@ body{overflow-x:clip}
       <h2 id="wg-title" class="h-display">Meine Stationen</h2>
       <p>Von der Forschung in Ecuador bis zur Kurskoordination im Emsland.</p>
     </div>
-    <div class="tiles reveal">
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#ff6a13,#7c2d12)"><span class="yr">2025–2026</span><h3>Rheine</h3><p>Unterrichtspraxis an Schulen: Biologie &amp; Spanisch, digitale Lernkonzepte erprobt</p><span class="place">Gymnasium</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#4f46e5,#1e1b4b)"><span class="yr">2023–2025</span><h3>Lingen (Ems)</h3><p>Bildungskoordinator und BAMF-Dozent DaF/DaZ, LEB in Niedersachsen e.&nbsp;V.</p><span class="place">Erwachsenenbildung</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#0d9488,#042f2e)"><span class="yr">2023</span><h3>Meppen</h3><p>Vertretungslehrkraft: Biologie, Gesundheit &amp; Soziales, DaF/DaZ</p><span class="place">Oberschule</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#be123c,#4c0519)"><span class="yr">2019–2021</span><h3>Krefeld</h3><p>Unterrichtspraxis an Schulen: Biologie &amp; Spanisch</p><span class="place">Gymnasium</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#2563eb,#172554)"><span class="yr">2017–2019</span><h3>Bremen</h3><p>Wiss. Mitarbeiter Biologiedidaktik: Delphi-Studie konzipiert, „Die Öko-Ambulanz“</p><span class="place">Universität</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#ca8a04,#422006)"><span class="yr">2015 · 2016 · 2018</span><h3>Ecuador</h3><p>Feldforschung und Forschungsaufenthalte zu Biodiversität und Buen Vivir</p><span class="place">Forschung</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#7c3aed,#2e1065)"><span class="yr">2016</span><h3>Halle (Saale)</h3><p>Wiss. Mitarbeiter, Lehrerhandbuch LandYOUs, Tagung SciVis</p><span class="place">Universität</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#16a34a,#052e16)"><span class="yr">2009–2015</span><h3>Osnabrück</h3><p>B.A. und M.Ed. Biologie &amp; Spanisch</p><span class="place">Studium</span></div>
-      <div class="tile" tabindex="0" style="--g:linear-gradient(135deg,#dc2626,#450a0a)"><span class="yr">2011–2012</span><h3>Valladolid</h3><p>ERASMUS-Jahr an der Universidad de Valladolid</p><span class="place">Auslandsjahr</span></div>
-    </div>
-
-    <div class="cols">
+        <div class="cols">
       <div class="reveal">
         <h3>Berufserfahrung</h3>
         <ul class="tl">
@@ -626,66 +587,8 @@ body{overflow-x:clip}
   </div>
 </section>
 
-<!-- KOMPETENZEN -->
-<section id="kompetenzen" aria-labelledby="kp-title">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Kompetenzen</p>
-      <h2 id="kp-title" class="h-display">Werkzeugkasten</h2>
-    </div>
-    <div class="skills">
-      <div class="skill reveal"><h3>Fachlich &amp; pädagogisch</h3><div class="chips"><span>Biologie &amp; Biodiversität</span><span>Fachdidaktik</span><span>Sprachsensibler Fachunterricht</span><span>Sokratische Gesprächsführung</span><span>Kooperatives Lernen</span><span>Außerschulische Lernorte</span><span>Serious Games</span><span>Mediation</span><span>Tagungsorganisation</span></div></div>
-      <div class="skill reveal"><h3>KI-Werkzeuge</h3><div class="chips"><span>ChatGPT (inkl. Codex)</span><span>Claude (inkl. Claude Code)</span><span>Fobizz</span></div></div>
-      <div class="skill reveal"><h3>Digitale Werkzeuge</h3><div class="chips"><span>Microsoft 365</span><span>Canva</span></div></div>
-      <div class="skill reveal"><h3>Sprachen</h3><div class="chips"><span>Deutsch – Muttersprache</span><span>Spanisch – C1</span><span>Englisch – B2</span></div></div>
-    </div>
-  </div>
-</section>
 
-<!-- BERNING AI -->
-<section id="berning-ai" aria-labelledby="ai-title">
-  <div class="wrap ai-grid">
-    <div class="ai-intro reveal">
-      <p class="eyebrow">Berning AI <span class="pill">nebenberuflich · im Aufbau</span></p>
-      <h2 id="ai-title" class="h-display">KI, die im Arbeitsalltag ankommt.</h2>
-      <p>Nebenberuflich biete ich praxisnahe KI-Workshops für Unternehmen und Bildungsträger an – vor Ort in Lingen (Ems), im Emsland, in der Grafschaft Bentheim und im Raum Osnabrück oder bundesweit online. Auf Deutsch, Englisch oder Spanisch. Berning AI lässt sich mit einer Festanstellung vereinbaren und kann bei Bedarf ruhen.</p>
-      <div class="principles"><span>Erst absichern</span><span>Kompetenz statt Teilnahme</span><span>Entscheiden nach Nachweisen</span></div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-accent" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20Berning%20AI%20Workshop">Workshop anfragen</a>
-        <a class="btn btn-ghost" href="/berning-ai/">Konzept ansehen</a>
-      </div>
-      <p style="font-size:.8rem;color:var(--muted);margin-top:18px">Hinweis: Inhalte zur KI-Verordnung sind keine Rechtsberatung.</p>
-    </div>
-    <div class="reveal">
-      <div class="formats">
-        <div class="fmt"><small>4–6 Wochen</small><b>KI-Einführung im Team</b></div>
-        <div class="fmt"><small>½ Tag</small><b>KI-Potenzial-Workshop</b></div>
-        <div class="fmt"><small>3–4 Std.</small><b>KI im Arbeitsalltag</b></div>
-        <div class="fmt"><small>½ Tag</small><b>KI-Kompetenz für Mitarbeitende</b></div>
-        <div class="fmt"><small>3 Std.</small><b>Prompt-Werkstatt</b></div>
-        <div class="fmt"><small>2 × ½ Tag</small><b>KI-Champions ausbilden</b></div>
-        <div class="fmt"><small>3 Std.</small><b>KI-Regeln und Verantwortung</b></div>
-        <div class="fmt"><small>3 Std.</small><b>KI in Kurs und Unterricht</b></div>
-      </div>
-      <div class="phases" aria-label="Einführung in fünf Phasen">
-        <div>Analyse</div><div>Grundlagen</div><div>Pilot</div><div>Befähigung</div><div>Regel&shy;betrieb</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- STATEMENT -->
-<section class="statement" aria-label="Leitsatz">
-  <span class="float" style="width:70px;height:70px;left:12%;top:22%"></span>
-  <span class="float" style="width:40px;height:40px;right:18%;top:30%;animation-delay:-3s;border-radius:50%"></span>
-  <span class="float" style="width:90px;height:90px;right:9%;bottom:16%;animation-delay:-5s"></span>
-  <span class="float" style="width:34px;height:34px;left:22%;bottom:22%;animation-delay:-2s;border-radius:50%"></span>
-  <div class="wrap">
-    <h2 class="h-display reveal">KI als Werkzeug.<br>Nicht als Ersatz.</h2>
-    <p class="reveal">Neu: Ideen und Formate zur Förderung von KI-Kompetenz – für Kinder, Jugendliche, Erwachsene und Lehrende.</p>
-    <div class="center reveal" style="margin-top:28px"><a class="btn btn-ghost" href="/ki-kompetenz/">KI-Kompetenz entdecken</a></div>
-  </div>
-</section>
 
 <!-- KONTAKT -->
 <section id="kontakt" class="contact" aria-labelledby="ct-title">
@@ -693,6 +596,7 @@ body{overflow-x:clip}
     <div class="contact-box reveal">
       <img src="/assets/img/michael-berning-linkedin.jpg" alt="" width="120" height="120" loading="lazy">
       <div>
+        <p class="eyebrow">KI als Werkzeug. Nicht als Ersatz.</p>
         <h2 id="ct-title" class="h-display">Lassen Sie uns sprechen.</h2>
         <p>Offen für Stellen in und um Lingen (Ems), Remote-Stellen deutschlandweit und – nach Absprache – hybride Stellen in Großstädten. Ebenso für Gespräche über digitales Lernen und KI in der Bildung.</p>
       </div>
@@ -714,7 +618,7 @@ body{overflow-x:clip}
         <p style="margin-top:14px;max-width:30ch">Digitales Bildungsmanagement, Bildungsprojekte und KI-Workshops aus Lingen (Ems).</p>
         <div class="social"><a href="https://www.linkedin.com/in/michael-berning-01328186/" aria-label="LinkedIn" rel="noopener">in</a><a href="https://www.xing.com/profile/Michael_Berning3" aria-label="Xing" rel="noopener">X</a><a href="mailto:kontakt@michaelberning.com" aria-label="E-Mail">@</a></div>
       </div>
-      <div><h4>Profil</h4><ul><li><a href="#profil">Schwerpunkte</a></li><li><a href="#werdegang">Werdegang</a></li><li><a href="#kompetenzen">Kompetenzen</a></li><li><a href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf (PDF)</a></li><li><a href="/learnings/">Meine Learnings</a></li></ul></div>
+      <div><h4>Profil</h4><ul><li><a href="#profil">Schwerpunkte</a></li><li><a href="#werdegang">Werdegang</a></li><li><a href="#projekte">Projekte</a></li><li><a href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf (PDF)</a></li><li><a href="/learnings/">Meine Learnings</a></li></ul></div>
       <div><h4>Angebote</h4><ul><li><a href="/lernwirksam/">Lernwirksam</a></li><li><a href="/berning-ai/">Berning AI</a></li><li><a href="/ki-kompetenz/">KI-Kompetenz</a></li><li><a href="https://app.michaelberning.com/demo">Berufssprachkurs-App</a></li></ul></div>
       <div><h4>Kontakt</h4><ul><li><a href="mailto:kontakt@michaelberning.com">kontakt@michaelberning.com</a></li><li>Lingen (Ems)</li><li><a href="/quellen/">Links &amp; Quellen</a></li></ul></div>
     </div>

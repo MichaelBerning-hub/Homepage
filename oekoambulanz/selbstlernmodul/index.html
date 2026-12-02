@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Öko-Ambulanz starten – Selbstlernmodul für Schule und außerschulische Bildung | Michael Berning</title>
+<meta name="description" content="Interaktives Selbstlernmodul (ca. 15 Min.) für Lehrkräfte und Fachkräfte der außerschulischen Bildung: Idee, Ambulanz-Logik, Buen Vivir, Durchführungsvarianten, Fotos und Austausch, Startplan. Prototyp auf Grundlage der Handreichung Öko-Ambulanz 2.0.">
+<link rel="canonical" href="https://michaelberning.com/oekoambulanz/selbstlernmodul/">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
+<style>
+/* Stil wie michaelberning.com: dunkel, Orange, Bricolage Grotesque + Atkinson Hyperlegible (über /assets/css/site.css) */
+:root{color-scheme:dark;--bg:#050505;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--g:#22c55e;--y:#eab308;--r:#ef4444;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0}
+main h1{font-size:clamp(2rem,5vw,3.4rem);text-wrap:balance}
+main h2{font-size:clamp(1.5rem,3vw,2.1rem);text-wrap:balance;margin-bottom:14px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hero-band{padding:clamp(36px,6vw,72px) 0 8px}
+.tag{display:inline-block;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between}
+.meta{color:var(--muted);margin-top:12px;font-size:1.02rem}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#d4d4d8;text-decoration:none;font-weight:700;font-size:.9rem;transition:border-color .15s,transform .15s}
+.tabs a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tabs a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff!important}
+.tabs a:not([aria-current=page]){color:#d4d4d8!important}
+main h1{hyphens:manual;-webkit-hyphens:manual}
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:30px 0 0;list-style:none;padding:0}
+.rail button{width:100%;min-height:44px;border:0;border-top:4px solid var(--line);background:none;color:var(--muted);font:700 .82rem/1.25 "Atkinson Hyperlegible",sans-serif;letter-spacing:.04em;text-align:left;padding:10px 2px 0;cursor:pointer}
+.rail button.done{border-top-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:#d4d4d8}
+.rail button[aria-current=step]{border-top-color:var(--accent);color:#fff}
+.rail button:disabled{cursor:default;opacity:.5}
+.content{padding:clamp(28px,4vw,48px) 0 clamp(40px,6vw,80px)}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lead{font-size:1.1rem;color:#e4e4e7}
+.kicker{color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.6vw,28px)}
+button,.btn{font:700 .95rem "Atkinson Hyperlegible",sans-serif;min-height:44px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){background:var(--accent2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:var(--line);color:#d4d4d8}
+.btn.ghost:hover:not(:disabled){border-color:#fff;color:#fff;background:transparent}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:32px;padding-top:20px}
+.goals{padding-left:20px;margin:0 0 18px}.goals li{margin-bottom:6px}.goals li::marker{color:var(--accent)}
+.hero svg{width:100%;height:auto;display:block}
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .15s}
+.card>button{width:100%;text-align:left;background:none;border:0;color:inherit;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--display);font-size:1.08rem}
+.card>button span:last-child{font-size:24px;line-height:1;color:var(--accent)}
+.card .body{padding:0 20px 18px;display:none;color:#d4d4d8}
+.card:hover{border-color:#3f3f46}.card.open{border-color:var(--accent)}.card.open .body{display:block}
+.count{font-size:.92rem;color:var(--muted);margin-top:12px}
+.item{border-bottom:1px solid var(--line);padding:16px 0}
+.item:first-child{padding-top:0}.item:last-child{border-bottom:0;padding-bottom:0}
+.item p{margin-bottom:10px;font-weight:700}
+.lights{display:flex;gap:8px;flex-wrap:wrap}
+.lights button{flex:1 1 90px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.lights button:hover{border-color:#52525b}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.lights button.picked{border-color:#fff;background:#2a2a2f}
+.fb{font-size:.95rem;margin-top:10px;padding:10px 14px;border-radius:12px;border-left:4px solid var(--line);background:var(--card2);color:#e4e4e7}
+.fb.ok{border-left-color:var(--g)}.fb.no{border-left-color:var(--r)}.fb.mid{border-left-color:var(--y)}
+.legend{display:grid;gap:8px;margin:16px 0;font-size:.97rem}
+.legend div{display:flex;gap:10px;align-items:flex-start}.legend .dot{margin-top:6px}
+.choice{display:grid;gap:10px;margin-top:14px}
+.choice button{text-align:left;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:400;line-height:1.45;transition:border-color .15s}
+.choice button:hover:not(:disabled){border-color:#71717a}
+.choice button.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mail{font-size:.97rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:14px 18px;margin:14px 0;color:#d4d4d8}
+.mail b{display:block;margin-bottom:4px;color:#fff}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.blocks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700;font-size:.92rem;background:var(--card2)}
+.blocks input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.blocks label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--card2))}
+.prompt{font:.9rem/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0e0e10;border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:120px;color:#e4e4e7}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .35s}
+.mrow{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;color:#d4d4d8}
+.score{font-family:var(--display);font-size:clamp(64px,10vw,104px);line-height:1;font-weight:700;color:var(--accent);margin:6px 0 10px}
+textarea{width:100%;font:16px/1.5 "Atkinson Hyperlegible",sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0e0e10;color:var(--ink);min-height:110px}
+textarea:focus{border-color:var(--accent);outline:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:20px 0}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rules b{font-family:var(--display);color:var(--accent);font-size:1.05rem}
+.small{font-size:.88rem;color:var(--muted)}
+.qn{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:8px}
+.doc{max-width:900px}
+.doc h2{margin-top:40px}
+.doc section:first-child h2{margin-top:0}
+.doc p,.doc li{color:#d4d4d8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0 6px;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:700;color:var(--accent);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:#d4d4d8}
+.kp b{display:block;font-family:var(--display);color:#fff;font-size:1.1rem;margin-bottom:4px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:0 18px}.rail button{font-size:0;padding:8px 0 0}.rail button::after{content:attr(data-n);font-size:13px}table{font-size:.85rem}th,td{padding:8px 10px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700;color:var(--accent)}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+</head>
+<body>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Öko-Ambulanz</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
+
+<main>
+<section class="hero-band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="tag">E-Learning · Prototyp</span>
+        <h1>Die Öko-Ambulanz starten</h1>
+        <div class="meta">Selbstlernmodul für Lehrkräfte und Fachkräfte der außerschulischen Bildung · Zielgruppe Jugendliche der Klassen 7–10 · ca. 15 Minuten · Grundlage: Handreichung 2.0 (2026) · Konzept und Umsetzung: Michael Berning</div>
+      </div>
+      <nav class="tabs" aria-label="Ansicht">
+        <a href="#modul" id="t-modul">Lernmodul</a>
+        <a href="#konzept" id="t-konzept">Didaktisches Konzept</a>
+      </nav>
+    </div>
+    <ol class="rail" id="rail" aria-label="Kapitel"></ol>
+  </div>
+</section>
+<section class="content"><div class="wrap" id="view"></div></section>
+<section class="wrap"><p class="small" style="padding-bottom:40px">Prototyp, noch nicht in der Praxis erprobt. Alle Inhalte stammen aus der <a href="/assets/projekte/oekoambulanz-handreichung-2026.pdf" target="_blank" rel="noopener">Handreichung 2.0</a>; dort stehen Details, Kopiervorlagen und Quellen. Die Handreichung ist für die Schule geschrieben; Hinweise zur außerschulischen Bildung sind meine Übertragung und noch nicht erprobt. Vorgaben Ihres Landes, Ihrer Schule oder Ihres Trägers gehen vor. Der Lernfortschritt wird nur in Ihrem Browser gespeichert.</p></section>
+</main>
+
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
+
+<template id="konzept">
+<div class="doc">
+<section>
+  <h2>Konzept in einem Satz</h2>
+  <p>Lehrkräfte und Fachkräfte der außerschulischen Bildung verstehen in 15 Minuten die Idee der Öko-Ambulanz, wählen die passende Durchführungsvariante und gehen mit einem Startplan aus dem Modul, statt zuerst 79 Seiten Handreichung zu lesen.</p>
+</section>
+<section>
+  <h2>Ausgangslage</h2>
+  <p>Die Handreichung 2.0 ist vollständig, aber umfangreich: Sachinformation, Lehrplananschluss für alle Länder, fünf Module mit Kopiervorlagen, Organisation und Bewertung. Für die Entscheidung „Machen wir das bei uns?“ braucht man davon zunächst nur einen Teil. Das Modul nimmt diesen Teil heraus und verweist für alles Weitere auf die Handreichung.</p>
+</section>
+<section>
+  <h2>Lernziele</h2>
+  <p>Die Teilnehmenden …</p>
+  <ul>
+    <li>ordnen Unterrichtsbausteine den vier Schritten der Ambulanz-Logik zu,</li>
+    <li>erklären, wozu Buen Vivir im Projekt dient und warum es nicht idealisiert werden soll,</li>
+    <li>wählen für ihre Schule oder Einrichtung eine der drei Durchführungsvarianten und begründen die Wahl,</li>
+    <li>entscheiden in typischen Situationen zu Fotos und Austausch so, wie es die Handreichung vorsieht,</li>
+    <li>erstellen einen Startplan mit den ersten Vorbereitungsschritten.</li>
+  </ul>
+</section>
+<section>
+  <h2>Didaktisches Design</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Kapitel</th><th>Methode</th><th>Warum</th></tr></thead>
+    <tbody>
+      <tr><td>Die Idee</td><td>Zuordnungsübung mit Rückmeldung</td><td>Die Ambulanz-Logik ist der rote Faden. Wer sie zuordnen kann, versteht den Aufbau.</td></tr>
+      <tr><td>Buen Vivir</td><td>Aufklappkarten</td><td>Sachinformation in kleinen Portionen, mit dem didaktischen Hinweis aus der Handreichung.</td></tr>
+      <tr><td>Variante wählen</td><td>Szenarien</td><td>Lehrkräfte entscheiden an Situationen, die ihrer eigenen ähneln.</td></tr>
+      <tr><td>Vorbereitung</td><td>Entscheidungsfall</td><td>Fotos und Austausch sind die Stellen, an denen in der Praxis Fragen entstehen.</td></tr>
+      <tr><td>Wissenscheck</td><td>vier Fragen mit Erklärung</td><td>Rückmeldung statt Note; jede Antwort wird erklärt.</td></tr>
+      <tr><td>Startplan</td><td>Checkliste und eigene Notiz</td><td>Transfer: Das Modul endet mit dem ersten konkreten Schritt an der eigenen Schule.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Evaluation</h2>
+  <p>Für eine Erprobung schlage ich vor: je drei Lehrkräfte und Fachkräfte aus außerschulischen Lernorten bearbeiten das Modul, danach kurzes Gespräch (Was war unklar? Was fehlt für den Start?). Wirkung zeigt sich erst später: Wird das Projekt tatsächlich begonnen, und wird die Handreichung gezielter genutzt?</p>
+</section>
+<section>
+  <h2>Umsetzung</h2>
+  <ul>
+    <li><b>Technik:</b> Web-Prototyp. Für den Betrieb wäre eine Umsetzung im Autorentool und ein SCORM-Paket für die Lernplattform der Schule, des Landesinstituts oder eines Trägers möglich.</li>
+    <li><b>Barrierearm:</b> Tastaturbedienung, Rückmeldungen immer als Text, keine reinen Farbinformationen.</li>
+    <li><b>Außerschulische Bildung:</b> Die Handreichung ist für die Schule geschrieben. Die Hinweise für Umweltbildungszentren, BNE-Lernorte und Jugendgruppen sind meine Übertragung. Sie sollten mit Fachkräften dieser Einrichtungen erprobt werden.</li>
+    <li><b>Pflege:</b> Schnell veränderliche Angaben (z. B. Stand zum Yasuní-Nationalpark) stehen in der Handreichung mit Stand und Fundstelle; das Modul verweist darauf.</li>
+    <li><b>Ausbau:</b> weitere Kurzmodule zu Modul 2 (Gesundheitscheck und Patientenakten) und zur Bewertung mit der Öko-Sanitäter-Mappe.</li>
+  </ul>
+</section>
+</div>
+</template>
+
+<script>
+{
+const S=[
+ {n:"Start"},{n:"Idee"},{n:"Buen Vivir"},{n:"Variante"},{n:"Vorbereitung"},{n:"Check"},{n:"Startplan"}
+];
+const STEPS={a:["Anamnese","#7cc243"],d:["Diagnose","#4f9fe8"],t:["Therapie","var(--accent)"],n:["Nachsorge","#9b7cff"]};
+const ZU=[
+ ["Die Lernenden gestalten Bäume des guten Lebens.","a","Richtig: Anamnese (Modul 1). Zuerst wird sichtbar, was die Lernenden selbst unter einem guten Leben verstehen."],
+ ["Gesundheitscheck des Schulgeländes mit Patientenakten","d","Richtig: Diagnose (Modul 2, UE 2). Wie geht es der Natur an unserer Schule?"],
+ ["Naturstützpunkte auf dem Schulgelände anlegen","t","Richtig: Therapie (Modul 2, UE 5). Hier wird das Handeln sichtbar und später überprüfbar."],
+ ["Stationen zu Buen Vivir, Pacha Mama und dem Yasuní-Nationalpark","a","Richtig: Anamnese (Modul 1, UE 4). Die Perspektive aus Ecuador kommt erst, wenn die eigenen Vorstellungen sichtbar sind."],
+ ["Exkursion: Pflanzen bestimmen und dokumentieren","d","Richtig: Diagnose (Modul 2, UE 3). Artenkenntnis ist die Grundlage für die Patientenakten."],
+ ["Zukunftswerkstatt mit Umsetzungsplan","t","Richtig: Therapie (Modul 3). Die Klasse plant, was sie allein und gemeinsam tut."],
+ ["Die Flächen aus den Patientenakten nach drei Monaten erneut untersuchen","n","Richtig: Nachsorge. Hat es gewirkt?"]
+];
+const BV=[
+ ["Was ist Buen Vivir?","Buen Vivir, auf Kichwa Sumak Kawsay, stammt aus den Andenländern und versteht Menschen als Teil der Natur. In der Öko-Ambulanz dient es als Perspektive, aus der die Lernenden ihre eigenen Vorstellungen vom guten Leben neu befragen."],
+ ["Die Rechte der Natur","Ecuador hat 2008 als erster Staat der Natur eigene Rechte in der Verfassung zugesprochen. Daran lässt sich mit den Lernenden diskutieren, wer eigentlich für die Natur sprechen kann."],
+ ["Nicht idealisieren","Buen Vivir wird nicht als Vorbild übernommen, sondern genutzt, um eigene Selbstverständlichkeiten zu hinterfragen. Die Station zum Yasuní-Nationalpark zeigt, dass auch in Ecuador um den Schutz der Natur gerungen wird. Den aktuellen Stand zum Yasuní sollten Sie vor dem Einsatz kurz prüfen; die Fundstellen stehen in der Handreichung."]
+];
+const VAR={A:["A Fachunterricht","6–8 Wochen mit 2 Doppelstunden pro Woche, Exkursion als Unterrichtsgang"],B:["B Projektwoche","5 Tage: Modul 1, Modul 2 mit Exkursion, Modul 3 und Präsentation"],C:["C Gemischt","Fachunterricht für Modul 1 und 3, ein Projekttag für Exkursion und Naturstützpunkte"]};
+const SZ=[
+ ["Sie unterrichten Biologie in Klasse 8 mit zwei Doppelstunden pro Woche und möchten das Projekt im regulären Unterricht durchführen.","A","Passt: Variante A verteilt das Kernpaket auf 6–8 Wochen Fachunterricht. Anteile aus Politik, Erdkunde, Ethik oder Philosophie lassen sich einbinden."],
+ ["Im Juni gibt es eine Projektwoche, für die Sie ein Angebot mit einer Profilklasse planen.","B","Passt: In Variante B durchläuft die Gruppe alle drei Pflichtmodule in fünf Tagen, inklusive Exkursion und Präsentation."],
+ ["Ihre Schule hat feste Projekttage, sonst läuft der Unterricht im Fach.","C","Passt: Variante C nutzt den Fachunterricht für Modul 1 und 3 und einen Projekttag für Exkursion und Naturstützpunkte."],
+ ["Sie arbeiten in einem Umweltbildungszentrum. Eine 8. Klasse kommt für einen Projekttag zu Ihnen; Modul 1 und 3 übernimmt die Lehrkraft im Unterricht.","C","Passt: Das ist Variante C als Kooperation. Exkursion und Naturstützpunkte finden bei Ihnen statt, Modul 1 und 3 in der Schule. Sprechen Sie vorher ab, wer die Nachsorge übernimmt."]
+];
+const CASE=[
+ {q:"Für die Fotoaufgabe in Modul 1 liegt für einen Schüler keine Einwilligung der Eltern vor. Er möchte trotzdem mitmachen. Was tun Sie?",
+  a:[["Er wird fotografiert, die Fotos werden aber nicht ausgestellt.","no","Nicht vorgesehen. Ohne schriftliche Einwilligung wird niemand erkennbar fotografiert, auch nicht nur für den Unterricht."],
+     ["Er wird nicht erkennbar fotografiert, zum Beispiel nur seine Hände, ein Gegenstand oder von hinten.","ok","Genau so sieht es die Handreichung vor. Er macht mit, ohne erkennbar zu sein."],
+     ["Er setzt die Fotoaufgabe aus.","mid","Möglich, aber unnötig. Die Handreichung zeigt einen Weg, wie er trotzdem teilnehmen kann."]]},
+ {q:"Die Partnerklasse in Ecuador schlägt vor, den Austausch über eine Messenger-Gruppe zu organisieren, weil das einfacher ist. Wie entscheiden Sie?",
+  a:[["Einverstanden, wenn ich als Lehrkraft in der Gruppe bin.","no","Nicht vorgesehen. Private Messenger bedeuten, dass Telefonnummern weitergegeben werden."],
+     ["Der Austausch läuft über die von der Schule oder dem Träger freigegebene Plattform, ohne Telefonnummern oder Adressen.","ok","Richtig. Das schützt beide Klassen und ist mit der Schule abgestimmt."],
+     ["Dann verzichten wir auf den Austausch.","mid","Schade, denn es gibt eine Lösung: Text- oder Videobotschaften über die freigegebene Plattform gehen auch ohne Live-Treffen."]]}
+];
+const QZ=[
+ ["Wie viel Zeit braucht das Kernpaket aus den Modulen 1 bis 3?",["13 Doppelstunden plus eine Nachsorge-Stunde von 45 Minuten","5 Doppelstunden","Ein einzelner Projekttag"],0,"Das Kernpaket umfasst 13 Einheiten à 90 Minuten (Modul 1: 4, Modul 2: 7, Modul 3: 2) und eine Nachsorge-Stunde."],
+ ["Eignet sich die Öko-Ambulanz für die Klassen 5 und 6?",["Ja, das ganze Konzept","Nur einzelne Bausteine aus Modul 2, etwa Bestimmen, Gesundheitscheck und Naturstützpunkte","Nein, überhaupt nicht"],1,"Die Module 1–3 sind für die Klassen 7 bis 10 gedacht. Für die Klassen 5 und 6 eignen sich einzelne Bausteine aus Modul 2."],
+ ["Wann ist ein Live-Austausch mit Ecuador realistisch?",["Am deutschen Vormittag","Am deutschen Nachmittag; sonst Text- oder Videobotschaften","Jederzeit, es gibt kaum Zeitverschiebung"],1,"Das Festland Ecuadors liegt 6 Stunden (Winterzeit) bzw. 7 Stunden (Sommerzeit) hinter Deutschland. Live passt nur am deutschen Nachmittag."],
+ ["Wer erhält das Öko-Sanitäter-Diplom?",["Alle, die teilgenommen haben","Wer in Erkennen, Bewerten und Handeln jeweils mindestens Stufe 1 erreicht","Nur, wer überall Stufe 3 erreicht"],1,"So bescheinigt das Diplom nur, was tatsächlich gezeigt wurde."]
+];
+const CL=["Schulleitung bzw. Leitung Ihrer Einrichtung informieren","Variante A, B oder C festlegen","Elternbrief schreiben; Einwilligungen für Fotos und Austausch vor Beginn einholen","Lernort für die Exkursion auswählen und buchen (Freilandprogramme meist April bis Oktober)","Fläche für Naturstützpunkte mit Schulleitung und Hausmeisterei bzw. der Einrichtung abstimmen; Pflege in den Ferien klären","Partnerschule in Ecuador früh anfragen; Termin, Sprache und Plattform vereinbaren","Geräte (Tablets, Kamera) reservieren"];
+const KEY="oeko-wbt";
+const fresh=()=>({step:0,max:0,zu:{},open:[],sz:{},cs:{},qz:{},cl:{},plan:""});
+let st=fresh();
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d)st=Object.assign(st,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const V=document.getElementById("view"),R=document.getElementById("rail");
+const done=i=>[true,Object.keys(st.zu).length===ZU.length,st.open.length===BV.length,Object.keys(st.sz).length===SZ.length,Object.keys(st.cs).length===CASE.length,Object.keys(st.qz).length===QZ.length,true][i];
+function rail(){
+ const k=location.hash==="#konzept";
+ R.style.display=k?"none":"";
+ R.innerHTML=S.map((s,i)=>`<li><button data-go="${i}" data-n="${i+1}" class="${i<=st.max&&done(i)&&i!==st.step?"done":""}" ${i===st.step?'aria-current="step"':""} ${i>st.max?"disabled":""}>${i+1} ${s.n}</button></li>`).join("");
+ document.getElementById("t-modul").setAttribute("aria-current",k?"false":"page");
+ document.getElementById("t-konzept").setAttribute("aria-current",k?"page":"false");
+}
+const navBar=(ok,label)=>`<div class="nav"><button class="btn ghost" data-act="back" ${st.step===0?"disabled":""}>Zurück</button><button class="btn" data-act="next" ${ok?"":"disabled"}>${label||"Weiter"}</button></div>`;
+const hint=ok=>ok?"":`<p class="small" style="margin-top:10px">Weiter geht es, wenn alles bearbeitet ist.</p>`;
+const hero=`<svg viewBox="0 0 520 380" role="img" aria-label="Ein grünes Erste-Hilfe-Kreuz aus Blättern auf einer Wiese">
+ <rect x="20" y="24" width="460" height="320" rx="22" fill="var(--card2)"/>
+ <path d="M40 300c60-40 120-30 180-10s120 30 220-20v54H40z" fill="#1f3a22"/>
+ <path d="M60 318c40-22 90-26 150-8" stroke="#7cc243" stroke-width="3" fill="none" opacity=".6"/>
+ <g transform="translate(260 160)"><rect x="-34" y="-104" width="68" height="208" rx="14" fill="#2f7d3a"/><rect x="-104" y="-34" width="208" height="68" rx="14" fill="#2f7d3a"/>
+ <path d="M0-80c26 20 26 60 0 80-26-20-26-60 0-80z" fill="#7cc243"/><path d="M0 0v-70" stroke="#1f3a22" stroke-width="3"/>
+ <path d="M-80 0c20-26 60-26 80 0-20 26-60 26-80 0z" fill="#9ad65e"/><path d="M80 0c-20 26-60 26-80 0 20-26 60-26 80 0z" fill="#9ad65e"/>
+ <path d="M0 80c-26-20-26-60 0-80 26 20 26 60 0 80z" fill="#7cc243"/></g>
+ <circle cx="420" cy="80" r="26" fill="var(--accent)" opacity=".85"/>
+</svg>`;
+const views=[
+ ()=>`<div class="stage"><div><div class="kicker">Willkommen</div><h2>Jugendliche werden Öko-Sanitäter</h2><p class="lead">Wie Sanitäter Erste Hilfe leisten, kümmern sich die Öko-Sanitäter um die biologische Vielfalt an ihrer Schule oder ihrem Lernort. Das Konzept ist für die Schule entwickelt und lässt sich mit außerschulischen Partnern umsetzen. Dieses Modul zeigt Ihnen in 15 Minuten, wie das Projekt aufgebaut ist und wie Sie starten.</p><p>Am Ende können Sie …</p><ul class="goals"><li>Unterrichtsbausteine den vier Schritten der Ambulanz zuordnen,</li><li>erklären, wozu Buen Vivir im Projekt dient,</li><li>die passende Durchführungsvariante für Ihre Schule oder Einrichtung wählen,</li><li>typische Fragen zu Fotos und Austausch sicher entscheiden,</li><li>Ihren Startplan festhalten.</li></ul>${navBar(true,"Los geht’s")}</div><div class="hero">${hero}</div></div>`,
+ ()=>{const n=Object.keys(st.zu).length;return `<div class="stage"><div><div class="kicker">Kapitel 2 · Die Ambulanz-Logik · ca. 3 Min.</div><h2>Anamnese, Diagnose, Therapie, Nachsorge</h2><p class="lead">Wie in einer Ambulanz folgen die Module vier Schritten. So sehen die Lernenden jederzeit, wozu eine Einheit dient.</p><div class="legend">${Object.entries(STEPS).map(([k,v])=>`<div><span class="dot" style="background:${v[1]}"></span><span><b>${v[0]}</b> · ${{a:"Modul 1: Was brauchen wir für ein gutes Leben?",d:"Modul 2, UE 1–4: Wie geht es der Natur an unserer Schule?",t:"Modul 2, UE 5–7 und Modul 3: Was tun wir, allein und gemeinsam?",n:"nach 3 und 6 Monaten: Hat es gewirkt?"}[k]}</span></div>`).join("")}</div><p class="small">Zugeordnet: ${n} von ${ZU.length}</p></div><div class="panel">${ZU.map((z,i)=>{const s=st.zu[i];return `<div class="item"><p>${z[0]}</p><div class="lights">${Object.entries(STEPS).map(([k,v])=>`<button data-zu="${i}" data-c="${k}" class="${s===k?"picked":""}"><span class="dot" style="background:${v[1]}"></span>${v[0]}</button>`).join("")}</div>${s?`<div class="fb ${s===z[1]?"ok":"no"}">${s===z[1]?z[2]:"Noch nicht. Überlegen Sie: Geht es ums Verstehen, ums Untersuchen, ums Handeln oder ums Überprüfen?"}</div>`:""}</div>`}).join("")}${hint(done(1))}${navBar(done(1))}</div></div>`},
+ ()=>`<div class="stage"><div><div class="kicker">Kapitel 3 · Buen Vivir · ca. 2 Min.</div><h2>Ein Blick aus Ecuador</h2><p class="lead">Die Öko-Ambulanz verbindet die Frage nach dem guten Leben, die eigene Erfahrung mit Natur vor Ort und den Perspektivwechsel mit Ecuador.</p><p>Öffnen Sie alle drei Karten.</p><p class="small">Geöffnet: ${st.open.length} von ${BV.length}</p></div><div><div class="cards">${BV.map((b,i)=>`<div class="card ${st.open.includes(i)?"open":""}"><button data-card="${i}" aria-expanded="${st.open.includes(i)}"><span>${b[0]}</span><span>${st.open.includes(i)?"−":"+"}</span></button><div class="body">${b[1]}</div></div>`).join("")}</div>${hint(done(2))}${navBar(done(2))}</div></div>`,
+ ()=>`<div class="stage"><div><div class="kicker">Kapitel 4 · Durchführung · ca. 3 Min.</div><h2>Welche Variante passt zu Ihnen?</h2><p class="lead">Planungseinheit ist die Doppelstunde. Das Kernpaket umfasst 13 Einheiten und eine Nachsorge-Stunde. Es lässt sich auf drei Arten durchführen.</p><div class="rules">${Object.values(VAR).map(v=>`<div><b>${v[0]}</b><br>${v[1]}</div>`).join("")}</div><div class="panel" style="margin-top:4px"><div class="qn">Außerhalb der Schule: was sich ändert</div><ul class="goals" style="margin:0"><li><b>Fläche:</b> Naturstützpunkte entstehen auf dem Gelände Ihrer Einrichtung oder an der Schule der Gruppe. Klären Sie, wer sie pflegt.</li><li><b>Nachsorge:</b> Sie braucht eine Gruppe, die nach drei Monaten wiederkommt. Das gelingt mit einer festen Gruppe oder in Kooperation mit einer Schule.</li><li><b>Einwilligungen und Plattform:</b> über Ihren Träger oder die kooperierende Schule.</li><li><b>Öko-Sanitäter-Mappe und Diplom:</b> funktionieren auch ohne Schulnoten, denn das Diplom bescheinigt, was gezeigt wurde.</li></ul><p class="small" style="margin:10px 0 0">Meine Übertragung, die Handreichung ist für die Schule geschrieben.</p></div></div><div class="panel">${SZ.map((z,i)=>{const s=st.sz[i];return `<div class="item"><p>${z[0]}</p><div class="lights">${Object.keys(VAR).map(k=>`<button data-sz="${i}" data-c="${k}" class="${s===k?"picked":""}">Variante ${k}</button>`).join("")}</div>${s?`<div class="fb ${s===z[1]?"ok":"mid"}">${s===z[1]?z[2]:"Möglich wäre das auch, aber eine andere Variante passt besser zu dieser Situation. Schauen Sie noch einmal auf die Beschreibungen."}</div>`:""}</div>`}).join("")}${hint(done(3))}${navBar(done(3))}</div></div>`,
+ ()=>{let h="";for(let i=0;i<CASE.length;i++){if(i>0&&st.cs[i-1]===undefined)break;const c=CASE[i],s=st.cs[i];h+=`<div class="panel" style="margin-bottom:14px"><div class="qn">Entscheidung ${i+1} von ${CASE.length}</div><p>${c.q}</p><div class="choice">${c.a.map((a,j)=>`<button data-cs="${i}" data-j="${j}" class="${s===j?"sel":""}">${a[0]}</button>`).join("")}</div>${s!==undefined?`<div class="fb ${c.a[s][1]}">${c.a[s][2]}</div>`:""}</div>`}
+  return `<div class="stage"><div><div class="kicker">Kapitel 5 · Vorbereitung · ca. 3 Min.</div><h2>Fotos und Austausch: zwei typische Fragen</h2><p class="lead">Die Lernenden fotografieren ihre Glücksorte und tauschen sich mit Jugendlichen in Ecuador aus. Hier entstehen in der Praxis die meisten Fragen.</p><p class="small">Grundlage ist Kapitel 5 der Handreichung. Es gelten die Vorgaben Ihres Landes, Ihrer Schule oder Ihres Trägers.</p></div><div>${h}${hint(done(4))}${navBar(done(4))}</div></div>`},
+ ()=>`<div class="stage"><div><div class="kicker">Kapitel 6 · Wissenscheck · ca. 2 Min.</div><h2>Vier Fragen zum Abschluss</h2><p class="lead">Jede Antwort wird sofort erklärt. Sie können sie ändern.</p><p class="small">Beantwortet: ${Object.keys(st.qz).length} von ${QZ.length}</p></div><div>${QZ.map((q,i)=>{const s=st.qz[i];return `<div class="panel" style="margin-bottom:14px"><div class="qn">Frage ${i+1}</div><p>${q[0]}</p><div class="choice">${q[1].map((a,j)=>`<button data-qz="${i}" data-j="${j}" class="${s===j?"sel":""}">${a}</button>`).join("")}</div>${s!==undefined?`<div class="fb ${s===q[2]?"ok":"no"}">${s===q[2]?"Richtig. ":"Nicht ganz. "}${q[3]}</div>`:""}</div>`}).join("")}${hint(done(5))}${navBar(done(5),"Zum Startplan")}</div></div>`,
+ ()=>{const sc=QZ.filter((q,i)=>st.qz[i]===q[2]).length,zu=ZU.filter((z,i)=>st.zu[i]===z[1]).length,n=CL.filter((c,i)=>st.cl[i]).length;
+  return `<div class="stage"><div><div class="kicker">Kapitel 7 · Ihr Startplan</div><h2>Ihr Ergebnis</h2><div class="score">${sc}/${QZ.length}</div><p>Fragen im Wissenscheck richtig · Ambulanz-Logik: ${zu} von ${ZU.length} richtig zugeordnet</p><p>Haken Sie ab, was Sie schon erledigt haben. Den Rest nehmen Sie als Startplan mit.</p><p class="small">Erledigt: ${n} von ${CL.length}</p><p class="small">Alle Details, Kopiervorlagen und Quellen: <a href="/assets/projekte/oekoambulanz-handreichung-2026.pdf" target="_blank" rel="noopener">Handreichung 2.0 (PDF)</a></p></div><div class="panel"><div class="blocks" style="flex-direction:column;align-items:stretch">${CL.map((c,i)=>`<label style="border-radius:14px;min-height:44px;padding:8px 16px;font-weight:400"><input type="checkbox" data-cl="${i}" ${st.cl[i]?"checked":""}> ${c}</label>`).join("")}</div><label for="plan"><b>Mein erster Schritt (mit Datum):</b></label><textarea id="plan" placeholder="Zum Beispiel: Bis Freitag spreche ich mit der Schulleitung über eine Projektwoche im Juni.">${st.plan.replace(/</g,"&lt;")}</textarea><div class="nav"><button class="btn ghost" data-act="back">Zurück</button><span><button class="btn ghost" data-act="reset">Neu starten</button> <button class="btn" data-act="copy">Startplan kopieren</button></span></div><p class="small" id="msg" aria-live="polite"></p></div></div>`}
+];
+function render(){rail();if(location.hash==="#konzept"){V.innerHTML=document.getElementById("konzept").innerHTML;return}V.innerHTML=views[st.step]()}
+function go(i){st.step=i;st.max=Math.max(st.max,i);save();render();window.scrollTo({top:0})}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go!==undefined){if(location.hash==="#konzept")history.replaceState(null,"","#modul");go(+d.go);return}
+ if(d.act==="next"&&st.step<S.length-1)return go(st.step+1);
+ if(d.act==="back"&&st.step>0)return go(st.step-1);
+ if(d.zu!==undefined){st.zu[d.zu]=d.c;save();render();return}
+ if(d.card!==undefined){const i=+d.card;st.open=st.open.includes(i)?st.open.filter(x=>x!==i):[...st.open,i];save();render();return}
+ if(d.sz!==undefined){st.sz[d.sz]=d.c;save();render();return}
+ if(d.cs!==undefined){st.cs[d.cs]=+d.j;save();render();return}
+ if(d.qz!==undefined){st.qz[d.qz]=+d.j;save();render();return}
+ if(d.act==="copy"){const open=CL.filter((c,i)=>!st.cl[i]);const t="Startplan Öko-Ambulanz\n\nMein erster Schritt: "+(document.getElementById("plan").value||"–")+"\n\nNoch offen:\n"+open.map(c=>"- "+c).join("\n");const m=document.getElementById("msg");navigator.clipboard?navigator.clipboard.writeText(t).then(()=>{m.textContent="Kopiert."},()=>{m.textContent="Kopieren nicht möglich. Bitte Text markieren und kopieren."}):m.textContent="Kopieren nicht möglich. Bitte Text markieren und kopieren.";return}
+ if(d.act==="reset"){st=fresh();save();render();return}
+});
+document.addEventListener("change",e=>{const c=e.target;if(c.dataset.cl!==undefined){st.cl[c.dataset.cl]=c.checked;save();render()}});
+document.addEventListener("input",e=>{if(e.target.id==="plan"){st.plan=e.target.value;save()}});
+window.addEventListener("hashchange",render);
+render();
+}
+</script>
+</body>
+</html>

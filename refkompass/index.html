@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RefKompass – Prototyp</title>
+<style>
+/* Design wie michaelberning.com: dunkel, Orange, Würfel-Logo. Systemschriften, keine externen Abhängigkeiten. */
+:root{
+  --paper:#050505; --surface:#18181b; --surface2:#202024; --ink:#f4f4f5; --muted:#a1a1aa; --line:#2a2a2f;
+  --accent:#ff6a13; --accent2:#ff8a3d; --accent-soft:rgba(255,106,19,.14);
+  --good:#5fd08f; --warn:#f2bd4b; --crit:#ff8a9b; --info:#7ea6ff;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --r:16px; color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --paper:#faf8f5; --surface:#ffffff; --surface2:#f3f1ee; --ink:#18181b; --muted:#5b5b63; --line:#e4e1dc;
+  --accent:#d4500a; --accent2:#b8460a; --accent-soft:rgba(212,80,10,.10);
+  --good:#1f8a4f; --warn:#9a6b00; --crit:#c0334d; --info:#2f5fc4; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;min-height:100vh}
+:root:not([data-theme="light"]) body{background-image:radial-gradient(60% 40% at 90% -5%,rgba(255,106,19,.14),transparent 70%);background-attachment:fixed}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;font-weight:750;text-wrap:balance}
+h1{font-size:1.6rem;text-transform:uppercase;letter-spacing:.02em} h2{font-size:1.2rem} h3{font-size:1.02rem;font-weight:650}
+p{margin:0}
+a{color:var(--accent2)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Grundgerüst */
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.app.ki-open{grid-template-columns:230px 1fr 360px}
+aside.nav{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--paper) 85%,var(--surface))}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 6px 14px;text-decoration:none;color:inherit}
+.brand svg{width:34px;height:34px;flex:none;overflow:visible}
+.brand .lid{transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.brand:hover .lid{transform:translateY(-5px)}
+.brand b{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;display:block;line-height:1.05}
+.brand small{color:var(--accent);font-size:.64rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+aside.nav a.item{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600}
+aside.nav a.item svg{width:20px;height:20px;flex:none}
+aside.nav a.item:hover{background:var(--surface);color:var(--ink)}
+aside.nav a.item[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+aside.nav .spacer{flex:1}
+main{padding:22px 28px 90px;max-width:1040px;width:100%;display:flex;flex-direction:column;gap:18px;min-width:0}
+.topbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topbar .grow{flex:1}
+
+/* Bausteine */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.hero{background:linear-gradient(135deg,#ff6a13,#c2410c);color:#fff;border:0;box-shadow:0 20px 50px -24px rgba(255,106,19,.6)}
+.card.hero .muted{color:rgba(255,255,255,.82)}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.hero .eyebrow{color:rgba(255,255,255,.8)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.btn{border:1px solid transparent;background:var(--accent);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;display:inline-flex;gap:6px;align-items:center;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:var(--accent);color:var(--accent)}
+.btn.sm{padding:5px 12px;font-size:.85rem}
+.btn.ghost{background:transparent;color:var(--accent);padding:4px 8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.78rem;color:var(--muted);background:var(--surface2)}
+.chip.acc{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft)}
+.chip.good{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.chip.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.tag-ki{display:inline-flex;gap:6px;align-items:center;font-size:.74rem;font-weight:700;color:var(--info);border:1px dashed color-mix(in srgb,var(--info) 60%,transparent);border-radius:8px;padding:2px 8px}
+.src{font-size:.78rem;color:var(--muted);border-left:3px solid var(--line);padding-left:8px}
+.src b{color:var(--ink);font-weight:600}
+.ph{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn);border-radius:6px;padding:1px 6px;font-size:.88em}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.88rem}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:400;width:100%}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:.8rem;color:var(--warn);font-weight:400}
+.progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:4px 12px;font-size:.85rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+details.why{border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+details.why summary{cursor:pointer;padding:6px 10px;font-size:.82rem;font-weight:700;color:var(--accent);list-style:none}
+details.why summary::before{content:"? ";}
+details.why>div{padding:0 10px 10px;font-size:.88rem;display:flex;flex-direction:column;gap:6px}
+.list{display:flex;flex-direction:column;gap:10px}
+.lesson{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface2)}
+.lesson .n{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.today{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface2);text-decoration:none;color:inherit}
+.today:hover{border-color:var(--accent)}
+.badge{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff;flex:none}
+.timeline{display:flex;gap:4px;align-items:stretch}
+.timeline .ph-step{flex:1;min-width:0;hyphens:auto;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:6px;font-size:.74rem;color:var(--muted)}
+.timeline .ph-step i{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--line)}
+.timeline .ph-step.done i{background:color-mix(in srgb,var(--accent) 55%,transparent);border-color:transparent}
+.timeline .ph-step.now i{background:var(--accent);border-color:transparent;box-shadow:0 0 0 3px var(--accent-soft)}
+.timeline .ph-step.now{color:var(--ink);font-weight:700}
+.countdown{font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.steps button{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:4px 10px;font-size:.8rem;color:var(--muted)}
+.steps button.done{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.steps button[aria-current="step"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.worksheet{background:#fff;color:#111;border-radius:12px;padding:20px 22px;font-family:Georgia,serif;display:flex;flex-direction:column;gap:10px}
+.worksheet h3{font-family:Georgia,serif;font-weight:700}
+.worksheet .lv{font-family:var(--body);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#c2410c;font-weight:700}
+.worksheet blockquote{margin:0;border-left:3px solid #ddd;padding-left:12px;font-style:italic;color:#333}
+.worksheet .sol{border-top:1px dashed #bbb;padding-top:10px;font-size:.92rem;color:#2d2d2d}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.drop:hover{border-color:var(--accent)}
+.drop input[type=file]{max-width:100%;font-size:.82rem}
+pre.json{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.78rem;max-height:260px;overflow:auto;white-space:pre-wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* KI-Seitenleiste */
+aside.ki{position:sticky;top:0;height:100vh;border-left:1px solid var(--line);background:var(--surface);display:none;flex-direction:column}
+.app.ki-open aside.ki{display:flex}
+aside.ki header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chat{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.msg{border-radius:12px;padding:10px 12px;font-size:.9rem;display:flex;flex-direction:column;gap:8px}
+.msg.me{background:var(--accent-soft);align-self:flex-end;max-width:90%}
+.msg.ai{background:var(--surface2);border:1px solid var(--line)}
+aside.ki form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+aside.ki form input{flex:1}
+.kifab{position:fixed;right:18px;bottom:18px;z-index:30}
+.kifab[hidden]{display:none}
+
+/* Mobil */
+.mobnav{display:none}
+@media (max-width:860px){
+  .app,.app.ki-open{grid-template-columns:minmax(0,1fr)}
+  aside.nav{display:none}
+  main{padding:14px 14px 96px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
+  .mobnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .mobnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--muted);text-decoration:none;font-size:.66rem;border-top:3px solid transparent}
+  .mobnav a svg{width:21px;height:21px}
+  .mobnav a[aria-current="page"]{color:var(--accent);border-top-color:var(--accent);font-weight:700}
+  .app.ki-open aside.ki{position:fixed;inset:0;height:auto;z-index:40}
+  .kifab{bottom:78px;right:12px;padding:10px 14px;font-size:.85rem}
+  .lesson{grid-template-columns:40px 1fr}
+  .lesson>.actions{grid-column:2}
+}
+@media print{
+  aside.nav,aside.ki,.mobnav,.kifab,.noprint,.topbar{display:none!important}
+  .app{display:block} body{background:#fff;color:#000}
+  .card{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="nav" aria-label="Hauptnavigation">
+    <a class="brand" href="#/dashboard" aria-label="RefKompass Startseite">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg>
+      <div><b>RefKompass</b><small>Planen · Begründen · Wachsen</small></div>
+    </a>
+    <nav id="navlinks" class="list" style="gap:4px"></nav>
+    <div class="spacer"></div>
+    <button class="btn line sm" id="themeBtn" type="button">Hell/Dunkel</button>
+    <button class="btn line sm" id="resetBtn" type="button" title="Beispieldaten neu laden">Beispieldaten zurücksetzen</button>
+    <p class="muted small" style="padding:6px">Prototyp · Daten nur in diesem Browser</p>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+  <aside class="ki" id="ki" aria-label="KI-Assistent">
+    <header><div><div class="eyebrow">KI-Assistent</div><b>Frag zu deiner Planung</b></div><button class="btn line sm" type="button" id="kiClose">Schließen</button></header>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form id="kiForm"><input type="text" id="kiInput" placeholder="z. B. Einstieg motivierender machen" aria-label="Nachricht an den Assistenten"><button class="btn sm" type="submit">Senden</button></form>
+  </aside>
+</div>
+<nav class="mobnav" id="mobnav" aria-label="Navigation"></nav>
+<button class="btn kifab noprint" id="kiFab" type="button">✦ KI-Assistent</button>
+
+<script>
+"use strict";
+/* ===================== Datenmodell (localStorage) =====================
+ * Schlüssel: "refkompass.v1"
+ * { profil, klassen[], reihen[], stunden[], besuche[], vorlagen{}, uploads[], chat[] }
+ * Alle KI-Ausgaben im Prototyp sind feste Beispieltexte (kein echter KI-Aufruf).
+ */
+const KEY = "refkompass.v1";
+const PH = (t) => `<span class="ph">[${t}]</span>`;
+const KLP_NRW = "Kernlehrplan NRW für das Fach – schulentwicklung.nrw.de › Lehrpläne";
+
+function heute(offset = 0){ const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+offset); return d.toISOString().slice(0,10); }
+/* Beispieltermine nur an Werktagen: Wochenende → nächster Montag */
+function wt(offset = 0){ const d = new Date(heute(offset)); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate()+1); return d.toISOString().slice(0,10); }
+
+function beispieldaten(){
+  return {
+    profil: { name: "Sam", bundesland: "Nordrhein-Westfalen", schulform: "Gymnasium", faecher: ["Deutsch","Englisch"],
+      refStart: heute(-170), refMonate: 18, seminar: "ZfsL [Ort einfügen]" },
+    klassen: [
+      { id: "k1", name: "9b", fach: "Deutsch", stufe: 9, farbe: "#ff6a13" },
+      { id: "k2", name: "7a", fach: "Englisch", stufe: 7, farbe: "#7ea6ff" },
+      { id: "k3", name: "EF", fach: "Deutsch", stufe: 11, farbe: "#5fd08f" }
+    ],
+    reihen: [
+      { id: "r1", klasseId: "k1", thema: "Kurzgeschichten der Nachkriegszeit", stunden: ["s1","s2","s3","s4"], gehalten: 2,
+        modell: "Einzel- und Doppelstunden", wochen: 3,
+        briefing: {
+          kern: "Kurzgeschichten verdichten eine Alltagssituation auf einen Wendepunkt. Bedeutung entsteht durch Auslassungen, offenen Anfang und offenes Ende. Die Lernenden sollen lernen, das Nicht-Gesagte als Teil des Textes zu deuten.",
+          fehl: ["„Kurz“ heißt nur wenige Seiten – Merkmale werden über die Länge statt über die Erzählweise bestimmt.","Das offene Ende sei ein Fehler oder „unfertig“.","Die Ich-Erzählerin bzw. der Erzähler sei identisch mit der Autorin bzw. dem Autor."],
+          begriffe: ["Wendepunkt","offener Anfang/offenes Ende","Alltagssprache","Leerstelle","personale Erzählperspektive","Inhaltsangabe vs. Interpretation"],
+          faden: "Von der ersten Leseerfahrung (Irritation) über die Merkmale zur eigenen schriftlichen Deutung."
+        },
+        warum: "Die Reihe beginnt mit einem kurzen, gemeinfreien Text (Borchert, „Das Brot“, 1946), weil er den Wendepunkt klar zeigt und in einer Stunde vollständig gelesen werden kann. Erst danach werden Merkmale verallgemeinert (induktiv), damit sie aus der Leseerfahrung entstehen und nicht als Liste auswendig gelernt werden.",
+        kompetenzen: [],
+      },
+      { id: "r2", klasseId: "k2", thema: "My school day – talking about routines", stunden: ["s5","s6"], gehalten: 0,
+        modell: "Einzelstunden", wochen: 2,
+        briefing: { kern: "Simple present für Gewohnheiten, Häufigkeitsadverbien und Uhrzeiten in einem echten Sprechanlass (Brief an eine Partnerklasse).",
+          fehl: ["Vergessenes -s in der 3. Person Singular (he play).","Häufigkeitsadverb am Satzende (I go always …)."],
+          begriffe: ["simple present","adverbs of frequency","time phrases"], faden: "Hören → Sprachmittel sammeln → sprechen → kurzer Brief." },
+        warum: "Der Sprechanlass (Brief an eine Partnerklasse) kommt vor der Grammatikregel, damit die Form einen Zweck hat. Die Regel wird erst gesichert, wenn die Lernenden sie gebraucht haben.",
+        kompetenzen: []
+      }
+    ],
+    stunden: [
+      { id: "s1", reiheId: "r1", nr: 1, titel: "Erster Leseeindruck: „Das Brot“", datum: wt(-6), dauer: 45, phase: "Einstieg in die Reihe",
+        ziel: "Die Lernenden beschreiben ihren ersten Leseeindruck und benennen die Stelle, an der sich die Situation wendet.", gehalten: true },
+      { id: "s2", reiheId: "r1", nr: 2, titel: "Wendepunkt und Leerstellen", datum: wt(-2), dauer: 90, phase: "Erarbeitung",
+        ziel: "Die Lernenden deuten eine Leerstelle im Text und begründen ihre Deutung mit Textstellen.", gehalten: true },
+      { id: "s3", reiheId: "r1", nr: 3, titel: "Merkmale der Kurzgeschichte", datum: wt(0), dauer: 45, phase: "Erarbeitung/Sicherung",
+        ziel: "Die Lernenden leiten aus zwei Texten Merkmale der Kurzgeschichte ab und ordnen sie in einer Tabelle.", gehalten: false,
+        verlauf: [
+          { phase:"Einstieg", zeit:5, lk:"Zeigt zwei Zitate (Anfang „Das Brot“, Anfang eines Zeitungsberichts) ohne Quelle.", sus:"Vermuten, welcher Text Literatur ist, und begründen.", sf:"Plenum", medien:"Beamer",
+            warum:"Der Kontrast macht den unvermittelten Anfang sichtbar, ohne dass der Begriff schon fällt." },
+          { phase:"Erarbeitung I", zeit:15, lk:"Gibt Arbeitsblatt in drei Niveaus aus, berät einzelne Gruppen.", sus:"Untersuchen Anfang, Wendepunkt, Ende und Sprache; tragen Belege ein.", sf:"Partnerarbeit", medien:"AB 3 (Niveau A/B/C)",
+            warum:"Partnerarbeit, weil die Deutung von Leerstellen vom Austausch lebt. Die drei Niveaus unterscheiden sich in der Hilfe, nicht im Ziel." },
+          { phase:"Sicherung", zeit:15, lk:"Moderiert, ordnet Beiträge in Tafelbild.", sus:"Stellen Merkmale mit Textbeleg vor, ergänzen das Tafelbild.", sf:"Plenum", medien:"Tafel",
+            warum:"Merkmale werden erst gesichert, nachdem sie am Text gefunden wurden (induktiv)." },
+          { phase:"Transfer", zeit:8, lk:"Gibt kurzen Zweittext aus.", sus:"Prüfen in 3 Minuten, welche Merkmale zutreffen.", sf:"Einzelarbeit", medien:"Textkarte",
+            warum:"Überprüft, ob die Merkmale übertragbar sind – zugleich Diagnose für Stunde 4." },
+          { phase:"Hausaufgabe", zeit:2, lk:"Erläutert Aufgabe.", sus:"Notieren Aufgabe.", sf:"Plenum", medien:"–",
+            warum:"Bereitet die schriftliche Deutung in Stunde 4 vor." }
+        ] },
+      { id: "s4", reiheId: "r1", nr: 4, titel: "Eine Kurzgeschichte schriftlich deuten", datum: wt(3), dauer: 90, phase: "Anwendung",
+        ziel: "Die Lernenden verfassen eine kurze Deutung zu einer Leerstelle mit mindestens zwei Textbelegen.", gehalten: false },
+      { id: "s5", reiheId: "r2", nr: 1, titel: "Listening: Ella's school day", datum: wt(1), dauer: 45, phase: "Einstieg",
+        ziel: "Die Lernenden entnehmen einem Hörtext Uhrzeiten und Tätigkeiten.", gehalten: false },
+      { id: "s6", reiheId: "r2", nr: 2, titel: "Always, usually, never", datum: wt(5), dauer: 45, phase: "Erarbeitung",
+        ziel: "Die Lernenden sprechen mit Häufigkeitsadverbien über ihre Routinen.", gehalten: false }
+    ],
+    besuche: [
+      { id: "b1", stundeId: "s4", datum: wt(3), fach: "Deutsch", klasse: "9b", rolle: "Fachleitung Deutsch", status: "in Arbeit", schritt: 2,
+        abschnitte: {
+          bedingung: "Lerngruppe 9b, 27 Lernende (Kürzel verwenden). Leseerfahrung mit Kurzprosa aus Klasse 8. Zwei Lernende mit Förderbedarf Lesen (L1, L2).",
+          sach: "Borchert, „Das Brot“ (1946): Ein Ehepaar, nachts in der Küche; der Mann hat heimlich Brot gegessen, die Frau deckt die Lüge. Wendepunkt: Die Frau schiebt ihm am nächsten Abend eine Scheibe zu.",
+          didaktik: "", ziele: "", methodik: "", verlauf: "", anhang: "" },
+        reflexion: { gut: "", aendern: "", rueckmeldung: "" } }
+    ],
+    vorlagen: {
+      aktiv: "standard",
+      liste: {
+        standard: { name: "Standard-Gliederung (Beispiel)", quelle: "Allgemeine Gliederung – bitte durch die Vorgabe deines Seminars ersetzen",
+          abschnitte: [
+            { key:"bedingung", titel:"Bedingungsanalyse", hilfe:"Lerngruppe, Lernstand, Besonderheiten – nur Kürzel, keine Namen." },
+            { key:"sach", titel:"Sachanalyse", hilfe:"Fachlicher Gegenstand, so weit er für die Stunde nötig ist." },
+            { key:"didaktik", titel:"Didaktische Analyse", hilfe:"Bedeutung für die Lernenden, Auswahl und Reduktion, Einordnung in die Reihe." },
+            { key:"ziele", titel:"Kompetenzen und Lernziele", hilfe:"Stundenziel und Teilziele, überprüfbar formuliert." },
+            { key:"methodik", titel:"Methodische Analyse", hilfe:"Begründung von Einstieg, Sozialformen, Medien, Sicherung." },
+            { key:"verlauf", titel:"Verlaufsplan", hilfe:"Wird aus der Stunde übernommen." },
+            { key:"anhang", titel:"Anhang", hilfe:"Material, Tafelbild, Erwartungshorizont, Quellen." }
+          ] },
+        seminar: { name: "Gliederung meines Seminars", quelle: "Aus hochgeladenem Seminarpapier (Prototyp: Attrappe)",
+          abschnitte: [
+            { key:"bedingung", titel:"Lerngruppe und Lernausgangslage", hilfe:"[Vorgabe aus Seminarpapier einfügen]" },
+            { key:"sach", titel:"Sachstruktur", hilfe:"[Vorgabe aus Seminarpapier einfügen]" },
+            { key:"didaktik", titel:"Didaktisch-methodische Entscheidungen", hilfe:"[Vorgabe aus Seminarpapier einfügen]" },
+            { key:"ziele", titel:"Kompetenzerwartungen", hilfe:"[Vorgabe aus Seminarpapier einfügen]" },
+            { key:"verlauf", titel:"Geplanter Verlauf", hilfe:"[Vorgabe aus Seminarpapier einfügen]" },
+            { key:"anhang", titel:"Anhang", hilfe:"[Vorgabe aus Seminarpapier einfügen]" }
+          ] }
+      }
+    },
+    uploads: [],
+    chat: [
+      { von: "ai", text: "Hallo Sam! Ich kenne deine Reihen und deinen nächsten Unterrichtsbesuch. Frag mich etwas – oder klick unten auf einen Vorschlag.", quelle: null }
+    ]
+  };
+}
+
+let S = laden();
+function laden(){ try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.profil) return d; } catch(e){} const d = beispieldaten(); localStorage.setItem(KEY, JSON.stringify(d)); return d; }
+function speichern(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+
+/* ===================== Hilfsfunktionen ===================== */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const klasse = (id) => S.klassen.find(k => k.id === id);
+const reihe = (id) => S.reihen.find(r => r.id === id);
+const stunde = (id) => S.stunden.find(s => s.id === id);
+const tageBis = (iso) => Math.round((new Date(iso) - new Date(heute())) / 86400000);
+const datumDE = (iso) => new Date(iso).toLocaleDateString("de-DE", { weekday:"short", day:"2-digit", month:"2-digit" });
+function toast(t){ const el = document.createElement("div"); el.className = "toast"; el.setAttribute("role","status"); el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+const KI = (q) => `<div class="row"><span class="tag-ki">✦ KI-Vorschlag – prüfen und anpassen</span></div>${q ? `<p class="src">Quelle: <b>${q}</b></p>` : ""}`;
+const warum = (t, label = "Warum so?") => `<details class="why"><summary>${label}</summary><div><p>${t}</p></div></details>`;
+
+const ICON = {
+  dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+  reihe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  stunde:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  besuch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  vorgaben:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>'
+};
+const NAV = [
+  ["dashboard","Dashboard"],["reihe","Reihe planen"],["stunde","Stunde"],["besuch","Unterrichtsbesuch"],["vorgaben","Vorgaben"]
+];
+
+/* ===================== Router ===================== */
+function route(){
+  const [, name = "dashboard", id] = (location.hash || "#/dashboard").split("/");
+  const html = NAV.map(([k,l]) => `<a class="item" href="#/${k}" ${k===name?'aria-current="page"':""}>${ICON[k]}<span>${l}</span></a>`).join("");
+  $("#navlinks").innerHTML = html;
+  $("#mobnav").innerHTML = NAV.map(([k,l]) => `<a href="#/${k}" ${k===name?'aria-current="page"':""}>${ICON[k]}<span>${l.replace("Unterrichtsbesuch","Besuch").replace("Reihe planen","Reihe")}</span></a>`).join("");
+  const views = { dashboard: vDashboard, reihe: vReihe, stunde: vStunde, besuch: vBesuch, vorgaben: vVorgaben };
+  const v = views[name] || vDashboard;
+  $("#view").innerHTML = v(id);
+  if (v.after) v.after(id);
+  document.title = `${(NAV.find(n=>n[0]===name)||NAV[0])[1]} – RefKompass`;
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+/* ===================== 1. Dashboard ===================== */
+const REF_PHASEN = ["Ankommen & Hospitieren","Unterricht unter Anleitung","Selbstständiger Unterricht","Unterrichtsbesuche","Prüfungsvorbereitung","Staatsprüfung"];
+function vDashboard(){
+  const p = S.profil;
+  const monat = Math.min(p.refMonate, Math.max(1, Math.ceil((new Date() - new Date(p.refStart)) / (30.4*86400000))));
+  const phaseIdx = Math.min(REF_PHASEN.length-1, Math.floor((monat-1) / (p.refMonate / REF_PHASEN.length)));
+  const tagHtml = (off) => {
+    const items = S.stunden.filter(s => s.datum === heute(off));
+    if (!items.length) return `<p class="muted small">Keine Stunde geplant.</p>`;
+    return items.map(s => { const r = reihe(s.reiheId), k = klasse(r.klasseId);
+      return `<a class="today" href="#/stunde/${s.id}"><span class="badge" style="background:${k.farbe}">${k.fach.slice(0,2).toUpperCase()}</span>
+        <span><b>${esc(k.name)} ${esc(k.fach)}</b> · Stunde ${s.nr}/${r.stunden.length}<br><span class="muted small">„${esc(r.thema)}“ – ${esc(s.titel)}</span></span></a>`; }).join("");
+  };
+  const b = [...S.besuche].sort((a,b) => a.datum.localeCompare(b.datum)).find(b => tageBis(b.datum) >= 0);
+  const vorlage = S.vorlagen.liste[S.vorlagen.aktiv];
+  const fertig = b ? vorlage.abschnitte.filter(a => (b.abschnitte[a.key]||"").trim()).length : 0;
+  return `
+  <div class="topbar"><div class="grow"><div class="eyebrow">${esc(p.bundesland)} · ${esc(p.schulform)} · ${esc(p.faecher.join(" & "))}</div><h1>Hallo ${esc(p.name)}!</h1></div>
+    <a class="btn" href="#/reihe">+ Reihe planen</a></div>
+
+  ${b ? `<section class="card hero">
+    <div class="row between"><div class="eyebrow">Nächster Unterrichtsbesuch</div><span class="chip" style="color:#fff;border-color:rgba(255,255,255,.4);background:rgba(0,0,0,.15)">${esc(b.status)}</span></div>
+    <div class="row" style="gap:20px;align-items:flex-end">
+      <div><div class="countdown">${tageBis(b.datum)}</div><div class="muted">Tage</div></div>
+      <div style="flex:1;min-width:200px"><h2>${esc(b.fach)} ${esc(b.klasse)} · ${datumDE(b.datum)}</h2>
+        <p class="muted">„${esc(stunde(b.stundeId).titel)}“ · Entwurf ${fertig}/${vorlage.abschnitte.length} Abschnitte</p>
+        <div class="progress" style="background:rgba(0,0,0,.2);margin-top:8px"><i style="width:${Math.round(fertig/vorlage.abschnitte.length*100)}%;background:#fff"></i></div></div>
+      <a class="btn" style="background:#fff;color:#c2410c" href="#/besuch/${b.id}">Entwurf weiterschreiben</a>
+    </div></section>` : ""}
+
+  <div class="grid2">
+    <section class="card"><div class="eyebrow">Heute</div>${tagHtml(0)}</section>
+    <section class="card"><div class="eyebrow">Morgen</div>${tagHtml(1)}</section>
+  </div>
+
+  <section class="card">
+    <div class="row between"><div><div class="eyebrow">Dein Referendariat</div><h2>Monat ${monat} von ${p.refMonate}</h2></div>
+      <span class="chip">${esc(p.seminar)}</span></div>
+    <div class="timeline" role="list">${REF_PHASEN.map((n,i) => `<div role="listitem" class="ph-step ${i<phaseIdx?"done":i===phaseIdx?"now":""}"><i></i><span>${n}${i===phaseIdx?" · du bist hier":""}</span></div>`).join("")}</div>
+    <p class="src">Phasen: <b>Beispiel</b> – ${PH("Ablauf und Dauer laut Ordnung des Vorbereitungsdienstes deines Bundeslands bzw. Seminars einfügen")}</p>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h2>Meine Reihen</h2><a class="btn line sm" href="#/reihe">Alle Reihen</a></div>
+    <div class="grid2">${S.reihen.map(r => { const k = klasse(r.klasseId); const g = S.stunden.filter(s => s.reiheId===r.id && s.gehalten).length;
+      return `<a class="today" href="#/reihe/${r.id}"><span class="badge" style="background:${k.farbe}">${esc(k.name)}</span><span style="flex:1"><b>${esc(r.thema)}</b><br><span class="muted small">${esc(k.fach)} · ${g}/${r.stunden.length} Stunden gehalten</span>
+        <span class="progress" style="display:block;margin-top:6px"><i style="width:${Math.round(g/r.stunden.length*100)}%"></i></span></span></a>`; }).join("")}</div>
+  </section>
+
+  <section class="card">
+    <h2>Seit dem letzten Besuch</h2>
+    <p class="muted small">Deine Reflexionen der letzten Besuche – damit du siehst, woran du arbeitest.</p>
+    <div class="list">
+      <div class="today"><span class="chip good">Stärke</span><span>Klare Arbeitsaufträge, schriftlich visualisiert.</span></div>
+      <div class="today"><span class="chip warn">Ziel</span><span>Sicherungsphase einplanen und zeitlich schützen.</span></div>
+    </div>
+    <p class="src">Beispieldaten · später aus deinen Reflexionen unter „Unterrichtsbesuch“</p>
+  </section>`;
+}
+
+/* ===================== 2. Reihe planen ===================== */
+function vReihe(id){
+  if (id && reihe(id)) return reiheDetail(reihe(id));
+  return `
+  <div class="topbar"><div class="grow"><div class="eyebrow">Neue Unterrichtsreihe</div><h1>Reihe planen</h1></div></div>
+  <section class="card">
+    <form id="reiheForm" class="list">
+      <div class="grid3">
+        <label class="f">Klasse<select name="klasse">${S.klassen.map(k => `<option value="${k.id}">${esc(k.name)} · ${esc(k.fach)}</option>`).join("")}</select></label>
+        <label class="f">Anzahl Stunden<input type="number" name="anzahl" min="2" max="12" value="4"></label>
+        <label class="f">Stundenmodell<select name="modell"><option>Einzelstunden (45 Min.)</option><option>Doppelstunden (90 Min.)</option><option>gemischt</option></select></label>
+      </div>
+      <label class="f">Thema<input type="text" name="thema" required placeholder="z. B. Argumentieren: Pro und Contra Handyverbot"></label>
+      <label class="f">Was soll unbedingt vorkommen? (optional)<textarea name="wunsch" placeholder="z. B. ein bestimmter Text, eine Methode, eine Klassenarbeit am Ende"></textarea></label>
+      <div class="row"><button class="btn" type="submit">✦ Reihe entwerfen (Demo)</button><span class="muted small">Im Prototyp entsteht ein Gerüst mit Platzhaltern – noch keine echte KI.</span></div>
+    </form>
+  </section>
+  <section class="card"><h2>Bestehende Reihen</h2><div class="list">
+    ${S.reihen.map(r => { const k = klasse(r.klasseId); return `<a class="today" href="#/reihe/${r.id}"><span class="badge" style="background:${k.farbe}">${esc(k.name)}</span><span><b>${esc(r.thema)}</b><br><span class="muted small">${esc(k.fach)} · ${r.stunden.length} Stunden</span></span></a>`; }).join("")}
+  </div></section>`;
+}
+vReihe.after = (id) => {
+  const f = $("#reiheForm"); if (!f) return;
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = new FormData(f), n = Math.max(2, Math.min(12, +d.get("anzahl") || 4)), rid = "r" + Date.now();
+    const phasen = ["Einstieg in die Reihe","Erarbeitung","Erarbeitung","Vertiefung","Anwendung","Übung","Transfer","Überprüfung"];
+    const ids = [];
+    for (let i = 0; i < n; i++){
+      const sid = rid + "s" + i; ids.push(sid);
+      S.stunden.push({ id: sid, reiheId: rid, nr: i+1, titel: `Stunde ${i+1}: [Titel ergänzen]`, datum: wt(i*2+1), dauer: String(d.get("modell")).startsWith("Doppel") ? 90 : 45,
+        phase: i === n-1 ? "Sicherung/Überprüfung" : phasen[Math.min(i, phasen.length-1)], ziel: "Die Lernenden … [überprüfbares Stundenziel formulieren]", gehalten: false });
+    }
+    S.reihen.push({ id: rid, klasseId: d.get("klasse"), thema: String(d.get("thema")).slice(0,140), stunden: ids, gehalten: 0, modell: d.get("modell"), wochen: Math.ceil(n/2),
+      briefing: { kern: "[Fachlicher Kern – wird von der KI vorgeschlagen und von dir geprüft]", fehl: ["[Typische Fehlvorstellung]"], begriffe: ["[Fachbegriff]"], faden: "[Roter Faden der Reihe]" },
+      warum: "Gerüst im Prototyp: Die Phasen steigen von Einstieg über Erarbeitung zur Anwendung auf. In der echten App begründet die KI hier jede Entscheidung.", kompetenzen: [] });
+    speichern(); toast("Reihe angelegt"); location.hash = "#/reihe/" + rid;
+  });
+};
+function reiheDetail(r){
+  const k = klasse(r.klasseId), st = r.stunden.map(stunde).filter(Boolean);
+  const b = r.briefing;
+  return `
+  <div class="topbar"><div class="grow"><div class="eyebrow"><a href="#/reihe">Reihen</a> › ${esc(k.name)} ${esc(k.fach)}</div><h1>${esc(r.thema)}</h1>
+    <p class="muted">${st.length} Stunden · ${esc(r.modell)} · ${st.filter(s=>s.gehalten).length} gehalten</p></div>
+    <button class="btn line sm noprint" type="button" onclick="exportReiheWord('${r.id}')">Word</button><button class="btn line sm noprint" type="button" onclick="window.print()">PDF</button></div>
+
+  <section class="card">
+    ${KI(null)}
+    <h2>Didaktik-Briefing</h2>
+    <div class="grid2">
+      <div class="list"><h3>Fachlicher Kern</h3><p>${esc(b.kern)}</p><h3>Roter Faden</h3><p>${esc(b.faden)}</p></div>
+      <div class="list"><h3>Typische Fehlvorstellungen</h3><ul style="margin:0;padding-left:18px">${b.fehl.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+        <h3>Fachbegriffe</h3><div class="row">${b.begriffe.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>
+    </div>
+    ${warum(esc(r.warum), "Warum ist die Reihe so aufgebaut?")}
+    <div class="src">Lehrplanbezug: ${PH("Kompetenzerwartung aus dem Kernlehrplan einfügen")} · Quelle prüfen: <b>${KLP_NRW}</b></div>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h2>Stunden</h2><span class="muted small">Klick auf eine Stunde für Verlaufsplan und Material</span></div>
+    <div class="list">${st.map(s => `
+      <div class="lesson"><div class="n">${s.nr}</div>
+        <div class="list" style="gap:6px"><div class="row"><b>${esc(s.titel)}</b>${s.gehalten?'<span class="chip good">gehalten</span>':""}<span class="chip">${esc(s.phase)}</span><span class="chip">${s.dauer} Min. · ${datumDE(s.datum)}</span></div>
+          <p class="small">${esc(s.ziel)}</p>
+          ${warum(`Stunde ${s.nr} hat die Funktion „${esc(s.phase)}“ in der Reihe. ${s.nr===1?"Der Einstieg schafft einen gemeinsamen Ausgangspunkt, auf den alle weiteren Stunden zurückgreifen.":"Sie baut auf dem Ergebnis von Stunde "+(s.nr-1)+" auf und bereitet Stunde "+(s.nr+1)+" vor."}`)}</div>
+        <div class="actions row"><a class="btn line sm" href="#/stunde/${s.id}">Öffnen</a></div></div>`).join("")}</div>
+  </section>`;
+}
+
+/* ===================== 3. Stunde ===================== */
+const NIVEAUS = {
+  A: { name: "Niveau A · mit Hilfen", aufgaben: [
+    "Lies den Anfang der Geschichte. Kreuze an: Beginnt der Text mit einer Erklärung (wer, wo, wann) oder mitten im Geschehen? □ Erklärung □ mitten im Geschehen",
+    "Unterstreiche den Satz, an dem sich die Situation verändert. Tipp: Suche nach dem Moment, in dem die Frau etwas tut, das sie vorher nicht getan hat.",
+    "Ergänze den Satzanfang: „Am Ende bleibt offen, ob …“" ] },
+  B: { name: "Niveau B · Standard", aufgaben: [
+    "Beschreibe, wie die Geschichte beginnt, und belege mit einem Zitat.",
+    "Bestimme den Wendepunkt und erkläre, was sich dort ändert.",
+    "Erkläre, was am Ende offen bleibt, und nenne eine mögliche Deutung." ] },
+  C: { name: "Niveau C · erweitert", aufgaben: [
+    "Untersuche, welche Wirkung der unvermittelte Anfang auf Lesende hat.",
+    "Deute den Wendepunkt als Handlung, die mehr sagt als Worte. Belege mit zwei Textstellen.",
+    "Vergleiche das offene Ende mit dem Ende eines Zeitungsberichts und beurteile, welche Funktion es hat." ] }
+};
+let niveau = "B";
+function vStunde(id){
+  const s = stunde(id) || stunde("s3");
+  const r = reihe(s.reiheId), k = klasse(r.klasseId);
+  const v = s.verlauf || [
+    { phase:"Einstieg", zeit:5, lk:"[Impuls]", sus:"[Aktivität]", sf:"Plenum", medien:"[Medium]", warum:"Im Prototyp noch leer – die KI schlägt hier vor und begründet." },
+    { phase:"Erarbeitung", zeit:25, lk:"[…]", sus:"[…]", sf:"[…]", medien:"[…]", warum:"–" },
+    { phase:"Sicherung", zeit:12, lk:"[…]", sus:"[…]", sf:"Plenum", medien:"Tafel", warum:"–" },
+    { phase:"Hausaufgabe", zeit:3, lk:"[…]", sus:"[…]", sf:"Plenum", medien:"–", warum:"–" } ];
+  const sum = v.reduce((a,x)=>a+x.zeit,0);
+  const nv = NIVEAUS[niveau];
+  const istBeispiel = s.id === "s3";
+  return `
+  <div class="topbar"><div class="grow"><div class="eyebrow"><a href="#/reihe/${r.id}">${esc(r.thema)}</a> › Stunde ${s.nr}</div><h1>${esc(s.titel)}</h1>
+    <p class="muted">${esc(k.name)} ${esc(k.fach)} · ${datumDE(s.datum)} · ${s.dauer} Min.</p></div>
+    <div class="row noprint"><button class="btn line sm" type="button" onclick="exportStundeWord('${s.id}')">Word</button><button class="btn line sm" type="button" onclick="window.print()">PDF</button>
+    <button class="btn sm" type="button" id="haltenBtn">${s.gehalten?"✓ gehalten":"Als gehalten markieren"}</button></div></div>
+
+  <section class="card">
+    <div class="row between"><h2>Stundenziel</h2>${KI(null)}</div>
+    <p>${esc(s.ziel)}</p>
+    ${warum("Das Ziel ist mit einem beobachtbaren Verb formuliert (z. B. „leiten ab“, „ordnen“). So kannst du in der Sicherung prüfen, ob es erreicht wurde. Es liegt im Anforderungsbereich II (Zusammenhänge herstellen).")}
+    <p class="src">Kompetenzbezug: ${PH("Kompetenzerwartung einfügen")} · Quelle prüfen: <b>${KLP_NRW}</b></p>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h2>Verlaufsplan</h2><span class="chip ${sum===s.dauer?"good":"warn"}">${sum} von ${s.dauer} Min.</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Phase</th><th>Zeit</th><th>Lehrkraft</th><th>Lernende</th><th>Sozialform</th><th>Medien</th></tr></thead>
+      <tbody>${v.map(x => `<tr><td><b>${esc(x.phase)}</b></td><td>${x.zeit}′</td><td>${esc(x.lk)}</td><td>${esc(x.sus)}</td><td>${esc(x.sf)}</td><td>${esc(x.medien)}</td></tr>
+        <tr class="noprint"><td colspan="6" style="border-bottom-style:dashed">${warum(esc(x.warum), "Warum diese Phase so?")}</td></tr>`).join("")}</tbody>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h2>Arbeitsblatt</h2>
+      <div class="seg noprint" role="group" aria-label="Niveaustufe">${["A","B","C"].map(n => `<button type="button" data-niv="${n}" aria-pressed="${n===niveau}">Niveau ${n}</button>`).join("")}</div></div>
+    ${istBeispiel ? `
+    <div class="worksheet">
+      <div class="lv">${nv.name}</div>
+      <h3>Merkmale der Kurzgeschichte – Wolfgang Borchert, „Das Brot“</h3>
+      <blockquote>„Plötzlich wachte sie auf. Es war halb drei. Sie überlegte, warum sie aufgewacht war.“</blockquote>
+      <ol>${nv.aufgaben.map(a => `<li>${esc(a)}</li>`).join("")}</ol>
+      <div class="sol"><b>Lösungshinweise:</b> Anfang mitten im Geschehen, ohne Vorstellung der Figuren. Wendepunkt: Die Frau gibt am nächsten Abend vor, das Brot nicht zu vertragen, und schiebt dem Mann eine Scheibe zu. Offen bleibt, ob beide je über die Lüge sprechen; Deutung z. B.: Rücksicht ist hier wichtiger als Wahrheit.</div>
+    </div>
+    <p class="src">Text: Wolfgang Borchert, „Das Brot“ (1946) – gemeinfrei (Autor † 1947). Zitat wörtlich, <b>vor dem Einsatz mit einer Textausgabe abgleichen.</b></p>
+    ${warum("Alle drei Niveaus führen zum selben Ziel. Sie unterscheiden sich in der Hilfe: A gibt Ankreuz- und Satzanfänge vor, B verlangt eigene Belege, C ergänzt einen Vergleich (Anforderungsbereich III).", "Wie unterscheiden sich die Niveaus?")}`
+    : `<p class="muted">Für diese Stunde ist noch kein Arbeitsblatt erstellt.</p><button class="btn sm" type="button" onclick="toast('In der echten App erstellt die KI hier das Arbeitsblatt')">✦ Arbeitsblatt erstellen (Demo)</button>`}
+  </section>`;
+}
+vStunde.after = (id) => {
+  const s = stunde(id) || stunde("s3");
+  document.querySelectorAll("[data-niv]").forEach(b => b.addEventListener("click", () => { niveau = b.dataset.niv; route(); }));
+  const h = $("#haltenBtn"); if (h) h.addEventListener("click", () => { s.gehalten = !s.gehalten; speichern(); route(); toast(s.gehalten ? "Als gehalten markiert" : "Markierung entfernt"); });
+};
+
+/* ===================== 4. Unterrichtsbesuch ===================== */
+const KI_ENTWURF = {
+  didaktik: "Die Stunde schließt die Reihe ab: Die Lernenden wenden die erarbeiteten Merkmale an, indem sie eine Leerstelle selbst deuten. Bedeutung für die Lernenden: Sie erfahren, dass Deutungen begründet sein müssen, aber nicht eindeutig sind. Reduktion: Der Fokus liegt auf einer einzigen Leerstelle, nicht auf einer Gesamtinterpretation.",
+  ziele: "Stundenziel: Die Lernenden verfassen eine kurze Deutung zu einer Leerstelle in „Das Brot“ und stützen sie mit mindestens zwei Textbelegen.\nTeilziele: … benennen die Leerstelle; … formulieren eine Deutungshypothese; … prüfen sie am Text.",
+  methodik: "Einstieg über zwei gegensätzliche Deutungen (Impuls), damit ein echter Deutungsbedarf entsteht. Schreibphase in Einzelarbeit mit Schreibplan (Niveau A) – Schreiben ist hier das Ziel. Sicherung im Lerntempo-Duett: Wer fertig ist, tauscht mit einer anderen schnellen Person und gibt Rückmeldung nach Kriterien.",
+  verlauf: "Wird aus dem Verlaufsplan der Stunde übernommen (siehe Ansicht „Stunde“).",
+  anhang: "Arbeitsblatt in drei Niveaus, Schreibplan, Kriterienkarte für die Rückmeldung, Erwartungshorizont."
+};
+let besuchSchritt = null;
+function vBesuch(id){
+  const b = S.besuche.find(x => x.id === id) || S.besuche[0];
+  const vorlage = S.vorlagen.liste[S.vorlagen.aktiv];
+  const ab = vorlage.abschnitte;
+  if (besuchSchritt === null || besuchSchritt >= ab.length) besuchSchritt = Math.min(b.schritt || 0, ab.length-1);
+  const a = ab[besuchSchritt];
+  const fertig = ab.filter(x => (b.abschnitte[x.key]||"").trim()).length;
+  const st = stunde(b.stundeId);
+  return `
+  <div class="topbar"><div class="grow"><div class="eyebrow">Unterrichtsbesuch · ${esc(b.rolle)}</div><h1>${esc(b.fach)} ${esc(b.klasse)} · ${datumDE(b.datum)}</h1>
+    <p class="muted">„${esc(st.titel)}“ · noch ${tageBis(b.datum)} Tage · Gliederung: ${esc(vorlage.name)}</p></div>
+    <div class="row noprint"><button class="btn line sm" type="button" onclick="exportBesuchWord('${b.id}')">Langentwurf als Word</button></div></div>
+
+  <section class="card">
+    <div class="row between"><h2>Langentwurf</h2><span class="muted small">${fertig} von ${ab.length} Abschnitten</span></div>
+    <div class="progress"><i style="width:${Math.round(fertig/ab.length*100)}%"></i></div>
+    <div class="steps" role="list">${ab.map((x,i) => `<button type="button" role="listitem" data-step="${i}" class="${(b.abschnitte[x.key]||"").trim()?"done":""}" ${i===besuchSchritt?'aria-current="step"':""}>${i+1}. ${esc(x.titel)}</button>`).join("")}</div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">Schritt ${besuchSchritt+1} von ${ab.length}</div>
+    <h2>${esc(a.titel)}</h2>
+    <p class="muted small">${a.hilfe.startsWith("[") ? PH(esc(a.hilfe.slice(1,-1))) : esc(a.hilfe)}</p>
+    ${a.key==="bedingung" ? `<p class="hint">⚠ Bitte nur Kürzel oder Pseudonyme verwenden – keine Namen von Schülerinnen und Schülern.</p>` : ""}
+    <label class="f"><span class="sr">Text</span><textarea id="abText" rows="8" style="min-height:180px">${esc(b.abschnitte[a.key]||"")}</textarea></label>
+    <div class="row">
+      ${KI_ENTWURF[a.key] ? `<button class="btn line sm" type="button" id="kiVorschlag">✦ KI-Vorschlag einfügen (Demo)</button>` : ""}
+      <span class="muted small" id="saveState">Wird automatisch gespeichert</span>
+      <span style="flex:1"></span>
+      <button class="btn line sm" type="button" id="zurueck" ${besuchSchritt===0?"disabled":""}>Zurück</button>
+      <button class="btn sm" type="button" id="weiter">${besuchSchritt===ab.length-1?"Fertig":"Weiter"}</button>
+    </div>
+    <div id="kiHinweis"></div>
+  </section>
+
+  <section class="card">
+    <h2>Nach dem Besuch: Reflexion</h2>
+    <p class="muted small">Für das Nachgespräch und für dich – deine Ziele erscheinen danach im Dashboard.</p>
+    <div class="grid3">
+      <label class="f">Was lief gut?<textarea data-refl="gut">${esc(b.reflexion.gut)}</textarea></label>
+      <label class="f">Was ändere ich beim nächsten Mal?<textarea data-refl="aendern">${esc(b.reflexion.aendern)}</textarea></label>
+      <label class="f">Rückmeldung der Ausbilderin / des Ausbilders<textarea data-refl="rueckmeldung">${esc(b.reflexion.rueckmeldung)}</textarea></label>
+    </div>
+    <div class="row"><button class="btn line sm" type="button" id="reflFragen">✦ Reflexionsfragen vorschlagen (Demo)</button></div>
+    <div id="reflOut"></div>
+  </section>`;
+}
+vBesuch.after = (id) => {
+  const b = S.besuche.find(x => x.id === id) || S.besuche[0];
+  const ab = S.vorlagen.liste[S.vorlagen.aktiv].abschnitte, a = ab[besuchSchritt];
+  const ta = $("#abText"); let t;
+  ta.addEventListener("input", () => { clearTimeout(t); $("#saveState").textContent = "Speichert …"; t = setTimeout(() => { b.abschnitte[a.key] = ta.value.slice(0, 8000); b.schritt = besuchSchritt; speichern(); $("#saveState").textContent = "Gespeichert ✓"; }, 600); });
+  const commit = () => { b.abschnitte[a.key] = ta.value.slice(0,8000); b.schritt = besuchSchritt; speichern(); };
+  document.querySelectorAll("[data-step]").forEach(x => x.addEventListener("click", () => { commit(); besuchSchritt = +x.dataset.step; route(); }));
+  $("#zurueck").addEventListener("click", () => { commit(); besuchSchritt--; route(); });
+  $("#weiter").addEventListener("click", () => { commit(); if (besuchSchritt < ab.length-1){ besuchSchritt++; route(); } else { b.status = "fertig"; speichern(); toast("Entwurf gespeichert"); route(); } });
+  const kv = $("#kiVorschlag");
+  if (kv) kv.addEventListener("click", () => { ta.value = (ta.value ? ta.value + "\n\n" : "") + KI_ENTWURF[a.key]; ta.dispatchEvent(new Event("input"));
+    $("#kiHinweis").innerHTML = KI("Deine Reihe „" + esc(reihe(stunde(b.stundeId).reiheId).thema) + "“, Stundenziel aus der Stunde, Gliederung „" + esc(S.vorlagen.liste[S.vorlagen.aktiv].name) + "“") + warum("Der Vorschlag nutzt nur, was du bereits geplant hast. Er ersetzt nicht deine eigene Begründung – im Nachgespräch musst du jede Entscheidung selbst vertreten können."); });
+  document.querySelectorAll("[data-refl]").forEach(x => x.addEventListener("input", () => { b.reflexion[x.dataset.refl] = x.value.slice(0,4000); speichern(); }));
+  $("#reflFragen").addEventListener("click", () => { $("#reflOut").innerHTML = `<div class="card" style="background:var(--surface2)">${KI("Dein Stundenziel und dein Verlaufsplan")}
+    <ol style="margin:0;padding-left:18px"><li>Woran hast du in der Sicherung erkannt, ob das Stundenziel erreicht wurde?</li><li>Welche Phase hat länger gedauert als geplant – und warum?</li><li>Wie haben die Lernenden mit Niveau A gearbeitet? Hat die Hilfe gereicht?</li><li>Was würdest du an der Aufgabenstellung ändern, wenn du die Stunde morgen noch einmal hältst?</li></ol></div>`; });
+};
+
+/* ===================== 5. Vorgaben ===================== */
+function vVorgaben(){
+  const p = S.profil;
+  return `
+  <div class="topbar"><div class="grow"><div class="eyebrow">Deine Vorgaben</div><h1>Seminar, Schule, Lehrplan</h1>
+    <p class="muted">Alles, was du hier hinterlegst, berücksichtigt der Assistent bei Reihen, Stunden und Entwürfen.</p></div></div>
+
+  <section class="card">
+    <h2>Profil</h2>
+    <div class="grid3">
+      <label class="f">Bundesland<select id="pBL">${["Baden-Württemberg","Bayern","Berlin","Brandenburg","Bremen","Hamburg","Hessen","Mecklenburg-Vorpommern","Niedersachsen","Nordrhein-Westfalen","Rheinland-Pfalz","Saarland","Sachsen","Sachsen-Anhalt","Schleswig-Holstein","Thüringen"].map(x=>`<option ${x===p.bundesland?"selected":""}>${x}</option>`).join("")}</select></label>
+      <label class="f">Schulform<select id="pSF">${["Grundschule","Gymnasium","Gesamtschule","Realschule","Berufskolleg"].map(x=>`<option ${x===p.schulform?"selected":""}>${x}</option>`).join("")}</select></label>
+      <label class="f">Dauer des Vorbereitungsdienstes (Monate)<input type="number" id="pMon" min="12" max="24" value="${p.refMonate}"></label>
+    </div>
+    <p class="src">Dauer bitte laut Ordnung deines Bundeslands eintragen – der Prototyp prüft das nicht.</p>
+  </section>
+
+  <section class="card">
+    <h2>Unterlagen hochladen</h2>
+    <p class="muted small">Im Prototyp nur eine Attrappe: Es wird nichts hochgeladen, nur der Dateiname gemerkt.</p>
+    <div class="grid3">
+      ${[["seminar","Seminarpapiere","Konzeptpapiere, Kriterienraster (PDF, Word)"],["phasen","Phasenmodell","Vorgegebene Gliederung deines Seminars"],["curriculum","Schulinternes Curriculum","Je Fach und Klasse einmal"]].map(([k,t,h]) => `
+      <label class="drop"><b>${t}</b><span class="muted small">${h}</span><input type="file" data-up="${k}" accept=".pdf,.doc,.docx,.txt">
+        <span class="small">${S.uploads.filter(u=>u.art===k).map(u=>"✓ "+esc(u.name)).join("<br>") || '<span class="muted">noch nichts hinterlegt</span>'}</span></label>`).join("")}
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row between"><h2>Gliederung für Langentwürfe</h2>
+      <select id="vorlageWahl" style="width:auto">${Object.entries(S.vorlagen.liste).map(([k,v])=>`<option value="${k}" ${k===S.vorlagen.aktiv?"selected":""}>${esc(v.name)}</option>`).join("")}</select></div>
+    <p class="src">Herkunft: <b>${esc(S.vorlagen.liste[S.vorlagen.aktiv].quelle)}</b></p>
+    <ol style="margin:0;padding-left:20px">${S.vorlagen.liste[S.vorlagen.aktiv].abschnitte.map(a=>`<li><b>${esc(a.titel)}</b> <span class="muted small">– ${a.hilfe.startsWith("[")?PH(esc(a.hilfe.slice(1,-1))):esc(a.hilfe)}</span></li>`).join("")}</ol>
+    <details class="why"><summary>Vorlage als JSON ansehen / bearbeiten</summary><div>
+      <p class="small muted">Gliederungen sind austauschbare Vorlagen, nicht fest programmiert. Änderungen hier gelten sofort für den Unterrichtsbesuch.</p>
+      <textarea id="vorlageJson" style="min-height:220px;font-family:ui-monospace,monospace;font-size:.78rem">${esc(JSON.stringify(S.vorlagen.liste[S.vorlagen.aktiv], null, 2))}</textarea>
+      <div class="row"><button class="btn sm" type="button" id="vorlageSpeichern">Vorlage speichern</button><span id="vorlageFehler" class="hint"></span></div></div></details>
+  </section>
+
+  <section class="card">
+    <h2>Lehrplanbezug</h2>
+    <p>RefKompass erfindet keine Lehrplaninhalte. Jede Kompetenzerwartung erscheint mit Quelle – fehlt sie, siehst du einen Platzhalter wie ${PH("Kompetenzerwartung einfügen")}.</p>
+    <p class="src">Für ${esc(p.bundesland)}: <b>${p.bundesland==="Nordrhein-Westfalen" ? KLP_NRW : "[Bildungsserver/Lehrplanportal deines Bundeslands einfügen]"}</b></p>
+  </section>
+
+  <section class="card">
+    <h2>Datenschutz</h2>
+    <ul style="margin:0;padding-left:18px"><li>Keine Namen von Schülerinnen und Schülern – nur Kürzel oder Pseudonyme.</li><li>Dieser Prototyp speichert nur im eigenen Browser (localStorage) und sendet nichts.</li><li>Keine Tracker, keine Drittanbieter-Skripte.</li></ul>
+  </section>`;
+}
+vVorgaben.after = () => {
+  const p = S.profil;
+  $("#pBL").addEventListener("change", e => { p.bundesland = e.target.value; speichern(); route(); });
+  $("#pSF").addEventListener("change", e => { p.schulform = e.target.value; speichern(); toast("Gespeichert"); });
+  $("#pMon").addEventListener("change", e => { p.refMonate = Math.max(12, Math.min(24, +e.target.value || 18)); speichern(); toast("Gespeichert"); });
+  document.querySelectorAll("[data-up]").forEach(i => i.addEventListener("change", () => { const f = i.files[0]; if (!f) return; S.uploads.push({ art: i.dataset.up, name: f.name.slice(0,120) }); speichern(); route(); toast("Datei vermerkt (Attrappe)"); }));
+  $("#vorlageWahl").addEventListener("change", e => { S.vorlagen.aktiv = e.target.value; besuchSchritt = null; speichern(); route(); });
+  $("#vorlageSpeichern").addEventListener("click", () => {
+    try { const v = JSON.parse($("#vorlageJson").value);
+      if (!v.name || !Array.isArray(v.abschnitte) || !v.abschnitte.every(a => a.key && a.titel)) throw new Error("Jeder Abschnitt braucht key und titel.");
+      S.vorlagen.liste[S.vorlagen.aktiv] = v; besuchSchritt = null; speichern(); route(); toast("Vorlage gespeichert");
+    } catch(err){ $("#vorlageFehler").textContent = "Fehler: " + err.message; }
+  });
+};
+
+/* ===================== 6. KI-Assistent (Demo-Antworten) ===================== */
+const KI_ANTWORTEN = [
+  { muster: /einstieg|motiv/i, text: "Vorschlag für Stunde 3: Starte mit den zwei Textanfängen ohne Quelle und lass abstimmen: „Welcher Text ist Literatur?“ Das erzeugt eine Begründungsnot – und genau dort setzt die Erarbeitung an.", warum: "Ein kognitiver Konflikt motiviert stärker als eine Ankündigung des Themas.", quelle: "Deine Reihe „Kurzgeschichten der Nachkriegszeit“, Stunde 3" },
+  { muster: /hausaufgabe/i, text: "Ersatz-Hausaufgabe: Schreibe zwei Sätze, die die Frau am nächsten Morgen denken könnte. Das bereitet die Deutung der Leerstelle in Stunde 4 vor.", warum: "Die Aufgabe ist kurz, für alle machbar und führt direkt in das Ziel der nächsten Stunde.", quelle: "Stundenziel Stunde 4" },
+  { muster: /differenz|niveau/i, text: "Für Niveau A kannst du zusätzlich eine Wortliste (Wendepunkt, Leerstelle, unvermittelt) an den Rand stellen. Niveau C bekommt einen Zweittext zum Vergleich.", warum: "Hilfen auf Wortebene entlasten Lesende mit Förderbedarf, ohne das Ziel zu senken.", quelle: "Bedingungsanalyse Besuch 9b (L1, L2)" },
+  { muster: /lehrplan|kompetenz/i, text: "Den genauen Wortlaut der Kompetenzerwartung kann ich im Prototyp nicht liefern. Trag ihn unter „Vorgaben“ ein oder lade das schulinterne Curriculum hoch – ich erfinde keine Lehrplaninhalte.", warum: "Falsche Lehrplanzitate fallen im Unterrichtsbesuch auf und schaden mehr, als sie nützen.", quelle: null }
+];
+function renderChat(){
+  $("#chat").innerHTML = S.chat.map(m => m.von === "me" ? `<div class="msg me">${esc(m.text)}</div>`
+    : `<div class="msg ai">${m.quelle !== undefined && m.id ? KI(m.quelle ? esc(m.quelle) : "keine – Hinweis des Assistenten") : ""}<p>${esc(m.text)}</p>${m.warum ? warum(esc(m.warum)) : ""}</div>`).join("")
+    + `<div class="row">${["Einstieg motivierender machen","Hausaufgabe ersetzen","Mehr Differenzierung","Welche Kompetenz?"].map(t=>`<button class="btn line sm" type="button" data-sugg="${t}">${t}</button>`).join("")}</div>`;
+  document.querySelectorAll("[data-sugg]").forEach(b => b.addEventListener("click", () => frage(b.dataset.sugg)));
+  $("#chat").scrollTop = $("#chat").scrollHeight;
+}
+function frage(t){
+  t = t.trim().slice(0, 500); if (!t) return;
+  S.chat.push({ von: "me", text: t });
+  const a = KI_ANTWORTEN.find(x => x.muster.test(t)) || { text: "Im Prototyp habe ich nur Beispielantworten zu Einstieg, Hausaufgabe, Differenzierung und Lehrplan. In der echten App passe ich hier deine Stunde direkt an.", warum: null, quelle: null };
+  S.chat.push({ von: "ai", id: Date.now(), text: a.text, warum: a.warum, quelle: a.quelle });
+  S.chat = S.chat.slice(-30); speichern(); renderChat();
+}
+function kiToggle(open){ $("#app").classList.toggle("ki-open", open); $("#kiFab").hidden = open; if (open){ renderChat(); $("#kiInput").focus(); } }
+$("#kiFab").addEventListener("click", () => kiToggle(true));
+$("#kiClose").addEventListener("click", () => kiToggle(false));
+$("#kiForm").addEventListener("submit", e => { e.preventDefault(); frage($("#kiInput").value); $("#kiInput").value = ""; });
+
+/* ===================== Export (Word als .doc-HTML, PDF über Drucken) ===================== */
+function wordDownload(titel, body){
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(titel)}</title>
+    <style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt} table{border-collapse:collapse;width:100%} td,th{border:1px solid #999;padding:4pt;vertical-align:top} h1{font-size:16pt} h2{font-size:13pt}</style></head><body>${body}
+    <p style="color:#777;font-size:9pt">Erstellt mit RefKompass (Prototyp). KI-Vorschläge vor Verwendung prüfen.</p></body></html>`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + html], { type: "application/msword" }));
+  a.download = titel.replace(/[^\wäöüÄÖÜß -]/g, "").trim().replace(/\s+/g, "_") + ".doc";
+  document.body.appendChild(a); a.click(); a.remove(); toast("Word-Datei wird heruntergeladen");
+}
+function verlaufTabelle(s){
+  const v = s.verlauf || []; if (!v.length) return "<p>[Verlaufsplan noch leer]</p>";
+  return `<table><tr><th>Phase</th><th>Zeit</th><th>Lehrkraft</th><th>Lernende</th><th>Sozialform</th><th>Medien</th></tr>${v.map(x=>`<tr><td>${esc(x.phase)}</td><td>${x.zeit} Min.</td><td>${esc(x.lk)}</td><td>${esc(x.sus)}</td><td>${esc(x.sf)}</td><td>${esc(x.medien)}</td></tr>`).join("")}</table>`;
+}
+function exportStundeWord(id){ const s = stunde(id), r = reihe(s.reiheId), k = klasse(r.klasseId);
+  wordDownload(`Stunde ${s.nr} ${s.titel}`, `<h1>${esc(s.titel)}</h1><p>${esc(k.name)} ${esc(k.fach)} · ${datumDE(s.datum)} · ${s.dauer} Min.</p><h2>Stundenziel</h2><p>${esc(s.ziel)}</p><h2>Verlaufsplan</h2>${verlaufTabelle(s)}`); }
+function exportReiheWord(id){ const r = reihe(id), k = klasse(r.klasseId);
+  wordDownload(`Reihe ${r.thema}`, `<h1>${esc(r.thema)}</h1><p>${esc(k.name)} ${esc(k.fach)}</p><h2>Didaktik-Briefing</h2><p>${esc(r.briefing.kern)}</p>
+    <h2>Stunden</h2><ol>${r.stunden.map(stunde).map(s=>`<li><b>${esc(s.titel)}</b> (${esc(s.phase)}) – ${esc(s.ziel)}</li>`).join("")}</ol>`); }
+function exportBesuchWord(id){ const b = S.besuche.find(x=>x.id===id), v = S.vorlagen.liste[S.vorlagen.aktiv], s = stunde(b.stundeId);
+  wordDownload(`Langentwurf ${b.fach} ${b.klasse}`, `<h1>Unterrichtsentwurf: ${esc(s.titel)}</h1><p>${esc(b.fach)} ${esc(b.klasse)} · ${datumDE(b.datum)}</p>
+    ${v.abschnitte.map((a,i)=>`<h2>${i+1}. ${esc(a.titel)}</h2>${a.key==="verlauf" ? verlaufTabelle(stunde("s3")) : `<p>${esc(b.abschnitte[a.key]||"[noch offen]").replace(/\n/g,"<br>")}</p>`}`).join("")}`); }
+
+/* ===================== Start ===================== */
+const THEME_KEY = "refkompass.theme";
+function setTheme(t){ document.documentElement.dataset.theme = t; localStorage.setItem(THEME_KEY, t); }
+setTheme(localStorage.getItem(THEME_KEY) || "dark");
+$("#themeBtn").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
+$("#resetBtn").addEventListener("click", () => { if (confirm("Alle Änderungen verwerfen und Beispieldaten neu laden?")) { S = beispieldaten(); speichern(); besuchSchritt = null; route(); toast("Beispieldaten geladen"); } });
+route();
+</script>
+</body>
+</html>

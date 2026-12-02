@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RefKompass – Prototyp</title>
+<title>Ref-Manager – Demo</title>
 <style>
 /* Design wie michaelberning.com: dunkel, Orange, Würfel-Logo. Systemschriften, keine externen Abhängigkeiten. */
 :root{
@@ -161,15 +161,15 @@ aside.ki form input{flex:1}
 <body>
 <div class="app" id="app">
   <aside class="nav" aria-label="Hauptnavigation">
-    <a class="brand" href="#/dashboard" aria-label="RefKompass Startseite">
+    <a class="brand" href="#/dashboard" aria-label="Ref-Manager Startseite">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg>
-      <div><b>RefKompass</b><small>Planen · Begründen · Wachsen</small></div>
+      <div><b>Ref-Manager</b><small>Planen · Begründen · Wachsen</small></div>
     </a>
     <nav id="navlinks" class="list" style="gap:4px"></nav>
     <div class="spacer"></div>
     <button class="btn line sm" id="themeBtn" type="button">Hell/Dunkel</button>
     <button class="btn line sm" id="resetBtn" type="button" title="Beispieldaten neu laden">Beispieldaten zurücksetzen</button>
-    <p class="muted small" style="padding:6px">Prototyp · Daten nur in diesem Browser</p>
+    <p class="muted small" style="padding:6px">Demo mit Beispieldaten · Daten nur in diesem Browser</p>
   </aside>
   <main id="view" tabindex="-1"></main>
   <aside class="ki" id="ki" aria-label="KI-Assistent">
@@ -328,7 +328,7 @@ function route(){
   const v = views[name] || vDashboard;
   $("#view").innerHTML = v(id);
   if (v.after) v.after(id);
-  document.title = `${(NAV.find(n=>n[0]===name)||NAV[0])[1]} – RefKompass`;
+  document.title = `${(NAV.find(n=>n[0]===name)||NAV[0])[1]} – Ref-Manager`;
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);
@@ -647,7 +647,7 @@ function vVorgaben(){
 
   <section class="card">
     <h2>Lehrplanbezug</h2>
-    <p>RefKompass erfindet keine Lehrplaninhalte. Jede Kompetenzerwartung erscheint mit Quelle – fehlt sie, siehst du einen Platzhalter wie ${PH("Kompetenzerwartung einfügen")}.</p>
+    <p>Ref-Manager erfindet keine Lehrplaninhalte. Jede Kompetenzerwartung erscheint mit Quelle – fehlt sie, siehst du einen Platzhalter wie ${PH("Kompetenzerwartung einfügen")}.</p>
     <p class="src">Für ${esc(p.bundesland)}: <b>${p.bundesland==="Nordrhein-Westfalen" ? KLP_NRW : "[Bildungsserver/Lehrplanportal deines Bundeslands einfügen]"}</b></p>
   </section>
 
@@ -701,7 +701,7 @@ $("#kiForm").addEventListener("submit", e => { e.preventDefault(); frage($("#kiI
 function wordDownload(titel, body){
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(titel)}</title>
     <style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt} table{border-collapse:collapse;width:100%} td,th{border:1px solid #999;padding:4pt;vertical-align:top} h1{font-size:16pt} h2{font-size:13pt}</style></head><body>${body}
-    <p style="color:#777;font-size:9pt">Erstellt mit RefKompass (Prototyp). KI-Vorschläge vor Verwendung prüfen.</p></body></html>`;
+    <p style="color:#777;font-size:9pt">Erstellt mit Ref-Manager (Prototyp). KI-Vorschläge vor Verwendung prüfen.</p></body></html>`;
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + html], { type: "application/msword" }));
   a.download = titel.replace(/[^\wäöüÄÖÜß -]/g, "").trim().replace(/\s+/g, "_") + ".doc";

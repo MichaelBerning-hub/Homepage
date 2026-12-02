@@ -1,0 +1,3 @@
+/refkompass /ref-manager/ 301
+/refkompass/ /ref-manager/ 301
+/refkompass/* /ref-manager/:splat 301

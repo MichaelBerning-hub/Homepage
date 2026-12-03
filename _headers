@@ -8,3 +8,6 @@
 
 /berning-ai/downloads/*
   X-Robots-Tag: noindex
+
+/berning-ai/material/*
+  X-Robots-Tag: noindex, nofollow

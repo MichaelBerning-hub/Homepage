@@ -164,6 +164,7 @@ section{padding:110px 0}
 .projects .card .media.icon-media{background:linear-gradient(135deg,#26262b,#121214)}
 .cards.five{grid-template-columns:repeat(5,1fr)}
 .cards.three{grid-template-columns:repeat(3,1fr)}
+.grp{font-size:1.35rem;margin:46px 0 18px;padding-bottom:10px;border-bottom:1px solid #2c2c30}#projekte .sec-head{margin-bottom:10px}
 .more-proj{grid-column:1/-1;margin-top:6px}
 .more-proj>summary{cursor:pointer;display:inline-block;padding:12px 22px;border:1px solid #3a3a40;border-radius:999px;font-weight:700;list-style:none}
 .more-proj>summary::-webkit-details-marker{display:none}
@@ -473,10 +474,10 @@ body{overflow-x:clip}
   <div class="wrap">
     <span id="portfolio"></span>
     <div class="sec-head reveal">
-      <p class="eyebrow">Work samples</p>
       <h2 id="pr-title" class="h-display">Projects &amp; Learning Offers</h2>
-      <p>Each project states what <strong>my role</strong> was.</p>
+      <p>Each entry states what <strong>my role</strong> was.</p>
     </div>
+    <h3 class="grp reveal" id="projekte-liste">Projects</h3>
     <div class="cards three">
       <article class="card reveal" id="projekt-berning-ai">
         <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></div>
@@ -486,28 +487,11 @@ body{overflow-x:clip}
           <div class="links"><a class="more" href="/berning-ai/">Visit page (German)</a><a class="more" href="/berning-ai/workshop-formate-berning-ai.pdf">Workshop formats (German)</a></div></div>
       </article>
       <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-        <div class="body"><span class="tag">E-learning · Staff development</span><h3>Using AI safely at work</h3>
-          <p>Clickable learning module for employees (approx. 12 min., in German): data traffic light, case study with decisions, prompt workshop, knowledge check. Linked to the AI literacy obligation under Art. 4 of the EU AI Act.</p>
-          <p class="role"><b>My role:</b> concept, learning objectives, scenarios, implementation</p>
-          <div class="links"><a class="more" href="/lernwirksam/ki-sicher-nutzen/">Try it (German)</a><a class="more" href="/lernwirksam/ki-sicher-nutzen/#konzept">Concept (German)</a></div></div>
-      </article>
-      <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M9.5 7h5.5v4h-3.2L9.5 12.8z"/></svg></div>
         <div class="body"><span class="tag">Own apps · online &amp; prototype</span><h3>Learning Apps for BAMF Language Courses</h3>
           <p>Berufssprachkurs-App with specialist vocabulary, phrases, DTB exam training and AI role plays; Integrationskurs-App (A1–B1, DTZ, “Leben in Deutschland”). Teachers see learners’ progress.</p>
           <p class="role"><b>My role:</b> idea, concept, implementation with AI coding tools</p>
           <div class="links"><a class="more" href="https://app.michaelberning.com/demo">Demo</a><a class="more" href="/apps/integrationskurs/">Integration course</a><a class="more" href="/assets/projekte/berufssprachkurs-app-praesentation.pdf">Presentation (German)</a></div></div>
-      </article>
-    </div>
-    <details class="more-proj">
-      <summary>Show more work samples (10)</summary>
-      <div class="cards three">
-      <article class="card reveal" id="leb-kurskoordination">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></div>
-        <div class="body"><span class="tag">Case study · LEB Lingen · 2023–2025</span><h3>Coordinating Language Courses for Adults</h3>
-          <p>Organised language and qualification courses to BAMF rules, worked with teachers and partners, advised prospective learners and ran course administration. From May 2024 I also taught as a BAMF teacher, including live online.</p>
-          <p class="role"><b>My role:</b> education coordinator and BAMF teacher of German</p></div>
       </article>
       <article class="card reveal" id="refkompass">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
@@ -515,6 +499,34 @@ body{overflow-x:clip}
           <p>Web app for trainee teachers in Germany, online as a prototype since December 2026, pilot use in preparation: plan units and lessons, worksheets at three levels, observed lessons step by step up to the full lesson plan, export as Word files. The AI explains every suggestion (“Why this way?”) and cites only sources the users have added themselves. Curricula are linked, not copied. Runs free of charge on Cloudflare; access by invitation only. The demo shows the interface with sample data.</p>
           <p class="role"><b>My role:</b> idea, concept, implementation with AI coding tools</p>
           <div class="links"><a class="more" href="/ref-manager/">View demo (German)</a></div></div>
+      </article>
+    </div>
+    <details class="more-proj">
+      <summary>Show more projects (2)</summary>
+      <div class="cards three">
+      <article class="card reveal">
+        <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11H11l-5 4v-4H4z"/><path d="M10 8.6a2 2 0 113 1.7c-.7.4-1 .9-1 1.6"/><path d="M12 13.6v.1"/></svg></div>
+        <div class="body"><span class="tag">Prototype</span><h3>Socratic AI Learning Companion</h3>
+          <p>Teaches AI use through questions instead of ready-made answers. No sign-up needed.</p>
+          <p class="role"><b>My role:</b> concept and prototype</p>
+          <div class="links"><a class="more" href="https://lernbegleiter.michaelberning.com">Try it</a><a class="more" href="/lernwirksam/lernbegleiter-konzept.html">Concept (German)</a></div></div>
+      </article>
+      <article class="card reveal" id="leb-kurskoordination">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></div>
+        <div class="body"><span class="tag">Case study · LEB Lingen · 2023–2025</span><h3>Coordinating Language Courses for Adults</h3>
+          <p>Organised language and qualification courses to BAMF rules, worked with teachers and partners, advised prospective learners and ran course administration. From May 2024 I also taught as a BAMF teacher, including live online.</p>
+          <p class="role"><b>My role:</b> education coordinator and BAMF teacher of German</p></div>
+      </article>
+      </div>
+    </details>
+    <h3 class="grp reveal" id="lernangebote">Learning offers</h3>
+    <div class="cards three">
+      <article class="card reveal">
+        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <div class="body"><span class="tag">E-learning · Staff development</span><h3>Using AI safely at work</h3>
+          <p>Clickable learning module for employees (approx. 12 min., in German): data traffic light, case study with decisions, prompt workshop, knowledge check. Linked to the AI literacy obligation under Art. 4 of the EU AI Act.</p>
+          <p class="role"><b>My role:</b> concept, learning objectives, scenarios, implementation</p>
+          <div class="links"><a class="more" href="/lernwirksam/ki-sicher-nutzen/">Try it (German)</a><a class="more" href="/lernwirksam/ki-sicher-nutzen/#konzept">Concept (German)</a></div></div>
       </article>
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><path d="M12 14.5v2.5"/></svg></div>
@@ -524,31 +536,21 @@ body{overflow-x:clip}
           <div class="links"><a class="more" href="/lernwirksam/praxisempfang/">View</a></div></div>
       </article>
       <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11H11l-5 4v-4H4z"/><path d="M10 8.6a2 2 0 113 1.7c-.7.4-1 .9-1 1.6"/><path d="M12 13.6v.1"/></svg></div>
-        <div class="body"><span class="tag">Prototype</span><h3>Socratic AI Learning Companion</h3>
-          <p>Teaches AI use through questions instead of ready-made answers. No sign-up needed.</p>
-          <p class="role"><b>My role:</b> concept and prototype</p>
-          <div class="links"><a class="more" href="https://lernbegleiter.michaelberning.com">Try it</a><a class="more" href="/lernwirksam/lernbegleiter-konzept.html">Concept (German)</a></div></div>
-      </article>
-      <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12.5h7M9 16.5h5"/></svg></div>
-        <div class="body"><span class="tag">Guide · 2026</span><h3>Preparing Lessons with AI</h3>
-          <p>Guide to combining ChatGPT and Claude – one AI drafts, the other reviews. With a prompt formula, checklist and data-protection notes.</p>
-          <p class="role"><b>My role:</b> own guide, content and design</p>
-          <div class="links"><a class="more" href="/assets/projekte/ki-im-unterricht-handreichung.pdf">Open PDF (German)</a></div></div>
-      </article>
-      <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div>
         <div class="body"><span class="tag">Training · 90 min</span><h3>Prompt Workshop for Teachers</h3>
           <p>Prompt design with ACTION+, meta-prompting and Socratic questions.</p>
           <div class="links"><a class="more" href="/lernwirksam/prompt-werkstatt/">View</a></div></div>
       </article>
+    </div>
+    <details class="more-proj">
+      <summary>Show more learning offers (5)</summary>
+      <div class="cards three">
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
         <div class="body"><span class="tag">Exercise · Lernwirksam</span><h3>Assessing AI Feedback</h3>
           <p>Exercise for German teachers: compare and assess AI feedback on a fictional job application.</p>
           <p class="role"><b>My role:</b> learning goal, cases, criteria, transfer task</p>
-          <div class="links"><a class="more" href="/lernwirksam/en/#ki-feedback">Work sample</a></div></div>
+          <div class="links"><a class="more" href="/lernwirksam/en/#ki-feedback">View</a></div></div>
       </article>
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12v8H8l-5 4z"/><path d="M12.5 21l.8-2.9L19.5 12l2.1 2.1-6.2 6.1z"/></svg></div>
@@ -556,6 +558,13 @@ body{overflow-x:clip}
           <p>A unit for an integration course (A1–B1): oral planning in pairs, phrases by level, peer feedback – AI as feedback, not as a ghostwriter.</p>
           <p class="role"><b>My role:</b> own unit, designed and taught in class</p>
           <div class="links"><a class="more" href="/assets/projekte/arbeitsprobe-dtz-schreiben.pdf?v=20261121b">PDF</a></div></div>
+      </article>
+      <article class="card reveal">
+        <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 12.5h7M9 16.5h5"/></svg></div>
+        <div class="body"><span class="tag">Guide · 2026</span><h3>Preparing Lessons with AI</h3>
+          <p>Guide to combining ChatGPT and Claude – one AI drafts, the other reviews. With a prompt formula, checklist and data-protection notes.</p>
+          <p class="role"><b>My role:</b> own guide, content and design</p>
+          <div class="links"><a class="more" href="/assets/projekte/ki-im-unterricht-handreichung.pdf">Open PDF (German)</a></div></div>
       </article>
       <article class="card reveal">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5C5 11 10.5 4.5 20 4.5c0 10-6 15.5-14.5 15.5"/><path d="M5 19.5c3-5 6.5-8.5 10.5-10.5"/></svg></div>
@@ -573,7 +582,7 @@ body{overflow-x:clip}
       </article>
       </div>
     </details>
-    <div class="center"><a class="btn btn-ghost" href="/lernwirksam/en/#arbeitsproben">All Lernwirksam work samples</a></div>
+    <div class="center"><a class="btn btn-ghost" href="/lernwirksam/en/#arbeitsproben">All learning offers on Lernwirksam</a></div>
   </div>
 </section>
 

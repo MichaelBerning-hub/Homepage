@@ -14,7 +14,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 main h1,main h2{font-family:var(--mb-display);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;font-weight:700}
 main h1{font-size:clamp(2rem,5vw,3.6rem)}
 main h3{font-family:var(--mb-display);letter-spacing:.01em}
-::selection{background:var(--mb-accent);color:#fff}
+::selection{background:var(--mb-accent);color:#0a0a0a}
 :focus-visible{outline:2px solid var(--mb-accent)!important;outline-offset:3px}
 
 /* Kopfbereich */
@@ -26,7 +26,7 @@ main h3{font-family:var(--mb-display);letter-spacing:.01em}
 .mb-logo .lid{transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
 .mb-logo:hover .lid{transform:translateY(-5px)}
 .mb-logo b{display:block;font-family:var(--mb-display);text-transform:uppercase;letter-spacing:.08em;font-size:.95rem;line-height:1.05;font-weight:700;white-space:nowrap}
-.mb-logo small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mb-accent);font-weight:700;margin-top:3px;white-space:nowrap}
+.mb-logo small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mb-accent);font-weight:700;margin-top:3px;white-space:nowrap}
 .mb-nav{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;font-weight:600;font-size:.9rem;white-space:nowrap;mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .mb-nav::-webkit-scrollbar{display:none}
 .mb-nav a{position:relative;padding:6px 0;color:#d4d4d8!important}
@@ -36,7 +36,7 @@ main h3{font-family:var(--mb-display);letter-spacing:.01em}
 .mb-actions{display:flex;align-items:center;gap:14px;flex:none;margin-left:auto}
 .mb-langs{display:flex;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.06em}
 .mb-langs a{color:var(--mb-muted)!important}.mb-langs a[aria-current]{color:#fff!important}
-.mb-btn{display:inline-flex;align-items:center;gap:.4em;padding:.6em 1.25em;border-radius:999px;background:var(--mb-accent);color:#fff!important;font-weight:700;font-size:.88rem;white-space:nowrap;transition:transform .15s,background .15s}
+.mb-btn{display:inline-flex;align-items:center;gap:.4em;padding:.6em 1.25em;border-radius:999px;background:var(--mb-accent);color:#0a0a0a!important;font-weight:700;font-size:.88rem;white-space:nowrap;transition:transform .15s,background .15s}
 .mb-btn:hover{background:var(--mb-accent2);transform:translateY(-2px)}
 .mb-home{font-size:.88rem;font-weight:700;color:#d4d4d8!important;white-space:nowrap}
 @media (max-width:860px){
@@ -73,7 +73,7 @@ main h1,main h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 /* Buttons wie auf der Startseite */
 main a.button,main a.cta,main a.dl,main .button.play,main button.btn,main a.btn{
   display:inline-flex;align-items:center;gap:.5em;padding:.75em 1.4em!important;border-radius:999px!important;
-  background:var(--mb-accent)!important;color:#fff!important;border:1.5px solid var(--mb-accent)!important;
+  background:var(--mb-accent)!important;color:#0a0a0a!important;border:1.5px solid var(--mb-accent)!important;
   font-weight:700;text-decoration:none!important;box-shadow:none!important;transition:transform .15s,background .15s}
 main a.button:hover,main a.cta:hover,main a.dl:hover,main .button.play:hover,main button.btn:hover,main a.btn:hover{background:var(--mb-accent2)!important;transform:translateY(-2px)}
 main a.button.secondary,main a.button:not(.solid):not(.play)+a.button.secondary,main button.btn.ghost{background:transparent!important;border-color:#fff!important;color:#fff!important}

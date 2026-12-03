@@ -19,12 +19,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/js/posthog.min.js" defer></script><script src="/assets/js/statistik.js" defer></script>
 </head>
 <body>
 <header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Datenschutzerklärung</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
 <main class="wrap">
   <h1>Datenschutzerklärung</h1>
-  <p class="lead">Diese Website ist bewusst schlank gehalten: keine Cookies, kein Tracking über Websites hinweg, keine Kontaktformulare und keine eingebetteten Inhalte von Dritten. Für eine einfache, cookielose Besucherstatistik nutze ich Cloudflare Web Analytics (siehe Abschnitt 3).</p>
+  <p class="lead">Diese Website ist bewusst schlank gehalten: keine Cookies, kein Tracking über Websites hinweg, keine Kontaktformulare und keine eingebetteten Inhalte von Dritten. Für eine einfache, cookielose Besucherstatistik nutze ich PostHog (siehe Abschnitt 3).</p>
 
   <h2>1. Verantwortlicher</h2>
   <address>
@@ -44,9 +45,10 @@
   </ul>
   <p>Diese Verarbeitung ist erforderlich, um die Website sicher und stabil auszuliefern. Rechtsgrundlage ist mein berechtigtes Interesse an einem funktionsfähigen und sicheren Internetauftritt (Art. 6 Abs. 1 lit. f DSGVO). Mit beiden Anbietern besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Cloudflare und Netlify sind unter dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO) und ergänzend auf Standardvertragsklauseln. Weitere Informationen: <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a> und <a href="https://www.netlify.com/privacy/">Datenschutzerklärung von Netlify</a>.</p>
 
-  <h2>3. Besucherstatistik mit Cloudflare Web Analytics</h2>
-  <p>Um zu erfahren, wie viele Menschen diese Website besuchen und welche Seiten gelesen werden, nutze ich Cloudflare Web Analytics, einen Dienst von Cloudflare, Inc. (San Francisco, USA). Dabei misst ein kleines Skript beim Seitenaufruf technische Angaben wie aufgerufene Seite, Referrer, Ladezeit, Browser- und Gerätetyp sowie das ungefähre Land. Es werden keine Cookies gesetzt, keine Daten im Endgerät gespeichert und keine Nutzerprofile gebildet; Besuche werden nicht über mehrere Websites hinweg verfolgt. Ich sehe nur zusammengefasste Zahlen, keine einzelnen Personen.</p>
-  <p>Rechtsgrundlage ist mein berechtigtes Interesse, die Reichweite meiner Website zu verstehen und das Angebot zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Für die Datenübermittlung in die USA gelten die Angaben in Abschnitt 2. Sie können der Verarbeitung jederzeit widersprechen (Art. 21 DSGVO); technisch verhindern Sie die Messung zum Beispiel mit einem Werbe- oder Skriptblocker.</p>
+  <h2>3. Besucherstatistik mit PostHog</h2>
+  <p>Um zu erfahren, wie viele Menschen diese Website besuchen und welche Seiten gelesen werden, nutze ich PostHog, einen Dienst der PostHog, Inc. (San Francisco, USA). Die Daten werden auf Servern von PostHog in der Europäischen Union verarbeitet. Das Skript liegt auf meinem eigenen Server und wird nicht von PostHog nachgeladen.</p>
+  <p>Erfasst werden nur Seitenaufrufe mit technischen Angaben: aufgerufene Seite, Referrer (die Seite, von der Sie kommen), Browser- und Gerätetyp, Bildschirmgröße und das ungefähre Land. Ich nutze PostHog im cookielosen Modus: Es werden keine Cookies gesetzt und nichts in Ihrem Browser gespeichert (auch kein localStorage). Um Besuche desselben Tages zusammenzufassen, bildet PostHog auf seinem Server aus IP-Adresse, Browserkennung und einem täglich wechselnden Zufallswert einen Hashwert; die IP-Adresse selbst wird nicht gespeichert. Es gibt keine Sitzungsaufzeichnungen, keine Klick-Erfassung und keine Nutzerprofile. Ich sehe nur zusammengefasste Zahlen, keine einzelnen Personen. Wenn Ihr Browser „Do Not Track“ sendet, findet keine Messung statt.</p>
+  <p>Rechtsgrundlage ist mein berechtigtes Interesse, die Reichweite meiner Website zu verstehen und das Angebot zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen (Art. 21 DSGVO), etwa per E-Mail an mich, oder die Messung mit „Do Not Track“ oder einem Skriptblocker verhindern. Weitere Informationen: <a href="https://posthog.com/privacy">Datenschutzerklärung von PostHog</a>.</p>
 
   <h2>4. Schriftarten</h2>
   <p>Die verwendeten Schriftarten sind lokal auf dem Server dieser Website gespeichert. Beim Seitenaufruf wird keine Verbindung zu Google oder anderen Schriftanbietern aufgebaut.</p>

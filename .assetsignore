@@ -7,3 +7,4 @@ fetch-fonts.mjs
 node_modules
 .wrangler
 tools
+worker.js

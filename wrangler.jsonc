@@ -7,5 +7,8 @@
     { "pattern": "michaelberning.com", "custom_domain": true },
     { "pattern": "www.michaelberning.com", "custom_domain": true }
   ],
-  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/berning-ai/material", "/berning-ai/material/*", "/berning-ai/downloads/*"], "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
+  "r2_buckets": [
+    { "binding": "MATERIAL", "bucket_name": "berning-ai-material" }
+  ],
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/berning-ai/material", "/berning-ai/downloads", "/berning-ai/material/*", "/berning-ai/downloads/*"], "html_handling": "auto-trailing-slash", "not_found_handling": "none" }
 }

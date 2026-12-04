@@ -1,30 +1,20 @@
 #!/usr/bin/env python3
-"""Baut Leseprobe und geschützte Vollansicht des Ratgebers „Bio trifft Bot“.
+"""Baut die frei zugängliche Online-Fassung des Ratgebers „Bio trifft Bot“.
 
-Der Volltext liegt NICHT im Repository (es ist öffentlich). Aufruf:
-
-    RATGEBER_CODE='…' python3 tools/build_ratgeber.py /pfad/zu/ratgeber.md
-
-- Alles vor der Zeile <!--CUT--> wird zur öffentlichen Leseprobe.
-- Der ganze Text wird mit dem Zugangscode verschlüsselt (PBKDF2-SHA256 + AES-GCM)
-  und in die Vollansicht geschrieben. Entschlüsselt wird erst im Browser.
-- Neuer Zugangscode = Skript mit neuem RATGEBER_CODE erneut ausführen.
+Aufruf:  python3 tools/build_ratgeber.py tools/ratgeber-bio-trifft-bot.md
+Schreibt lernwirksam/bio-trifft-bot/lesen/index.html.
 """
-import base64, json, os, sys, secrets
+import sys
 from pathlib import Path
 
 import markdown
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-ITER = 600_000
 ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "lernwirksam" / "bio-trifft-bot"
 
 TITLE = "Bio trifft Bot"
 SUB = "Ein Einstieg in KI für Biologielehrkräfte"
-MAIL = "mailto:kontakt@michaelberning.com?subject=Anfrage%20Ratgeber%20%E2%80%9EBio%20trifft%20Bot%E2%80%9C"
+MAIL = "mailto:kontakt@michaelberning.com?subject=Ratgeber%20%E2%80%9EBio%20trifft%20Bot%E2%80%9C"
 
 CSS = """:root{color-scheme:dark;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -93,42 +83,24 @@ def chapter_titles(text):
     return [l[3:].strip() for l in text.splitlines() if l.startswith("## ")]
 
 
-def encrypt(plain: str, code: str) -> dict:
-    salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
-    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(code.encode())
-    ct = AESGCM(key).encrypt(iv, plain.encode(), None)
-    b = lambda x: base64.b64encode(x).decode()
-    return {"v": 1, "iter": ITER, "salt": b(salt), "iv": b(iv), "ct": b(ct)}
-
-
 def main():
-    src, code = Path(sys.argv[1]), os.environ.get("RATGEBER_CODE", "").strip()
-    if not code:
-        sys.exit("RATGEBER_CODE fehlt.")
-    text = src.read_text(encoding="utf-8")
-    sample, _ = text.split("<!--CUT-->", 1)
-    full = text.replace("<!--CUT-->", "")
-    rest = chapter_titles(text.split("<!--CUT-->", 1)[1])
-
-    # Leseprobe (öffentlich)
-    locked = "\n".join(f"<li>{t}</li>" for t in rest)
-    page = head("Leseprobe: " + TITLE, "Leseprobe aus dem Ratgeber „Bio trifft Bot: Ein Einstieg in KI für Biologielehrkräfte“: Einleitung und Grundlagen.", "/lernwirksam/bio-trifft-bot/leseprobe/") + f"""
+    text = Path(sys.argv[1]).read_text(encoding="utf-8").replace("<!--CUT-->", "")
+    page = head(TITLE + " – online lesen", "Bio trifft Bot: Ein Einstieg in KI für Biologielehrkräfte. Der komplette Ratgeber kostenlos online: Grundlagen, Datenschutz, Prompts, Unterrichtsskizzen.", "/lernwirksam/bio-trifft-bot/lesen/") + f"""
 <section class="hero"><div class="wrap">
-<span class="tag">Leseprobe · Kapitel 1 und 2 von 11</span>
+<span class="tag">Ratgeber · frei zugänglich · alle 11 Kapitel</span>
 <h1>{TITLE}</h1>
 <p class="sub">{SUB}</p>
+<p class="meta">Michael Berning · Stand: Dezember 2026</p>
+<div class="toolbar noprint"><button class="btn ghost" type="button" onclick="window.print()">Drucken oder als PDF speichern</button></div>
 </div></section>
 <div class="wrap">
 <article>
-{md(sample)}
+{md(text)}
 </article>
-<section class="box cta" aria-labelledby="h-weiter">
-<h2 id="h-weiter">So geht es weiter</h2>
-<p>In der Vollansicht folgen neun weitere Kapitel, jedes mit einem Praxisbeispiel:</p>
-<ul class="locked">
-{locked}
-</ul>
-<p><a class="btn" href="/lernwirksam/bio-trifft-bot/vollansicht/">Zur Vollansicht (mit Zugangscode)</a><a class="btn ghost button secondary" href="{MAIL}">Zugangscode anfragen</a></p>
+<section class="box cta noprint" aria-labelledby="h-kontakt">
+<h2 id="h-kontakt">Fragen oder Fortbildung?</h2>
+<p>Sie möchten den Ratgeber in Ihrer Fachgruppe nutzen oder eine Fortbildung dazu? Schreiben Sie mir.</p>
+<p><a class="btn" href="{MAIL}">Per E-Mail schreiben</a></p>
 </section>
 </div>
 </main>
@@ -136,76 +108,10 @@ def main():
 </body>
 </html>
 """
-    (BASE / "leseprobe").mkdir(parents=True, exist_ok=True)
-    (BASE / "leseprobe" / "index.html").write_text(page, encoding="utf-8")
-
-    # Vollansicht (verschlüsselt)
-    payload = json.dumps(encrypt(md(full), code))
-    js = """
-<script>
-(function(){
-var DATA=__DATA__,KEY='bio-trifft-bot-code';
-var form=document.getElementById('unlock'),inp=document.getElementById('code'),err=document.getElementById('err'),gate=document.getElementById('gate'),out=document.getElementById('out'),btn=document.getElementById('go');
-function b64(s){var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
-async function open(code){
- var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
- var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(DATA.salt),iterations:DATA.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
- var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(DATA.iv)},key,b64(DATA.ct));
- return new TextDecoder().decode(pt);
-}
-async function tryCode(code,quiet){
- btn.disabled=true;if(!quiet)err.textContent='Wird geprüft …';
- try{
-  var html=await open(code);
-  document.getElementById('text').innerHTML=html;gate.hidden=true;out.hidden=false;
-  try{sessionStorage.setItem(KEY,code);}catch(e){}
-  document.getElementById('title').focus();
- }catch(e){
-  if(!quiet){err.textContent='Der Zugangscode stimmt nicht. Bitte prüfen Sie Groß- und Kleinschreibung.';inp.focus();}
-  try{sessionStorage.removeItem(KEY);}catch(e2){}
- }
- btn.disabled=false;
-}
-form.addEventListener('submit',function(e){e.preventDefault();var c=inp.value.trim();if(c)tryCode(c,false);});
-document.getElementById('print').addEventListener('click',function(){window.print();});
-document.getElementById('lock').addEventListener('click',function(){try{sessionStorage.removeItem(KEY);}catch(e){}location.reload();});
-if(!window.crypto||!crypto.subtle){err.textContent='Ihr Browser unterstützt die Entschlüsselung nicht. Bitte nutzen Sie einen aktuellen Browser.';btn.disabled=true;return;}
-var saved=null;try{saved=sessionStorage.getItem(KEY);}catch(e){}
-if(saved)tryCode(saved,true);
-})();
-</script>""".replace("__DATA__", payload)
-    page = head("Vollansicht: " + TITLE, "Geschützte Vollansicht des Ratgebers „Bio trifft Bot“.", "/lernwirksam/bio-trifft-bot/vollansicht/", robots="noindex,nofollow") + f"""
-<section class="hero"><div class="wrap">
-<span class="tag">Vollansicht · alle 11 Kapitel</span>
-<h1 id="title" tabindex="-1">{TITLE}</h1>
-<p class="sub">{SUB}</p>
-<p class="meta">Michael Berning · Stand: Dezember 2026</p>
-</div></section>
-<div class="wrap">
-<section class="box" id="gate" aria-labelledby="h-gate">
-<h2 id="h-gate">Zugangscode eingeben</h2>
-<p>Die Vollansicht ist geschützt. Den Zugangscode erhalten Sie von mir auf Anfrage.</p>
-<form id="unlock" autocomplete="off">
-<label for="code">Zugangscode</label>
-<input id="code" name="code" type="password" autocomplete="off" spellcheck="false" required>
-<p class="err" id="err" role="status" aria-live="polite"></p>
-<button class="btn" id="go" type="submit">Öffnen</button><a class="btn ghost button secondary" href="/lernwirksam/bio-trifft-bot/leseprobe/">Erst die Leseprobe lesen</a>
-</form>
-<p class="small">Noch keinen Code? <a href="{MAIL}">Per E-Mail anfragen</a>. Der Text wird erst in Ihrem Browser entschlüsselt. Ihr Code wird nicht an einen Server übertragen.</p>
-</section>
-<div id="out" hidden>
-<div class="toolbar noprint"><button class="btn ghost" id="print" type="button">Drucken oder als PDF speichern</button><button class="btn ghost" id="lock" type="button">Wieder sperren</button></div>
-<article id="text"></article>
-</div>
-</div>
-</main>
-{FOOTER}{js}
-</body>
-</html>
-"""
-    (BASE / "vollansicht").mkdir(parents=True, exist_ok=True)
-    (BASE / "vollansicht" / "index.html").write_text(page, encoding="utf-8")
-    print("Leseprobe und Vollansicht gebaut.")
+    out = BASE / "lesen"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(page, encoding="utf-8")
+    print("Online-Fassung gebaut.")
 
 
 if __name__ == "__main__":

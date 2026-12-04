@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio trifft Bot – online lesen | Michael Berning</title>
+<meta name="description" content="Bio trifft Bot: Ein Einstieg in KI für Biologielehrkräfte. Der komplette Ratgeber kostenlos online: Grundlagen, Datenschutz, Prompts, Unterrichtsskizzen.">
+<link rel="canonical" href="https://michaelberning.com/lernwirksam/bio-trifft-bot/lesen/">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
+<style>
+:root{color-scheme:dark;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.7 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--display);margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.hero{padding:clamp(30px,6vw,56px) 0 6px}
+.tag{display:inline-block;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(2rem,5vw,3rem);text-wrap:balance}
+.sub{font-family:var(--display);color:#d4d4d8;font-size:clamp(1.1rem,2.6vw,1.4rem);margin:6px 0 0}
+.meta{color:var(--muted);font-size:.95rem;margin:14px 0 0}
+article{padding:10px 0 20px}
+article h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:42px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+article p{margin:12px 0}
+article ul,article ol{padding-left:1.6em}article li{margin:6px 0}
+article strong{color:#fff}
+article hr{border:0;border-top:1px solid var(--line);margin:36px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);margin:26px 0}
+.box h2{font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 10px}
+.locked{list-style:none;padding:0;margin:10px 0 0}
+.locked li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.locked li::before{content:"🔒 ";}
+.cta{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:#0a0a0a;font:700 1rem "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:10px 8px 0 0}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+label{display:block;font-weight:700;margin:6px 0}
+input{width:100%;max-width:360px;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit}
+.err{color:#fca5a5;min-height:1.6em;margin:8px 0 0}
+.small{color:var(--muted);font-size:.9rem}
+#title:focus{outline:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
+@media print{.mb-header,.mb-footer,.toolbar,.noprint{display:none!important}body{background:#fff;color:#000;font-size:11pt}article strong{color:#000}article h2{border-color:#ccc}.tag{color:#b3360a}.sub,.meta{color:#333}}
+</style>
+</head>
+<body>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Ratgeber</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/lernwirksam/bio-trifft-bot/">← Zum Ratgeber</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<span class="tag">Ratgeber · frei zugänglich · alle 11 Kapitel</span>
+<h1>Bio trifft Bot</h1>
+<p class="sub">Ein Einstieg in KI für Biologielehrkräfte</p>
+<p class="meta">Michael Berning · Stand: Dezember 2026</p>
+<div class="toolbar noprint"><button class="btn ghost" type="button" onclick="window.print()">Drucken oder als PDF speichern</button></div>
+</div></section>
+<div class="wrap">
+<article>
+<h2>1. Einleitung</h2>
+<p><strong>Für wen ist dieser Ratgeber?</strong>
+Dieser Ratgeber ist für Biologielehrkräfte, Referendarinnen und Referendare sowie Lehramtsstudierende, die bisher wenig mit KI gearbeitet haben. Technisches Vorwissen brauchen Sie nicht. Wichtiger ist, dass Sie Neues ausprobieren und Ergebnisse kritisch prüfen.</p>
+<p><strong>Was können Sie danach?</strong>
+Nach der Lektüre können Sie:</p>
+<ul>
+<li>vereinfacht erklären, wie ein KI-Chatbot funktioniert und wo seine Grenzen liegen,</li>
+<li>KI rechtssicher und datenschutzkonform nutzen,</li>
+<li>wirksame Prompts für Ihre Unterrichtsvorbereitung schreiben,</li>
+<li>KI so einsetzen, dass Ihre Lernenden biologisch denken, statt Antworten nur zu übernehmen.</li>
+</ul>
+<p><strong>Ein Beispiel vorab</strong>
+Frau Krüger plant eine Stunde zur Fotosynthese in Klasse 7. Sie bittet einen Chatbot um eine Erklärung für Zwölfjährige. Die Antwort klingt überzeugend, enthält aber einen typischen Fehler: Pflanzen „atmen Kohlenstoffdioxid ein und Sauerstoff aus“. Dass Pflanzen auch Zellatmung betreiben, fehlt. Diese Fehlvorstellung haben viele Lernende ohnehin. Frau Krüger korrigiert den Text deshalb nicht stillschweigend. Sie macht daraus eine Aufgabe: Die Klasse sucht den Fehler selbst. So wird die Schwäche der KI zum Lernanlass.</p>
+<p><strong>Wie Sie den Ratgeber nutzen</strong>
+Die Kapitel bauen aufeinander auf. Lesen Sie sie am besten in dieser Reihenfolge und probieren Sie die Übungen gleich aus. Sie brauchen dafür nur einen Browser und Zugang zu einem Chatbot.</p>
+<h2>2. Grundlagen: Was KI ist und was nicht</h2>
+<p><strong>Die wichtigsten Begriffe</strong></p>
+<ul>
+<li><strong>Künstliche Intelligenz (KI):</strong> Sammelbegriff für Computersysteme, die Aufgaben lösen, für die sonst menschliches Denken nötig ist.</li>
+<li><strong>Maschinelles Lernen:</strong> Das System lernt Muster aus vielen Beispieldaten. Feste Regeln werden ihm nicht einprogrammiert.</li>
+<li><strong>Generative KI:</strong> KI, die neue Inhalte erzeugt, etwa Texte, Bilder oder Audio.</li>
+<li><strong>Sprachmodell:</strong> Die Technik hinter Chatbots wie ChatGPT oder Claude.</li>
+</ul>
+<p><strong>Wie ein Chatbot arbeitet</strong>
+Ein Sprachmodell hat aus riesigen Textmengen gelernt, welche Wörter typischerweise aufeinanderfolgen. Beim Antworten berechnet es Schritt für Schritt das wahrscheinlichste nächste Wort. Es „weiß“ also nichts im menschlichen Sinn. Es erzeugt Sprache, die plausibel klingt.</p>
+<p><strong>Ein Beispiel</strong>
+Sie fragen: „Nenne drei Quellen zur Wirkung von Neonikotinoiden auf Wildbienen.“ Der Chatbot liefert drei Titel mit Autorinnen, Jahr und Zeitschrift. Zwei davon gibt es wirklich. Der dritte ist frei erfunden, sieht aber genauso seriös aus. Das nennt man <strong>Halluzination</strong>. Das Modell lügt dabei nicht absichtlich. Es setzt ein Muster fort, das nach Fachliteratur aussieht.</p>
+<p><strong>Die drei wichtigsten Grenzen</strong></p>
+<ol>
+<li><strong>Halluzinationen:</strong> falsche Aussagen, die überzeugend klingen.</li>
+<li><strong>Wissensstand:</strong> Ohne Internetzugang kennt das Modell neue Forschung nicht.</li>
+<li><strong>Bias:</strong> Verzerrungen aus den Trainingsdaten, zum Beispiel einseitige Beispiele oder Darstellungen.</li>
+</ol>
+<p><strong>Merksatz:</strong> KI liefert gute Ideen, ist aber keine Fachquelle. Prüfen Sie jede fachliche Aussage.</p>
+<h2>3. Rechtlicher und ethischer Rahmen</h2>
+<p><strong>Datenschutz zuerst</strong>
+Geben Sie in frei verfügbare Chatbots keine personenbezogenen Daten von Lernenden ein. Dazu gehören Namen, Noten, Diagnosen und Förderbedarfe. Was Sie eingeben, kann der Anbieter je nach Bedingungen speichern und weiterverarbeiten.</p>
+<p><strong>Ein Beispiel</strong>
+Herr Yilmaz möchte Rückmeldungen zu 28 Versuchsprotokollen geben. Er fotografiert die Hefte mitsamt Namen und lädt die Fotos in seinen privaten Chatbot-Account hoch. Das ist datenschutzrechtlich problematisch. Besser ist eine von zwei Varianten: Er schwärzt die Namen und ersetzt sie durch Nummern. Oder er nutzt ein KI-Werkzeug, das Schule oder Land freigegeben haben.</p>
+<p><strong>EU AI Act: Pflicht zur KI-Kompetenz</strong>
+Seit dem 2. Februar 2025 gilt Artikel 4 des KI-Gesetzes. Mit dem digitalen Omnibus zu KI, wirksam seit Mitte Juli 2026, wurde er überarbeitet. Aus der früheren Pflicht, die KI-Kompetenz des Personals sicherzustellen, ist nun eine Pflicht zum Handeln geworden. <em>Einschätzung:</em> Für Schulen heißt das vor allem, Fortbildungen anzubieten und zu dokumentieren. Wie das im Einzelnen aussieht, klären Land und Schulträger.</p>
+<p><strong>Vorgaben von Land und Schule</strong>
+Klären Sie vor dem Einsatz zwei Fragen: Welche Werkzeuge sind an Ihrer Schule erlaubt? Und welche Altersgrenzen nennen die Anbieter in ihren Nutzungsbedingungen?</p>
+<p><strong>Ethische Grundsätze</strong></p>
+<ul>
+<li><strong>Transparenz:</strong> Sagen Sie offen, wann Material mit KI erstellt wurde.</li>
+<li><strong>Verantwortung:</strong> Für die fachliche Richtigkeit bleiben Sie verantwortlich, nicht die KI.</li>
+<li><strong>Fairness:</strong> Lernende ohne eigenen Zugang zu KI dürfen keine Nachteile haben.</li>
+</ul>
+<h2>4. Biologiedidaktik kurz aufgefrischt</h2>
+<p>KI ist nur dann hilfreich, wenn sie einem didaktischen Ziel dient. Drei Grundlagen helfen bei der Planung.</p>
+<p><strong>Die vier Kompetenzbereiche</strong>
+Die Bildungsstandards Biologie unterscheiden:</p>
+<ul>
+<li><strong>Sachkompetenz:</strong> biologisches Wissen verstehen und anwenden</li>
+<li><strong>Erkenntnisgewinnung:</strong> beobachten, Hypothesen bilden, experimentieren, Modelle nutzen</li>
+<li><strong>Kommunikation:</strong> Informationen erschließen und fachlich korrekt darstellen</li>
+<li><strong>Bewertung:</strong> biologische Sachverhalte ethisch und gesellschaftlich beurteilen</li>
+</ul>
+<p><strong>Basiskonzepte</strong>
+Basiskonzepte wie <em>Struktur und Funktion</em>, <em>System</em> und <em>Entwicklung</em> verbinden einzelne Themen zu einem roten Faden.</p>
+<p><strong>Schülervorstellungen</strong>
+Lernende bringen Alltagsvorstellungen mit, etwa „Blut ist in den Venen blau“. Guter Unterricht nimmt solche Vorstellungen auf und bearbeitet sie.</p>
+<p><strong>Ein Beispiel: Thema Herz und Blutkreislauf, Klasse 8</strong>
+Frau Okafor fragt sich bei jedem Kompetenzbereich, ob KI sinnvoll helfen kann:</p>
+<ul>
+<li><em>Sachkompetenz:</em> KI erstellt Erklärtexte auf zwei Niveaus. Frau Okafor prüft sie.</li>
+<li><em>Erkenntnisgewinnung:</em> Die Lernenden messen ihren eigenen Puls vor und nach Bewegung. Hier hilft KI nicht, die echten Daten sind wichtiger.</li>
+<li><em>Kommunikation:</em> KI gibt Rückmeldung zu einem Schülertext, ob die Fachbegriffe richtig verwendet wurden.</li>
+<li><em>Bewertung:</em> KI liefert Pro- und Contra-Argumente zur Organspende als Ausgangspunkt für die Diskussion.</li>
+</ul>
+<p>So wird klar: KI unterstützt manche Kompetenzbereiche stark, andere kaum.</p>
+<h2>5. Erste Schritte: Gute Prompts schreiben</h2>
+<p>Ein <strong>Prompt</strong> ist Ihre Anweisung an die KI. Je klarer der Prompt, desto brauchbarer die Antwort.</p>
+<p><strong>Die vier Bausteine</strong></p>
+<ol>
+<li><strong>Rolle:</strong> Als wer soll die KI antworten?</li>
+<li><strong>Kontext:</strong> Klassenstufe, Vorwissen, Ziel der Stunde</li>
+<li><strong>Aufgabe:</strong> Was genau soll entstehen?</li>
+<li><strong>Format:</strong> Länge, Gliederung, Sprache, Niveau</li>
+</ol>
+<p><strong>Ein Beispiel: Osmose, Klasse 8</strong></p>
+<p><em>Schwacher Prompt:</em> „Erkläre Osmose.“ Die Antwort ist meist zu lang und zu abstrakt und passt nicht zur Klasse.</p>
+<p><em>Starker Prompt:</em> „Du bist eine erfahrene Biologielehrkraft. Meine Klasse 8 kennt Diffusion, aber noch keine Membranen. Erkläre Osmose am Beispiel einer Gurke in Salzwasser. Schreibe höchstens 120 Wörter in einfacher Sprache, mit einem Alltagsbeispiel und drei Verständnisfragen am Ende.“</p>
+<p>Die zweite Antwort lässt sich fast direkt verwenden. Prüfen müssen Sie sie trotzdem.</p>
+<p><strong>Nachschärfen statt neu anfangen</strong>
+Ein Prompt muss nicht beim ersten Mal sitzen. Arbeiten Sie im Dialog weiter:</p>
+<ul>
+<li>„Kürzer, bitte.“</li>
+<li>„Ersetze das Fremdwort ‚semipermeabel‘ durch eine Umschreibung.“</li>
+<li>„Füge eine Aufgabe für leistungsstarke Lernende hinzu.“</li>
+</ul>
+<p><strong>Übung</strong>
+Wählen Sie ein Thema aus Ihrer nächsten Unterrichtsstunde. Schreiben Sie zuerst einen Ein-Satz-Prompt. Ergänzen Sie dann nacheinander Rolle, Kontext und Format. Vergleichen Sie die Antworten: Was hat sich verbessert?</p>
+<h2>6. KI für die Unterrichtsvorbereitung</h2>
+<p>Hier spart KI Ihnen am schnellsten Zeit, solange Sie jedes Ergebnis prüfen.</p>
+<p><strong>Vier typische Einsatzfelder</strong></p>
+<ul>
+<li><strong>Differenzierung:</strong> einen Fachtext auf mehreren Niveaus erstellen</li>
+<li><strong>Fehlvorstellungen sammeln:</strong> typische Irrtümer zu einem Thema vorab kennen</li>
+<li><strong>Aufgaben entwerfen:</strong> Übungen zu verschiedenen Anforderungsbereichen</li>
+<li><strong>Erwartungshorizonte:</strong> Musterlösungen und Bewertungskriterien als Entwurf</li>
+</ul>
+<p><strong>Ein Beispiel: Evolution, Klasse 10</strong>
+Herr Brandt bereitet eine Stunde zur Selektion vor. Er nutzt drei Prompts:</p>
+<ol>
+<li>„Nenne fünf typische Schülervorstellungen zur Evolution der Giraffe und je eine fachlich korrekte Gegenerklärung.“ Die KI nennt unter anderem: „Giraffen strecken ihren Hals, und das vererben sie.“ Diese Vorstellung nach Lamarck kennt Herr Brandt aus der Fachdidaktik. Er nimmt sie als Einstieg.</li>
+<li>„Formuliere den Erklärtext zur Selektion in drei Versionen: einfache Sprache, Standard, erweitert mit Fachbegriffen.“</li>
+<li>„Erstelle einen Erwartungshorizont zur Aufgabe: ‚Erkläre die Entstehung langer Hälse nach Darwin.‘“</li>
+</ol>
+<p><strong>Die Pflicht zur Prüfung</strong>
+Herr Brandt liest jedes Ergebnis fachlich gegen. In Version 3 steht: „Die Giraffe passt sich an.“ Das ist missverständlich, denn es klingt nach Absicht. Er ändert den Satz in: „Die Population verändert sich über Generationen.“</p>
+<p><strong>Faustregel:</strong> KI liefert Entwürfe. Erst nach Ihrer Prüfung wird daraus Unterrichtsmaterial.</p>
+<h2>7. KI im Unterricht mit Lernenden</h2>
+<p>Jetzt arbeiten die Lernenden selbst mit KI. Entscheidend ist, dass sie dabei biologisch denken.</p>
+<p><strong>Vier bewährte Formate</strong></p>
+<ul>
+<li><strong>Modellkritik:</strong> KI-Bilder auf fachliche Fehler untersuchen</li>
+<li><strong>Erkenntnisgewinnung:</strong> Hypothesen und Versuchsideen mit KI entwickeln und dann echt überprüfen</li>
+<li><strong>Bestimmungs-Apps:</strong> Pflanzen und Tiere im Freiland bestimmen, etwa mit Flora Incognita</li>
+<li><strong>Rollengespräch:</strong> Die KI spielt ein Organell, ein Organ oder eine Forscherin</li>
+</ul>
+<p><strong>Ein Beispiel: Pflanzenzelle, Klasse 6</strong>
+Frau Lindner lässt eine Bild-KI „eine Pflanzenzelle für ein Schulbuch“ erzeugen. Das Bild sieht professionell aus. Die Lernenden vergleichen es mit dem Mikroskopbild einer Zwiebelhaut und einer Fachabbildung. Sie finden zum Beispiel:</p>
+<ul>
+<li>Eine Zellwand ist kaum zu erkennen.</li>
+<li>Einige Strukturen gibt es in Wirklichkeit gar nicht.</li>
+<li>Die Beschriftungen sind unleserlich oder falsch.</li>
+</ul>
+<p><em>Hinweis:</em> Welche Fehler auftreten, hängt vom Werkzeug ab. Testen Sie das Bild vorher.</p>
+<p>Die Lernenden erstellen eine Fehlerliste und korrigieren das Bild in einer Skizze. Damit üben sie Modellkritik, einen Kern der Erkenntnisgewinnung.</p>
+<p><strong>Regeln für den Einsatz</strong></p>
+<ul>
+<li>Klare Aufgabe: Was soll die KI tun, was die Lernenden?</li>
+<li>Ergebnisse immer an Quellen, Beobachtungen oder Experimenten prüfen</li>
+<li>Erlaubte, datenschutzkonforme Werkzeuge verwenden</li>
+<li>Zum Abschluss reflektieren: Wo hat die KI geholfen, wo lag sie falsch?</li>
+</ul>
+<h2>8. KI als Unterrichtsthema: Bewertungskompetenz</h2>
+<p>KI ist nicht nur ein Werkzeug, sondern auch Gegenstand der modernen Biologie. Daraus ergeben sich gute Anlässe für Bewertungsaufgaben.</p>
+<p><strong>Wo KI in der Biologie heute arbeitet</strong></p>
+<ul>
+<li><strong>Proteinforschung:</strong> KI sagt die räumliche Struktur von Proteinen voraus. Für diese Forschung gab es 2024 den Chemie-Nobelpreis.</li>
+<li><strong>Medizin:</strong> KI unterstützt bei der Auswertung von Röntgenbildern oder Hautaufnahmen.</li>
+<li><strong>Artenschutz:</strong> KI erkennt Tierarten auf Kamerafallenbildern oder an Vogelstimmen.</li>
+</ul>
+<p><strong>Ein Beispiel: Hautkrebs-Diagnose, Sek II</strong>
+Ausgangsfrage: <em>„Soll eine KI allein entscheiden, ob ein Muttermal entfernt wird?“</em></p>
+<p>Die Lernenden gehen in vier Schritten vor:</p>
+<ol>
+<li><strong>Sachverhalt klären:</strong> Wie lernt eine KI, Hautveränderungen zu erkennen? Was bedeuten falsch-positive und falsch-negative Befunde?</li>
+<li><strong>Werte benennen:</strong> Gesundheit, Sicherheit, Verantwortung, Gerechtigkeit. Ein Beispiel für Gerechtigkeit: Erkennt die KI Hautveränderungen bei dunkler Haut ebenso gut?</li>
+<li><strong>Optionen abwägen:</strong> KI allein, KI mit Ärztin oder Arzt, keine KI</li>
+<li><strong>Urteil begründen:</strong> schriftlich, mit Bezug auf die Werte</li>
+</ol>
+<p>Der Chatbot kann in Schritt 3 Argumente liefern. Die Lernenden prüfen, welche davon stichhaltig sind und welche fehlen.</p>
+<p><strong>Warum das wichtig ist</strong>
+Ihre Lernenden werden als Patientinnen, Wähler und Fachkräfte über KI mitentscheiden. Bewertungskompetenz bereitet sie darauf vor.</p>
+<h2>9. Leistungsbewertung und Prüfungen</h2>
+<p>Wenn KI Texte schreiben kann, müssen Aufgaben anders gestaltet werden. Verbote allein reichen nicht. Sogenannte KI-Detektoren gelten als unzuverlässig und eignen sich nicht als Beweis.</p>
+<p><strong>Aufgaben, die mit KI sinnvoll bleiben</strong></p>
+<ul>
+<li><strong>Eigene Daten:</strong> Protokolle zu Experimenten, die in der Stunde durchgeführt wurden</li>
+<li><strong>Prozess statt Produkt:</strong> Skizzen, Zwischenstände und Lerntagebücher bewerten</li>
+<li><strong>Mündliche Anteile:</strong> Ergebnisse erklären und Rückfragen beantworten</li>
+<li><strong>Lokaler Bezug:</strong> zum Beispiel die Untersuchung des Schulteichs, die keine KI kennt</li>
+<li><strong>KI-Ergebnisse prüfen:</strong> eine KI-Antwort fachlich korrigieren lassen</li>
+</ul>
+<p><strong>Ein Beispiel: Ampelregel für das Versuchsprotokoll „Keimung von Kressesamen“</strong>
+Herr Vogel legt vorab offen fest:</p>
+<ul>
+<li>🔴 <strong>Rot, KI verboten:</strong> Messwerte und Beobachtungen</li>
+<li>🟡 <strong>Gelb, KI erlaubt mit Kennzeichnung:</strong> Rechtschreibprüfung, Formulierungshilfe bei der Einleitung</li>
+<li>🟢 <strong>Grün, KI ausdrücklich erwünscht:</strong> Ideen für mögliche Fehlerquellen sammeln. Diese müssen danach selbst begründet werden.</li>
+</ul>
+<p>Die Lernenden notieren am Ende in zwei Sätzen, wofür sie KI genutzt haben. Bewertet wird vor allem die Auswertung der eigenen Messdaten.</p>
+<p><strong>Transparenz schafft Fairness</strong>
+Klare Regeln vor der Aufgabe sind fairer als ein Verdacht danach. Stimmen Sie die Regeln möglichst in der Fachgruppe ab.</p>
+<h2>10. Praxisbeispiele: drei Unterrichtsskizzen</h2>
+<p><strong>Skizze 1: Ökologie, Klasse 7, „Wer lebt auf unserem Schulgelände?“</strong></p>
+<ul>
+<li><em>Einstieg:</em> Die Lernenden notieren ihre Vermutungen, welche Arten auf dem Gelände vorkommen.</li>
+<li><em>Erarbeitung:</em> Kleingruppen bestimmen Pflanzen mit einer Bestimmungs-App und überprüfen das Ergebnis mit einem Bestimmungsschlüssel.</li>
+<li><em>KI-Rolle:</em> Die App macht Vorschläge, die Lernenden prüfen sie.</li>
+<li><em>Sicherung:</em> eine Artenkarte des Schulgeländes</li>
+</ul>
+<p><strong>Skizze 2: Zellbiologie, Klasse 8, „Interview mit einem Mitochondrium“</strong></p>
+<ul>
+<li><em>Einstieg:</em> Ein KI-Bild einer Tierzelle wird auf Fehler untersucht.</li>
+<li><em>Erarbeitung:</em> Paare führen mit einem freigegebenen Chatbot ein Interview. Die KI spielt das Mitochondrium.</li>
+<li><em>KI-Rolle:</em> Gesprächspartner, dessen Aussagen die Lernenden mit dem Schulbuch abgleichen.</li>
+<li><em>Sicherung:</em> Steckbrief „Mitochondrium“ mit mindestens einer korrigierten KI-Aussage</li>
+</ul>
+<p><strong>Skizze 3: Genetik, Sek II, „Genschere CRISPR: Darf man das?“</strong></p>
+<ul>
+<li><em>Einstieg:</em> Fallbeispiel einer Erbkrankheit</li>
+<li><em>Erarbeitung:</em> Fachtexte zum Wirkprinzip lesen. KI erzeugt Pro- und Contra-Argumente zu Eingriffen in die Keimbahn.</li>
+<li><em>KI-Rolle:</em> Lieferant von Argumenten, die die Lernenden auf Stichhaltigkeit prüfen und ergänzen.</li>
+<li><em>Sicherung:</em> begründetes Urteil nach den vier Schritten aus Kapitel 8</li>
+</ul>
+<p><strong>Gemeinsames Prinzip</strong>
+In allen drei Skizzen liefert die KI Material. Denken, Prüfen und Urteilen bleibt Aufgabe der Lernenden.</p>
+<h2>11. Werkzeugkasten</h2>
+<p><strong>Checkliste für den Start</strong></p>
+<ul>
+<li>☐ Erlaubte KI-Werkzeuge an meiner Schule geklärt</li>
+<li>☐ Keine personenbezogenen Daten eingegeben</li>
+<li>☐ Didaktisches Ziel vor dem Werkzeug festgelegt</li>
+<li>☐ Jedes KI-Ergebnis fachlich geprüft</li>
+<li>☐ KI-Nutzung gegenüber den Lernenden offengelegt</li>
+<li>☐ Regeln für die KI-Nutzung bei Aufgaben vorab festgelegt</li>
+</ul>
+<p><strong>Prompt-Vorlage zum Kopieren</strong>
+„Du bist eine erfahrene Biologielehrkraft. Meine Klasse [Stufe] kennt bereits [Vorwissen]. Erstelle [Material] zum Thema [Thema]. Umfang: [Länge]. Sprache: [einfach/Standard]. Füge am Ende [Aufgaben/Fragen] hinzu.“</p>
+<p><em>Ausgefülltes Beispiel:</em> „… Meine Klasse 9 kennt bereits den Aufbau des Auges. Erstelle ein Arbeitsblatt zum Thema Kurzsichtigkeit. Umfang: eine Seite. Sprache: Standard. Füge am Ende drei Aufgaben in steigender Schwierigkeit hinzu.“</p>
+<p><strong>Kleines Glossar</strong></p>
+<ul>
+<li><strong>Prompt:</strong> Anweisung an die KI</li>
+<li><strong>Halluzination:</strong> falsche Aussage der KI, die überzeugend klingt</li>
+<li><strong>Bias:</strong> Verzerrung durch einseitige Trainingsdaten</li>
+<li><strong>Sprachmodell:</strong> KI, die Texte auf Basis von Wahrscheinlichkeiten erzeugt</li>
+</ul>
+<p><strong>Weiterlernen</strong></p>
+<ul>
+<li>KI-Campus (ki-campus.org): kostenlose Onlinekurse, auch zu KI in der Bildung</li>
+<li>Der Bildungsserver Ihres Bundeslandes: Handreichungen und freigegebene Werkzeuge</li>
+<li>KI-Service-Desk der EU-Kommission: Gesetzestext und Erläuterungen zum AI Act</li>
+</ul>
+<hr />
+<p><em>Alle Personen in den Beispielen sind erfunden. Stand: Dezember 2026. Keine Rechtsberatung.</em></p>
+</article>
+<section class="box cta noprint" aria-labelledby="h-kontakt">
+<h2 id="h-kontakt">Fragen oder Fortbildung?</h2>
+<p>Sie möchten den Ratgeber in Ihrer Fachgruppe nutzen oder eine Fortbildung dazu? Schreiben Sie mir.</p>
+<p><a class="btn" href="mailto:kontakt@michaelberning.com?subject=Ratgeber%20%E2%80%9EBio%20trifft%20Bot%E2%80%9C">Per E-Mail schreiben</a></p>
+</section>
+</div>
+</main>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
+</body>
+</html>

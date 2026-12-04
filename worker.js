@@ -14,18 +14,27 @@ const DENIED = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta
 <style>body{margin:0;background:#121214;color:#e7eee8;font-family:system-ui,sans-serif;line-height:1.6;display:grid;place-items:center;min-height:100vh}main{max-width:520px;padding:24px}a{color:#ff6a13}</style></head>
 <body><main><h1>Interner Bereich</h1><p>Hier liegt das Material für Teilnehmende und Auftraggeber meiner Workshops. Bitte melden Sie sich mit dem Workshop-Passwort an. Den Benutzernamen können Sie frei wählen.</p><p>Sie haben kein Passwort? Schreiben Sie mir: <a href="mailto:kontakt@michaelberning.com?subject=Workshop-Material%20Berning%20AI">kontakt@michaelberning.com</a></p><p><a href="/berning-ai/material/">Erneut anmelden</a> · <a href="/">Zur Startseite</a></p></main></body></html>`;
 
+// Browser schicken Benutzername:Passwort als UTF-8 (Base64). Verglichen werden
+// deshalb die UTF-8-Bytes, damit auch Umlaute, ß oder € im Passwort funktionieren.
 function authorized(request, env) {
   const pw = env.MATERIAL_PASSWORD;
   const h = request.headers.get('Authorization') || '';
   if (!pw || !h.startsWith('Basic ')) return false;
-  let decoded;
-  try { decoded = atob(h.slice(6).trim()); } catch { return false; }
-  const i = decoded.indexOf(':');
+  let raw;
+  try { raw = atob(h.slice(6).trim()); } catch { return false; }
+  const i = raw.indexOf(':'); // ":" ist in UTF-8 immer genau ein Byte
   if (i < 0) return false;
-  const given = decoded.slice(i + 1);
-  if (given.length !== pw.length) return false;
+  const given = raw.slice(i + 1);
+  const want = new TextEncoder().encode(pw.normalize('NFC'));
+  // Manche Browser schicken NFD (z. B. "a" + Umlautpunkte): dann umwandeln
+  let bytes = Uint8Array.from(given, c => c.charCodeAt(0));
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    bytes = new TextEncoder().encode(text.normalize('NFC'));
+  } catch { /* kein gültiges UTF-8: Bytes unverändert vergleichen */ }
+  if (bytes.length !== want.length) return false;
   let diff = 0;
-  for (let k = 0; k < pw.length; k++) diff |= given.charCodeAt(k) ^ pw.charCodeAt(k);
+  for (let k = 0; k < want.length; k++) diff |= bytes[k] ^ want[k];
   return diff === 0;
 }
 

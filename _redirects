@@ -1,3 +1,5 @@
 /refkompass /ref-manager/ 301
 /refkompass/ /ref-manager/ 301
 /refkompass/* /ref-manager/:splat 301
+/lernwirksam/bio-trifft-bot/leseprobe/ /lernwirksam/bio-trifft-bot/lesen/ 301
+/lernwirksam/bio-trifft-bot/vollansicht/ /lernwirksam/bio-trifft-bot/lesen/ 301

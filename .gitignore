@@ -1,0 +1,7 @@
+# Lokale Werkzeuge und Build-Reste
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.DS_Store
+__pycache__/

@@ -1,0 +1,30 @@
+# Homepage (michaelberning.com, berningai.com)
+
+## Zweck
+Persönliche Website von Michael Berning: Profil, Lebenslauf, Lernwirksam, Berning AI (Workshops), Ratgeber, kleine Apps (Integrationskurs, RefKompass-Vorschau), Visitenkarte. Mehrsprachig: Deutsch (Wurzel), `en/`, `es/`.
+
+## Live-Adressen
+- https://michaelberning.com (auch www)
+- https://berningai.com (auch www), Hauptadresse für Berning AI
+
+## Hosting
+Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert den ganzen Repo-Ordner als statische Dateien aus (`assets.directory = "."`).
+- R2-Bucket `berning-ai-material` (Bindung `MATERIAL`): Workshop-Downloads, nur lesen
+- Secret `MATERIAL_PASSWORD`: Passwortschutz für `/berning-ai/material` und `/berning-ai/downloads`
+- `netlify.toml` stammt aus der Netlify-Zeit und wird nicht mehr genutzt
+
+## Befehle
+| Befehl | Zweck |
+|---|---|
+| `npx wrangler dev` | lokal testen |
+| `npx wrangler deploy` | veröffentlichen |
+| `node fetch-fonts.mjs` | Schriften neu laden |
+| `python3 tools/build_translations.py` | Übersetzungen `en/`, `es/` erzeugen |
+| `python3 tools/build_ratgeber.py` | Ratgeber-Seiten aus Markdown bauen |
+
+## Regeln
+- **Alles im Repo ist öffentlich**, außer was in `.assetsignore` steht. Neue interne Dateien (Notizen, Skripte, Konfiguration) dort eintragen.
+- Keine Passwörter oder Schlüssel ins Repo; Secrets mit `npx wrangler secret put`.
+- Impressum (`impressum.html`) und Datenschutz (`datenschutz.html`) bei neuen Diensten prüfen.
+- Weiterleitungen in `_redirects`, Sicherheitsheader in `_headers`.
+- Texte auf Deutsch; Übersetzungen nach Änderungen neu erzeugen.

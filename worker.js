@@ -136,9 +136,18 @@ async function r2File(request, env, pathname) {
   return new Response(request.method === 'HEAD' ? null : obj.body, { headers });
 }
 
+// Hauptadresse der Website. Alle anderen Adressen (michaelberning.com, www.*, berningai.com)
+// leiten dauerhaft (301) mit Pfad und Parametern hierher weiter.
+const CANONICAL_HOST = 'berningai.de';
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    if (url.hostname !== CANONICAL_HOST && !url.hostname.endsWith('.workers.dev')) {
+      url.hostname = CANONICAL_HOST; url.protocol = 'https:'; url.port = '';
+      return Response.redirect(url.toString(), 301);
+    }
+    const { pathname } = url;
     if (!PROTECTED.some(p => pathname.startsWith(p))) return env.ASSETS.fetch(request);
     if (!authorized(request, env)) {
       return new Response(DENIED, { status: 401, headers: {

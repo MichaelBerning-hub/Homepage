@@ -136,9 +136,9 @@ async function r2File(request, env, pathname) {
   return new Response(request.method === 'HEAD' ? null : obj.body, { headers });
 }
 
-// Hauptadresse der Website. Alle anderen Adressen (michaelberning.com, www.*, berningai.com)
+// Hauptadresse der Website. Alle anderen Adressen (michaelberning.com, www.*, berningai.de)
 // leiten dauerhaft (301) mit Pfad und Parametern hierher weiter.
-const CANONICAL_HOST = 'berningai.de';
+const CANONICAL_HOST = 'berningai.com';
 
 export default {
   async fetch(request, env) {

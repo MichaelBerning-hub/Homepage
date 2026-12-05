@@ -19,8 +19,8 @@ T = [
     (LANG_DE,
      '<div class="lang" aria-label="Idioma"><a href="../" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="../en/" lang="en" hreflang="en">EN</a></div>',
      '<div class="lang" aria-label="Language"><a href="../" lang="de" hreflang="de">DE</a><a href="../es/" lang="es" hreflang="es">ES</a><a href="./" aria-current="true">EN</a></div>'),
-    ('<link rel="canonical" href="https://berningai.de/">', '<link rel="canonical" href="https://berningai.de/es/">', '<link rel="canonical" href="https://berningai.de/en/">'),
-    ('<meta property="og:url" content="https://berningai.de/">', '<meta property="og:url" content="https://berningai.de/es/">', '<meta property="og:url" content="https://berningai.de/en/">'),
+    ('<link rel="canonical" href="https://berningai.com/">', '<link rel="canonical" href="https://berningai.com/es/">', '<link rel="canonical" href="https://berningai.com/en/">'),
+    ('<meta property="og:url" content="https://berningai.com/">', '<meta property="og:url" content="https://berningai.com/es/">', '<meta property="og:url" content="https://berningai.com/en/">'),
     ('<meta property="og:locale" content="de_DE">', '<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_GB">'),
     ('href="/lernwirksam/"', 'href="/lernwirksam/es/"', 'href="/lernwirksam/en/"'),
     # Kopf

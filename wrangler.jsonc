@@ -6,8 +6,6 @@
   "routes": [
     { "pattern": "michaelberning.com", "custom_domain": true },
     { "pattern": "www.michaelberning.com", "custom_domain": true },
-    { "pattern": "berningai.de", "custom_domain": true },
-    { "pattern": "www.berningai.de", "custom_domain": true },
     { "pattern": "berningai.com", "custom_domain": true },
     { "pattern": "www.berningai.com", "custom_domain": true }
   ],

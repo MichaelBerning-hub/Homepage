@@ -62,7 +62,7 @@ def head(title, desc, canonical, robots=None, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Michael Berning</title>
 <meta name="description" content="{desc}">{r}
-<link rel="canonical" href="https://berningai.de{canonical}">
+<link rel="canonical" href="https://berningai.com{canonical}">
 <link rel="icon" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->

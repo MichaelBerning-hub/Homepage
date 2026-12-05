@@ -136,21 +136,9 @@ async function r2File(request, env, pathname) {
   return new Response(request.method === 'HEAD' ? null : obj.body, { headers });
 }
 
-// Wartungsmodus: true = Website offline (Hinweisseite), false = normaler Betrieb.
-// Impressum, Datenschutz und die dafür nötigen Dateien bleiben erreichbar.
-const MAINTENANCE = true;
-const MAINTENANCE_ALLOW = ['/impressum', '/datenschutz', '/fonts.css', '/legal.css', '/fonts/', '/assets/css/', '/assets/favicon.svg', '/assets/apple-touch-icon.png', '/robots.txt'];
-const MAINTENANCE_PAGE = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Vorübergehend offline | Michael Berning</title><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<style>body{margin:0;background:#121214;color:#e7eee8;font-family:system-ui,sans-serif;line-height:1.6;display:grid;place-items:center;min-height:100vh}main{max-width:520px;padding:24px}h1{font-size:1.6rem;margin:0 0 12px}a{color:#ff6a13}.small{font-size:.9rem;color:#a5a5ad;margin-top:28px}</style></head>
-<body><main><h1>Diese Website ist vorübergehend offline.</h1><p>Sie erreichen mich weiterhin per E-Mail: <a href="mailto:kontakt@michaelberning.com">kontakt@michaelberning.com</a></p><p class="small">Michael Berning · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p></main></body></html>`;
-
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (MAINTENANCE && !MAINTENANCE_ALLOW.some(p => pathname === p || pathname.startsWith(p.endsWith('/') ? p : p + '.') || pathname === p + '/')) {
-      return new Response(request.method === 'HEAD' ? null : MAINTENANCE_PAGE, { status: 503, headers: {
-        'Content-Type': 'text/html; charset=utf-8', 'Retry-After': '86400', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
-    }
     if (!PROTECTED.some(p => pathname.startsWith(p))) return env.ASSETS.fetch(request);
     if (!authorized(request, env)) {
       return new Response(DENIED, { status: 401, headers: {

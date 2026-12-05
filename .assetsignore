@@ -8,3 +8,7 @@ node_modules
 .wrangler
 tools
 worker.js
+CLAUDE.md
+README.md
+__pycache__
+.DS_Store

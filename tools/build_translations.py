@@ -124,6 +124,8 @@ TEXT = {
     'Zur Seite': ('Ir a la página', 'Go to page'),
     'Workshop-Formate': ('Formatos de taller', 'Workshop formats'),
     'Konzept': ('Concepto', 'Concept'),
+    'Kurzpräsentation': ('Presentación breve (DE)', 'Short presentation (DE)'),
+    'Titelfolie der Kurzpräsentation Berning AI': ('Diapositiva de portada de la presentación breve de Berning AI', 'Title slide of the Berning AI short presentation'),
     'Eigene Apps · online &amp; Prototyp': ('Apps propias · en línea y prototipo', 'Own apps · online &amp; prototype'),
     'Lern-Apps für BAMF-Sprachkurse': ('Apps de aprendizaje para cursos de idiomas de la BAMF', 'Learning Apps for BAMF Language Courses'),
     'Berufssprachkurs-App mit Fachwortschatz, Redemitteln, DTB-Training und KI-Rollenspielen; Integrationskurs-App (A1–B1, DTZ, „Leben in Deutschland“). Lehrkräfte sehen den Lernstand.':

@@ -2,7 +2,7 @@
 // Keine Cookies, kein localStorage, keine Nutzerprofile, keine Sitzungsaufzeichnung.
 // Erklärt in der Datenschutzerklärung, Abschnitt 3.
 (function () {
-  if (!window.posthog || !/(^|\.)michaelberning\.com$/.test(location.hostname)) return;
+  if (!window.posthog || !/(^|\.)(michaelberning|berningai)\.com$/.test(location.hostname)) return;
   window.posthog.init('phc_s5rHCihHVMuikhYDrrvrWkr4ShthT3nAAireUYGGaFn5', {
     api_host: 'https://eu.i.posthog.com',
     defaults: '2026-08-30',

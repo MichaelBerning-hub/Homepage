@@ -10,12 +10,15 @@
     { "pattern": "www.berningai.com", "custom_domain": true }
   ],
   "r2_buckets": [
-    { "binding": "MATERIAL", "bucket_name": "berning-ai-material" }
+    { "binding": "MATERIAL", "bucket_name": "berning-ai-material" },
+    // Trainerbereich (/berning-ai/trainer/), eigenes Secret TRAINER_PASSWORD
+    { "binding": "TRAINER", "bucket_name": "berning-ai-trainer" }
   ],
   // Previews (Pull Requests) lesen denselben Bucket; der Worker liest nur, schreibt nie
   "previews": {
     "r2_buckets": [
-      { "binding": "MATERIAL", "bucket_name": "berning-ai-material" }
+      { "binding": "MATERIAL", "bucket_name": "berning-ai-material" },
+      { "binding": "TRAINER", "bucket_name": "berning-ai-trainer" }
     ]
   },
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true, "html_handling": "auto-trailing-slash", "not_found_handling": "none" }

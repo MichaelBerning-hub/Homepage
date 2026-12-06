@@ -313,13 +313,15 @@ footer{padding:64px 0 28px;font-size:.9rem;color:var(--muted)}
   .legal nav a{margin:0 18px 0 0}
 }
 .foot a{overflow-wrap:anywhere}
+.foot.foot-simple{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 22px}.foot-links a:hover{color:#fff}
 body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
 .rc{padding:28px 0 8px}.rc-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
-.rc-box h2{font-family:var(--display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 16px;color:var(--accent)}
+.rc-box h2,.rc-box h3{font-family:var(--display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 16px;color:var(--accent)}
 .rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin:0}
 .rc-grid dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}.rc-grid dd{margin:0;line-height:1.45}
 .rc-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
@@ -360,8 +362,6 @@ body{overflow-x:clip}
       <a href="#ueber-mich">Über mich</a>
       <a href="#profil">Schwerpunkte</a>
       <a href="#projekte">Projekte</a>
-      <a href="/learnings/">Learnings</a>
-      <a href="/berning-ai/material/">Intern</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf</a>
@@ -402,15 +402,23 @@ body{overflow-x:clip}
       </div>
     </div>
   </div>
-  <span class="scroll-hint" aria-hidden="true">Scrollen ↓</span>
 </section>
 
 
 <!-- FUER RECRUITER -->
-<section id="auf-einen-blick" aria-labelledby="rc-title" class="rc">
+<!-- UEBER MICH -->
+<section id="ueber-mich" aria-labelledby="um-title">
   <div class="wrap">
-    <div class="rc-box reveal">
-      <h2 id="rc-title">Auf einen Blick für Recruiter</h2>
+    <div class="sec-head reveal" style="margin-bottom:28px">
+      <p class="eyebrow">Über mich</p>
+      <h2 id="um-title" class="h-display">Michael Berning</h2>
+    </div>
+    <div class="about reveal">
+      <p>Ich bin Master of Education in Biologie und Spanisch und arbeite seit 2016 in der Bildung: an Schulen, in der Biologiedidaktik an den Universitäten Halle und Bremen und in der Erwachsenenbildung. Den IHK-Lehrgang KI-Manager schließe ich im Januar 2027 ab.</p>
+      <p>KI nutze ich jeden Tag. Mit ChatGPT, Claude und Claude Code entwickle ich Lernmaterial und eigene Lern-Apps.</p>
+    </div>
+    <div class="rc-box reveal" style="margin-top:36px">
+      <h3 class="rc-title">Auf einen Blick</h3>
       <dl class="rc-grid">
         <div><dt>Zielrollen</dt><dd><b>Schwerpunkt:</b> KI-Training &amp; Learning Design für Bildung und Weiterbildung · <b>auch:</b> Digitales Bildungsmanagement, Bildungsprojektkoordination</dd></div>
         <div><dt>Verfügbarkeit</dt><dd>Festanstellung, ab sofort</dd></div>
@@ -423,28 +431,13 @@ body{overflow-x:clip}
   </div>
 </section>
 
-<!-- UEBER MICH -->
-<section id="ueber-mich" aria-labelledby="um-title">
-  <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:28px">
-      <p class="eyebrow">Über mich</p>
-      <h2 id="um-title" class="h-display">Michael Berning</h2>
-    </div>
-    <div class="about reveal">
-      <p>Ich bin Master of Education in Biologie und Spanisch und arbeite seit 2016 in der Bildung: mit Unterrichtspraxis an Gymnasien, als Vertretungslehrkraft an einer Oberschule, als wissenschaftlicher Mitarbeiter in der Biologiedidaktik an den Universitäten Halle und Bremen und in der Erwachsenenbildung.</p>
-      <p>Im November 2026 habe ich den IHK-Zertifikatslehrgang KI-Manager besucht, den ich im Januar 2027 abschließe. KI nutze ich jeden Tag: Mit ChatGPT, Claude und Claude Code entwickle ich Lernmaterial und eigene Lern-Apps, zum Beispiel die Berufssprachkurs-App mit KI-Rollenspielen.</p>
-      <p>Ich lebe in Lingen (Ems) und engagiere mich ehrenamtlich in der Integrationshilfe für Zugewanderte.</p>
-    </div>
-  </div>
-</section>
-
 <!-- SCHWERPUNKTE -->
 <section id="profil" aria-labelledby="sp-title">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Schwerpunkte</p>
       <h2 id="sp-title" class="h-display">Bildung trifft KI</h2>
-      <p><strong>BAMF-Dozent, Bildungskoordinator und Entwickler von Lernangeboten – mit einem klaren Prinzip: KI ist Werkzeug, kein Ersatz.</strong> Jeder KI-Inhalt wird fachlich und didaktisch geprüft, bevor Lernende ihn sehen.</p>
+      <p><strong>KI ist Werkzeug, kein Ersatz.</strong> Jeder KI-Inhalt wird fachlich und didaktisch geprüft, bevor Lernende ihn sehen.</p>
     </div>
     <div class="cards three">
       <article class="card reveal" id="berning-ai">
@@ -479,7 +472,7 @@ body{overflow-x:clip}
       <article class="card reveal" id="projekt-berning-ai">
         <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></div>
         <div class="body"><span class="tag">Eigenes Angebot · im Aufbau · 2026</span><h3>Berning AI</h3>
-          <p>Praxisnahe KI-Workshops für Unternehmen, Bildungsträger und Organisationen: von KI für Einsteiger über KI-Kompetenz nach Art. 4 der EU-KI-Verordnung bis zu KI-Champions im Team. Gearbeitet wird mit Aufgaben, die die Teilnehmenden aus ihrem Arbeitsalltag mitbringen.</p>
+          <p>KI-Workshops für Unternehmen, Bildungsträger und Organisationen, vom Einstieg bis zur KI-Kompetenz nach Art. 4 der EU-KI-Verordnung. Gearbeitet wird mit Aufgaben aus dem eigenen Arbeitsalltag.</p>
           <p class="role"><b>Meine Rolle:</b> Konzept, Workshop-Formate, Folien und Arbeitsblätter</p>
           <div class="links"><a class="more" href="/berning-ai/">Zur Seite</a><a class="more" href="/berning-ai/workshop-formate-berning-ai.pdf">Workshop-Formate</a><a class="more" href="/assets/projekte/berning-ai-konzept.pdf">Konzept</a></div></div>
       </article>
@@ -493,7 +486,7 @@ body{overflow-x:clip}
       <article class="card reveal" id="refkompass">
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
         <div class="body"><span class="tag">Eigene App · Prototyp online · 2026</span><h3>Ref-Manager</h3>
-          <p>Web-App für Referendar:innen, seit Dezember 2026 als Prototyp online, Pilotnutzung in Vorbereitung: Reihen und Stunden planen, Arbeitsblätter in drei Niveaus, Unterrichtsbesuche Schritt für Schritt bis zum Langentwurf, Export als Word-Datei. Die KI begründet jeden Vorschlag mit „Warum so?“ und nennt nur Quellen, die die Nutzer:innen selbst hinterlegt haben. Lehrpläne werden verlinkt, nicht kopiert. Läuft kostenlos auf Cloudflare; Zugang nur mit Einladung. Die Demo zeigt die Oberfläche mit Beispieldaten.</p>
+          <p>Web-App für Referendar:innen: Stunden planen, Arbeitsblätter in drei Niveaus, Unterrichtsbesuche bis zum Langentwurf. Die KI begründet jeden Vorschlag mit „Warum so?“. Prototyp, Zugang nur mit Einladung.</p>
           <p class="role"><b>Meine Rolle:</b> Idee, Konzept, Umsetzung mit KI-Coding-Werkzeugen</p>
           <div class="links"><a class="more" href="/ref-manager/">Demo ansehen</a></div></div>
       </article>
@@ -588,7 +581,7 @@ body{overflow-x:clip}
         <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></div>
         <div class="body"><span class="tag">Klett MINT · 2016</span><h3>LandYOUs</h3>
           <p>Lernspiel von UFZ und Universität Halle zur Landnutzung.</p>
-          <p class="role"><b>Meine Rolle:</b> Mitautor des Lehrerhandbuchs</p>
+          <p class="role"><b>Meine Rolle:</b> Mitverfasser der Handreichung</p>
           <div class="links"><a class="more" href="https://mint-zirkel.de/unterrichtsmaterial/landyous-2/">Material</a></div></div>
       </article>
       </div>
@@ -620,15 +613,9 @@ body{overflow-x:clip}
 
 <footer>
   <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span class="logo-text">Michael Berning<span>Digitales Lernen · KI · Bildung</span></span></a>
-        <p style="margin-top:14px;max-width:30ch">Digitales Bildungsmanagement, Bildungsprojekte und KI-Workshops aus Lingen (Ems).</p>
-        <div class="social"><a href="https://www.linkedin.com/in/michael-berning-01328186/" aria-label="LinkedIn" rel="noopener">in</a><a href="https://www.xing.com/profile/Michael_Berning3" aria-label="Xing" rel="noopener">X</a><a href="mailto:kontakt@michaelberning.com" aria-label="E-Mail">@</a></div>
-      </div>
-      <div><h4>Profil</h4><ul><li><a href="#ueber-mich">Über mich</a></li><li><a href="#profil">Schwerpunkte</a></li><li><a href="#projekte">Projekte</a></li><li><a href="/lebenslauf_michael_berning.pdf?v=20261130">Lebenslauf (PDF)</a></li><li><a href="/learnings/">Meine Learnings</a></li></ul></div>
-      <div><h4>Angebote</h4><ul><li><a href="/lernwirksam/">Lernwirksam</a></li><li><a href="/berning-ai/">Berning AI</a></li><li><a href="/ki-kompetenz/">KI-Kompetenz</a></li><li><a href="https://app.michaelberning.com/demo">Berufssprachkurs-App</a></li></ul></div>
-      <div><h4>Kontakt</h4><ul><li><a href="mailto:kontakt@michaelberning.com">kontakt@michaelberning.com</a></li><li>Lingen (Ems)</li><li><a href="/quellen/">Links &amp; Quellen</a></li></ul></div>
+    <div class="foot foot-simple">
+      <a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span class="logo-text">Michael Berning<span>Digitales Lernen · KI · Bildung</span></span></a>
+      <nav class="foot-links" aria-label="Weitere Seiten"><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/learnings/">Meine Learnings</a><a href="/quellen/">Links &amp; Quellen</a><a href="/berning-ai/material/">Interner Bereich</a></nav>
     </div>
     <div class="legal">
       <span>© 2026 Michael Berning · Lingen (Ems)</span>

@@ -4,6 +4,11 @@
 const PROTECTED = ['/berning-ai/material', '/berning-ai/downloads'];
 const DL = '/berning-ai/downloads/';
 
+// Zweiter, getrennter Bereich nur für Michael (Trainermaterial: Konzepte, Lösungen, Methodenkarten).
+// Eigenes Passwort (Secret TRAINER_PASSWORD) und eigener R2-Bucket "berning-ai-trainer" (Bindung TRAINER).
+// Das Workshop-Passwort öffnet diesen Bereich nicht, und die Workshop-Downloads zeigen diesen Bucket nicht.
+const TRAINER = '/berning-ai/trainer/';
+
 // Feste Anzeigenamen für bekannte Ordner (Reihenfolge = Reihenfolge auf der Seite)
 const FOLDERS = {
   'ki-im-arbeitsalltag': 'KI im Arbeitsalltag',
@@ -14,8 +19,7 @@ const DENIED = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta
 <style>body{margin:0;background:#121214;color:#e7eee8;font-family:system-ui,sans-serif;line-height:1.6;display:grid;place-items:center;min-height:100vh}main{max-width:520px;padding:24px}a{color:#ff6a13}</style></head>
 <body><main><h1>Interner Bereich</h1><p>Hier liegt das Material für Teilnehmende und Auftraggeber meiner Workshops. Bitte melden Sie sich mit dem Workshop-Passwort an. Den Benutzernamen können Sie frei wählen.</p><p>Sie haben kein Passwort? Schreiben Sie mir: <a href="mailto:kontakt@michaelberning.com?subject=Workshop-Material%20Berning%20AI">kontakt@michaelberning.com</a></p><p><a href="/berning-ai/material/">Erneut anmelden</a> · <a href="/">Zur Startseite</a></p></main></body></html>`;
 
-function authorized(request, env) {
-  const pw = env.MATERIAL_PASSWORD;
+function authorized(request, env, pw = env.MATERIAL_PASSWORD) {
   const h = request.headers.get('Authorization') || '';
   if (!pw || !h.startsWith('Basic ')) return false;
   let decoded;
@@ -55,9 +59,9 @@ async function listAll(bucket) {
   return objects;
 }
 
-async function listing(env) {
+async function listing(env, bucket = env.MATERIAL, base = DL, trainer = false) {
   const groups = new Map();
-  for (const o of await listAll(env.MATERIAL)) {
+  for (const o of await listAll(bucket)) {
     if (o.key.endsWith('/')) continue; // leere "Ordner"-Platzhalter
     const i = o.key.lastIndexOf('/');
     const folder = i < 0 ? '' : o.key.slice(0, i);
@@ -77,7 +81,7 @@ async function listing(env) {
     const items = files.map(o => {
       const file = o.key.slice(o.key.lastIndexOf('/') + 1);
       const ext = (file.match(/\.([a-z0-9]{1,5})$/i) || [, 'Datei'])[1].toUpperCase();
-      const href = DL + o.key.split('/').map(encodeURIComponent).join('/');
+      const href = base + o.key.split('/').map(encodeURIComponent).join('/');
       return `<li><a href="${esc(href)}" download>${esc(readable(file))}</a> <span class="meta">${esc(ext)}, ${size(o.size)}</span></li>`;
     }).join('\n');
     return `<h2>${esc(folder ? folderName(folder) : 'Weitere Dateien')}</h2>\n<ul class="mat">\n${items}\n</ul>`;
@@ -88,7 +92,7 @@ async function listing(env) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Downloads: Workshop-Material | Berning AI</title>
+<title>${trainer ? 'Trainerbereich' : 'Downloads: Workshop-Material'} | Berning AI</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/fonts.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
@@ -107,10 +111,12 @@ h2{font-size:1.35rem;margin:38px 0 10px;padding-top:12px;border-top:1px solid va
 <body>
 <header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Berning AI (im Aufbau)</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
 <main>
-<p style="margin-top:22px"><a href="/berning-ai/material/">← Workshop-Material</a></p>
+${trainer ? `<p class="kicker" style="margin-top:22px">NUR FÜR MICHAEL</p>
+<h1 style="margin-top:4px">Trainerbereich</h1>
+<p>Konzepte, Lösungsblätter und Methodenkarten. Eigenes Passwort, nicht das Workshop-Passwort. Nicht weitergeben.</p>` : `<p style="margin-top:22px"><a href="/berning-ai/material/">← Workshop-Material</a></p>
 <p class="kicker">INTERNER BEREICH</p>
 <h1 style="margin-top:4px">Downloads</h1>
-<p>Alle Dateien zu meinen Workshops, nach Thema sortiert. Bitte geben Sie die Dateien und das Passwort nicht weiter.</p>
+<p>Alle Dateien zu meinen Workshops, nach Thema sortiert. Bitte geben Sie die Dateien und das Passwort nicht weiter.</p>`}
 ${sections || '<p class="note">Zurzeit sind hier keine Dateien hinterlegt.</p>'}
 <h2>Datei fehlt?</h2>
 <p>Schreiben Sie mir: <a href="mailto:kontakt@michaelberning.com?subject=Workshop-Material%20Berning%20AI">kontakt@michaelberning.com</a></p>
@@ -121,11 +127,11 @@ ${sections || '<p class="note">Zurzeit sind hier keine Dateien hinterlegt.</p>'}
 }
 
 // Datei aus R2; gibt es sie dort nicht, null (dann greifen die statischen Dateien)
-async function r2File(request, env, pathname) {
+async function r2File(request, env, pathname, bucket = env.MATERIAL, base = DL) {
   let key;
-  try { key = decodeURIComponent(pathname.slice(DL.length)); } catch { return null; }
+  try { key = decodeURIComponent(pathname.slice(base.length)); } catch { return null; }
   if (!key) return null;
-  const obj = request.method === 'HEAD' ? await env.MATERIAL.head(key) : await env.MATERIAL.get(key);
+  const obj = request.method === 'HEAD' ? await bucket.head(key) : await bucket.get(key);
   if (!obj) return null;
   const headers = new Headers();
   obj.writeHttpMetadata(headers);
@@ -134,6 +140,27 @@ async function r2File(request, env, pathname) {
   const file = key.slice(key.lastIndexOf('/') + 1);
   headers.set('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(file)}`);
   return new Response(request.method === 'HEAD' ? null : obj.body, { headers });
+}
+
+// Trainerbereich: eigenes Passwort, eigener Bucket. Fehlt das Secret oder die Bindung, bleibt alles zu.
+async function trainerArea(request, env, pathname) {
+  const nostore = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (!env.TRAINER || !authorized(request, env, env.TRAINER_PASSWORD)) {
+    return new Response('Nicht berechtigt.', { status: 401, headers: { ...nostore,
+      'WWW-Authenticate': 'Basic realm="Berning AI Trainerbereich", charset="UTF-8"',
+      'Content-Type': 'text/plain; charset=utf-8' } });
+  }
+  if (pathname === '/berning-ai/trainer') return Response.redirect(new URL(TRAINER, request.url), 301);
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405, headers: nostore });
+  let res;
+  if (pathname === TRAINER) {
+    res = new Response(request.method === 'HEAD' ? null : await listing(env, env.TRAINER, TRAINER, true), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  } else {
+    res = await r2File(request, env, pathname, env.TRAINER, TRAINER) || new Response('Nicht gefunden.', { status: 404 });
+  }
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(nostore)) out.headers.set(k, v);
+  return out;
 }
 
 // Hauptadresse der Website. Alle anderen Adressen (michaelberning.com, www.*, berningai.de)
@@ -148,6 +175,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const { pathname } = url;
+    if (pathname === '/berning-ai/trainer' || pathname.startsWith(TRAINER)) return trainerArea(request, env, pathname);
     if (!PROTECTED.some(p => pathname.startsWith(p))) return env.ASSETS.fetch(request);
     if (!authorized(request, env)) {
       return new Response(DENIED, { status: 401, headers: {

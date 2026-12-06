@@ -11,6 +11,7 @@ Persönliche Website von Michael Berning: Profil, Lebenslauf, Lernwirksam, Berni
 Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert den ganzen Repo-Ordner als statische Dateien aus (`assets.directory = "."`).
 - R2-Bucket `berning-ai-material` (Bindung `MATERIAL`): Workshop-Downloads, nur lesen
 - Secret `MATERIAL_PASSWORD`: Passwortschutz für `/berning-ai/material` und `/berning-ai/downloads`
+- R2-Bucket `berning-ai-trainer` (Bindung `TRAINER`) und Secret `TRAINER_PASSWORD`: getrennter Trainerbereich `/berning-ai/trainer/` nur für Michael (Konzepte, Lösungen). Das Workshop-Passwort öffnet ihn nicht. Ohne Secret bleibt der Bereich zu
 - `netlify.toml` stammt aus der Netlify-Zeit und wird nicht mehr genutzt
 
 ## Befehle

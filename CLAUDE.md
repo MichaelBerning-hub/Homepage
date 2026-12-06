@@ -29,3 +29,4 @@ Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert
 - Impressum (`impressum.html`) und Datenschutz (`datenschutz.html`) bei neuen Diensten prüfen.
 - Weiterleitungen in `_redirects`, Sicherheitsheader in `_headers`.
 - Texte auf Deutsch; Übersetzungen nach Änderungen neu erzeugen.
+- **Skills ansprechen:** Vor einer Aufgabe darauf hinweisen, wenn ein verfügbarer Skill helfen kann (z. B. `humanizer` für Texte, `website-launch-check` vor dem Veröffentlichen, `frontend-design`/`impeccable` für Gestaltung, `pdf`/`pptx`/`docx` für Dokumente), und Michael entscheiden lassen, ob er genutzt wird.

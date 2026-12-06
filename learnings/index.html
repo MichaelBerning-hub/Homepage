@@ -34,6 +34,7 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 .entry-link{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}.entry-link:hover{color:var(--gold)}
 .claim{color:#d4d4d8;margin:8px 0 0;font-weight:700}
 .entry-body{padding:6px 24px 22px}
+.entry-more summary{cursor:pointer;padding:14px 24px;font-weight:700;color:var(--accent);list-style:none;border-top:1px solid var(--line)}.entry-more summary::-webkit-details-marker{display:none}.entry-more summary::after{content:" +"}.entry-more[open] summary::after{content:" −"}.entry-more summary:hover{text-decoration:underline}
 .entry-body p{max-width:68ch}
 .learn{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px;counter-reset:l}
 .learn li{counter-increment:l;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
@@ -77,14 +78,7 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 <section class="hero"><div class="wrap">
 <span class="tag">Weiterbildung · Fachlektüre · Praxis</span>
 <h1>Meine Learnings</h1>
-<p class="lead">Was ich aus Lehrgängen, Kursen und Fachliteratur mitnehme und wie ich es in meine Lernangebote und KI-Workshops übertrage. Bei den überarbeiteten Einträgen steht zu jedem Learning, was die Quelle zeigt, wo ihre Grenze liegt, was ich daraus ableite und wo es in meiner Arbeit sichtbar wird. Neue Einträge stehen oben.</p>
-<ul class="toc">
-<li><a href="#ki-kompetenz-perspektiven">KI-Kompetenz aus drei Perspektiven</a></li>
-<li><a href="#online-learning-design">Online Learning Leadership and Design</a></li>
-<li><a href="#openai-ai-foundations">AI Foundations (OpenAI Academy)</a></li>
-<li><a href="#ihk-ki-manager">IHK-Lehrgang KI-Manager</a></li>
-<li><a href="#wem-ich-folge">Wem ich folge</a></li>
-</ul>
+<p class="lead">Was ich aus Lehrgängen, Kursen und Fachliteratur mitnehme und wie ich es in meine Lernangebote und KI-Workshops übertrage. Neue Einträge stehen oben.</p>
 </div></section>
 
 <div class="wrap">
@@ -95,6 +89,7 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 <h2>KI-Kompetenz aus drei Perspektiven</h2>
 <p class="claim">Wie ich Lernziele auswähle, KI-Feedback beurteile und selbstständiges Können sichtbar mache.</p>
 </div>
+<details class="entry-more"><summary>Details und Quellen</summary>
 <div class="entry-body">
 <p>Ausgangspunkt ist ein Kapitel von Victor R. Lee und Duri Long (2026) zur Frage, was unter KI-Kompetenz verstanden wird. Für meine Lernangebote in Bildung und Weiterbildung leitet mich eine Frage: <strong>Was können Lernende nach einer Übung selbst erklären, beurteilen und anwenden?</strong></p>
 <ol class="learn">
@@ -108,6 +103,7 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 <li><a href="https://doi.org/10.1073/pnas.2422633122" target="_blank" rel="noopener">Bastani u. a. (2025)</a>: Generative AI without guardrails can harm learning. PNAS 122(26). Randomisiertes Feldexperiment.</li>
 </ul></div>
 </div>
+</details>
 </article>
 
 <article class="entry" id="online-learning-design">
@@ -116,6 +112,7 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 <h2>Online Learning Leadership and Design</h2>
 <p class="claim">1 Lehrbuch. 3 Modelle, die ich in meine Arbeit übernehme.</p>
 </div>
+<details class="entry-more"><summary>Details und Quellen</summary>
 <div class="entry-body">
 <p>Offen lizenziertes Lehrbuch, herausgegeben von Stephanie Moore, Theresa Huff und Barbara Lockee (2026): Online-Lernen leiten und gestalten, von Interaktion und Motivation bis zu Qualitätssicherung und generativer KI.</p>
 <ol class="learn">
@@ -126,6 +123,7 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 <p class="use"><strong>Umgesetzt:</strong> im <a href="/lernwirksam/ki-schulung-szenario/">Entscheidungsszenario „Wir brauchen eine KI-Schulung! Oder?“</a>, bei <a href="/lernwirksam/#interaktion">Lernwirksam</a> und in den Prinzipien von <a href="/berning-ai/">Berning AI</a>.</p>
 <div class="src"><h3 class="src-h">Quellen – und was ich daraus ziehe</h3><ul class="research"><li><a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">Dunlosky u. a. (2013)</a>, Psychological Science in the Public Interest 14(1). Von zehn verbreiteten Lerntechniken schneiden Übungstests und verteiltes Üben am besten ab. Markieren und erneutes Lesen bringen wenig.<span class="take"><strong>Für meine Arbeit:</strong> Ich plane Abfragen und Wiederholungen fest ein, statt Inhalte nur zum Nachlesen bereitzustellen.</span></li><li><a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener">Cepeda u. a. (2006)</a>, Psychological Bulletin 132(3). Die Metaanalyse über 317 Experimente zeigt: Verteiltes Lernen verbessert das Behalten. Je länger etwas halten soll, desto größer darf der Abstand zwischen den Lerneinheiten sein.<span class="take"><strong>Für meine Arbeit:</strong> Statt einer Einmal-Schulung plane ich kurze Wiederholungen und eine Nachfrage nach zwei bis drei Wochen.</span></li><li><a href="https://doi.org/10.1037/0003-066X.55.1.68" target="_blank" rel="noopener">Ryan &amp; Deci (2000)</a>, American Psychologist 55(1). Motivation entsteht, wenn drei Grundbedürfnisse erfüllt sind: Kompetenz, Autonomie und soziale Eingebundenheit.<span class="take"><strong>Für meine Arbeit:</strong> Lernende treffen eigene Entscheidungen, erleben im Einzelcheck ohne KI, dass sie etwas selbst können, und arbeiten im Tandem.</span></li><li><a href="https://doi.org/10.1080/08923648909526659" target="_blank" rel="noopener">Moore (1989)</a>, American Journal of Distance Education 3(2). Moore unterscheidet drei Arten von Interaktion: Lernende mit dem Inhalt, mit Lehrenden und mit anderen Lernenden.<span class="take"><strong>Für meine Arbeit:</strong> Ein Selbstlernmodul ergänze ich um Austausch in der Gruppe und Rückmeldung von Lehrenden.</span></li><li><a href="https://doi.org/10.1787/062a7394-en" target="_blank" rel="noopener">OECD (2026)</a>, Digital Education Outlook 2026. Der Bericht untersucht generative KI in drei Szenarien: Lernende nutzen sie selbst, Lernende und Lehrende nutzen sie gemeinsam, Lehrende nutzen sie für ihre Arbeit. Er benennt Chancen und zentrale Risiken.<span class="take"><strong>Für meine Arbeit:</strong> Ich unterscheide beim KI-Einsatz, wer sie nutzt und wofür, und prüfe in jedem Fall, ob das Lernen gestärkt wird.</span></li><li><a href="https://doi.org/10.1038/s41598-025-97652-6" target="_blank" rel="noopener">Kestin u. a. (2025)</a>, Scientific Reports 15. In einem randomisierten Experiment lernten Studierende mit einem KI-Tutor in kürzerer Zeit deutlich mehr als im aktiven Präsenzunterricht. Der Tutor war nach denselben didaktischen Prinzipien gestaltet wie der Unterricht.<span class="take"><strong>Für meine Arbeit:</strong> Entscheidend ist die Didaktik im Tutor, nicht das Werkzeug. Deshalb fragt mein Lernbegleiter nach, statt Lösungen zu liefern.</span></li></ul></div>
 </div>
+</details>
 </article>
 
 <article class="entry" id="openai-ai-foundations">
@@ -134,9 +132,11 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 <h2><a class="entry-link" href="https://academy.openai.com/public/courses/ai-foundations-dnq5w" target="_blank" rel="noopener">AI Foundations</a></h2>
 <p class="claim">Eine konkrete Übung für meine KI-Workshops in Unternehmen.</p>
 </div>
+<details class="entry-more"><summary>Details und Quellen</summary>
 <div class="entry-body">
 <p>Ich habe den Kurs „AI Foundations“ der OpenAI Academy abgeschlossen. Für meine KI-Workshops in Unternehmen nehme ich daraus eine konkrete Übung mit: Teilnehmende erstellen einen Entwurf aus freigegebenen Unterlagen, lassen offene Angaben markieren und prüfen das Ergebnis anhand der Originalquelle.</p>
 </div>
+</details>
 </article>
 
 <article class="entry" id="ihk-ki-manager">
@@ -145,6 +145,7 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 <h2>IHK-Zertifikatslehrgang KI-Manager</h2>
 <p class="claim">Drei Erkenntnisse, die meine Workshops und die Planung von KI-Einführungen prägen.</p>
 </div>
+<details class="entry-more"><summary>Details und Quellen</summary>
 <div class="entry-body">
 <p><strong>Das Projekt:</strong> Für den Lehrgang habe ich mir mit Claude Code eine eigene Lernplattform gebaut, den KI-Lernkompass. Sie bereitet die Inhalte Modul für Modul auf: Lernziele, Karteikarten, Quiz, Mind-Maps, ein Glossar mit über 80 Fachbegriffen und die Lernbegleiterin „KIrsten“.</p>
 <p>Dabei fielen mir in den Unterlagen überholte Fristen zur EU-KI-Verordnung auf. Ich habe jede Angabe gegen die aktuelle Rechtslage geprüft und Abweichungen mit Quelle dokumentiert. So arbeite ich auch mit Studien: Erst prüfe ich, was eine Quelle tatsächlich zeigt, dann leite ich eine Entscheidung für meine Workshops unter <a href="/berning-ai/">Berning AI</a> ab.</p>
@@ -173,6 +174,7 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 </ul></div>
 <p class="small">Abschluss mit Zertifikat im Januar 2027. Die Lernplattform ist nicht öffentlich, weil sie Kursmaterial enthält. Gern zeige ich sie im Gespräch.</p>
 </div>
+</details>
 </article>
 
 <section id="wem-ich-folge" aria-labelledby="folge-h">
@@ -193,5 +195,6 @@ h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
 </div></section>
 </main>
 <footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/learnings/">Meine Learnings</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
+<script>(function(){function o(){var t=location.hash&&document.querySelector(location.hash);if(t){var d=t.querySelector("details.entry-more")||t.closest("details");if(d&&!d.open){d.open=true;t.scrollIntoView();}}}addEventListener("hashchange",o);o();})();</script>
 </body>
 </html>

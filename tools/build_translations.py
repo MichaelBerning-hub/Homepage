@@ -25,7 +25,7 @@ RAW = [
     ('<meta property="og:locale" content="de_DE">', '<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_GB">'),
     ('href="/lernwirksam/"', 'href="/lernwirksam/es/"', 'href="/lernwirksam/en/"'),
     ('href="/lernwirksam/#arbeitsproben"', 'href="/lernwirksam/es/#arbeitsproben"', 'href="/lernwirksam/en/#arbeitsproben"'),
-    ('/lebenslauf_michael_berning.pdf?v=20261130', '/cv_michael_berning_en.pdf?v=20261130', '/cv_michael_berning_en.pdf?v=20261130'),
+    ('/lebenslauf_michael_berning.pdf?v=20261130', '/curriculum_michael_berning_es.pdf?v=20261207', '/cv_michael_berning_en.pdf?v=20261130'),
     ('Michael Berning: KI-Trainer und Learning Designer für Bildung und Weiterbildung. Digitale Lernangebote, KI-Workshops und Bildungsprojekte. Lingen (Ems), remote und hybrid.',
      'Michael Berning: formador en IA y learning designer para la educación y la formación continua. Ofertas de aprendizaje digitales, talleres de IA y proyectos educativos. Lingen (Ems), remoto e híbrido.',
      'Michael Berning: AI trainer and learning designer for education and further training. Digital learning, AI workshops and education projects. Lingen (Ems), remote and hybrid.'),

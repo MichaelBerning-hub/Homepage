@@ -104,11 +104,12 @@ input[type=text]{min-height:46px;font-size:16px;padding:8px 12px;border-radius:1
 .lead td,.lead th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
 .lead td:first-child{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:22px;white-space:nowrap}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
-@media print{
+@media print{footer a[aria-label]{display:none}
   body{background:#fff}.top,.prep,.steps,.lead,footer{display:none!important}
-  .wrap{display:block;padding:0}.card{position:static;max-width:17cm;margin:0 auto;box-shadow:0 0 0 1px #999;break-inside:avoid}
+  .wrap{display:block;padding:0}#demoBar{display:none!important}.card{position:relative;top:0;max-width:17cm;margin:0 auto;box-shadow:0 0 0 1px #999;break-inside:avoid}
   .legs li.on .t{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.lwlogo{display:block;width:64px;height:auto;margin:14px 0 0 auto;border-radius:8px}
 </style>
 </head>
 <body>
@@ -166,6 +167,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
         <li><b>Fehler-Finder</b> Zeig mir die Zeile, nicht die Lösung.</li>
       </ul>
     </div>
+    <img class="lwlogo" src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam – KI &amp; Didaktik" width="64" height="58">
   </section>
 
   <div class="steps">
@@ -224,7 +226,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
   <h2 id="lh" style="margin-bottom:10px">Für die Kursleitung: Codes</h2>
   <table><thead><tr><th>Code</th><th>Etappe</th><th>Wann</th></tr></thead><tbody id="codes"></tbody></table>
 </section>
-<footer><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „Lernen statt Abschreiben“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+<footer><a href="/lernwirksam/" aria-label="Lernwirksam – KI &amp; Didaktik" style="display:block;width:96px;margin:0 auto 10px"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="96" height="88" style="display:block;width:96px;height:auto;border-radius:10px"></a><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „Lernen statt Abschreiben“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
 
 <script>
 {

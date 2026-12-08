@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prüfstationen: Fehler finden, Beleg nennen</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Zwei Prüfstationen zum Workshop „Lernwirksam unterrichten mit KI“: eine KI-Aussage am Material prüfen, richtigstellen und belegen. Alle Materialien sind fiktiv.">
+<style>
+:root{--bg:#e4e9ee;--paper:#fff;--ink:#1c2f45;--soft:#566679;--line:#cfd8e1;--a:#1f7a72;--b:#a8701a;--no:#b8432c;--wash:#f3f6f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit}
+.shell{max-width:1080px;margin:0 auto;padding:28px max(4vw,16px) 40px}
+h1{font-size:clamp(28px,4vw,40px)}
+.lead{color:var(--soft);margin:6px 0 18px;max-width:64ch}
+.task{background:var(--ink);color:#fff;border-radius:12px;padding:14px 18px;margin:0 0 20px}
+.task ol{margin:6px 0 0;padding-left:22px}
+.stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.stations{grid-template-columns:minmax(0,1fr)}}
+.st{background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:20px 22px;border-top:6px solid var(--a)}
+.st.b{border-top-color:var(--b)}
+.st h2{font-size:24px;margin-bottom:10px}
+.lbl{font-weight:700;font-size:14px;color:var(--soft);margin:14px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+th{background:var(--wash)}
+td:first-child,th:first-child{text-align:left}
+.src{background:var(--wash);border-radius:8px;padding:10px 12px;margin:0}
+.ai{border-left:4px solid var(--no);background:#fbefec;padding:10px 12px;border-radius:0 8px 8px 0;margin:0}
+.ai b{display:block;font-size:13px;color:var(--no)}
+.foot{margin-top:24px;color:var(--soft);font-size:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foot img{border-radius:8px}
+@media print{body{background:#fff}.st{box-shadow:none;border:1px solid #999;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="shell">
+<h1>Prüfstationen</h1>
+<p class="lead">Zum Workshop „Lernwirksam unterrichten mit KI“. Wählen Sie in Ihrer Dreiergruppe eine Station. Alle Materialien und KI-Aussagen sind fiktiv.</p>
+<div class="task"><b>Auftrag, 12 Minuten</b><ol><li>Fehler in der KI-Aussage finden.</li><li>Die Aussage richtigstellen.</li><li>Den Beleg nennen: Zeile, Monat oder Wert aus dem Material.</li><li>Zurück im Hauptraum: Korrektur und Beleg in einem Satz in den Zoom-Chat.</li></ol></div>
+
+<div class="stations">
+<section class="st" aria-labelledby="s1">
+<h2 id="s1">Station Erdkunde · Klasse 7</h2>
+<p class="lbl">Material: Klimastation Berghausen</p>
+<table>
+<thead><tr><th>Monat</th><th>J</th><th>F</th><th>M</th><th>A</th><th>M</th><th>J</th><th>J</th><th>A</th><th>S</th><th>O</th><th>N</th><th>D</th></tr></thead>
+<tbody>
+<tr><td>Temperatur in °C</td><td>−1</td><td>0</td><td>4</td><td>8</td><td>13</td><td>16</td><td>18</td><td>17</td><td>14</td><td>9</td><td>4</td><td>1</td></tr>
+<tr><td>Niederschlag in mm</td><td>62</td><td>48</td><td>55</td><td>50</td><td>68</td><td>85</td><td>98</td><td>90</td><td>66</td><td>60</td><td>64</td><td>70</td></tr>
+</tbody></table>
+<p class="lbl">Aussage der KI</p>
+<p class="ai"><b>KI-ANTWORT</b>In Berghausen fällt der meiste Niederschlag im Januar. Der Sommer ist eher trocken, im Juli fallen nur wenige Millimeter. Der wärmste Monat ist der Juli mit 18 °C.</p>
+</section>
+
+<section class="st b" aria-labelledby="s2">
+<h2 id="s2">Station Deutsch · Klasse 6</h2>
+<p class="lbl">Material: Sachtext</p>
+<p class="src">Seit dem Frühjahr gibt es an der Realschule Lindenhof eine Schülerzeitung. Zwölf Schülerinnen und Schüler aus den Klassen 7 bis 10 treffen sich jeden Dienstag nach der sechsten Stunde. Die erste Ausgabe erschien im Mai und hatte 16 Seiten. Sie kostete einen Euro. Der Erlös geht an den Förderverein. Für die nächste Ausgabe sucht die Redaktion noch Leute, die fotografieren können.</p>
+<p class="lbl">Zusammenfassung der KI</p>
+<p class="ai"><b>KI-ANTWORT</b>An der Realschule Lindenhof gibt es seit dem Frühjahr eine Schülerzeitung. Zwölf Jugendliche treffen sich jede Woche. Die erste Ausgabe erschien im Mai, wurde 300-mal verkauft und brachte dem Förderverein Geld ein. Gesucht werden noch Fotografinnen und Fotografen.</p>
+</section>
+</div>
+
+<p class="foot"><a href="/lernwirksam/"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="64" height="58"></a><span>Weiter geht es danach in der <a href="/lernwirksam/differenzierungs-werkstatt/">Differenzierungs-Werkstatt</a>. · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></p>
+</main>
+</body>
+</html>

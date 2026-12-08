@@ -12,14 +12,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "index.html").read_text(encoding="utf-8")
-BASE = "https://berningai.com"
+BASE = "https://michaelberning.com"
 
 # Feste Ersetzungen im Quelltext: (Deutsch, Spanisch, Englisch)
 RAW = [
     ('<html lang="de">', '<html lang="es">', '<html lang="en">'),
     ('<div class="lang" aria-label="Sprache"><a href="./" aria-current="true">DE</a><a href="es/" lang="es" hreflang="es">ES</a><a href="en/" lang="en" hreflang="en">EN</a></div>',
-     '<div class="lang" aria-label="Idioma"><a href="../" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="../en/" lang="en" hreflang="en">EN</a></div>',
-     '<div class="lang" aria-label="Language"><a href="../" lang="de" hreflang="de">DE</a><a href="../es/" lang="es" hreflang="es">ES</a><a href="./" aria-current="true">EN</a></div>'),
+     '<div class="lang" aria-label="Idioma"><a href="https://michaelberning.com/" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="../en/" lang="en" hreflang="en">EN</a></div>',
+     '<div class="lang" aria-label="Language"><a href="https://michaelberning.com/" lang="de" hreflang="de">DE</a><a href="../es/" lang="es" hreflang="es">ES</a><a href="./" aria-current="true">EN</a></div>'),
     (f'<link rel="canonical" href="{BASE}/">', f'<link rel="canonical" href="{BASE}/es/">', f'<link rel="canonical" href="{BASE}/en/">'),
     (f'<meta property="og:url" content="{BASE}/">', f'<meta property="og:url" content="{BASE}/es/">', f'<meta property="og:url" content="{BASE}/en/">'),
     ('<meta property="og:locale" content="de_DE">', '<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_GB">'),

@@ -4,8 +4,11 @@
 Persönliche Website von Michael Berning: Profil, Lebenslauf, Lernwirksam, Berning AI (Workshops), Ratgeber, kleine Apps (Integrationskurs, RefKompass-Vorschau), Visitenkarte. Mehrsprachig: Deutsch (Wurzel), `en/`, `es/`.
 
 ## Live-Adressen
-- https://michaelberning.com (auch www)
-- https://berningai.com (auch www), Hauptadresse für Berning AI
+- https://michaelberning.com (auch www): Michael als Person (Startseite, Lebenslauf, Lernwirksam, Ratgeber, Apps). canonical aller Seiten außerhalb von `/berning-ai/`
+- https://berningai.com (auch www): Berning AI. `berningai.com/` führt auf `/berning-ai/` (302), `michaelberning.com/berning-ai/…` auf berningai.com (302). Logik in `worker.js` (`hostRedirect`)
+- Profilseiten bleiben auch unter berningai.com erreichbar (keine Rückleitung, weil Browser die frühere 301 michaelberning.com → berningai.com gespeichert haben; sonst Schleifen)
+- Links von Berning AI zur Startseite und zwischen den Bereichen absolut setzen (`https://michaelberning.com/`, `https://berningai.com/berning-ai/`)
+- Sitemaps: `sitemap.xml` (michaelberning.com) und `berning-ai/sitemap.xml` (berningai.com)
 
 ## Hosting
 Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert den ganzen Repo-Ordner als statische Dateien aus (`assets.directory = "."`).

@@ -163,17 +163,45 @@ async function trainerArea(request, env, pathname) {
   return out;
 }
 
-// Hauptadresse der Website. Alle anderen Adressen (michaelberning.com, www.*, berningai.de)
-// leiten dauerhaft (301) mit Pfad und Parametern hierher weiter.
-const CANONICAL_HOST = 'berningai.com';
+// Zwei Adressen, zwei Rollen:
+//   michaelberning.com  Michael als Person (Startseite, Lebenslauf, Lernwirksam, Ratgeber, Apps)
+//   berningai.com       Berning AI (alles unter /berning-ai/)
+// www.* und weitere Domains (z. B. berningai.de) leiten dauerhaft (301) auf die passende Hauptadresse.
+// berningai.com/ führt auf /berning-ai/, michaelberning.com/berning-ai/… auf berningai.com.
+// Bewusst KEINE Weiterleitung von berningai.com auf michaelberning.com: Bis 08.12.2026 leitete
+// michaelberning.com dauerhaft auf berningai.com, Browser haben das gespeichert; ein Rückweg gäbe
+// Endlosschleifen. Profilseiten bleiben deshalb auch unter berningai.com erreichbar, die
+// canonical-Angaben in den Seiten zeigen auf michaelberning.com.
+// Die beiden neuen Weiterleitungen sind vorerst vorübergehend (302); nach der Probezeit auf 301 stellen.
+const PERSON_HOST = 'michaelberning.com';
+const BAI_HOST = 'berningai.com';
+const BAI_START = '/berning-ai/';
+const isBai = p => p === '/berning-ai' || p.startsWith('/berning-ai/');
+
+function hostRedirect(url) {
+  const host = url.hostname;
+  if (host.endsWith('.workers.dev') || host === 'localhost' || host === '127.0.0.1') return null;
+  const target = host.includes('berningai') ? BAI_HOST : PERSON_HOST;
+  if (host !== target) {
+    url.hostname = target; url.protocol = 'https:'; url.port = '';
+    return Response.redirect(url.toString(), 301);
+  }
+  if (host === BAI_HOST && url.pathname === '/') {
+    url.pathname = BAI_START;
+    return Response.redirect(url.toString(), 302);
+  }
+  if (host === PERSON_HOST && isBai(url.pathname)) {
+    url.hostname = BAI_HOST;
+    return Response.redirect(url.toString(), 302);
+  }
+  return null;
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname !== CANONICAL_HOST && !url.hostname.endsWith('.workers.dev')) {
-      url.hostname = CANONICAL_HOST; url.protocol = 'https:'; url.port = '';
-      return Response.redirect(url.toString(), 301);
-    }
+    const moved = hostRedirect(new URL(url));
+    if (moved) return moved;
     const { pathname } = url;
     if (pathname === '/berning-ai/trainer' || pathname.startsWith(TRAINER)) return trainerArea(request, env, pathname);
     if (!PROTECTED.some(p => pathname.startsWith(p))) return env.ASSETS.fetch(request);

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://berningai.com/sitemap.xml
+Sitemap: https://michaelberning.com/sitemap.xml
+Sitemap: https://berningai.com/berning-ai/sitemap.xml

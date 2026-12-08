@@ -72,6 +72,44 @@ button,input{font:inherit}
 .back li.empty{color:var(--soft);font-style:italic}
 .fold{font-size:13px;color:var(--soft);padding:0 20px 14px}
 </style>
+<style>
+.prep{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,32px) max(4vw,16px) 0}
+.prep-in{background:var(--paper);border-radius:22px;padding:22px;box-shadow:0 0 0 3px var(--amber)}
+.prep h2{font-size:clamp(22px,3vw,28px);color:var(--petrol);margin-bottom:6px}
+:root[data-theme=dark] .prep h2{color:#9fe0da}
+.todo{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.todo label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px;padding:6px 0}
+.todo input{width:26px;height:26px;flex:none;accent-color:var(--teal);margin-top:2px}
+.todo b{display:block}
+.todo span{color:var(--soft);font-size:15px}
+.parents{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
+.parents summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.parents p,.parents li{font-size:15px}
+@media print{.prep{display:none!important}}
+</style>
+<section class="prep" aria-labelledby="ph">
+  <div class="prep-in">
+    <h2 id="ph">Vor dem Workshop: deine Detektiv-Vorbereitung</h2>
+    <p class="hint" style="margin:0">Erledige diese fünf Aufträge, bevor es losgeht. Hak ab, was du geschafft hast.</p>
+    <ul class="todo" id="todo">
+      <li><label><input type="checkbox"><div><b>Detektivnamen wählen</b><span>Unten bei Schritt 1: Vorname eintragen, Eigenschaft und Wappentier aussuchen.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Ausweis ausdrucken</b><span>Bei Schritt 4. Kein Drucker? Falte ein Blatt Papier und mal den Ausweis ab.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Stifte bereitlegen</b><span>Einen Stift und Buntstifte. Damit malst du im Workshop deine Stempel.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Technik testen</b><span>Klappt der Ton? Im Meeting nennst du dich mit deinem Detektivnamen, nicht mit deinem echten Namen.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Regeln noch frei lassen</b><span>Deine Detektiv-Regeln findest du erst im Workshop.</span></div></label></li>
+    </ul>
+    <details class="parents">
+      <summary>Für Eltern: Worum geht es?</summary>
+      <p>Im Online-Workshop „KI-Detektive“ (90 Minuten, für 10- bis 14-Jährige) lernt Ihr Kind, wie eine KI aus Beispielen lernt und wie man prüft, ob ein Bild oder Text von einem Menschen oder einer Maschine stammt.</p>
+      <ul>
+        <li>Ihr Kind braucht kein Konto und nutzt im Workshop selbst keine KI.</li>
+        <li>Diese Seite speichert alles nur in Ihrem Browser, nichts wird übertragen.</li>
+        <li>Im Meeting erscheint nur der Detektivname. Die Kamera ist freiwillig.</li>
+        <li>Termin, Zugangslink und Rückfragen laufen über den Veranstalter des Workshops.</li>
+      </ul>
+    </details>
+  </div>
+</section>
 <p id="demoBar" hidden style="max-width:1180px;margin:16px auto 0;padding:10px max(4vw,16px);font-weight:700">Beispiel eines fertigen Ausweises (ausgedachte Angaben). <a href="#">Zurück zu meinem Ausweis</a></p>
 <main class="wrap">
   <section class="card" aria-label="Dein Ausweis">
@@ -250,6 +288,10 @@ $("reset").addEventListener("click",()=>{
   p.dataset.sure="";s={a:0,n:0,kid:"",got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
   save();document.querySelectorAll("#rules input").forEach(i=>i.value="");$("kid").value="";p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
 });
+const TK="ki-detektiv-vorbereitung-v1";
+const boxes=[...document.querySelectorAll("#todo input")];
+try{const t=JSON.parse(localStorage.getItem(TK)||"[]");boxes.forEach((b,i)=>b.checked=!!t[i])}catch(e){}
+document.getElementById("todo").addEventListener("change",()=>{try{localStorage.setItem(TK,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}});
 const lead=()=>{
   $("lead").classList.toggle("show",location.hash==="#leitung");
   const demo=location.hash==="#beispiel";

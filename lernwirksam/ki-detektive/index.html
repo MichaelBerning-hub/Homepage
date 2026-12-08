@@ -48,6 +48,8 @@ button,input{font:inherit}
 .c-id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:22px 20px 14px;position:relative}
 .crest{width:120px;height:140px;border-radius:18px;background:light-dark(#fff6e3,#3a2c0c);display:grid;place-items:center;font-size:76px;border:4px dashed var(--amber);transform:rotate(-3deg);box-shadow:4px 6px 0 light-dark(#f7d58f,#6b4f13)}
 .c-id h2{font-size:clamp(26px,3.6vw,34px);color:var(--petrol)}
+.owner{margin-top:8px;font-weight:700;font-size:17px}
+.owner span{display:inline-block;min-width:9em;border-bottom:2px dotted var(--line)}
 .lbl{font-size:13px;color:var(--soft);font-weight:700;margin:0}
 .valid{position:absolute;right:14px;top:8px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:26px;color:#e2483a;border:4px solid #e2483a;border-radius:10px;padding:2px 12px;transform:rotate(12deg);opacity:0;pointer-events:none}
 .valid.on{opacity:.9;animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
@@ -80,6 +82,7 @@ button,input{font:inherit}
       <div>
         <p class="lbl">Detektivname</p>
         <h2 id="name">Kluger Fuchs</h2>
+        <div class="owner">Inhaber/in: <span id="owner"></span></div>
         <div class="meta">Ausgestellt am <span id="date"></span></div>
         <span class="badge" id="status">In Ausbildung · 0 von 5 Stempeln</span>
       </div>
@@ -119,6 +122,8 @@ input[type=text]{min-height:46px;font-size:16px;padding:8px 12px;border-radius:1
   <div class="steps">
     <section class="step" aria-labelledby="s1">
       <h2 id="s1">1 · Dein Detektivname</h2>
+      <label class="hint" for="kid" style="display:block;margin-bottom:6px">Dein Vorname kommt nur auf den Ausweis. Im Meeting nutzt du den Detektivnamen.</label>
+      <input type="text" id="kid" maxlength="30" autocomplete="off" placeholder="Dein Vorname" style="margin-bottom:14px">
       <p class="hint">Nimm nicht deinen echten Namen. Wähle eine Eigenschaft und ein Wappentier.</p>
       <div class="chips" id="adjs" role="group" aria-label="Eigenschaft"></div>
       <div class="animals" id="animals" role="group" aria-label="Wappentier"></div>
@@ -188,10 +193,10 @@ const ST=[
   {k:"TEAM",i:"team",t:"Team-Detektiv",w:"nach Phase 5: Detektiv-Runde",c:"#ef6f61",r:-4},
   {k:"REGEL",i:"regel",t:"Regel-Finder",w:"nach Phase 6: Detektiv-Regeln",c:"#7b6cd9",r:10},
   {k:"PRUEFER",i:"check",t:"Geprüft ohne KI",w:"nach Phase 7: Check ohne KI",c:"#3a9a4c",r:-7}];
-const DEMO={a:0,n:0,got:ST.map(x=>x.k),rules:["Woher kommt das?","Genau hinschauen: Hände, Schrift, Schatten","Steht es auch woanders?","Zu perfekt? Dann aufpassen!","Im Zweifel Erwachsene fragen"],nr:"4821",d:new Date().toLocaleDateString("de-DE")};
+const DEMO={a:0,n:0,kid:"Mia",got:ST.map(x=>x.k),rules:["Woher kommt das?","Genau hinschauen: Hände, Schrift, Schatten","Steht es auch woanders?","Zu perfekt? Dann aufpassen!","Im Zweifel Erwachsene fragen"],nr:"4821",d:new Date().toLocaleDateString("de-DE")};
 let real=null;
 const KEY="ki-detektiv-ausweis-v1";
-let s={a:0,n:0,got:[],rules:["","","","",""],nr:"",d:""};
+let s={a:0,n:0,kid:"",got:[],rules:["","","","",""],nr:"",d:""};
 try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)s=Object.assign(s,x)}catch(e){}
 if(!s.nr)s.nr=String(1000+Math.floor(Math.random()*9000));
 if(!s.d)s.d=new Date().toLocaleDateString("de-DE");
@@ -210,6 +215,7 @@ function render(fresh){
   $("name").textContent=nameOf();
   $("nr").textContent="Nr. KD-"+s.nr;
   $("date").textContent=s.d;
+  $("owner").textContent=(s.kid||"").trim()||"\u00a0";
   $("stamps").innerHTML=ST.map(st=>{const on=s.got.includes(st.k);return `<div class="st${on?" on":""}${on&&st.k===fresh?" new":""}">${stampSvg(st,on)}${esc(st.t)}</div>`}).join("");
   document.querySelectorAll(".st.on:not(.new) svg").forEach(e=>e.style.animation="none");
   const n=s.got.length,b=$("status");
@@ -222,6 +228,8 @@ function render(fresh){
 
 $("rules").innerHTML=s.rules.map((r,i)=>`<input type="text" id="r${i}" maxlength="80" aria-label="Regel ${i+1}" placeholder="Regel ${i+1}${i===0?", z. B. Woher kommt das?":""}" value="${esc(r)}">`).join("");
 $("rules").addEventListener("input",e=>{const i=+e.target.id.slice(1);s.rules[i]=e.target.value;save();render()});
+$("kid").value=s.kid||"";
+$("kid").addEventListener("input",e=>{s.kid=e.target.value;save();render()});
 $("adjs").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;s.a=+b.dataset.a;save();render()});
 $("animals").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;s.n=+b.dataset.n;save();render()});
 $("codeForm").addEventListener("submit",e=>{
@@ -239,8 +247,8 @@ $("print").addEventListener("click",()=>{try{window.print();$("pmsg").textConten
 $("reset").addEventListener("click",()=>{
   const p=$("pmsg");
   if(p.dataset.sure!=="1"){p.dataset.sure="1";p.className="msg no";p.textContent="Wirklich alles löschen? Dann drück noch einmal auf „Neu anfangen“.";return}
-  p.dataset.sure="";s={a:0,n:0,got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
-  save();document.querySelectorAll("#rules input").forEach(i=>i.value="");p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
+  p.dataset.sure="";s={a:0,n:0,kid:"",got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
+  save();document.querySelectorAll("#rules input").forEach(i=>i.value="");$("kid").value="";p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
 });
 const lead=()=>{
   $("lead").classList.toggle("show",location.hash==="#leitung");
@@ -249,6 +257,7 @@ const lead=()=>{
   else if(!demo&&real){s=real;real=null}
   $("demoBar").hidden=!demo;
   document.querySelectorAll("#rules input").forEach((el,i)=>el.value=s.rules[i]);
+  $("kid").value=s.kid||"";
   render();
 };
 $("codes").innerHTML=ST.map(st=>`<tr><td>${st.k}</td><td>${esc(st.t)}</td><td>${esc(st.w)}</td></tr>`).join("");

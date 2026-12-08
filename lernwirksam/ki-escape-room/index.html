@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI-Escape-Room: Die Klassenfahrt in Gefahr</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="KI-Escape-Room für Klasse 7 und 8: Der KI-Planungshelfer Kai hat Fehler in den Klassenfahrt-Plan geschrieben. Teams prüfen an vier Stationen mit echten Unterlagen und schalten den Buchungsknopf frei. Läuft im Browser, ohne Konto.">
+<style>
+/* VOICE: Abenteuer für 12- bis 14-Jährige, kurze Sätze, du/ihr.
+   IDEA: eine Klassenfahrt-Mappe: Kais Plan als Chatblase, daneben die echten Unterlagen wie Fahrplan und Unterkunftsliste.
+   SIGNATURE: die Stempelkarte mit vier runden Feldern, die sich nach jeder Station mit "GEPRÜFT" füllen.
+   COLOUR: Waldgrün als Tinte, Fahrkartenpapier, Kai in Schieferblau, Stempelrot, Signalgelb für Hinweise. */
+:root{--bg:#e6ece5;--paper:#fffdf6;--ink:#1f4d3a;--soft:#55685e;--line:#cfd9cf;--wash:#f3f1e6;--kai:#34407a;--kaiw:#e8eaf6;--stamp:#b8322a;--sig:#f2c14e;--sigw:#fdf3d4;--ok:#2f7d4f;--okw:#e3f2e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;line-height:1.12;margin:0}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.shell{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+[hidden]{display:none!important}
+.bar{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+.bar .shell{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.bar b{font-family:'Bricolage Grotesque',sans-serif;font-size:19px}
+.bar .team{opacity:.9}
+.bar .clock{margin-left:auto;font:700 22px 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);padding:2px 12px;border-radius:8px}
+.bar .clock.low{background:var(--stamp)}
+.stamps{display:flex;gap:8px}
+.stamps span{width:34px;height:34px;border-radius:50%;border:2px dashed rgba(255,255,255,.55);display:grid;place-items:center;font:700 13px 'Bricolage Grotesque',sans-serif}
+.stamps span.on{border:2px solid #fff;background:var(--stamp);transform:rotate(-12deg)}
+.card{background:var(--paper);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(31,77,58,.06);padding:clamp(18px,3vw,30px);margin:20px 0}
+.kicker{font:700 15px 'Bricolage Grotesque',sans-serif;color:var(--stamp);margin:0 0 4px}
+h1{font-size:clamp(30px,5vw,50px)}
+h2{font-size:clamp(23px,3vw,30px);margin-bottom:6px}
+.lead{font-size:19px;max-width:62ch;margin:10px 0 0}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.main:hover{background:#163a2b}
+.btn.hint{border-color:#b98a12;background:var(--sigw)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.animals{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.animals button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer}
+.animals button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.roles div{background:var(--wash);border-radius:12px;padding:12px 14px}
+.roles b{display:block;font-family:'Bricolage Grotesque',sans-serif}
+@media(max-width:700px){.roles{grid-template-columns:minmax(0,1fr)}}
+.station{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
+@media(max-width:820px){.station{grid-template-columns:minmax(0,1fr)}}
+.kai{background:var(--kaiw);border-radius:16px 16px 16px 4px;padding:16px 18px;position:relative}
+.kai .who{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--kai);margin-bottom:8px}
+.kai .who i{width:34px;height:34px;border-radius:10px;background:var(--kai);color:#fff;display:grid;place-items:center;font:700 15px 'Bricolage Grotesque',sans-serif;font-style:normal}
+.kai p{margin:0;font-size:18px}
+.doc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px}
+.doc h3{font-size:18px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.doc h3::before{content:"";width:12px;height:16px;border:2px solid var(--ink);border-radius:2px}
+.doc p{margin:6px 0}
+.bars{margin:12px 0 0;display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:70px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:15px}
+.bars span.b{height:14px;border-radius:7px;background:var(--kai)}
+table.plan{width:100%;border-collapse:collapse;font-size:16px}
+table.plan th,table.plan td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+table.plan th{font-family:'Bricolage Grotesque',sans-serif}
+.lodge{border-left:4px solid var(--ink);padding:6px 12px;margin:10px 0;background:var(--wash);border-radius:0 8px 8px 0}
+.lock{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.lock label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.lock input{border:2px solid var(--ink);border-radius:10px;padding:9px 12px;font:700 22px 'Bricolage Grotesque',sans-serif;letter-spacing:.12em;text-transform:uppercase;width:min(260px,100%);background:#fff}
+.fb{min-height:1.5em;margin:10px 0 0;font-weight:700}
+.fb.no{color:var(--stamp)}
+.fb.yes{color:var(--ok)}
+.hints{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hintbox{background:var(--sigw);border-left:4px solid var(--sig);border-radius:0 8px 8px 0;padding:8px 12px;margin-top:10px}
+.solved{background:var(--okw);border-radius:12px;padding:12px 16px;margin-top:14px}
+.ampel{display:grid;gap:8px;margin-top:8px}
+.ampel button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;cursor:pointer;font-weight:700}
+.ampel button em{flex:none;font-style:normal;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--wash);white-space:nowrap}
+.ampel button.g{border-color:var(--ok);background:var(--okw)}
+.ampel button.g em{background:var(--ok);color:#fff}
+.ampel button.r{border-color:var(--stamp);background:#fbe9e7}
+.ampel button.r em{background:var(--stamp);color:#fff}
+.codes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.codes div{background:var(--wash);border-radius:10px;padding:10px;text-align:center}
+.codes small{display:block;color:var(--soft)}
+.codes b{font:700 20px 'Bricolage Grotesque',sans-serif;letter-spacing:.08em}
+@media(max-width:600px){.codes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bigstamp{display:inline-block;border:5px solid var(--stamp);color:var(--stamp);font:800 clamp(34px,6vw,58px) 'Bricolage Grotesque',sans-serif;padding:6px 26px;border-radius:14px;transform:rotate(-8deg);margin:18px 0}
+@media(prefers-reduced-motion:no-preference){.bigstamp{animation:stamp .5s ease-out}}
+@keyframes stamp{from{transform:scale(2.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+ol.errs{padding-left:22px}ol.errs li{margin:6px 0}
+.mc{display:grid;gap:8px;margin-top:8px}
+.mc button{text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;cursor:pointer}
+.mc button.yes{border-color:var(--ok);background:var(--okw);font-weight:700}
+.mc button.no{border-color:var(--stamp);background:#fbe9e7}
+.lead-note{color:var(--soft);font-size:15px;margin-top:10px}
+.lt h2{margin-top:8px}
+.lt .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:720px){.lt .grid{grid-template-columns:minmax(0,1fr)}}
+.lt input[type=text],.lt input[type=date]{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--wash)}
+.lt label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
+.beamer{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:clamp(16px,3vw,28px);font-size:clamp(19px,2.2vw,24px)}
+.beamer ul{margin:8px 0 0;padding-left:22px}
+.case{font-size:clamp(21px,2.6vw,28px);font-weight:700;margin:10px 0}
+footer{padding:26px 0 40px;color:var(--soft);font-size:15px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer img{border-radius:9px}
+#print{display:none}
+@media print{
+ body{background:#fff}
+ .bar,main,footer,header{display:none!important}
+ #print{display:block}
+ .pp{font-family:'Atkinson Hyperlegible',sans-serif;color:#1f4d3a;padding:10mm}
+ .pp h1{font-size:34pt;margin-bottom:6mm}
+ .pp ol{font-size:24pt;line-height:1.5}
+ .pp .u{border:6px double #1f4d3a;padding:16mm;text-align:center}
+ .pp .u .s{display:inline-block;border:4px solid #b8322a;color:#b8322a;font:800 30pt 'Bricolage Grotesque',sans-serif;padding:3mm 10mm;transform:rotate(-6deg);margin:8mm 0}
+ .pp img{float:right}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" hidden><div class="shell"><b>Prüfteam <span id="tName"></span></b><div class="stamps" aria-label="Stempelkarte"><span id="st1">1</span><span id="st2">2</span><span id="st3">3</span><span id="st4">4</span></div><div class="clock" id="clock" aria-live="off">45:00</div></div></div>
+
+<header class="shell" id="leitHead" hidden><p style="margin:16px 0 0"><a href="#">Zurück zum Escape-Room</a></p></header>
+
+<main class="shell" id="game">
+
+<section class="card" id="v0">
+<p class="kicker">KI-Escape-Room · Klasse 7–8</p>
+<h1>Die Klassenfahrt in Gefahr</h1>
+<p class="lead">Die 7b fährt nächste Woche nach Waldhausen. Der KI-Planungshelfer <b>Kai</b> hat alles vorbereitet: Zug, Unterkunft, Programm und Teilnehmerliste. Doch in seinem Plan stecken Fehler. Findet sie, bevor gebucht wird!</p>
+<h2 style="margin-top:22px;font-size:22px">1 · Wählt euer Team-Tier</h2>
+<div class="animals" id="animals" role="group" aria-label="Team-Tier wählen"></div>
+<h2 style="margin-top:14px;font-size:22px">2 · Verteilt die Rollen</h2>
+<div class="roles"><div><b>Leser</b>liest die Aufgabe laut vor</div><div><b>Prüferin</b>vergleicht mit der Unterlage</div><div><b>Schreiber</b>tippt den Code ein</div></div>
+<p>Nach jeder Station wechselt ihr. <b>Regeln:</b> Flüstern. Jeden Code begründen. Ein Hinweis kostet eine Minute.</p>
+<p class="lead-note">Hier gibt niemand seinen Namen ein. Alle Orte, Züge und Unterkünfte sind ausgedacht.</p>
+<p><button class="btn main" id="go" disabled>Los geht's</button></p>
+</section>
+
+<section class="card" id="v1" hidden>
+<p class="kicker">Station 1 von 4 · Wie Kai schreibt</p>
+<h2>Liegt die Jugendherberge wirklich da?</h2>
+<div class="station">
+<div class="kai"><div class="who"><i>K</i>Kai, KI-Planungshelfer</div><p>„Die Jugendherberge liegt direkt am <b>Meer</b>.“</p>
+<div class="bars" aria-label="Welche Wörter Kai für die Lücke in Betracht gezogen hat"><div>Meer<span class="b" style="width:62%"></span>62 %</div><div>See<span class="b" style="width:21%"></span>21 %</div><div>Wald<span class="b" style="width:9%"></span>9 %</div><div>Bahnhof<span class="b" style="width:8%"></span>8 %</div></div>
+<p style="font-size:15px;margin-top:10px">So wahrscheinlich fand Kai jedes Wort nach „direkt am …“.</p></div>
+<div class="doc"><h3>Ortsinfo Waldhausen</h3><p>Waldhausen liegt im Mittelgebirge auf 480 Metern Höhe und hat 4.200 Einwohner.</p><p>Die Jugendherberge liegt am Waldrand, zehn Minuten zu Fuß vom Bahnhof.</p><p>Einen See gibt es nicht. Bis zum nächsten Meer sind es etwa 400 Kilometer. Vulkane gibt es in der Gegend keine.</p></div>
+</div>
+<p><b>Aufgabe:</b> Welches Wort aus Kais Liste stimmt wirklich? Tippt es ins Schloss.</p>
+<div data-lock="1"></div>
+</section>
+
+<section class="card" id="v2" hidden>
+<p class="kicker">Station 2 von 4 · Fahrplan-Check</p>
+<h2>Wann fährt der Zug wirklich?</h2>
+<div class="station">
+<div class="kai"><div class="who"><i>K</i>Kai, KI-Planungshelfer</div><p>„Euer direkter Zug nach Waldhausen fährt am <b>Montag um 7:15 Uhr</b> von Gleis 3. Ihr seid um 8:50 Uhr da.“</p></div>
+<div class="doc"><h3>Fahrplan Lindenstadt Hbf → Waldhausen</h3>
+<table class="plan"><thead><tr><th>Tage</th><th>Ab</th><th>Gleis</th><th>An</th><th>Hinweis</th></tr></thead><tbody>
+<tr><td>Mo–Fr</td><td>6:45</td><td>2</td><td>8:55</td><td>Umstieg in Birkenfeld</td></tr>
+<tr><td>Mo–Fr</td><td>7:45</td><td>2</td><td>9:20</td><td>direkt</td></tr>
+<tr><td>Sa–So</td><td>7:15</td><td>3</td><td>8:50</td><td>direkt</td></tr>
+<tr><td>Mo–Fr</td><td>9:45</td><td>2</td><td>11:20</td><td>direkt</td></tr>
+</tbody></table>
+<p style="font-size:15px">Die Jugendherberge erwartet die Klasse um 10:00 Uhr.</p></div>
+</div>
+<p><b>Aufgabe:</b> Welcher direkte Zug fährt am Montag und ist vor 10 Uhr da? Tippt die Abfahrtszeit als vier Ziffern ein, zum Beispiel 0915.</p>
+<div data-lock="2"></div>
+</section>
+
+<section class="card" id="v3" hidden>
+<p class="kicker">Station 3 von 4 · Erfundene Unterkunft</p>
+<h2>Gibt es die Jugendherberge überhaupt?</h2>
+<div class="station">
+<div class="kai"><div class="who"><i>K</i>Kai, KI-Planungshelfer</div><p>„Ich habe für euch die <b>Jugendherberge Bergblick</b> ausgesucht: mit Kletterhalle und Pool. Perfekt für 28 Kinder!“</p></div>
+<div class="doc"><h3>Unterkünfte in Waldhausen (Liste der Gemeinde)</h3>
+<div class="lodge"><b>Jugendherberge Tannenhof</b><br>96 Betten, für Schulklassen, Kletterwald im Freien, Lagerfeuerplatz</div>
+<div class="lodge"><b>Naturfreundehaus Eichenhang</b><br>18 Betten, nur für Gruppen bis 18 Personen, Selbstversorgung</div>
+<p style="font-size:15px">Weitere Unterkünfte für Gruppen gibt es in Waldhausen nicht.</p></div>
+</div>
+<p><b>Aufgabe:</b> Kais Unterkunft gibt es nicht. Welche echte Unterkunft passt für 28 Kinder? Tippt den Namen ohne „Jugendherberge“ ein.</p>
+<div data-lock="3"></div>
+</section>
+
+<section class="card" id="v4" hidden>
+<p class="kicker">Station 4 von 4 · Datenampel</p>
+<h2>Was darf in die KI?</h2>
+<div class="station">
+<div class="kai"><div class="who"><i>K</i>Kai, KI-Planungshelfer</div><p>„Schickt mir einfach die ganze Teilnehmerliste. Dann plane ich auch Zimmer, Essen und eine WhatsApp-Gruppe!“</p></div>
+<div class="doc"><h3>Teilnehmerliste der 7b: was steht drin?</h3><p>Tippt jede Karte an: einmal <b>grün</b> = darf in die KI, zweimal <b>rot</b> = bleibt draußen.</p>
+<div class="ampel" id="ampel"></div>
+<p><button class="btn" id="ampelCheck">Ampel prüfen</button></p><p class="fb" id="ampelFb" aria-live="polite"></p></div>
+</div>
+<p><b>Aufgabe:</b> Lest die Anfangsbuchstaben der roten Karten von oben nach unten. Sie ergeben ein Wort, das Kai jetzt hören sollte.</p>
+<div data-lock="4"></div>
+</section>
+
+<section class="card" id="v5" hidden>
+<p class="kicker">Buchung</p>
+<h2>Alle vier Codes geprüft?</h2>
+<div class="codes" id="codes"></div>
+<p><button class="btn main" id="book">Klassenfahrt buchen</button></p>
+<div id="booked" hidden>
+<div class="bigstamp">GEPRÜFT!</div>
+<p class="lead"><b>Geschafft, Prüfteam <span id="tName2"></span>!</b> Ruft jetzt leise „Geprüft!“. Diese Fehler hat Kai gemacht:</p>
+<ol class="errs"><li><b>Meer statt Wald:</b> Kai wählt das wahrscheinlichste Wort, nicht das wahre. Beleg: Ortsinfo.</li><li><b>Falscher Zug:</b> 7:15 Uhr fährt nur am Wochenende. Beleg: Fahrplan.</li><li><b>Erfundene Unterkunft:</b> „Bergblick“ steht auf keiner Liste. Beleg: Liste der Gemeinde.</li><li><b>Zu viele Daten:</b> Handynummern, Adressen, Allergien und Telefonnummern gehören nicht in eine KI.</li></ol>
+<h2 style="font-size:22px;margin-top:20px">Bonus für schnelle Teams</h2>
+<p>Kais Programm für die Woche. Welcher Punkt kann nicht stimmen? Die Ortsinfo von Station 1 hilft.</p>
+<div class="mc" id="bonus"></div><p class="fb" id="bonusFb" aria-live="polite"></p>
+</div>
+</section>
+</main>
+
+<main class="shell lt" id="leit" hidden>
+<section class="card"><p class="kicker">Für die Leitung</p><h1 style="font-size:clamp(28px,4vw,40px)">KI-Escape-Room: Ablauf und Beamer</h1>
+<p>Klasse 7–8 · 90 Minuten · 6–7 Teams mit je einem Tablet oder Laptop. Lösungen: WALD · 0745 · TANNENHOF · HALT · Bonus: Vulkankrater.</p></section>
+
+<section class="card"><h2>Einstieg (0–10): Kais Plan am Beamer</h2>
+<div class="beamer"><b>Klassenfahrt der 7b nach Waldhausen</b><br><small>Plan erstellt von Kai, KI-Planungshelfer</small><ul><li>Montag: Anreise mit dem Zug, Waldrallye</li><li>Dienstag: Kletterwald</li><li>Mittwoch: Baden im Waldhausener Strandbad am Meer</li><li>Donnerstag: Nachtwanderung</li><li>Freitag: Heimfahrt</li></ul></div>
+<p>Vorlesen, nichts kommentieren. Dann Daumen-Abfrage: „Wenn eine KI etwas plant, kann man sich darauf verlassen.“ Auflösung: Waldhausen liegt im Gebirge, das Meer ist 400 km weit weg.</p></section>
+
+<section class="card"><h2>Check ohne KI (80–87): drei Fälle</h2>
+<p>Ein Fall nach dem anderen zeigen. Abstimmung mit Karten: grün = stimmt, rot = stimmt nicht, gelb = weiß nicht. Kopf auf den Tisch, damit es anonym bleibt.</p>
+<div class="beamer"><div id="caseOut"></div><p><button class="btn" id="casePrev">Zurück</button> <button class="btn" id="caseSol">Lösung zeigen</button> <button class="btn main" id="caseNext">Nächster Fall</button></p><p class="fb yes" id="caseSolOut"></p></div></section>
+
+<section class="card"><h2>Klassenregeln (70–80) als Plakat</h2>
+<div class="grid"><label>Regel 1<input type="text" id="r1" value="Wir vergleichen mit einer echten Quelle."></label><label>Regel 2<input type="text" id="r2" value="Private Daten gehören nicht in die KI."></label><label>Regel 3<input type="text" id="r3" value="Wenn etwas komisch klingt, fragen wir nach."></label><label>Klasse<input type="text" id="cls" value="7b"></label></div>
+<p><button class="btn main" id="pRules">Regelplakat drucken</button> <button class="btn main" id="pCert">Urkunde drucken</button></p>
+<p><button class="btn" id="reset">Escape-Room auf diesem Gerät neu starten</button></p>
+<p class="lead-note">Die Seite speichert nichts auf einem Server; der Fortschritt bleibt nur in diesem Browser-Tab. Alle Orte, Fahrpläne und Unterkünfte sind ausgedacht.</p></section>
+</main>
+
+<div id="print"></div>
+
+<footer class="shell"><a href="/lernwirksam/"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="72" height="66"></a><span><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · KI-Escape-Room „Die Klassenfahrt in Gefahr“ · <a href="#leitung">Für die Leitung</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const KEY='ki-escape-room-v1';
+let S={team:'',step:0,solved:{},start:0,penalty:0,used:{}};
+try{const x=JSON.parse(sessionStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x);}catch(e){}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const TOTAL=45*60;
+const LOCK={
+ 1:{code:'WALD',label:'Wort',hints:['Lest die Ortsinfo: Wo genau liegt die Jugendherberge?','Am Rand von etwas mit sehr vielen Bäumen …'],done:'Richtig! Kai hat „Meer“ gewählt, weil dieses Wort in seinen Trainingstexten nach „direkt am“ am häufigsten vorkam. Ob es stimmt, prüft er nicht.'},
+ 2:{code:'0745',label:'Abfahrt (4 Ziffern)',hints:['Ist Montag ein Werktag oder ein Wochenendtag? Schaut in die Spalte „Tage“.','Sucht die Zeile „Mo–Fr“ mit „direkt“, die vor 10 Uhr ankommt.'],done:'Richtig! Der Zug um 7:15 Uhr fährt nur am Wochenende. Kai hat eine echte Zeile genommen, aber den falschen Tag.'},
+ 3:{code:'TANNENHOF',label:'Name der Unterkunft',hints:['Wie viele Kinder fahren mit? Wie viele Personen dürfen ins Naturfreundehaus?','28 Kinder passen nur in das Haus mit 96 Betten.'],done:'Richtig! KI kann Namen erfinden, die echt klingen. Eine „Jugendherberge Bergblick“ steht auf keiner Liste.'},
+ 4:{code:'HALT',label:'Wort',hints:['Rot sind alle Angaben, mit denen man ein Kind finden, anrufen oder über seine Gesundheit etwas erfahren kann.','Die roten Karten beginnen mit H, A, L und T.'],done:'Richtig! HALT: Persönliche Daten von Kindern und Eltern gehören nicht in eine KI.'}
+};
+const ANIMALS=['Fuchs','Luchs','Eule','Dachs','Reh','Biber','Specht'];
+const CARDS=[['Reiseziel: Waldhausen','g'],['Handynummern der Kinder','r'],['Abfahrtsort: Lindenstadt Hbf','g'],['Adressen der Kinder','r'],['Programmideen für die Woche','g'],['Lebensmittelallergien einzelner Kinder','r'],['Klassenstufe: 7','g'],['Telefonnummern der Eltern','r']];
+let amp=CARDS.map(()=>'');
+const BONUS=[['Waldrallye am Montag',0],['Kletterwald am Dienstag',0],['Besuch im Heimatmuseum',0],['Nachtwanderung zum Vulkankrater',1]];
+const CASES=[
+ {t:'Fall 1',q:'Kai schreibt: „Waldhausen hat 50.000 Einwohner.“',info:'Ortsinfo: Waldhausen hat 4.200 Einwohner.',s:'Rot: stimmt nicht. Die Ortsinfo sagt 4.200.'},
+ {t:'Fall 2',q:'Kais Packliste: Regenjacke, Wanderschuhe, Taschenlampe.',info:'Waldhausen liegt im Mittelgebirge, es gibt eine Nachtwanderung.',s:'Grün: plausibel. KI liegt nicht immer falsch, man muss nur prüfen.'},
+ {t:'Fall 3',q:'„Ich schicke Kai ein Foto der Allergie-Liste, dann passt er das Essen an.“',info:'Denkt an die Datenampel.',s:'Rot: Gesundheitsdaten von Kindern gehören nicht in eine KI. Das Essen klärt die Lehrkraft mit der Jugendherberge.'}];
+let ci=0;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+// Tiere
+const an=$('#animals');
+ANIMALS.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.setAttribute('aria-pressed',S.team===a);b.onclick=()=>{S.team=a;save();an.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#go').disabled=false;};an.appendChild(b);});
+$('#go').disabled=!S.team;
+$('#go').onclick=()=>{if(!S.start)S.start=Date.now();S.step=1;save();show();};
+
+// Schlösser
+document.querySelectorAll('[data-lock]').forEach(box=>{
+ const n=+box.dataset.lock,L=LOCK[n];
+ box.innerHTML=`<form class="lock" novalidate><label>Code: ${L.label}<input type="text" autocomplete="off" spellcheck="false" id="in${n}" aria-describedby="fb${n}"></label><button class="btn main">Schloss öffnen</button></form><p class="fb" id="fb${n}" aria-live="polite"></p><div class="hints"><button type="button" class="btn hint" data-h="0">Hinweis 1 (+1 Min.)</button><button type="button" class="btn hint" data-h="1">Hinweis 2 (+1 Min.)</button></div><div id="hb${n}"></div><div class="solved" id="sv${n}" hidden><p style="margin:0">${L.done}</p><p style="margin:10px 0 0"><button class="btn main" type="button" id="nx${n}">${n<4?'Weiter zu Station '+(n+1):'Zur Buchung'}</button></p></div>`;
+ box.querySelector('form').onsubmit=e=>{e.preventDefault();const v=$('#in'+n).value.replace(/[\s:.]/g,'').toUpperCase();const fb=$('#fb'+n);
+  if(v===L.code){S.solved[n]=L.code;save();fb.className='fb yes';fb.textContent='Das Schloss ist offen.';markSolved(n);}
+  else{fb.className='fb no';fb.textContent=v?'Noch nicht. Prüft noch einmal mit der Unterlage.':'Tippt zuerst einen Code ein.';}};
+ box.querySelectorAll('[data-h]').forEach(b=>{b.onclick=()=>{const h=+b.dataset.h,k=n+'-'+h;if(!S.used[k]){S.used[k]=1;S.penalty+=60;save();}renderHints(n);};});
+ $('#nx'+n).onclick=()=>{S.step=n+1;save();show();window.scrollTo(0,0);};
+ renderHints(n);if(S.solved[n])markSolved(n);
+});
+function renderHints(n){const hb=$('#hb'+n);hb.innerHTML=[0,1].filter(h=>S.used[n+'-'+h]).map(h=>`<div class="hintbox"><b>Hinweis ${h+1}:</b> ${LOCK[n].hints[h]}</div>`).join('');}
+function markSolved(n){$('#sv'+n).hidden=false;$('#in'+n).value=LOCK[n].code;$('#st'+n).classList.add('on');$('#st'+n).textContent='✓';}
+
+// Ampel
+const amEl=$('#ampel');
+function renderAmp(){amEl.innerHTML='';CARDS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className=amp[i];b.innerHTML=`<span>${c[0]}</span><em>${amp[i]==='g'?'grün: darf rein':amp[i]==='r'?'rot: bleibt draußen':'antippen'}</em>`;b.onclick=()=>{amp[i]=amp[i]===''?'g':amp[i]==='g'?'r':'';renderAmp();};amEl.appendChild(b);});}
+renderAmp();
+$('#ampelCheck').onclick=()=>{const fb=$('#ampelFb');if(amp.includes('')){fb.className='fb no';fb.textContent='Es sind noch Karten offen.';return;}const wrong=CARDS.filter((c,i)=>amp[i]!==c[1]).length;if(wrong){fb.className='fb no';fb.textContent=wrong+(wrong===1?' Karte ist':' Karten sind')+' noch falsch. Überlegt: Kann man damit ein Kind finden oder anrufen?';}else{fb.className='fb yes';fb.textContent='Eure Ampel stimmt! Jetzt die Anfangsbuchstaben der roten Karten lesen.';}};
+
+// Buchung
+function renderCodes(){$('#codes').innerHTML=[1,2,3,4].map(n=>`<div><small>Station ${n}</small><b>${S.solved[n]?esc(S.solved[n]):'–'}</b></div>`).join('');$('#book').disabled=Object.keys(S.solved).length<4;}
+$('#book').onclick=()=>{S.booked=1;save();$('#booked').hidden=false;$('#tName2').textContent=S.team;};
+const bo=$('#bonus');
+BONUS.forEach(([t,ok])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{bo.querySelectorAll('button').forEach(x=>x.className='');b.className=ok?'yes':'no';const f=$('#bonusFb');f.className='fb '+(ok?'yes':'no');f.textContent=ok?'Richtig! In der Gegend gibt es keine Vulkane. Kai hat einen Programmpunkt erfunden.':'Das gibt es wirklich. Schaut noch einmal in die Ortsinfo.';};bo.appendChild(b);});
+
+// Uhr
+function tick(){if(!S.start)return;const left=TOTAL-Math.floor((Date.now()-S.start)/1000)-S.penalty;const c=$('#clock');if(left<=0){c.textContent='Zeit um';c.classList.add('low');return;}const m=Math.floor(left/60),s=left%60;c.textContent=m+':'+String(s).padStart(2,'0');c.classList.toggle('low',left<300);}
+setInterval(tick,1000);
+
+// Leitung
+function renderCase(){const c=CASES[ci];$('#caseOut').innerHTML=`<p class="kicker">${c.t} von 3</p><p class="case">${c.q}</p><p>${c.info}</p>`;$('#caseSolOut').textContent='';}
+$('#casePrev').onclick=()=>{ci=(ci+2)%3;renderCase();};
+$('#caseNext').onclick=()=>{ci=(ci+1)%3;renderCase();};
+$('#caseSol').onclick=()=>{$('#caseSolOut').textContent=CASES[ci].s;};
+renderCase();
+const logo='<img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam" width="90" height="82">';
+$('#pRules').onclick=()=>{$('#print').innerHTML=`<div class="pp">${logo}<h1>KI-Regeln der ${esc($('#cls').value)}</h1><ol><li>${esc($('#r1').value)}</li><li>${esc($('#r2').value)}</li><li>${esc($('#r3').value)}</li></ol></div>`;window.print();};
+$('#pCert').onclick=()=>{const d=new Date().toLocaleDateString('de-DE');$('#print').innerHTML=`<div class="pp"><div class="u">${logo}<p style="font-size:18pt;margin:0">Urkunde</p><h1>KI-Prüfteam der ${esc($('#cls').value)}</h1><div class="s">GEPRÜFT!</div><p style="font-size:16pt">Die Klasse hat Kais Klassenfahrt-Plan geprüft, vier Fehler mit Belegen gefunden und eigene Regeln für den Umgang mit KI aufgestellt.</p><p style="font-size:13pt">${d} · KI-Escape-Room „Die Klassenfahrt in Gefahr“ · Lernwirksam – KI &amp; Didaktik</p></div></div>`;window.print();};
+
+$('#reset').onclick=()=>{if(confirm('Fortschritt auf diesem Gerät löschen und neu starten?')){try{sessionStorage.removeItem(KEY);}catch(e){}location.href=location.pathname;}};
+function show(){
+ const leit=location.hash==='#leitung';
+ $('#game').hidden=leit;$('#leit').hidden=!leit;$('#leitHead').hidden=!leit;
+ $('#bar').hidden=leit||!S.step;
+ $('#tName').textContent=S.team;
+ for(let i=0;i<=5;i++)$('#v'+i).hidden=leit||i!==S.step;
+ if(S.step===5){renderCodes();if(S.booked){$('#booked').hidden=false;$('#tName2').textContent=S.team;}}
+ tick();
+}
+window.addEventListener('hashchange',show);
+show();
+})();
+</script>
+</body>
+</html>

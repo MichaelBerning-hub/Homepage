@@ -68,11 +68,12 @@ input[type=text],input[type=date],input[type=number]{min-height:44px;font-size:1
 .prompt{border-left:4px solid var(--green);padding:10px 12px;background:light-dark(#f2f7f3,#16211c);border-radius:0 10px 10px 0;font-size:15px;margin:0 0 10px}
 .note{font-size:14px;color:var(--soft);margin:0}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
-@media print{
+@media print{footer a[aria-label]{display:none}
   body{background:#fff}.top,.steps,footer,#demoBar{display:none!important}
   .wrap{display:block;padding:0}.sheet{position:static;transform:none;box-shadow:none;max-width:17cm;margin:0 auto}
   .mag{display:none}
 }
+.lwlogo{display:block;width:64px;height:auto;margin:14px 0 0 auto;border-radius:8px}
 </style>
 </head>
 <body>
@@ -95,6 +96,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
     <div class="sec plain"><h3>Wenn es hakt</h3><ul id="outE"></ul></div>
     <p class="meta" style="margin-top:16px">Wir schauen wieder drauf am: <b id="outF"></b></p>
     <div class="sign"><span>Unterschrift Kind</span><span>Unterschrift Eltern</span></div>
+    <img class="lwlogo" src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam – KI &amp; Didaktik" width="64" height="58">
   </section>
 
   <div class="steps">
@@ -172,7 +174,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
     </section>
   </div>
 </main>
-<footer><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „Hausaufgaben mit KI begleiten“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+<footer><a href="/lernwirksam/" aria-label="Lernwirksam – KI &amp; Didaktik" style="display:block;width:96px;margin:0 auto 10px"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="96" height="88" style="display:block;width:96px;height:auto;border-radius:10px"></a><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „Hausaufgaben mit KI begleiten“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
 
 <script>
 {

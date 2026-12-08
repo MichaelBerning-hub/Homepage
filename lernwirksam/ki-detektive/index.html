@@ -21,6 +21,7 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;
 button,input{font:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lwlogo{display:block;width:64px;height:auto;margin:14px 0 0 auto;border-radius:8px}
 </style>
 </head>
 <body>
@@ -85,7 +86,7 @@ button,input{font:inherit}
 .parents{margin-top:14px;border-top:2px dashed var(--line);padding-top:12px}
 .parents summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .parents p,.parents li{font-size:15px}
-@media print{.prep{display:none!important}}
+@media print{footer a[aria-label]{display:none}.prep{display:none!important}}
 </style>
 <section class="prep" aria-labelledby="ph">
   <div class="prep-in">
@@ -132,6 +133,7 @@ button,input{font:inherit}
       <ol id="rulesOut"></ol>
     </div>
     <p class="fold">Rückseite: zum Nachschlagen beim nächsten Bild oder Video.</p>
+    <div style="padding:0 20px 16px"><img class="lwlogo" src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam – KI &amp; Didaktik" width="64" height="58"></div>
   </section>
 
 <style>
@@ -212,7 +214,7 @@ input[type=text]{min-height:46px;font-size:16px;padding:8px 12px;border-radius:1
 .lead td:first-child{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:24px;color:var(--petrol);white-space:nowrap}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 @media print{
-  body{background:#fff}.top,.steps,.lead,footer,.fold{display:none!important}
+  body{background:#fff}.top,.steps,.lead,footer,.fold,#demoBar{display:none!important}
   .wrap{display:block;padding:0}.card{position:static;box-shadow:0 0 0 1px #999;max-width:16cm;margin:0 auto;break-inside:avoid}
   .st svg{animation:none}
 }
@@ -221,7 +223,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
   <h2 id="lh" style="margin-bottom:10px">Für die Kursleitung: Geheimcodes</h2>
   <table><thead><tr><th>Code</th><th>Stempel</th><th>Wann</th></tr></thead><tbody id="codes"></tbody></table>
 </section>
-<footer><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „KI-Detektive“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+<footer><a href="/lernwirksam/" aria-label="Lernwirksam – KI &amp; Didaktik" style="display:block;width:96px;margin:0 auto 10px"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="96" height="88" style="display:block;width:96px;height:auto;border-radius:10px"></a><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „KI-Detektive“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
 
 <script>
 {

@@ -6,10 +6,10 @@
 <title>Lern-Ausweis: Lernen statt Abschreiben</title>
 <link rel="stylesheet" href="/fonts.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Lern-Ausweis zum Workshop „Lernen statt Abschreiben“: Mathe-Thema wählen, fünf Etappen abhaken, Prompt-Bausteine und eigene Lernregeln mitnehmen. Läuft nur im Browser, ohne Konto.">
+<meta name="description" content="Lern-Ausweis zum Workshop „Lernen statt Abschreiben“: Fach und Thema wählen (Mathe, Deutsch, Englisch, Biologie, Spanisch), fünf Etappen abhaken, Prompt-Bausteine und eigene Lernregeln mitnehmen. Läuft nur im Browser, ohne Konto.">
 <style>
 /* VOICE: sachlich, auf Augenhöhe, für 14- bis 17-Jährige. Kein Kinderton.
-   IDEA: eine Heftseite aus dem Matheheft – Karos, roter Rand, Textmarker.
+   IDEA: eine Heftseite – Karos, roter Rand, Textmarker. Für alle Fächer.
    SIGNATURE: erledigte Etappen werden mit gelbem Textmarker angestrichen.
    COLOUR and TYPE: Heftpapier, Tinte (Navy), Randlinie (Rot), Textmarker (Gelb); Bricolage Grotesque + Atkinson Hyperlegible (lokal).
    LAYOUT: Ausweis links, Schritte rechts; unter 860px untereinander. */
@@ -123,8 +123,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
     <h2 id="ph">Vor dem Workshop</h2>
     <p class="hint" style="margin:0">Vier Dinge, dann bist du startklar. Hak ab, was erledigt ist.</p>
     <ul class="todo" id="todo">
-      <li><label><input type="checkbox"><div><b>Mathe-Thema wählen</b><span>Unten bei Schritt 1: Wo hakt es bei dir gerade? Daran übst du im Workshop.</span></div></label></li>
-      <li><label><input type="checkbox"><div><b>Schulbuch oder Heft bereitlegen</b><span>Damit prüfst du, ob die KI recht hat. Stift und Papier zum Rechnen gehören dazu.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Fach und Thema wählen</b><span>Unten bei Schritt 1: In welchem Fach hakt es gerade, und wo genau? Daran übst du im Workshop.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Stift und Papier bereitlegen</b><span>Die Aufgaben- und Erklärblätter für dein Fach bekommst du im Workshop. Damit prüfst du, ob die KI recht hat.</span></div></label></li>
       <li><label><input type="checkbox"><div><b>Technik testen</b><span>Zoom mit Ton. Als Namen im Meeting reicht dein Vorname oder ein Spitzname.</span></div></label></li>
       <li><label><input type="checkbox"><div><b>Diese Seite bereithalten</b><span>Öffne sie zum Workshop wieder, am besten auf demselben Gerät. Hier hakst du die Etappen ab.</span></div></label></li>
     </ul>
@@ -149,6 +149,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
     <div class="c-head"><h2>Lern-Ausweis</h2><span id="nr">Nr. –</span></div>
     <dl class="who">
       <dt>Name</dt><dd id="owner"></dd>
+      <dt>Mein Fach</dt><dd id="fachOut"></dd>
       <dt>Mein Thema</dt><dd id="topicOut"></dd>
       <dt>Ausgestellt</dt><dd id="date"></dd>
     </dl>
@@ -175,8 +176,10 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
       <h2 id="s1">1 · Du und dein Thema</h2>
       <label class="hint" for="kid" style="display:block;margin-bottom:6px">Dein Vorname steht nur auf dem Ausweis, auf diesem Gerät.</label>
       <input type="text" id="kid" maxlength="30" autocomplete="off" placeholder="Vorname" style="margin-bottom:14px">
-      <p class="hint">Wo hakt es in Mathe gerade?</p>
-      <div class="chips" id="topics" role="group" aria-label="Mathe-Thema"></div>
+      <p class="hint">In welchem Fach willst du üben?</p>
+      <div class="chips" id="faecher" role="group" aria-label="Fach"></div>
+      <p class="hint" id="topicHint" style="margin-top:14px" hidden>Wo hakt es gerade?</p>
+      <div class="chips" id="topics" role="group" aria-label="Thema"></div>
       <input type="text" id="topicOwn" maxlength="40" autocomplete="off" placeholder="Eigenes Thema" aria-label="Eigenes Thema" style="margin-top:10px" hidden>
     </section>
 
@@ -230,32 +233,43 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 
 <script>
 {
-const TOP=["Prozentrechnung","Gleichungen","Funktionen","Pythagoras","Wahrscheinlichkeit","Anderes"];
+const FACH=["Mathe","Deutsch","Englisch","Biologie","Spanisch"];
+const TOPS=[
+  ["Prozentrechnung","Gleichungen","Funktionen","Pythagoras","Wahrscheinlichkeit","Anderes"],
+  ["Erörterung","Textanalyse","Gedichtanalyse","Grammatik","Rechtschreibung","Anderes"],
+  ["Tenses","Vokabeln","Textverständnis","Writing","Mediation","Anderes"],
+  ["Zelle","Genetik","Ökologie","Stoffwechsel","Evolution","Anderes"],
+  ["Gramática","Vokabeln","Textverständnis","Schreiben","Mediation","Anderes"]];
+const TOP=()=>s.fach>=0?TOPS[s.fach]:[];
 const ST=[
-  {k:"SELBST",t:"Selbst gerechnet",w:"nach Phase 1: Gesehen ist nicht gelernt"},
-  {k:"TUTOR",t:"Tutor statt Abkürzung",w:"nach Phase 2: Zwei Wege, eine Aufgabe"},
-  {k:"PRUEFEN",t:"KI-Antwort geprüft",w:"nach Phase 3: Lernlücke üben, mit Schulbuch prüfen"},
-  {k:"AMPEL",t:"Lernregeln gefunden",w:"nach Phase 4: Lern-Ampel und Regeln"},
-  {k:"ALLEIN",t:"Ohne KI gelöst",w:"nach Phase 5: Check ohne KI"}];
+  {k:"SELBST",t:"Selbst versucht",w:"nach Phase 1: Hausaufgaben-Sonntag (Min. 8)"},
+  {k:"TUTOR",t:"Tutor statt Abkürzung",w:"nach Phase 3: Tutor-Prompt im eigenen Fach (Min. 38)"},
+  {k:"PRUEFEN",t:"KI-Antwort geprüft",w:"nach Phase 5: Fehler-Finder am Material (Min. 55)"},
+  {k:"AMPEL",t:"Lernregeln gefunden",w:"nach Phase 7: Regeln im Hauptraum gesammelt (Min. 70)"},
+  {k:"ALLEIN",t:"Ohne KI geschafft",w:"nach Phase 8: Check ohne KI (Min. 82)"}];
 const PR=[
   {t:"Tutor",p:"Ich will diese Aufgabe selbst lösen. Gib mir nicht die Lösung. Stell mir immer nur eine Frage und warte auf meine Antwort. Wenn ich falsch liege, gib mir einen kleinen Tipp, nicht die Antwort. Aufgabe: "},
-  {t:"Stufen-Hilfe",p:"Hilf mir bei dieser Aufgabe in drei Stufen: erst eine Frage, dann ein Tipp, dann ein ähnliches Beispiel mit anderen Zahlen. Geh erst zur nächsten Stufe, wenn ich „weiter“ schreibe. Aufgabe: "},
-  {t:"Fehler-Finder",p:"Hier ist mein Rechenweg: [hier einfügen]. Sag mir nicht die richtige Lösung. Zeig mir nur, in welcher Zeile etwas nicht stimmt, und frag mich, warum."}];
-const DEMO={kid:"Jonas",topic:0,own:"",got:ST.map(x=>x.k),rules:["Erst selbst versuchen, dann fragen","KI soll fragen, nicht lösen","Jede KI-Antwort mit Buch oder Beispiel prüfen","Nach der Erklärung eine ähnliche Aufgabe allein rechnen","Keine Zeit ist kein Grund zum Abschreiben"],nr:"2718",d:new Date().toLocaleDateString("de-DE")};
+  {t:"Stufen-Hilfe",p:"Hilf mir bei dieser Aufgabe in drei Stufen: erst eine Frage, dann ein Tipp, dann ein ähnliches Beispiel. Geh erst zur nächsten Stufe, wenn ich „weiter“ schreibe. Aufgabe: "},
+  {t:"Fehler-Finder",p:"Hier ist mein Lösungsweg oder mein Text: [hier einfügen]. Sag mir nicht die richtige Lösung. Zeig mir nur, an welcher Stelle etwas nicht stimmt, und frag mich, warum."}];
+const DEMO={kid:"Jonas",fach:0,topic:0,own:"",got:ST.map(x=>x.k),rules:["Erst selbst versuchen, dann fragen","KI soll fragen, nicht lösen","Jede KI-Antwort am Material oder an einem Beispiel prüfen","Nach der Erklärung eine ähnliche Aufgabe allein lösen","Keine Zeit ist kein Grund zum Abschreiben"],nr:"2718",d:new Date().toLocaleDateString("de-DE")};
 let real=null;
 const KEY="lern-ausweis-v1";
-let s={kid:"",topic:-1,own:"",got:[],rules:["","","","",""],nr:"",d:""};
+let s={kid:"",fach:-1,topic:-1,own:"",got:[],rules:["","","","",""],nr:"",d:""};
 try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)s=Object.assign(s,x)}catch(e){}
+if(s.fach==null||s.fach<0){s.fach=s.topic>=0?0:-1}
 if(!s.nr)s.nr=String(1000+Math.floor(Math.random()*9000));
 if(!s.d)s.d=new Date().toLocaleDateString("de-DE");
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const save=()=>{if(real)return;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
-const topicName=()=>s.topic<0?"":(s.topic===TOP.length-1?(s.own||"").trim():TOP[s.topic]);
+const topicName=()=>{const T=TOP();return (s.topic<0||!T.length)?"":(s.topic===T.length-1?(s.own||"").trim():(T[s.topic]||""))};
 
 function render(fresh){
-  $("topics").innerHTML=TOP.map((t,i)=>`<button type="button" class="chip" data-t="${i}" aria-pressed="${i===s.topic}">${t}</button>`).join("");
-  $("topicOwn").hidden=s.topic!==TOP.length-1;
+  $("faecher").innerHTML=FACH.map((t,i)=>`<button type="button" class="chip" data-f="${i}" aria-pressed="${i===s.fach}">${t}</button>`).join("");
+  const T=TOP();$("topicHint").hidden=!T.length;
+  $("topics").innerHTML=T.map((t,i)=>`<button type="button" class="chip" data-t="${i}" aria-pressed="${i===s.topic}">${esc(t)}</button>`).join("");
+  $("topicOwn").hidden=!T.length||s.topic!==T.length-1;
+  $("fachOut").textContent=s.fach>=0?FACH[s.fach]:" ";
   $("nr").textContent="Nr. LA-"+s.nr;
   $("date").textContent=s.d;
   $("owner").textContent=(s.kid||"").trim()||" ";
@@ -278,7 +292,8 @@ $("kid").value=s.kid||"";
 $("kid").addEventListener("input",e=>{s.kid=e.target.value;save();render()});
 $("topicOwn").value=s.own||"";
 $("topicOwn").addEventListener("input",e=>{s.own=e.target.value;save();render()});
-$("topics").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;s.topic=+b.dataset.t;save();render();if(s.topic===TOP.length-1)$("topicOwn").focus()});
+$("faecher").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;const f=+b.dataset.f;if(f!==s.fach){s.fach=f;s.topic=-1}save();render()});
+$("topics").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;s.topic=+b.dataset.t;save();render();if(s.topic===TOP().length-1)$("topicOwn").focus()});
 $("codeForm").addEventListener("submit",e=>{
   e.preventDefault();
   const v=$("code").value.trim().toUpperCase().replace(/Ü/g,"UE").replace(/Ä/g,"AE").replace(/Ö/g,"OE");
@@ -293,7 +308,7 @@ $("print").addEventListener("click",()=>{try{window.print();$("pmsg").textConten
 $("reset").addEventListener("click",()=>{
   const p=$("pmsg");
   if(p.dataset.sure!=="1"){p.dataset.sure="1";p.className="msg no";p.textContent="Wirklich alles löschen? Dann drück noch einmal auf „Neu anfangen“.";return}
-  p.dataset.sure="";s={kid:"",topic:-1,own:"",got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
+  p.dataset.sure="";s={kid:"",fach:-1,topic:-1,own:"",got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
   save();document.querySelectorAll("#rules input").forEach(i=>i.value="");$("kid").value="";$("topicOwn").value="";p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
 });
 const TK="lern-ausweis-vorbereitung-v1";

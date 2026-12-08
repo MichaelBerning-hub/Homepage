@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use-Case-Werkstatt: KI-Ideen für Büro und Verwaltung prüfen</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Werkzeug für Teams: einen Büroablauf zerlegen, Schmerzpunkte finden, eine KI-Idee mit Beispieldaten testen, nach Impact und Aufwand bewerten und als Pilotsteckbrief mit Ready-Check drucken. Läuft nur im Browser, ohne Konto.">
+<style>
+/* VOICE: nüchtern, praktisch, auf Augenhöhe mit Sachbearbeitung und Teamleitung.
+   IDEA: eine Projektmappe, die sich Schritt für Schritt füllt – am Ende liegt ein Steckbrief obenauf.
+   SIGNATURE: die Impact-Aufwand-Matrix, in der der eigene Fall als Punkt wandert, und Textmarker-Gelb für das Ergebnis.
+   COLOUR: Aktenblau-Grau als Tisch, Papierweiß, Tinte Dunkelblau, Petrol als Akzent, Textmarker nur für Ergebnisse. */
+:root{--bg:#e4e9ec;--paper:#fff;--ink:#1d2733;--soft:#556170;--line:#cfd7de;--acc:#0e6e6a;--accw:#e3f1f0;--mark:#ffe55c;--wash:#f3f6f8;--g:#2f7a4f;--y:#a8790a;--r:#b8432c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.shell{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:30px 0 6px}
+header.top h1{font-size:clamp(28px,4.4vw,44px)}
+header.top p{margin:6px 0 0;color:var(--soft);max-width:68ch}
+header.top p.demo{display:none;margin-top:14px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700}
+header.top p.demo.on{display:block}
+.card{background:var(--paper);border-radius:6px 14px 14px 14px;box-shadow:0 0 0 1px var(--line);padding:clamp(18px,2.6vw,28px);margin:22px 0;position:relative}
+.card::before{content:attr(data-tab);position:absolute;top:-17px;left:0;background:var(--paper);box-shadow:0 0 0 1px var(--line);clip-path:inset(-2px -2px 0 -2px);border-radius:8px 8px 0 0;padding:1px 14px 0;font:700 13px/16px 'Bricolage Grotesque',system-ui,sans-serif;color:var(--acc)}
+.card h2{font-size:clamp(20px,2.4vw,25px);margin-bottom:4px}
+.card>p.hint{margin:0 0 14px;color:var(--soft)}
+.rule{margin:12px 0 0;border-left:4px solid var(--acc);background:var(--accw);padding:9px 13px;border-radius:0 8px 8px 0;font-size:15px}
+.rule.warn{border-color:var(--r);background:#fbecea}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.grid .wide{grid-column:1/-1}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
+label.f small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=date],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--wash);font-weight:400}
+textarea{resize:vertical;min-height:70px;line-height:1.45}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);background:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.pool span{color:var(--soft);font-size:15px}
+.btn{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.sm{padding:4px 12px;font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr) 190px;gap:10px;align-items:center;counter-increment:st}
+.steps li::before{content:counter(st);width:30px;height:30px;border-radius:50%;background:var(--wash);border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps li.pain::before{background:var(--mark);border-color:#d9bd2a}
+@media(max-width:640px){.steps li{grid-template-columns:34px minmax(0,1fr)}.steps li select{grid-column:2}}
+.wkw{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.wkw .tip{color:var(--y);font-size:14px;font-weight:700;margin:4px 0 0;min-height:0}
+.duo{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;align-items:center}
+.duo fieldset{border:0;padding:0;margin:0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.duo legend{float:left;font-weight:700;font-size:14px;margin-right:6px;padding:0}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 12px;cursor:pointer;font-size:14px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.pick{display:flex;gap:8px;align-items:center;font-weight:700;margin-top:10px;cursor:pointer}
+.pick input{width:19px;height:19px;accent-color:var(--acc)}
+.mini{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;max-width:340px;margin:14px 0 0;font-size:13px;color:var(--soft)}
+.mini div{border:1.5px solid var(--line);border-radius:8px;min-height:58px;padding:4px 6px;background:#fff;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.mini div b{background:var(--ink);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.mini .lab{border:0;background:none;min-height:0;align-items:center;justify-content:center;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;text-align:left;max-width:300px}
+.chips button b{display:block}
+.chips button span{display:block;font-size:13.5px;color:var(--soft)}
+.chips button[aria-pressed=true]{border-color:var(--acc);background:var(--accw)}
+.amp button{--c:var(--g)}
+.amp button b{display:flex;align-items:center;gap:8px}
+.amp button b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.amp button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+pre.prompt{white-space:pre-wrap;background:var(--wash);border:1.5px dashed var(--line);border-radius:10px;padding:12px 15px;margin:0 0 10px;font:15px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+.msg{min-height:1.4em;color:var(--g);font-weight:700;margin:6px 0 0;font-size:15px}
+.sub{font-weight:700;margin:16px 0 4px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.score{grid-template-columns:minmax(0,1fr)}}
+.score h3{font-size:18px;margin-bottom:2px}
+.score .why{font-size:14px;color:var(--soft);margin:0 0 8px}
+.fac{border:0;padding:8px 0;margin:0;border-top:1px solid var(--line)}
+.fac legend{float:left;width:100%;font-weight:700;font-size:15px;padding:0}
+.fac small{clear:both}
+.fac small{display:block;color:var(--soft);font-size:13.5px;margin-bottom:5px}
+.fac .seg button{min-width:38px}
+.avg{font-weight:700;margin-top:6px}
+.matrix{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center;margin-top:18px}
+@media(max-width:760px){.matrix{grid-template-columns:minmax(0,1fr)}}
+.matrix svg{width:100%;height:auto;max-width:440px}
+.verdict{font-size:15px}
+.verdict h3{font-size:24px;margin:2px 0 6px}
+.verdict h3 span{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 3px}
+.ready{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+@media(max-width:720px){.ready{grid-template-columns:minmax(0,1fr)}}
+.ready label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ready input{width:19px;height:19px;margin-top:3px;accent-color:var(--acc);flex:none}
+.count{margin-top:12px;font-weight:700;font-size:17px}
+.count mark{background:var(--mark);padding:0 4px}
+.open{margin:4px 0 0;padding-left:20px;color:var(--soft)}
+.brief{border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin-top:16px;box-shadow:0 14px 30px -22px rgba(29,39,51,.55);background:#fff}
+.brief h3{font-size:20px;margin-bottom:6px}
+.brief dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 14px;margin:8px 0 0;font-size:15px}
+.brief dt{color:var(--soft)}
+.brief dd{margin:0;white-space:pre-wrap}
+@media(max-width:600px){.brief dl{grid-template-columns:minmax(0,1fr)}.brief dt{margin-top:6px}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.note{color:var(--soft);font-size:15px;margin:10px 0 0}
+footer{padding:28px 0 40px;color:var(--soft);font-size:15px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer img{border-radius:9px}
+#printDoc{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;font-size:10pt;line-height:1.35}
+ .shell>*:not(#printDoc){display:none!important}
+ #printDoc{display:block}
+ .pd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+ .pd-h h1{font-size:17pt}
+ .pd-q{font:700 11pt 'Bricolage Grotesque',sans-serif;background:var(--mark);padding:1mm 3mm;border-radius:2mm;white-space:nowrap}
+ .pd-sec{border:1px solid #aaa;border-radius:3px;padding:4px 9px;margin:5px 0;break-inside:avoid}
+ .pd-sec h2{font-size:11pt;margin:0 0 3px}
+ .pd-sec dl{display:grid;grid-template-columns:34mm 1fr;gap:.8mm 4mm;margin:0}
+ .pd-sec dt{color:#555}
+ .pd-sec dd{margin:0;white-space:pre-wrap}
+ .pd-two{display:grid;grid-template-columns:58mm 1fr;gap:5mm;align-items:center}
+ .pd-two svg{width:58mm;height:auto}
+ .pd-two dl{grid-template-columns:20mm 1fr}
+ .pd-sec ul{margin:2px 0 0;padding-left:16px}
+ .pd-foot{margin-top:8px;display:flex;justify-content:space-between;align-items:flex-end;font-size:8.5pt;color:#555}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+<h1>Use-Case-Werkstatt</h1>
+<p>Zum Workshop „Use-Case-Werkstatt“ für Büro und Verwaltung: einen Ablauf zerlegen, Schmerzpunkte finden, eine KI-Idee mit Beispieldaten testen, nach Impact und Aufwand bewerten und als Pilotsteckbrief mitnehmen.</p>
+<p class="demo" id="demoBar">Beispiel einer fertigen Mappe (Rechnungseingang der ausgedachten Muster GmbH). <a href="#" id="demoBack" style="color:#fff">Zurück zu meiner Mappe</a></p>
+</header>
+
+<section class="card" data-tab="Start" aria-labelledby="h0">
+<h2 id="h0">Vor dem Start</h2>
+<p class="hint" style="margin:0">Einen Büroablauf auswählen, der oft vorkommt. Das freigegebene KI-Werkzeug Ihrer Organisation öffnen. Ist keins freigegeben, testet die Moderation per Bildschirm teilen.</p>
+<p class="rule"><b>Datenampel:</b> <b style="color:var(--g)">Grün</b> öffentliche oder ausgedachte Beispieldaten · <b style="color:var(--y)">Gelb</b> interne Daten, nur im freigegebenen Werkzeug · <b style="color:var(--r)">Rot</b> personenbezogene oder vertrauliche Daten, nur mit Freigabe durch Datenschutz und IT. Im Workshop wird nur mit Grün getestet. Ihre Angaben hier bleiben nur in diesem Browser.</p>
+</section>
+
+<section class="card" data-tab="Phase 3" aria-labelledby="h1">
+<h2 id="h1">1 · Ablauf und Schmerzpunkte</h2>
+<p class="hint">Den Ablauf in vier bis sechs Schritten aufschreiben. An jedem Schritt markieren, wo es hakt.</p>
+<div class="pool" id="pool"><span>Kein eigener Ablauf zur Hand? Beispiel laden:</span></div>
+<label class="f" style="margin-bottom:12px">Welcher Ablauf?<input type="text" data-k="ablauf" placeholder="z. B. Rechnungseingang"></label>
+<ol class="steps" id="steps"></ol>
+</section>
+
+<section class="card" data-tab="Phase 3" aria-labelledby="h2">
+<h2 id="h2">2 · „Wie könnten wir …“</h2>
+<p class="hint">Die zwei stärksten Schmerzpunkte als Fragen formulieren, ohne das Wort KI. So bleibt die Lösung offen. Dann einordnen und eine Frage auswählen.</p>
+<div id="wkwBox"></div>
+<p class="sub">Raster Nutzen × Dringlichkeit</p>
+<div class="mini" id="mini" aria-label="Raster Nutzen und Dringlichkeit"></div>
+</section>
+
+<section class="card" data-tab="Phase 4" aria-labelledby="h3">
+<h2 id="h3">3 · Lösungsidee und Live-Test</h2>
+<p class="sub" style="margin-top:0">Welchen Wert soll die Lösung bringen?</p>
+<div class="chips" id="wert"></div>
+<p class="note" style="margin:2px 0 0">Fünf KI-Wertpotenziale aus dem KI-Campus-Kurs „Identifikation geeigneter KI-Anwendungsfälle“ (nach appliedAI 2024).</p>
+<div class="grid" style="margin-top:14px">
+<label class="f">Was geht hinein?<input type="text" data-k="eingabe" placeholder="z. B. Rechnung als PDF"></label>
+<label class="f">Was soll herauskommen?<input type="text" data-k="ergebnis" placeholder="z. B. Tabelle mit Lieferant und Beträgen"></label>
+<label class="f wide">Wer prüft das Ergebnis, bevor es weitergeht?<input type="text" data-k="pruefer" placeholder="z. B. Buchhaltung prüft jede Zeile vor der Buchung"></label>
+</div>
+<p class="sub">Typ</p>
+<div class="chips" id="typ"></div>
+<p class="sub">Welche Daten bräuchte die Lösung im echten Betrieb?</p>
+<div class="chips amp" id="ampel"></div>
+<p class="rule warn" id="ampWarn" hidden>Rot heißt: Im Workshop nur mit ausgedachten Daten testen. Vor einem echten Pilot Datenschutz und IT einbeziehen. Bewerbungen vorsortieren gehört nach der KI-Verordnung zu den Hochrisiko-Bereichen und bleibt hier außen vor.</p>
+<p class="sub">Live-Test mit Beispieldaten</p>
+<pre class="prompt" id="p1"></pre>
+<button class="btn main" type="button" id="copy">Prompt kopieren</button>
+<p class="msg" role="status" id="copyMsg"></p>
+<div class="grid" style="margin-top:8px">
+<label class="f">Was hat geklappt?<textarea data-k="tOk" rows="2"></textarea></label>
+<label class="f">Was nicht?<textarea data-k="tNicht" rows="2" placeholder="z. B. erfundene Angaben, falsches Format"></textarea></label>
+<label class="f wide">Was muss ein Mensch nachprüfen?<input type="text" data-k="tPruef"></label>
+</div>
+<p class="sub">Ergebnis des Tests</p>
+<div class="chips" id="tErg"></div>
+<p class="note">Das ist eine erste Probe, noch kein Proof of Concept. Den planen Sie in Schritt 5.</p>
+</section>
+
+<section class="card" data-tab="Phase 5" aria-labelledby="h4">
+<h2 id="h4">4 · Impact × Aufwand</h2>
+<p class="hint">Jeden Faktor mit 1 bis 5 Punkten einschätzen. Die Faktoren stammen aus dem IHK-Lehrgang KI-Manager/-in. Ergebnisse aus dem Live-Test fließen ein: Hat der Test gehakt, steigen Komplexität oder Daten.</p>
+<div class="score">
+<div><h3>Impact</h3><p class="why">Wie viel bringt es? Je höher, desto besser.</p><div id="impBox"></div><p class="avg" id="impAvg"></p></div>
+<div><h3>Aufwand</h3><p class="why">Wie viel Mühe macht es? Je niedriger, desto besser.</p><div id="aufBox"></div><p class="avg" id="aufAvg"></p></div>
+</div>
+<div class="matrix">
+<svg viewBox="0 0 420 330" role="img" aria-labelledby="mxT" id="mx"><title id="mxT">Impact-Aufwand-Matrix</title></svg>
+<div class="verdict" aria-live="polite" id="verdict"></div>
+</div>
+<p class="note">Die Punkte sind Einschätzungen, keine Messwerte. Ab 3 Punkten im Durchschnitt gilt eine Seite hier als „hoch“. Diese Schwelle ist eine Festlegung für den Workshop.</p>
+</section>
+
+<section class="card" data-tab="Phase 6" aria-labelledby="h5">
+<h2 id="h5">5 · Pilotsteckbrief, PoC und Ready-Check</h2>
+<div class="grid">
+<label class="f">Name des Vorhabens<input type="text" data-k="name" placeholder="z. B. Rechnungen auslesen"></label>
+<label class="f">Verantwortlich <small>Rolle genügt</small><input type="text" data-k="rolle" placeholder="z. B. Leitung Buchhaltung"></label>
+<label class="f wide">Aufgabe: Wer nutzt das Ergebnis wofür?<input type="text" data-k="aufgabe"></label>
+<label class="f wide">Nutzen und Messgröße<input type="text" data-k="messgr" placeholder="z. B. Minuten pro Rechnung, Anteil fehlerfreier Felder"></label>
+</div>
+<p class="sub">PoC: ein begrenzter Test mit klarer Entscheidung</p>
+<div class="grid">
+<label class="f wide">Testfrage<input type="text" data-k="pocFrage" placeholder="z. B. Liest das Werkzeug 20 Beispielrechnungen korrekt aus?"></label>
+<label class="f">Erfolgsschwelle<input type="text" data-k="pocSchwelle" placeholder="z. B. mindestens 18 von 20 richtig"></label>
+<label class="f">Zeitrahmen<input type="text" data-k="pocZeit" placeholder="z. B. 4 Wochen"></label>
+</div>
+<p class="sub">Ready-Check: Was trifft schon zu?</p>
+<ul class="ready" id="ready"></ul>
+<p class="count" id="count" aria-live="polite"></p>
+<ul class="open" id="openList"></ul>
+<label class="f" style="margin-top:14px">Mein nächster Schritt<input type="text" data-k="naechst" placeholder="Bis [Datum] kläre ich [offenen Punkt] mit [Rolle]."></label>
+<div class="brief" aria-label="Vorschau Pilotsteckbrief"><h3 id="bTitle">Pilotsteckbrief</h3><dl id="bList"></dl></div>
+</section>
+
+<section class="card" data-tab="Ende" aria-labelledby="h6">
+<h2 id="h6">6 · Mitnehmen</h2>
+<div class="actions">
+<button class="btn main" type="button" id="print">Pilotsteckbrief drucken oder als PDF speichern</button>
+<button class="btn" type="button" id="reset">Neu anfangen</button>
+</div>
+<p class="note">Diese Seite speichert nichts auf einem Server. Alles bleibt in diesem Browser. <a href="#beispiel">So sieht eine fertige Mappe aus.</a></p>
+<p class="note">Grundlagen: KI-Campus-Kurs „Identifikation geeigneter KI-Anwendungsfälle“ (TU München; genutzt sind bisher die Teile zu Fokussierung, vier Kriterien, „Wie könnten wir …“ und Wertpotenzialen) und IHK-Lehrgang KI-Manager/-in (IHK Koblenz, AgiSolutions; Impact-Aufwand-Faktoren, Steckbrief, Ready-Check). Umsetzung mit eigenen Beispielen.</p>
+</section>
+
+<div id="printDoc" aria-hidden="true">
+<div class="pd-h"><div><h1 id="pdT"></h1><span id="pdSub"></span></div><span class="pd-q" id="pdQ"></span></div>
+<div class="pd-sec"><h2>Ausgangslage</h2><dl id="pdA"></dl></div>
+<div class="pd-sec"><h2>Lösungsidee und Live-Test</h2><dl id="pdL"></dl></div>
+<div class="pd-sec"><h2>Bewertung</h2><div class="pd-two"><svg viewBox="0 0 420 330" id="pdMx"></svg><dl id="pdB"></dl></div></div>
+<div class="pd-sec"><h2>Proof of Concept</h2><dl id="pdP"></dl></div>
+<div class="pd-sec"><h2>Ready-Check</h2><p id="pdR" style="margin:0"></p><ul id="pdO"></ul></div>
+<div class="pd-sec"><h2>Nächster Schritt</h2><p id="pdN" style="margin:0"></p></div>
+<div class="pd-foot"><span>Use-Case-Werkstatt · Lernwirksam – KI &amp; Didaktik · michaelberning.com/lernwirksam/use-case-werkstatt</span><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam – KI &amp; Didaktik" width="60" height="55"></div>
+</div>
+
+<footer><a href="/lernwirksam/"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="72" height="66"></a><span><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „Use-Case-Werkstatt“ von <a href="https://berningai.com/berning-ai/">Berning AI</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></footer>
+</div>
+
+<script>
+(()=>{
+const KEY="use-case-werkstatt-v1";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const PAIN=["kein Problem","Zeitfresser","Fehlerquelle","Wartezeit","Routine"];
+const WERT=[["Routine-Denkarbeit automatisieren","z. B. Anfragen vorsortieren"],["Ressourcen besser nutzen","z. B. Termine und Räume planen"],["Entscheidungen unterstützen","z. B. Zahlen aufbereiten"],["Durchlaufzeit verkürzen","z. B. Anfragen schneller weiterleiten"],["Risiken senken","z. B. Fehler früher finden"]];
+const TYP=[["Automatisierung","Die KI erledigt einen Routineschritt, ein Mensch prüft stichprobenartig."],["Augmentierung","Die KI macht einen Vorschlag, der Mensch prüft und entscheidet."],["Innovation","Ein neues Angebot, das es so noch nicht gibt. Vorsichtig testen."]];
+const AMP=[["g","Grün","öffentliche oder ausgedachte Daten"],["y","Gelb","interne Daten"],["r","Rot","personenbezogene oder vertrauliche Daten"]];
+const TERG=[["ja","funktioniert"],["teils","teilweise"],["nein","funktioniert nicht"]];
+const IMP=[["Geschäftsnutzen","Spart es Zeit, Geld oder Ärger?"],["Strategische Relevanz","Passt es zu dem, was der Organisation wichtig ist?"],["Skalierbarkeit","Lässt es sich auf andere Teams oder Abläufe übertragen?"],["Differenzierung","Hebt es uns von anderen ab?"]];
+const AUF=[["Technische Komplexität","Wie schwierig ist die Umsetzung?"],["Datenanforderungen","Gibt es die nötigen Daten in brauchbarer Form?"],["Zeit und Ressourcen","Wie viel Arbeitszeit und Geld braucht es?"],["Change-Aufwand","Wie sehr müssen sich Gewohnheiten ändern?"]];
+const READY=["Problem ist klar beschrieben","Kennzahlen sind messbar","Daten sind verfügbar","Machbarkeit ist realistisch","Rückhalt bei Leitung und Team","Budget und Ressourcen sind geklärt","Zeitraum bis zum Nutzen ist akzeptabel","DSGVO und KI-Verordnung sind geprüft","Es gibt einen Plan für die Einführung","Start als Pilot, nicht als großer Wurf"];
+const QUAD={qw:["Quick Win","Hoher Impact, wenig Aufwand. Im IHK-Lehrgang mit 3 bis 6 Monaten angesetzt. Guter Kandidat für den Pilot."],st:["Strategischer Fall","Hoher Impact, viel Aufwand. Im Lehrgang mit 12 bis 24 Monaten angesetzt. Gut planen, nicht als ersten Pilot."],nb:["Nebenbei","Wenig Impact, wenig Aufwand. Kann man mitnehmen, wenn Zeit ist."],la:["Lassen","Wenig Impact, viel Aufwand. Lieber eine andere Frage aus Schritt 2 nehmen."]};
+const POOL={
+rechnung:{name:"Rechnungseingang",d:{ablauf:"Rechnungseingang der Muster GmbH (ausgedacht)",steps:[["Rechnung kommt per E-Mail oder Post","Routine"],["Papierrechnungen scannen","Routine"],["Rechnungsdaten ins System abtippen","Zeitfresser"],["Sachliche Prüfung durch die Fachabteilung","Wartezeit"],["Freigabe und Buchung","Fehlerquelle"],["Ablage","kein Problem"]]}},
+anfragen:{name:"Kundenanfragen per E-Mail",d:{ablauf:"Kundenanfragen im Sammelpostfach der Muster GmbH (ausgedacht)",steps:[["Anfrage kommt ins Sammelpostfach","kein Problem"],["Anfrage lesen und Thema erkennen","Zeitfresser"],["An die richtige Stelle weiterleiten","Wartezeit"],["Antwort formulieren","Routine"],["Antwort prüfen und senden","Fehlerquelle"]]}},
+protokoll:{name:"Besprechungsprotokolle",d:{ablauf:"Protokolle der wöchentlichen Teambesprechung (ausgedacht)",steps:[["Stichpunkte während der Besprechung","kein Problem"],["Stichpunkte in ganze Sätze bringen","Zeitfresser"],["Aufgaben und Zuständigkeiten heraussuchen","Fehlerquelle"],["Protokoll abstimmen lassen","Wartezeit"],["Protokoll verteilen und ablegen","Routine"]]}}};
+const DEMO=Object.assign({},POOL.rechnung.d,{
+w1:"Wie könnten wir erreichen, dass Rechnungsdaten ohne Abtippen im System landen?",n1:"hoch",d1:"hoch",
+w2:"Wie könnten wir die Wartezeit bei der sachlichen Prüfung verkürzen?",n2:"hoch",d2:"niedrig",wahl:"1",
+wert:"0",eingabe:"Rechnung als PDF (ausgedachte Beispiele)",ergebnis:"Tabelle mit Lieferant, Rechnungsnummer, Datum, Netto, Umsatzsteuer, Brutto",pruefer:"Buchhaltung prüft jede Zeile vor der Buchung",typ:"1",amp:"y",
+tOk:"Lieferant, Rechnungsnummer und Beträge bei 4 von 5 Rechnungen richtig.",tNicht:"Bei einer Rechnung mit zwei Steuersätzen eine falsche Summe.",tPruef:"Beträge und Steuersätze",tErg:"teils",
+imp:[4,3,4,2],auf:[2,3,2,2],
+name:"Rechnungen auslesen",rolle:"Leitung Buchhaltung",aufgabe:"Die Buchhaltung erhält vorbefüllte Rechnungsdaten und prüft sie vor der Buchung.",messgr:"Minuten pro Rechnung; Anteil fehlerfrei ausgelesener Felder",
+pocFrage:"Liest das freigegebene Werkzeug 20 ausgedachte Beispielrechnungen korrekt aus?",pocSchwelle:"mindestens 18 von 20 ohne Korrektur",pocZeit:"4 Wochen",
+ready:[true,true,true,true,true,false,true,true,false,true],naechst:"Bis 15.1. kläre ich mit der IT, welches Werkzeug für Rechnungen freigegeben ist."});
+
+const blank=()=>({steps:[["",""],["",""],["",""],["",""],["",""],["",""]],imp:[0,0,0,0],auf:[0,0,0,0],ready:Array(10).fill(false)});
+let S=blank(),demo=false,saved=null;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(blank(),x)}catch(e){}
+const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const v=k=>(S[k]||"").trim();
+const mean=a=>{const x=a.filter(n=>n>0);return x.length===4?x.reduce((s,n)=>s+n,0)/4:null};
+const fmt=n=>n==null?"–":n.toFixed(2).replace(".",",").replace(/,?0+$/,"");
+
+/* Schritt 1 */
+Object.values(POOL).forEach(p=>{const b=el("button","btn sm",p.name);b.type="button";b.onclick=()=>{if((v("ablauf")||S.steps.some(s=>s[0]))&&!confirm("Ihr Ablauf in Schritt 1 wird ersetzt. Weiter?"))return;S.ablauf=p.d.ablauf;S.steps=p.d.steps.map(s=>s.slice());while(S.steps.length<6)S.steps.push(["",""]);fill();render();save()};$("#pool").appendChild(b)});
+for(let i=0;i<6;i++){const li=el("li");const inp=el("input");inp.type="text";inp.placeholder=i<4?"Schritt "+(i+1):"Schritt "+(i+1)+" (optional)";inp.setAttribute("aria-label","Schritt "+(i+1));inp.dataset.si=i;
+ const sel=el("select");sel.setAttribute("aria-label","Schritt "+(i+1)+": Wo hakt es?");sel.dataset.sp=i;[["","Wo hakt es?"]].concat(PAIN.map(p=>[p,p])).forEach(([val,t])=>{const o=el("option",null,t);o.value=val;sel.appendChild(o)});
+ inp.oninput=()=>{S.steps[i][0]=inp.value;save()};sel.onchange=()=>{S.steps[i][1]=sel.value;render();save()};li.append(inp,sel);$("#steps").appendChild(li)}
+
+/* Schritt 2 */
+const seg=(opts,get,set,label)=>{const s=el("span","seg");s.setAttribute("role","group");if(label)s.setAttribute("aria-label",label);opts.forEach(o=>{const b=el("button",null,o);b.type="button";b.dataset.o=o;b.onclick=()=>{set(get()===o?"":o);render();save()};s.appendChild(b)});s._sync=()=>s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",get()===b.dataset.o));return s};
+const syncs=[];
+["1","2"].forEach(n=>{const box=el("div","wkw");const lab=el("label","f");lab.append("Frage "+n);const ta=el("textarea");ta.rows=2;ta.dataset.k="w"+n;ta.placeholder="Wie könnten wir erreichen, dass …";lab.appendChild(ta);
+ const tip=el("p","tip");tip.id="tip"+n;tip.setAttribute("aria-live","polite");
+ const duo=el("div","duo");
+ [["n","Nutzen"],["d","Dringlichkeit"]].forEach(([k,t])=>{const fs=el("fieldset");fs.appendChild(el("legend",null,t));const sg=seg(["hoch","niedrig"],()=>S[k+n]||"",x=>S[k+n]=x,t+" Frage "+n);syncs.push(sg);fs.appendChild(sg);duo.appendChild(fs)});
+ const pk=el("label","pick");const r=el("input");r.type="radio";r.name="wahl";r.value=n;r.onchange=()=>{S.wahl=n;render();save()};pk.append(r,"Diese Frage nehme ich weiter");
+ box.append(lab,tip,duo,pk);$("#wkwBox").appendChild(box)});
+
+/* Schritt 3 */
+const chips=(id,list,key,warn)=>{const box=$(id);list.forEach((it,i)=>{const b=el("button");b.type="button";b.dataset.v=Array.isArray(it)&&it.length===3&&key==="amp"?it[0]:(key==="tErg"?it[0]:String(i));
+ if(key==="amp")b.style.setProperty("--c",`var(--${it[0]})`);
+ const t=el("b",null,key==="amp"?it[1]:(key==="tErg"?it[1]:it[0]));b.appendChild(t);const sub=key==="amp"?it[2]:(key==="tErg"?null:it[1]);if(sub)b.appendChild(el("span",null,sub));
+ b.onclick=()=>{S[key]=S[key]===b.dataset.v?"":b.dataset.v;render();save()};box.appendChild(b)})};
+chips("#wert",WERT,"wert");chips("#typ",TYP,"typ");chips("#ampel",AMP,"amp");chips("#tErg",TERG,"tErg");
+const frage=()=>S.wahl?v("w"+S.wahl):"";
+const prompt=()=>`Du unterstützt ein Büroteam bei dieser Aufgabe: ${frage()||"[Frage aus Schritt 2]"}\nEingabe: ${v("eingabe")||"[was hineingeht]"}\nLiefere: ${v("ergebnis")||"[was herauskommen soll]"}\nWenn Angaben fehlen oder unklar sind, sag das, statt etwas zu erfinden.\nHier die Beispieldaten (ausgedacht, keine echten Personen- oder Firmendaten):\n[Beispieldaten einfügen]`;
+$("#copy").onclick=async()=>{const out=$("#copyMsg");try{await navigator.clipboard.writeText(prompt());out.textContent="Kopiert."}catch(e){const ta=el("textarea");ta.value=prompt();document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();out.textContent=ok?"Kopiert.":"Kopieren ging nicht. Bitte markieren und mit Strg+C kopieren."}setTimeout(()=>out.textContent="",3000)};
+
+/* Schritt 4 */
+const facs=(box,list,key)=>list.forEach(([t,d],i)=>{const fs=el("fieldset","fac");fs.appendChild(el("legend",null,t));fs.appendChild(el("small",null,d));
+ const sg=seg(["1","2","3","4","5"],()=>S[key][i]?String(S[key][i]):"",x=>S[key][i]=x?+x:0,t);syncs.push(sg);fs.appendChild(sg);$(box).appendChild(fs)});
+facs("#impBox",IMP,"imp");facs("#aufBox",AUF,"auf");
+const quad=(i,a)=>i==null||a==null?null:(i>=3?(a<3?"qw":"st"):(a<3?"nb":"la"));
+function drawMx(svg,i,a,small){const NS="http://www.w3.org/2000/svg";svg.textContent="";if(!small){const t=document.createElementNS(NS,"title");t.textContent="Impact-Aufwand-Matrix";svg.appendChild(t)}
+ const X=60,Y=10,W=340,H=270,mk=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e};
+ const q=quad(i,a);const cells=[["qw",X,Y],["st",X+W/2,Y],["nb",X,Y+H/2],["la",X+W/2,Y+H/2]];
+ cells.forEach(([k,x,y])=>{mk("rect",{x,y,width:W/2,height:H/2,fill:q===k?"#fff3a8":(k==="qw"?"#eef6f5":"#f6f8f9"),stroke:"#b9c4cc","stroke-width":1.5});const tx=mk("text",{x:x+10,y:y+24,"font-size":17,"font-weight":700,fill:"#1d2733","font-family":"Bricolage Grotesque, sans-serif"});tx.textContent=QUAD[k][0]});
+ const ax=(x,y,txt,rot)=>{const t=mk("text",{x,y,"font-size":15,fill:"#556170","text-anchor":"middle",transform:rot?`rotate(-90 ${x} ${y})`:""});t.textContent=txt};
+ ax(X+W/2,Y+H+34,"Aufwand: wenig → viel");ax(22,Y+H/2,"Impact: wenig → viel",true);
+ ax(X+4,Y+H+16,"1");ax(X+W-4,Y+H+16,"5");ax(X-12,Y+H,"1");ax(X-12,Y+12,"5");
+ if(i!=null&&a!=null){const px=X+(a-1)/4*W,py=Y+H-(i-1)/4*H;mk("circle",{cx:px,cy:py,r:13,fill:"#0e6e6a",stroke:"#fff","stroke-width":3})}}
+
+/* Schritt 5 */
+READY.forEach((t,i)=>{const li=el("li");const lab=el("label");const cb=el("input");cb.type="checkbox";cb.dataset.r=i;cb.onchange=()=>{S.ready[i]=cb.checked;render();save()};lab.append(cb,el("span",null,t));li.appendChild(lab);$("#ready").appendChild(li)});
+
+function fill(){$$("[data-k]").forEach(e=>e.value=S[e.dataset.k]||"");
+ $$("[data-si]").forEach(e=>e.value=(S.steps[+e.dataset.si]||["",""])[0]);$$("[data-sp]").forEach(e=>e.value=(S.steps[+e.dataset.sp]||["",""])[1]);
+ $$("input[name=wahl]").forEach(r=>r.checked=S.wahl===r.value);$$("#ready input").forEach(cb=>cb.checked=!!S.ready[+cb.dataset.r])}
+$$("[data-k]").forEach(e=>e.addEventListener("input",()=>{S[e.dataset.k]=e.value;render();save()}));
+
+const dd=(dl,rows)=>{dl.textContent="";rows.forEach(([t,x])=>{dl.append(el("dt",null,t),el("dd",null,x||"–"))})};
+function render(){
+ $$("#steps li").forEach((li,i)=>li.classList.toggle("pain",!!S.steps[i]&&S.steps[i][1]&&S.steps[i][1]!=="kein Problem"));
+ ["1","2"].forEach(n=>{$("#tip"+n).textContent=/\bKI\b|künstlich|ChatGPT|Copilot|Chatbot|\bGPT/i.test(v("w"+n))?"Tipp: ohne KI- oder Werkzeugnamen formulieren, damit die Lösung offen bleibt.":""});
+ syncs.forEach(s=>s._sync());
+ const mini=$("#mini");mini.textContent="";const cell=(n,d)=>{const c=el("div");["1","2"].forEach(k=>{if(S["n"+k]===n&&S["d"+k]===d){const b=el("b",null,k);b.title="Frage "+k;c.appendChild(b)}});return c};
+ mini.append(el("div","lab",""),el("div","lab","dringend"),el("div","lab","nicht dringend"),el("div","lab","großer Nutzen"),cell("hoch","hoch"),cell("hoch","niedrig"),el("div","lab","kleiner Nutzen"),cell("niedrig","hoch"),cell("niedrig","niedrig"));
+ [["#wert","wert"],["#typ","typ"],["#ampel","amp"],["#tErg","tErg"]].forEach(([id,k])=>$$(id+" button").forEach(b=>b.setAttribute("aria-pressed",S[k]===b.dataset.v)));
+ $("#ampWarn").hidden=S.amp!=="r";
+ $("#p1").textContent=prompt();
+ const i=mean(S.imp),a=mean(S.auf);$("#impAvg").textContent="Durchschnitt Impact: "+fmt(i);$("#aufAvg").textContent="Durchschnitt Aufwand: "+fmt(a);
+ drawMx($("#mx"),i,a);const q=quad(i,a),vd=$("#verdict");vd.textContent="";
+ if(q){vd.append(el("span",null,"Ihr Fall liegt im Feld"));const h=el("h3");h.appendChild(el("span",null,QUAD[q][0]));vd.append(h,el("p",null,QUAD[q][1]))}else vd.append(el("p",null,"Bewerten Sie alle acht Faktoren, dann erscheint Ihr Fall in der Matrix."));
+ const n=S.ready.filter(Boolean).length,c=$("#count");c.textContent="";c.append(n+" von 10 · ");const m=el("mark",null,n>=8?"startklar":"noch nicht startklar");c.appendChild(m);c.append(n>=8?"":" (ab 8 von 10)");
+ const ol=$("#openList");ol.textContent="";READY.forEach((t,k)=>{if(!S.ready[k]){ol.appendChild(el("li",null,"Offen: "+t))}});
+ $("#bTitle").textContent=v("name")||"Pilotsteckbrief";
+ const typ=TYP[+S.typ],wert=WERT[+S.wert],ampl=AMP.find(x=>x[0]===S.amp),te=TERG.find(x=>x[0]===S.tErg);
+ dd($("#bList"),[["Frage",frage()],["Aufgabe",v("aufgabe")],["Verantwortlich",v("rolle")],["Wert",S.wert!==""&&wert?wert[0]:""],["Typ",S.typ!==""&&typ?typ[0]:""],["Daten",ampl?ampl[1]+": "+ampl[2]:""],["Messgröße",v("messgr")],["Einordnung",q?QUAD[q][0]+" (Impact "+fmt(i)+", Aufwand "+fmt(a)+")":""],["Live-Test",te?te[1]:""],["PoC",[v("pocFrage"),v("pocSchwelle"),v("pocZeit")].filter(Boolean).join(" · ")],["Ready-Check",n+" von 10"]]);
+}
+
+/* Druck */
+function renderPrint(){const i=mean(S.imp),a=mean(S.auf),q=quad(i,a),typ=TYP[+S.typ],wert=WERT[+S.wert],ampl=AMP.find(x=>x[0]===S.amp),te=TERG.find(x=>x[0]===S.tErg);
+ $("#pdT").textContent="Pilotsteckbrief: "+(v("name")||"ohne Namen");$("#pdSub").textContent=[v("ablauf"),v("rolle")&&"verantwortlich: "+v("rolle")].filter(Boolean).join(" · ");
+ $("#pdQ").textContent=q?QUAD[q][0]:"nicht bewertet";
+ dd($("#pdA"),[["Ablauf",v("ablauf")],["Schmerzpunkte",S.steps.filter(s=>s[0]&&s[1]&&s[1]!=="kein Problem").map(s=>s[0]+" ("+s[1]+")").join("; ")],["Frage",frage()],["Aufgabe",v("aufgabe")]]);
+ dd($("#pdL"),[["Wert",S.wert!==""&&wert?wert[0]:""],["Typ",S.typ!==""&&typ?typ[0]:""],["Eingabe → Ergebnis",[v("eingabe"),v("ergebnis")].filter(Boolean).join(" → ")],["Prüfung durch",v("pruefer")],["Daten",ampl?ampl[1]+": "+ampl[2]:""],["Live-Test",(te?te[1]+". ":"")+[v("tOk")&&"Geklappt: "+v("tOk"),v("tNicht")&&"Nicht: "+v("tNicht"),v("tPruef")&&"Nachprüfen: "+v("tPruef")].filter(Boolean).join(" ")]]);
+ drawMx($("#pdMx"),i,a,true);
+ dd($("#pdB"),[["Impact",fmt(i)+(i!=null?" ("+IMP.map((f,k)=>f[0]+" "+S.imp[k]).join(", ")+")":"")],["Aufwand",fmt(a)+(a!=null?" ("+AUF.map((f,k)=>f[0]+" "+S.auf[k]).join(", ")+")":"")],["Einordnung",q?QUAD[q][0]+". "+QUAD[q][1]:""],["Messgröße",v("messgr")]]);
+ dd($("#pdP"),[["Testfrage",v("pocFrage")],["Erfolgsschwelle",v("pocSchwelle")],["Zeitrahmen",v("pocZeit")]]);
+ const n=S.ready.filter(Boolean).length;$("#pdR").textContent=n+" von 10 Kriterien erfüllt: "+(n>=8?"startklar.":"noch nicht startklar (ab 8 von 10).");
+ const ul=$("#pdO");ul.textContent="";READY.forEach((t,k)=>{if(!S.ready[k])ul.appendChild(el("li",null,"Offen: "+t))});
+ $("#pdN").textContent=v("naechst")||"–"}
+$("#print").onclick=()=>{renderPrint();window.print()};
+window.addEventListener("beforeprint",renderPrint);
+$("#reset").onclick=()=>{if(!confirm("Alle Angaben in dieser Mappe löschen?"))return;S=blank();try{localStorage.removeItem(KEY)}catch(e){}fill();render()};
+
+function route(){if(location.hash==="#beispiel"){if(!demo){saved=JSON.parse(JSON.stringify(S));demo=true}S=Object.assign(blank(),JSON.parse(JSON.stringify(DEMO)));while(S.steps.length<6)S.steps.push(["",""]);$("#demoBar").classList.add("on")}
+ else if(demo){demo=false;S=saved||blank();$("#demoBar").classList.remove("on")}fill();render()}
+$("#demoBack").onclick=e=>{e.preventDefault();history.replaceState(null,"",location.pathname);route()};
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

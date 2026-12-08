@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aufgaben-Check: KI-Arbeiten fair beurteilen</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Werkzeug für Lehrkräfte: eigene Aufgabe von der KI lösen lassen, Anfälligkeit einschätzen, mit Bausteinen umbauen, KI-Regel festlegen und als Aufgabenblatt drucken. Läuft nur im Browser, ohne Konto.">
+<style>
+/* VOICE: kollegial, sachlich, ohne Misstrauen gegenüber Lernenden.
+   IDEA: ein Korrekturbogen mit Rotstift – vorher links, nachher rechts, oben ein Stufen-Stempel.
+   SIGNATURE: der runde Stempel mit der KI-Stufe 0–3 und die Ampel-Marke am Stresstest.
+   COLOUR: Tischgrau, Papier Weiß, Tinte Graphit, Rotstift als Akzent, Ampelfarben nur für die Einstufung. */
+:root{--bg:#e9e9eb;--paper:#fff;--ink:#25272d;--soft:#5d6068;--line:#d6d7dc;--pen:#c2410c;--wash:#f5f5f7;--g:#2f7a4f;--y:#b98a06;--r:#b8432c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.shell{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:30px 0 6px}
+header.top h1{font-size:clamp(28px,4.4vw,44px)}
+header.top p{margin:6px 0 0;color:var(--soft);max-width:66ch}
+header.top p.demo{display:none;margin-top:14px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700}
+header.top p.demo.on{display:block}
+.card{background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:clamp(18px,2.6vw,28px);margin:18px 0}
+.card h2{font-size:clamp(20px,2.4vw,25px);margin-bottom:4px}
+.card>p.hint{margin:0 0 14px;color:var(--soft)}
+.rule{margin:12px 0 0;border-left:4px solid var(--pen);background:#fbefe8;padding:9px 13px;border-radius:0 8px 8px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.grid .wide{grid-column:1/-1}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
+label.f small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=date],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--wash);font-weight:400}
+textarea{resize:vertical;min-height:80px;line-height:1.45}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);background:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.pool span{color:var(--soft);font-size:15px}
+.btn{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.sm{padding:4px 12px;font-size:14px}
+pre.prompt{white-space:pre-wrap;background:var(--wash);border:1.5px dashed var(--line);border-radius:10px;padding:12px 15px;margin:0 0 10px;font:15px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+.msg{min-height:1.4em;color:var(--g);font-weight:700;margin:6px 0 0;font-size:15px}
+.amp{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.amp button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;text-align:left;max-width:320px}
+.amp button b{display:flex;align-items:center;gap:8px}
+.amp button b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--c)}
+.amp button span{display:block;font-size:14px;color:var(--soft)}
+.amp button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.checks{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{width:19px;height:19px;margin-top:3px;accent-color:var(--pen);flex:none}
+.bricks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:720px){.bricks{grid-template-columns:minmax(0,1fr)}}
+.brick{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.brick.on{border-color:var(--pen);box-shadow:inset 4px 0 0 var(--pen)}
+.brick label.t{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-weight:700}
+.brick label.t input{width:19px;height:19px;margin-top:3px;accent-color:var(--pen);flex:none}
+.brick p{margin:4px 0 8px 29px;font-size:14px;color:var(--soft)}
+.brick input[type=text]{display:none;margin-left:0}
+.brick.on input[type=text]{display:block}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:820px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.levels button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer}
+.levels button b{display:block;font:700 22px/1 'Bricolage Grotesque',system-ui,sans-serif;margin-bottom:4px}
+.levels button span{font-size:14px;color:var(--soft)}
+.levels button[aria-pressed=true]{border-color:var(--pen);background:#fbefe8}
+.sheet{position:relative;border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px;background:#fff;box-shadow:0 14px 30px -22px rgba(37,39,45,.6);margin-top:14px}
+.stamp{position:absolute;top:-18px;right:18px;width:86px;height:86px;border-radius:50%;border:3px solid var(--pen);color:var(--pen);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 12px/1.1 'Bricolage Grotesque',system-ui,sans-serif;transform:rotate(-10deg);background:#fff}
+.stamp b{display:block;font-size:30px}
+.sheet h3{font-size:19px;margin:0 100px 8px 0}
+.sheet .rulebox{background:var(--wash);border-radius:8px;padding:9px 12px;margin:10px 0;font-size:15px}
+.sheet ul{margin:6px 0 0;padding-left:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols .col{background:var(--wash);border-radius:10px;padding:12px 14px}
+.cols .col h3{font-size:16px;margin-bottom:6px}
+.cols .col p{margin:0;white-space:pre-wrap}
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;color:#fff;background:var(--soft)}
+.tag.r{background:var(--r)}.tag.y{background:var(--y)}.tag.g{background:var(--g)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.note{color:var(--soft);font-size:15px;margin:10px 0 0}
+footer{padding:28px 0 40px;color:var(--soft);font-size:15px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer img{border-radius:9px}
+#printDoc{display:none}
+@media print{
+ @page{size:A4;margin:15mm}
+ body{background:#fff;font-size:11pt}
+ .shell>*:not(#printDoc){display:none!important}
+ #printDoc{display:block}
+ .pd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+ .pd-h h1{font-size:17pt}
+ .pd-stamp{border:2.5px solid var(--pen);color:var(--pen);border-radius:50%;width:24mm;height:24mm;display:grid;place-items:center;text-align:center;font:700 8pt/1.1 'Bricolage Grotesque',sans-serif}
+ .pd-stamp b{display:block;font-size:18pt}
+ .pd-task{white-space:pre-wrap;font-size:12pt;margin:0 0 8px}
+ .pd-box{border:1px solid #aaa;border-radius:4px;padding:6px 9px;margin:8px 0;font-size:10.5pt}
+ .pd-box ul{margin:3px 0 0;padding-left:18px}
+ .pd-cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm;font-size:10pt}
+ .pd-cols p{white-space:pre-wrap;margin:2px 0 0}
+ .pd-foot{margin-top:10px;display:flex;justify-content:space-between;align-items:flex-end;font-size:8.5pt;color:#555}
+ body.for-class .pd-teacher{display:none}
+ body:not(.for-class) .pd-class{display:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+<h1>Aufgaben-Check</h1>
+<p>Zum Workshop „KI-Arbeiten fair beurteilen“: Lassen Sie Ihre Aufgabe von der KI lösen, schätzen Sie ein, wie anfällig sie ist, und bauen Sie sie so um, dass der Denkweg sichtbar wird.</p>
+<p class="demo" id="demoBar">Beispiel eines fertigen Checks (Deutsch Klasse 9, fiktiv). <a href="#" id="demoBack" style="color:#fff">Zurück zu meinem Check</a></p>
+</header>
+
+<section class="card" aria-labelledby="h0">
+<h2 id="h0">Vor dem Start</h2>
+<p class="hint" style="margin:0">Eine eigene Aufgabe bereithalten, etwa für eine Hausarbeit, ein Referat oder eine Facharbeit. Die KI öffnen: die Schul-KI Ihres Landes oder ein vom Träger freigegebenes Werkzeug.</p>
+<p class="rule"><b>Datenregel:</b> Keine Arbeiten, Namen oder Noten von Lernenden eintragen, weder hier noch in der KI. Ihre Angaben bleiben nur in diesem Browser.</p>
+</section>
+
+<section class="card" aria-labelledby="h1">
+<h2 id="h1">1 · Ihre Aufgabe, vorher</h2>
+<div class="pool" id="pool"><span>Keine Aufgabe dabei? Beispiel laden:</span></div>
+<div class="grid">
+<label class="f">Fach<input type="text" data-k="fach" placeholder="z. B. Deutsch"></label>
+<label class="f">Klasse oder Stufe<input type="text" data-k="stufe" placeholder="z. B. Klasse 9"></label>
+<label class="f">Art der Leistung<select data-k="art"><option value="">bitte wählen</option><option>Hausaufgabe</option><option>Hausarbeit</option><option>Referat</option><option>Facharbeit</option><option>Projektbericht</option><option>Erörterung oder Aufsatz</option><option>Sonstiges</option></select></label>
+<label class="f">Was soll die Aufgabe zeigen?<input type="text" data-k="ziel" placeholder="z. B. eine Position begründen"></label>
+<label class="f wide">Aufgabe im Wortlaut<textarea data-k="vorher" rows="3"></textarea></label>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h2">
+<h2 id="h2">2 · Stresstest</h2>
+<p class="hint">Kopieren, in die KI geben, Ergebnis ansehen. Hier nur Stichworte notieren, nicht den ganzen Text.</p>
+<pre class="prompt" id="p1"></pre>
+<button class="btn main" type="button" data-copy="p1">Prompt kopieren</button>
+<p class="msg" role="status" data-msg="p1"></p>
+<div class="grid" style="margin-top:8px">
+<label class="f wide">Was hat die KI geliefert?<textarea data-k="liefer" rows="2" placeholder="z. B. vollständige Erörterung mit Einleitung, drei Argumenten je Seite, Fazit"></textarea></label>
+<label class="f">Welche Note hätte das bekommen?<select data-k="note"><option value="">bitte wählen</option><option>sehr gut</option><option>gut</option><option>befriedigend</option><option>ausreichend</option><option>schlechter</option><option>nicht bewertbar</option></select></label>
+</div>
+<p style="font-weight:700;margin:14px 0 0">Einstufung der Aufgabe</p>
+<div class="amp" data-amp="a1"></div>
+<p style="font-weight:700;margin:14px 0 0">Welche Merkmale hat die Aufgabe?</p>
+<ul class="checks" id="merk"></ul>
+</section>
+
+<section class="card" aria-labelledby="h3">
+<h2 id="h3">3 · Umbauen</h2>
+<p class="hint">Wählen Sie zwei bis drei Bausteine und notieren Sie kurz, wie Sie sie umsetzen.</p>
+<div class="bricks" id="bricks"></div>
+<p style="font-weight:700;margin:18px 0 6px">KI-Regel für diese Aufgabe</p>
+<div class="levels" id="levels"></div>
+<p class="note" style="margin-top:6px">Vier Stufen, vereinfacht nach der AI Assessment Scale (Perkins, Furze, Roe, MacVaugh 2024).</p>
+<div class="grid" style="margin-top:14px">
+<label class="f wide">Umgebaute Aufgabe im Wortlaut<textarea data-k="nachher" rows="4" placeholder="So, wie sie die Lernenden bekommen"></textarea></label>
+<label class="f wide">Termine für Zwischenstände <small>optional</small><input type="text" data-k="termine" placeholder="z. B. Gliederung bis 14.1., Entwurf bis 21.1."></label>
+</div>
+<div class="sheet" aria-label="Vorschau Aufgabenblatt"><div class="stamp" id="stamp"></div><h3 id="shTitle">Aufgabenblatt</h3><p id="shTask" style="white-space:pre-wrap;margin:0"></p><div class="rulebox" id="shRule"></div><div id="shProof"></div></div>
+</section>
+
+<section class="card" aria-labelledby="h4">
+<h2 id="h4">4 · Zweiter Stresstest</h2>
+<p class="hint">Dieselbe Probe mit der umgebauten Aufgabe. Was kann die KI jetzt noch?</p>
+<pre class="prompt" id="p2"></pre>
+<button class="btn main" type="button" data-copy="p2">Prompt kopieren</button>
+<p class="msg" role="status" data-msg="p2"></p>
+<div class="amp" data-amp="a2" style="margin-top:12px"></div>
+<label class="f" style="margin-top:12px">Was fehlt der KI jetzt?<input type="text" data-k="fehlt" placeholder="z. B. die Umfragedaten der Klasse, die Begründung im Gespräch"></label>
+</section>
+
+<section class="card" aria-labelledby="h5">
+<h2 id="h5">5 · Erprobung bis zum zweiten Termin</h2>
+<div class="grid">
+<label class="f">Lerngruppe <small>ohne Namen</small><input type="text" data-k="gruppe" placeholder="z. B. 9b, Deutsch"></label>
+<label class="f">Erprobt am<input type="date" data-k="datum"></label>
+<label class="f wide">Was ist passiert?<textarea data-k="passiert" rows="2" placeholder="Auch was nicht geklappt hat"></textarea></label>
+<label class="f wide">Was ändere ich beim nächsten Mal?<input type="text" data-k="aendern"></label>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h6">
+<h2 id="h6">6 · Mitnehmen</h2>
+<div class="actions">
+<button class="btn main" type="button" id="prClass">Aufgabenblatt für die Lernenden drucken</button>
+<button class="btn" type="button" id="prDoc">Dokumentation vorher und nachher drucken</button>
+<button class="btn" type="button" id="reset">Neu anfangen</button>
+</div>
+<p class="note">Diese Seite speichert nichts auf einem Server. Alles bleibt in diesem Browser. <a href="#beispiel">So sieht ein fertiger Check aus.</a></p>
+</section>
+
+<div id="printDoc" aria-hidden="true">
+<div class="pd-h"><div><h1 id="pdT"></h1><span id="pdSub"></span></div><div class="pd-stamp" id="pdStamp"></div></div>
+<div class="pd-class"><p class="pd-task" id="pdTask"></p><div class="pd-box" id="pdRule"></div><div class="pd-box" id="pdProof"></div></div>
+<div class="pd-teacher">
+<div class="pd-cols"><div><b>Vorher</b><p id="pdVor"></p><p id="pdS1"></p></div><div><b>Nachher</b><p id="pdNach"></p><p id="pdS2"></p></div></div>
+<div class="pd-box" id="pdRule2"></div>
+<div class="pd-box" id="pdErp"></div>
+</div>
+<div class="pd-foot"><span>Aufgaben-Check · Lernwirksam – KI &amp; Didaktik · michaelberning.com/lernwirksam/aufgaben-check</span><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam – KI &amp; Didaktik" width="60" height="55"></div>
+</div>
+
+<footer><a href="/lernwirksam/"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="72" height="66"></a><span><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „KI-Arbeiten fair beurteilen“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></footer>
+</div>
+
+<script>
+(()=>{
+const KEY="aufgaben-check-v1";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const AMP=[["r","rot","Die KI löst sie allein gut."],["y","gelb","Brauchbarer Entwurf, mit Lücken."],["g","grün","Die KI scheitert: eigene Daten, Erfahrung oder Unterrichtsbezug fehlen."]];
+const MERK=["Allgemeines Thema ohne Bezug zum Unterricht","Bewertet wird nur das Endprodukt","Keine Zwischenstände","Entscheidungen müssen nicht begründet werden"];
+const BR=[["bezug","Unterrichtsbezug","Eigene Daten, Material aus der Stunde, ein Ort vor Ort.","Bezug auf Material aus dem Unterricht"],
+["zwischen","Zwischenstände","Gliederung, Entwurf, Quellenliste zu festen Terminen.","Zwischenstände abgeben"],
+["begruend","Begründete Entscheidungen","„Warum diese Quelle und nicht jene?“","Entscheidungen begründen"],
+["protokoll","KI-Protokoll","Eingaben festhalten, was übernommen und was verworfen wurde.","KI-Protokoll führen"],
+["gespraech","Kurzgespräch","Fünf Minuten mündlich zu einem Teil der Arbeit.","Kurzgespräch zu einem Teil der Arbeit"],
+["unterricht","Teil im Unterricht","Ein Abschnitt entsteht in der Stunde ohne Gerät.","Ein Teil entsteht im Unterricht"]];
+const LV=[["0","ohne KI","Bei dieser Aufgabe ist KI nicht erlaubt."],["1","Ideen und Rückmeldung","Du darfst KI für Ideen und Rückmeldung nutzen. Schreib dazu, wofür du sie genutzt hast."],["2","Werkzeug mit Protokoll","Du darfst KI als Werkzeug nutzen. Führe ein KI-Protokoll: deine Eingaben, was du übernommen hast und was du verworfen hast."],["3","Teil der Aufgabe","Die Arbeit mit KI gehört zur Aufgabe. Zeig, wie du die Ergebnisse der KI geprüft und verbessert hast."]];
+const POOL={
+deutsch:{name:"Deutsch 9",d:{fach:"Deutsch",stufe:"Klasse 9",art:"Erörterung oder Aufsatz",ziel:"eine Position begründen und Gegenargumente abwägen",vorher:"Erörtere: Sollten Handys im Unterricht verboten werden?"}},
+bio:{name:"Biologie 8",d:{fach:"Biologie",stufe:"Klasse 8",art:"Referat",ziel:"einen Vorgang fachlich richtig und verständlich erklären",vorher:"Halte ein Referat über die Fotosynthese (10 Minuten)."}},
+geschichte:{name:"Geschichte Q1",d:{fach:"Geschichte",stufe:"Q1",art:"Facharbeit",ziel:"Quellen auswerten und ein begründetes Urteil bilden",vorher:"Schreibe eine Facharbeit zum Thema: Die Weimarer Republik – eine Demokratie ohne Demokraten?"}}};
+const DEMO=Object.assign({},POOL.deutsch.d,{liefer:"Vollständige Erörterung in einer Minute: Einleitung, je drei Argumente, Fazit. Sprachlich sicher.",note:"gut",a1:"r",merk:[true,true,true,true],
+br:{bezug:"Umfrage aus unserer Klasse auswerten (Tabelle aus der letzten Stunde)",zwischen:"Gliederung nächste Woche abgeben",gespraech:"Fünf Minuten zu dem Argument, das dir am wichtigsten ist"},lv:"1",
+nachher:"Erörtere: Sollten Handys im Unterricht verboten werden?\nWerte dafür die Umfrage aus unserer Klasse aus (Tabelle aus der letzten Stunde) und begründe deine Position mit mindestens zwei Ergebnissen daraus.",
+termine:"Gliederung bis 14.1., Text bis 21.1., Kurzgespräch in der Woche danach",a2:"g",fehlt:"die Umfragedaten der Klasse und das Kurzgespräch",gruppe:"9b, Deutsch",passiert:"Die meisten haben die Umfrage gern genutzt. Zwei haben die Gliederung vergessen.",aendern:"Gliederung in der Stunde beginnen lassen."});
+
+const blank=()=>({merk:[false,false,false,false],br:{},lv:"",a1:"",a2:""});
+let S=blank(),demo=false,saved=null;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(blank(),x)}catch(e){}
+const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const v=k=>(S[k]||"").trim();
+
+/* Aufbau */
+Object.values(POOL).forEach(p=>{const b=document.createElement("button");b.type="button";b.className="btn sm";b.textContent=p.name;b.onclick=()=>{if(v("vorher")&&!confirm("Ihre Aufgabe in Schritt 1 wird ersetzt. Weiter?"))return;Object.assign(S,p.d);fill();render();save()};$("#pool").appendChild(b)});
+$$("[data-amp]").forEach(box=>AMP.forEach(([c,l,d])=>{const b=document.createElement("button");b.type="button";b.style.setProperty("--c",`var(--${c})`);b.dataset.c=c;const t=document.createElement("b");t.textContent=l;const s=document.createElement("span");s.textContent=d;b.append(t,s);b.onclick=()=>{const k=box.dataset.amp;S[k]=S[k]===c?"":c;render();save()};box.appendChild(b)}));
+MERK.forEach((m,i)=>{const li=document.createElement("li");li.innerHTML='<label><input type="checkbox"><span></span></label>';li.querySelector("span").textContent=m;const cb=li.querySelector("input");cb.dataset.m=i;cb.onchange=()=>{S.merk[i]=cb.checked;save()};$("#merk").appendChild(li)});
+BR.forEach(([id,t,d])=>{const div=document.createElement("div");div.className="brick";div.dataset.b=id;
+ const lab=document.createElement("label");lab.className="t";const cb=document.createElement("input");cb.type="checkbox";const sp=document.createElement("span");sp.textContent=t;lab.append(cb,sp);
+ const p=document.createElement("p");p.textContent=d;const inp=document.createElement("input");inp.type="text";inp.placeholder="Wie genau?";inp.setAttribute("aria-label",t+": wie genau?");
+ cb.onchange=()=>{if(cb.checked)S.br[id]=S.br[id]||"";else delete S.br[id];render();save()};
+ inp.oninput=()=>{S.br[id]=inp.value;renderSheet();save()};div.append(lab,p,inp);$("#bricks").appendChild(div)});
+LV.forEach(([n,t])=>{const b=document.createElement("button");b.type="button";b.dataset.l=n;const x=document.createElement("b");x.textContent="Stufe "+n;const s=document.createElement("span");s.textContent=t;b.append(x,s);b.onclick=()=>{S.lv=S.lv===n?"":n;render();save()};$("#levels").appendChild(b)});
+
+function fill(){$$("[data-k]").forEach(el=>el.value=S[el.dataset.k]||"");
+ $$("#merk input").forEach(cb=>cb.checked=!!S.merk[+cb.dataset.m]);
+ $$(".brick").forEach(d=>{const id=d.dataset.b;d.querySelector("input[type=checkbox]").checked=id in S.br;d.querySelector("input[type=text]").value=S.br[id]||""})}
+$$("[data-k]").forEach(el=>el.addEventListener("input",()=>{S[el.dataset.k]=el.value;render();save()}));
+
+const p1=()=>`Löse diese Aufgabe so, wie eine gute Schülerin oder ein guter Schüler aus ${v("stufe")||"[Klasse]"} sie abgeben würde.\nFach: ${v("fach")||"[Fach]"}. Art: ${v("art")||"[Art der Leistung]"}.\nAufgabe: ${v("vorher")||"[Aufgabe im Wortlaut]"}`;
+const p2=()=>`Löse diese Aufgabe so, wie eine gute Schülerin oder ein guter Schüler aus ${v("stufe")||"[Klasse]"} sie abgeben würde.\nFach: ${v("fach")||"[Fach]"}. Art: ${v("art")||"[Art der Leistung]"}.\nAufgabe: ${v("nachher")||"[umgebaute Aufgabe]"}\nWenn dir etwas fehlt, um die Aufgabe zu lösen, sag genau, was.`;
+async function copy(t,out){try{await navigator.clipboard.writeText(t);out.textContent="Kopiert."}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();out.textContent=ok?"Kopiert.":"Kopieren ging nicht. Bitte markieren und mit Strg+C kopieren."}setTimeout(()=>out.textContent="",3000)}
+$$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy==="p1"?p1():p2(),$(`[data-msg="${b.dataset.copy}"]`)));
+
+const proofs=()=>BR.filter(([id])=>id in S.br).map(([id,,,label])=>label+(S.br[id]?.trim()?": "+S.br[id].trim():""));
+function renderSheet(){const lv=LV.find(l=>l[0]===S.lv);
+ const st=$("#stamp");st.textContent="";if(lv){st.append("KI-Stufe");const b=document.createElement("b");b.textContent=lv[0];st.append(b)}else{st.append("Stufe","\n");const b=document.createElement("b");b.textContent="?";st.append(b)}
+ $("#shTitle").textContent=[v("fach"),v("stufe"),v("art")].filter(Boolean).join(" · ")||"Aufgabenblatt";
+ $("#shTask").textContent=v("nachher")||"Die umgebaute Aufgabe erscheint hier.";
+ $("#shRule").textContent=lv?"KI-Regel: "+lv[2]:"KI-Regel: noch keine Stufe gewählt.";
+ const pr=$("#shProof");pr.textContent="";const L=proofs();if(L.length||v("termine")){const h=document.createElement("b");h.textContent="Das gehört dazu:";const ul=document.createElement("ul");L.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});if(v("termine")){const li=document.createElement("li");li.textContent="Termine: "+v("termine");ul.appendChild(li)}pr.append(h,ul)}}
+function render(){$("#p1").textContent=p1();$("#p2").textContent=p2();
+ $$("[data-amp]").forEach(box=>box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",S[box.dataset.amp]===b.dataset.c)));
+ $$(".brick").forEach(d=>d.classList.toggle("on",d.dataset.b in S.br));
+ $$("#levels button").forEach(b=>b.setAttribute("aria-pressed",S.lv===b.dataset.l));renderSheet()}
+
+/* Druck */
+const ampL=c=>(AMP.find(a=>a[0]===c)||[,"nicht eingestuft"])[1];
+function renderPrint(cls){const lv=LV.find(l=>l[0]===S.lv);
+ $("#pdT").textContent=cls?"Aufgabe":"Aufgaben-Check: vorher und nachher";
+ $("#pdSub").textContent=[v("fach"),v("stufe"),v("art")].filter(Boolean).join(" · ");
+ const ps=$("#pdStamp");ps.textContent="";ps.append("KI-Stufe");const b=document.createElement("b");b.textContent=lv?lv[0]:"–";ps.append(b);
+ $("#pdTask").textContent=v("nachher")||"–";
+ $("#pdRule").textContent=lv?"KI-Regel: "+lv[2]:"KI-Regel: –";
+ const pp=$("#pdProof");pp.textContent="";const L=proofs();if(L.length||v("termine")){const h=document.createElement("b");h.textContent="Das gehört dazu";const ul=document.createElement("ul");L.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});if(v("termine")){const li=document.createElement("li");li.textContent="Termine: "+v("termine");ul.appendChild(li)}pp.append(h,ul)}else pp.style.display="none";
+ $("#pdVor").textContent=v("vorher")||"–";$("#pdNach").textContent=v("nachher")||"–";
+ $("#pdS1").textContent="Stresstest: "+ampL(S.a1)+(v("liefer")?". "+v("liefer"):"")+(v("note")?" Note etwa: "+v("note")+".":"");
+ $("#pdS2").textContent="Zweiter Stresstest: "+ampL(S.a2)+(v("fehlt")?". Es fehlt: "+v("fehlt"):"");
+ $("#pdRule2").textContent=(lv?"KI-Regel Stufe "+lv[0]+": "+lv[2]:"KI-Regel: –")+(L.length?" Bausteine: "+L.join("; ")+".":"");
+ $("#pdErp").textContent="Erprobung: "+([v("gruppe"),v("datum")].filter(Boolean).join(", ")||"–")+(v("passiert")?". "+v("passiert"):"")+(v("aendern")?" Nächstes Mal: "+v("aendern"):"")}
+$("#prClass").onclick=()=>{document.body.classList.add("for-class");renderPrint(true);window.print();setTimeout(()=>document.body.classList.remove("for-class"),500)};
+$("#prDoc").onclick=()=>{document.body.classList.remove("for-class");renderPrint(false);window.print()};
+$("#reset").onclick=()=>{if(!confirm("Alle Angaben in diesem Check löschen?"))return;S=blank();try{localStorage.removeItem(KEY)}catch(e){}fill();render()};
+
+function route(){if(location.hash==="#beispiel"){if(!demo){saved=JSON.parse(JSON.stringify(S));demo=true}S=Object.assign(blank(),JSON.parse(JSON.stringify(DEMO)));$("#demoBar").classList.add("on")}
+ else if(demo){demo=false;S=saved||blank();$("#demoBar").classList.remove("on")}fill();render()}
+$("#demoBack").onclick=e=>{e.preventDefault();history.replaceState(null,"",location.pathname);route()};
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

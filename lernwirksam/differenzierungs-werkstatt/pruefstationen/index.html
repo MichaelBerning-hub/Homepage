@@ -24,8 +24,9 @@ h1{font-size:clamp(28px,4vw,40px)}
 .st.b{border-top-color:var(--b)}
 .st h2{font-size:24px;margin-bottom:10px}
 .lbl{font-weight:700;font-size:14px;color:var(--soft);margin:14px 0 4px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:4px 3px;text-align:center}
 th{background:var(--wash)}
 td:first-child,th:first-child{text-align:left}
 .src{background:var(--wash);border-radius:8px;padding:10px 12px;margin:0}
@@ -45,13 +46,13 @@ td:first-child,th:first-child{text-align:left}
 <div class="stations">
 <section class="st" aria-labelledby="s1">
 <h2 id="s1">Station Erdkunde · Klasse 7</h2>
-<p class="lbl">Material: Klimastation Berghausen</p>
-<table>
+<p class="lbl">Material: Klimastation Berghausen, Temperatur in °C, Niederschlag in mm</p>
+<div class="tw"><table>
 <thead><tr><th>Monat</th><th>J</th><th>F</th><th>M</th><th>A</th><th>M</th><th>J</th><th>J</th><th>A</th><th>S</th><th>O</th><th>N</th><th>D</th></tr></thead>
 <tbody>
-<tr><td>Temperatur in °C</td><td>−1</td><td>0</td><td>4</td><td>8</td><td>13</td><td>16</td><td>18</td><td>17</td><td>14</td><td>9</td><td>4</td><td>1</td></tr>
-<tr><td>Niederschlag in mm</td><td>62</td><td>48</td><td>55</td><td>50</td><td>68</td><td>85</td><td>98</td><td>90</td><td>66</td><td>60</td><td>64</td><td>70</td></tr>
-</tbody></table>
+<tr><td>°C</td><td>−1</td><td>0</td><td>4</td><td>8</td><td>13</td><td>16</td><td>18</td><td>17</td><td>14</td><td>9</td><td>4</td><td>1</td></tr>
+<tr><td>mm</td><td>62</td><td>48</td><td>55</td><td>50</td><td>68</td><td>85</td><td>98</td><td>90</td><td>66</td><td>60</td><td>64</td><td>70</td></tr>
+</tbody></table></div>
 <p class="lbl">Aussage der KI</p>
 <p class="ai"><b>KI-ANTWORT</b>In Berghausen fällt der meiste Niederschlag im Januar. Der Sommer ist eher trocken, im Juli fallen nur wenige Millimeter. Der wärmste Monat ist der Juli mit 18 °C.</p>
 </section>

@@ -154,6 +154,8 @@ input[type=text]{min-height:46px;font-size:16px;padding:8px 12px;border-radius:1
 .msg{min-height:24px;margin:10px 0 0;font-weight:700}
 .msg.ok{color:var(--teal)}.msg.no{color:light-dark(#b3461f,#ff9b76)}
 .rules{display:grid;gap:8px}
+.imp{border:3px solid var(--amber);border-radius:16px;padding:14px 16px;margin-bottom:12px;display:grid;gap:8px;background:light-dark(#fff6e3,#3a2c0c)}
+.imp ol{margin:0;padding-left:22px;font-weight:700}
 .note{font-size:14px;color:var(--soft);margin:0}
 </style>
   <div class="steps">
@@ -178,7 +180,13 @@ input[type=text]{min-height:46px;font-size:16px;padding:8px 12px;border-radius:1
 
     <section class="step" aria-labelledby="s3">
       <h2 id="s3">3 · Meine Detektiv-Regeln</h2>
-      <p class="hint">Schreib die Regeln in deinen eigenen Worten auf. Sie erscheinen auf der Rückseite.</p>
+      <p class="hint">In Phase 6 schickt dir deine Kursleitung die Regeln als Link im Chat. Ein Klick, und sie stehen hier. Du kannst sie danach noch in deinen eigenen Worten ändern.</p>
+      <div class="imp" id="imp" hidden>
+        <b>Deine Kursleitung hat dir <span id="impN"></span> Regeln geschickt:</b>
+        <ol id="impList"></ol>
+        <p class="hint" style="margin:0">Übernehmen ersetzt die Regeln, die schon hier stehen.</p>
+        <div class="row"><button class="btn" type="button" id="impYes">Regeln übernehmen</button><button class="btn alt" type="button" id="impNo">Nein, danke</button></div>
+      </div>
       <div class="rules" id="rules"></div>
     </section>
 
@@ -302,6 +310,16 @@ const lead=()=>{
   render();
 };
 $("codes").innerHTML=ST.map(st=>`<tr><td>${st.k}</td><td>${esc(st.t)}</td><td>${esc(st.w)}</td></tr>`).join("");
+const inc=new URLSearchParams(location.search).getAll("regel").map(x=>x.trim().slice(0,80)).filter(Boolean).slice(0,5);
+const cleanUrl=()=>{try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}};
+if(inc.length){
+  $("impN").textContent=inc.length;
+  $("impList").innerHTML=inc.map(r=>`<li>${esc(r)}</li>`).join("");
+  $("imp").hidden=false;
+  $("impYes").addEventListener("click",()=>{s.rules=[0,1,2,3,4].map(i=>inc[i]||"");save();document.querySelectorAll("#rules input").forEach((el,i)=>el.value=s.rules[i]);$("imp").hidden=true;cleanUrl();render()});
+  $("impNo").addEventListener("click",()=>{$("imp").hidden=true;cleanUrl()});
+  setTimeout(()=>{try{$("imp").scrollIntoView({block:"center"})}catch(e){}},300);
+}
 window.addEventListener("hashchange",lead);lead();
 save();render();
 }

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Familienvereinbarung: KI bei den Hausaufgaben</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Vorlage für eine Familienvereinbarung zur KI-Nutzung bei Hausaufgaben: ankreuzen, ergänzen, mit dem Kind besprechen, ausdrucken. Läuft nur im Browser, ohne Konto.">
+<style>
+/* VOICE: ruhig, respektvoll, auf Augenhöhe mit Eltern. Keine Belehrung.
+   IDEA: ein Blatt am Kühlschrank – Papier, zwei Magnete, mit Stift ausgefüllt.
+   SIGNATURE: die Magnete oben am Blatt und Häkchen in Handschrift-Optik.
+   COLOUR: Küchenweiß-Grau, Papier, Tinte Waldgrün, Akzent Tomatenrot für Magnete und „nicht“.
+   LAYOUT: Blatt links (live), Formular rechts; unter 900px untereinander. */
+:root{color-scheme:light dark;--bg:light-dark(#e7eae6,#12171a);--paper:light-dark(#fffefa,#1b2327);--ink:light-dark(#1f3b2f,#e4ece7);--soft:light-dark(#5d6f66,#a6b8ae);--line:light-dark(#d4dbd6,#2e3b40);--red:#d2553f;--green:light-dark(#2f7a4f,#6fc596);--btn:light-dark(#1f3b2f,#2f7a4f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0}
+button,input{font:inherit}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{max-width:1200px;margin:0 auto;padding:26px max(4vw,16px) 0}
+.top h1{font-size:clamp(28px,4.6vw,44px)}
+.top p{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Blatt */
+.sheet{position:sticky;top:16px;background:var(--paper);border-radius:4px;box-shadow:0 18px 40px -22px rgba(31,59,47,.55),0 0 0 1px var(--line);padding:38px 30px 28px;transform:rotate(-.6deg)}
+@media(max-width:900px){.sheet{position:relative;top:0;transform:none}}
+.mag{position:absolute;top:-12px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f08a74,var(--red) 60%,#9c3524);box-shadow:0 4px 6px rgba(0,0,0,.25)}
+.mag.l{left:26px}.mag.r{right:26px;background:radial-gradient(circle at 35% 30%,#7fcf9f,#2f7a4f 60%,#1d4e33)}
+.sheet h2{font-size:clamp(24px,3vw,30px)}
+.meta{color:var(--soft);font-size:15px;margin:4px 0 0}
+.sec{margin-top:18px}
+.sec h3{font-size:17px;margin-bottom:6px}
+.sec ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.sec li{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:16px;line-height:1.35}
+.sec li::before{content:"✓";color:var(--green);font-weight:700}
+.sec.plain li{grid-template-columns:1fr}.sec.plain li::before{content:none}
+.sec.no li::before{content:"✗";color:var(--red)}
+.sec li.empty{color:var(--soft);font-style:italic}
+.sec li.empty::before{content:""}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px}
+.kv dt{color:var(--soft)}.kv dd{margin:0;font-weight:700}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.sign span{border-top:1.5px solid var(--ink);padding-top:4px;font-size:13px;color:var(--soft)}
+.none{border:2px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:14px;font-weight:700}
+
+/* Formular */
+.steps{display:grid;gap:16px}
+.step{background:var(--paper);border-radius:14px;padding:20px;box-shadow:0 0 0 1px var(--line)}
+.step h2{font-size:20px;margin-bottom:4px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.opts{display:grid;gap:4px}
+.opts label{display:flex;gap:12px;align-items:flex-start;min-height:40px;padding:5px 0;cursor:pointer}
+.opts input[type=checkbox],.opts input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--btn);margin-top:2px}
+input[type=text],input[type=date],input[type=number]{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:light-dark(#fff,#11191c);color:var(--ink);width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1 1 180px}
+.mins{width:90px!important;flex:none!important;min-height:36px!important;padding:4px 8px!important;display:inline-block}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:15px}
+.msg{min-height:22px;margin:8px 0 0;font-weight:700}
+.msg.ok{color:var(--green)}.msg.no{color:var(--red)}
+.prompt{border-left:4px solid var(--green);padding:10px 12px;background:light-dark(#f2f7f3,#16211c);border-radius:0 10px 10px 0;font-size:15px;margin:0 0 10px}
+.note{font-size:14px;color:var(--soft);margin:0}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
+@media print{
+  body{background:#fff}.top,.steps,footer,#demoBar{display:none!important}
+  .wrap{display:block;padding:0}.sheet{position:static;transform:none;box-shadow:none;max-width:17cm;margin:0 auto}
+  .mag{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Unsere Familienvereinbarung</h1>
+  <p>KI bei den Hausaufgaben: ankreuzen, ergänzen, mit dem Kind besprechen, ausdrucken. Ein Entwurf, den Sie zu Hause gemeinsam fertig machen.</p>
+</header>
+<p id="demoBar" hidden style="max-width:1200px;margin:16px auto 0;padding:0 max(4vw,16px);font-weight:700">Beispiel einer ausgefüllten Vereinbarung (ausgedachte Angaben). <a href="#">Zurück zu meiner Vereinbarung</a></p>
+
+<main class="wrap">
+  <section class="sheet" aria-label="Vorschau der Vereinbarung">
+    <span class="mag l" aria-hidden="true"></span><span class="mag r" aria-hidden="true"></span>
+    <h2 id="title">Familienvereinbarung</h2>
+    <p class="meta" id="meta"></p>
+    <div id="noneBox" class="none" hidden>Bei uns vorerst keine KI für Hausaufgaben.</div>
+    <div class="sec"><h3>Dafür ist KI bei uns okay</h3><ul id="outA"></ul></div>
+    <div class="sec no"><h3>Dafür nicht</h3><ul id="outB"></ul></div>
+    <div class="sec"><h3>Unsere Regeln</h3><ul id="outC"></ul></div>
+    <div class="sec"><h3>Welche KI, welches Konto</h3><dl class="kv" id="outD"></dl></div>
+    <div class="sec plain"><h3>Wenn es hakt</h3><ul id="outE"></ul></div>
+    <p class="meta" style="margin-top:16px">Wir schauen wieder drauf am: <b id="outF"></b></p>
+    <div class="sign"><span>Unterschrift Kind</span><span>Unterschrift Eltern</span></div>
+  </section>
+
+  <div class="steps">
+    <section class="step" aria-labelledby="s0">
+      <h2 id="s0">1 · Wer schließt die Vereinbarung?</h2>
+      <p class="hint">Bleibt nur in diesem Browser auf Ihrem Gerät.</p>
+      <div class="row">
+        <input type="text" id="fam" maxlength="40" placeholder="Familienname oder Spitzname" aria-label="Familienname oder Spitzname">
+        <input type="number" id="age" min="6" max="19" placeholder="Alter des Kindes" aria-label="Alter des Kindes" style="flex:0 1 170px">
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="sA">
+      <h2 id="sA">2 · Dafür ist KI bei uns okay</h2>
+      <div class="opts" data-group="A"></div>
+      <div class="row" style="margin-top:8px"><input type="text" data-own="A" maxlength="80" placeholder="Eigenes ergänzen, Enter" aria-label="Eigenes ergänzen (okay)"></div>
+    </section>
+
+    <section class="step" aria-labelledby="sB">
+      <h2 id="sB">3 · Dafür nicht</h2>
+      <div class="opts" data-group="B"></div>
+      <div class="row" style="margin-top:8px"><input type="text" data-own="B" maxlength="80" placeholder="Eigenes ergänzen, Enter" aria-label="Eigenes ergänzen (nicht)"></div>
+    </section>
+
+    <section class="step" aria-labelledby="sC">
+      <h2 id="sC">4 · Unsere Regeln</h2>
+      <div class="opts" data-group="C"></div>
+      <div class="row" style="margin-top:8px"><input type="text" data-own="C" maxlength="80" placeholder="Eigene Regel ergänzen, Enter" aria-label="Eigene Regel ergänzen"></div>
+    </section>
+
+    <section class="step" aria-labelledby="sD">
+      <h2 id="sD">5 · Welche KI, welches Konto</h2>
+      <p class="hint">Viele KI-Dienste haben Altersgrenzen und verlangen bei Minderjährigen die Zustimmung der Eltern. Das steht in den Nutzungsbedingungen des jeweiligen Dienstes.</p>
+      <div class="opts"><label><input type="checkbox" id="noAI"><span><b>Bei uns vorerst keine KI für Hausaufgaben</b></span></label></div>
+      <div id="dFields" style="display:grid;gap:8px;margin-top:6px">
+        <input type="text" id="tool" maxlength="40" placeholder="Welcher Dienst? z. B. Name der App" aria-label="Welcher Dienst">
+        <input type="text" id="acct" maxlength="40" placeholder="Konto auf wessen Namen?" aria-label="Konto auf wessen Namen">
+        <div class="opts" role="radiogroup" aria-label="Altersgrenze geprüft">
+          <label><input type="radio" name="chk" value="ja"><span>Altersgrenze und Nutzungsbedingungen geprüft</span></label>
+          <label><input type="radio" name="chk" value="nein"><span>Noch nicht geprüft</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="sE">
+      <h2 id="sE">6 · Wenn es hakt</h2>
+      <p class="hint">Frage, Tipp, Beispiel. Tragen Sie Ihre eigenen Sätze ein, gern die aus dem Workshop.</p>
+      <div style="display:grid;gap:8px">
+        <input type="text" data-e="0" maxlength="80" placeholder="Unsere Frage, z. B. Was weißt du schon?" aria-label="Unsere Frage">
+        <input type="text" data-e="1" maxlength="80" placeholder="Unser Tipp, z. B. Schau ins Buch, Seite …" aria-label="Unser Tipp">
+        <input type="text" data-e="2" maxlength="80" placeholder="Unser Beispiel, z. B. Wir rechnen eine ähnliche Aufgabe zusammen." aria-label="Unser Beispiel">
+        <input type="text" data-e="3" maxlength="80" placeholder="Wen das Kind sonst fragen kann" aria-label="Wen das Kind sonst fragen kann">
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="sF">
+      <h2 id="sF">7 · Lernbegleiter-Prompt</h2>
+      <p class="hint">Für Ihr Kind zum Kopieren, nach dem ACTION+-Prinzip (Leaders of AI) gebaut. Klasse und Fach anpassen, keine Namen eingeben.</p>
+      <p class="prompt" id="promptText">Du bist ein geduldiger Lernbegleiter. Ich bin 12, gehe in die 7. Klasse und mache gerade Hausaufgaben in Mathe. Hilf mir, die Aufgabe selbst zu lösen. Verrate mir nie die Lösung. Schreib immer nur eine kurze Frage oder einen Tipp pro Nachricht und warte auf meine Antwort. Sei ermutigend und duze mich. Geh in Stufen vor: erst eine Frage, dann ein Tipp, dann ein ähnliches Beispiel mit anderen Zahlen. Geh erst zur nächsten Stufe, wenn ich „weiter“ schreibe. Hier ist die Aufgabe: </p>
+      <button class="btn sm" type="button" id="copy">Prompt kopieren</button>
+      <p class="msg" id="cmsg" aria-live="polite"></p>
+    </section>
+
+    <section class="step" aria-labelledby="sG">
+      <h2 id="sG">8 · Wiedervorlage und Ausdruck</h2>
+      <label class="hint" for="rev" style="display:block;margin-bottom:6px">Wann schauen Sie gemeinsam wieder drauf?</label>
+      <input type="date" id="rev" style="max-width:220px">
+      <div class="row" style="margin-top:14px">
+        <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button>
+        <button class="btn alt" type="button" id="reset">Neu anfangen</button>
+      </div>
+      <p class="msg" id="pmsg" aria-live="polite"></p>
+      <p class="note">Diese Seite speichert nichts auf einem Server. Ihre Angaben bleiben nur in diesem Browser.</p>
+      <p class="note" style="margin-top:8px"><a href="#beispiel">So sieht eine ausgefüllte Vereinbarung aus</a></p>
+    </section>
+  </div>
+</main>
+<footer><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „Hausaufgaben mit KI begleiten“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+
+<script>
+{
+const OPT={
+ A:["sich etwas erklären lassen","Übungsaufgaben erstellen lassen","Rückmeldung auf einen eigenen Text holen","Vokabeln abfragen lassen","Ideen sammeln, bevor man selbst schreibt"],
+ B:["Hausaufgaben oder Texte komplett schreiben lassen","Lösungen abschreiben","Fotos, Namen oder andere persönliche Daten eingeben","Arbeiten als eigene abgeben, die die KI geschrieben hat"],
+ C:["Erst selbst versuchen, mindestens {m} Minuten","Den Lernbegleiter-Prompt nutzen","KI-Antworten mit Buch oder Heft prüfen","Offen sagen, wenn die KI geholfen hat, auch in der Schule","KI am Schreibtisch im gemeinsamen Raum nutzen"]};
+const KEY="familienvereinbarung-v1";
+const blank=()=>({fam:"",age:"",A:[],B:[],C:[],own:{A:[],B:[],C:[]},mins:10,noAI:false,tool:"",acct:"",chk:"",e:["","","",""],rev:""});
+const DEMO={fam:"Familie Sommer",age:"13",A:[0,1,2,4],B:[0,1,2,3],C:[0,1,2,3],own:{A:[],B:[],C:["Sonntags zeigen wir uns, was wir mit KI gemacht haben"]},mins:15,noAI:false,tool:"ein Chatbot mit Schulzugang",acct:"Konto der Eltern",chk:"ja",e:["Was weißt du schon?","Schau mal ins Heft von letzter Woche.","Wir rechnen eine ähnliche Aufgabe zusammen.","Tante Maren (Mathe)"],rev:""};
+let s=blank(),real=null;
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)s=Object.assign(blank(),x)}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const save=()=>{if(real)return;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const txt=(g,i)=>OPT[g][i].replace("{m}",s.mins||10);
+const fmtDate=d=>{if(!d)return"";const p=d.split("-");return p.length===3?p[2]+"."+p[1]+"."+p[0]:d};
+
+function buildForm(){
+ document.querySelectorAll("[data-group]").forEach(box=>{const g=box.dataset.group;
+  box.innerHTML=OPT[g].map((t,i)=>`<label><input type="checkbox" data-g="${g}" data-i="${i}" ${s[g].includes(i)?"checked":""}><span>${g==="C"&&i===0?`Erst selbst versuchen, mindestens <input type="number" class="mins" id="mins" min="1" max="60" value="${s.mins}" aria-label="Minuten"> Minuten`:esc(t)}</span></label>`).join("")+
+  s.own[g].map((t,i)=>`<label><input type="checkbox" checked data-own-del="${g}" data-i="${i}" title="Abwählen entfernt den Punkt"><span>${esc(t)}</span></label>`).join("")});
+ $("fam").value=s.fam;$("age").value=s.age;$("noAI").checked=s.noAI;$("tool").value=s.tool;$("acct").value=s.acct;
+ document.querySelectorAll('[name=chk]').forEach(r=>r.checked=r.value===s.chk);
+ document.querySelectorAll("[data-e]").forEach(el=>el.value=s.e[+el.dataset.e]||"");$("rev").value=s.rev;
+}
+function render(){
+ $("title").textContent=s.fam.trim()?"Familienvereinbarung · "+s.fam.trim():"Familienvereinbarung";
+ const today=new Date().toLocaleDateString("de-DE");
+ $("meta").textContent=(s.age?"Kind: "+s.age+" Jahre · ":"")+"Stand: "+today;
+ $("noneBox").hidden=!s.noAI;$("dFields").style.opacity=s.noAI?.45:1;
+ const list=(g)=>{const items=s[g].slice().sort((a,b)=>a-b).map(i=>txt(g,i)).concat(s.own[g]);return items.length?items.map(t=>`<li>${esc(t)}</li>`).join(""):`<li class="empty">noch nichts angekreuzt</li>`};
+ $("outA").innerHTML=list("A");$("outB").innerHTML=list("B");$("outC").innerHTML=list("C");
+ $("outD").innerHTML=s.noAI?`<dt>KI</dt><dd>vorerst keine</dd>`:`<dt>Dienst</dt><dd>${esc(s.tool||"–")}</dd><dt>Konto</dt><dd>${esc(s.acct||"–")}</dd><dt>Altersgrenze</dt><dd>${s.chk==="ja"?"geprüft":s.chk==="nein"?"noch nicht geprüft":"–"}</dd>`;
+ const lab=["Frage","Tipp","Beispiel","Sonst fragen"];const E=s.e.map((t,i)=>t.trim()?`<li><span><b>${lab[i]}:</b> ${esc(t)}</span></li>`:"").join("");
+ $("outE").innerHTML=E||`<li class="empty">Frage, Tipp, Beispiel – eigene Sätze ergänzen</li>`;
+ $("outF").textContent=fmtDate(s.rev)||"________";
+}
+document.querySelector(".steps").addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.g){const g=t.dataset.g,i=+t.dataset.i;s[g]=t.checked?[...new Set([...s[g],i])]:s[g].filter(x=>x!==i)}
+ else if(t.dataset.ownDel){s.own[t.dataset.ownDel].splice(+t.dataset.i,1);buildForm()}
+ else if(t.id==="noAI")s.noAI=t.checked;
+ else if(t.name==="chk")s.chk=t.value;
+ else if(t.id==="rev")s.rev=t.value;
+ save();render()});
+document.querySelector(".steps").addEventListener("input",e=>{const t=e.target;
+ if(t.id==="fam")s.fam=t.value;else if(t.id==="age")s.age=t.value.slice(0,2);else if(t.id==="tool")s.tool=t.value;else if(t.id==="acct")s.acct=t.value;
+ else if(t.id==="mins")s.mins=Math.max(1,Math.min(60,+t.value||10));else if(t.dataset.e)s.e[+t.dataset.e]=t.value;else return;
+ save();render()});
+document.querySelectorAll("[data-own]").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key!=="Enter")return;e.preventDefault();const v=inp.value.trim();if(!v)return;s.own[inp.dataset.own].push(v.slice(0,80));inp.value="";save();buildForm();render()}));
+$("copy").addEventListener("click",async()=>{const m=$("cmsg");try{await navigator.clipboard.writeText($("promptText").textContent);m.className="msg ok";m.textContent="Kopiert. Klasse, Fach und Aufgabe anpassen."}catch(err){m.className="msg no";m.textContent="Kopieren geht hier nicht. Bitte den Text markieren und von Hand kopieren."}});
+$("print").addEventListener("click",()=>{try{window.print()}catch(e){$("pmsg").className="msg no";$("pmsg").textContent="Drucken geht hier nicht. Öffnen Sie die Seite direkt im Browser."}});
+$("reset").addEventListener("click",()=>{const p=$("pmsg");if(p.dataset.sure!=="1"){p.dataset.sure="1";p.className="msg no";p.textContent="Wirklich alles löschen? Dann noch einmal auf „Neu anfangen“ drücken.";return}
+ p.dataset.sure="";s=blank();save();buildForm();render();p.className="msg";p.textContent="Neue Vorlage angelegt."});
+const route=()=>{const demo=location.hash==="#beispiel";
+ if(demo&&!real){real=s;s=JSON.parse(JSON.stringify(DEMO))}else if(!demo&&real){s=real;real=null}
+ $("demoBar").hidden=!demo;if(demo)window.scrollTo(0,0);buildForm();render()};
+window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>

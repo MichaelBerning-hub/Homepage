@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI-Detektiv-Ausweis</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="KI-Detektiv-Ausweis für Kinder: Detektivnamen wählen, Stempel sammeln, eigene Prüfregeln aufschreiben. Läuft nur im Browser, ohne Konto.">
+<style>
+/* VOICE: freundlich, spielerisch, aber aufgeräumt – für Kinder von 10 bis 14.
+   IDEA: ein echter Dienstausweis aus Pappe mit Stempelfeldern, wie bei einer Detektei.
+   PICTURE: der Ausweis selbst, live gebaut, groß oben; Stempel landen sichtbar darauf.
+   COLOUR and TYPE: Lernwirksam-Petrol als Grund, Orange als Stempelfarbe; Bricolage Grotesque + Atkinson Hyperlegible (lokal).
+   LAYOUT: Ausweis links, Schritte rechts; unter 860px Ausweis oben, Schritte darunter. */
+:root{color-scheme:light dark;--bg:light-dark(#eef4f3,#0b1f24);--paper:light-dark(#fffdf7,#13303a);--ink:light-dark(#0f2f37,#e8f1ef);--soft:light-dark(#4f6b70,#a9c2c0);--petrol:light-dark(#0d4a57,#1f8f8a);--teal:#1f8f8a;--amber:#f2a31b;--line:light-dark(#cfdcda,#2a4b52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--petrol);color:#fff;padding:22px max(5vw,16px)}
+.top h1{font-size:clamp(30px,5vw,44px)}
+.top p{margin:4px 0 0;opacity:.85}
+</style>
+<header class="top">
+  <h1>KI-Detektiv-Ausweis</h1>
+  <p>Wähle deinen Detektivnamen, sammle Stempel und schreib deine Regeln auf.</p>
+</header>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{position:sticky;top:16px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%231f8f8a' stroke-opacity='.09' stroke-width='3'%3E%3Ccircle cx='24' cy='24' r='9'/%3E%3Cpath d='M31 31l8 8'/%3E%3Cpath d='M62 64c4-6 12-6 16 0M60 70c6-9 18-9 22 0' /%3E%3C/g%3E%3C/svg%3E");border-radius:26px;box-shadow:0 22px 44px -22px rgba(13,74,87,.6),0 0 0 3px var(--teal);overflow:hidden}
+@media(max-width:860px){.card{position:static}}
+.c-head{background:var(--teal);color:#fff;padding:14px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.c-head b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:24px;font-weight:700;display:flex;align-items:center;gap:8px}
+.c-head b svg{width:30px;height:30px}
+.c-head span{font-size:14px;opacity:.9}
+.stripe{height:10px;background:linear-gradient(90deg,#f2a31b 0 33%,#ef6f61 33% 66%,#7b6cd9 66%)}
+.c-id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:22px 20px 14px;position:relative}
+.crest{width:120px;height:140px;border-radius:18px;background:light-dark(#fff6e3,#3a2c0c);display:grid;place-items:center;font-size:76px;border:4px dashed var(--amber);transform:rotate(-3deg);box-shadow:4px 6px 0 light-dark(#f7d58f,#6b4f13)}
+.c-id h2{font-size:clamp(26px,3.6vw,34px);color:var(--petrol)}
+.lbl{font-size:13px;color:var(--soft);font-weight:700;margin:0}
+.valid{position:absolute;right:14px;top:8px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:26px;color:#e2483a;border:4px solid #e2483a;border-radius:10px;padding:2px 12px;transform:rotate(12deg);opacity:0;pointer-events:none}
+.valid.on{opacity:.9;animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+:root[data-theme=dark] .c-id h2{color:#9fe0da}
+.meta{color:var(--soft);font-size:14px;margin-top:6px}
+.badge{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px;background:light-dark(#fdebc8,#4a3810);color:light-dark(#7a4b00,#ffd585)}
+.badge.ok{background:var(--teal);color:#fff}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:6px 20px 20px}
+.st{text-align:center;font-size:13px;color:var(--soft);line-height:1.25}
+.st svg{width:100%;max-width:84px;aspect-ratio:1;display:block;margin:0 auto 6px}
+.st.on{color:var(--ink);font-weight:700}
+.st.on svg{animation:stamp .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:scale(1.6) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+.back{border-top:2px dashed var(--line);padding:18px 20px 22px}
+.back h3{font-size:20px;color:var(--petrol)}
+:root[data-theme=dark] .back h3{color:#9fe0da}
+.back ol{margin:10px 0 0;padding-left:26px;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-style:italic;font-size:19px;line-height:1.3}
+.back li{min-height:30px;border-bottom:2px dotted var(--line);padding:3px 0}
+.back li::marker{color:var(--amber);font-weight:700}
+.back li.empty{color:var(--soft);font-style:italic}
+.fold{font-size:13px;color:var(--soft);padding:0 20px 14px}
+</style>
+<p id="demoBar" hidden style="max-width:1180px;margin:16px auto 0;padding:10px max(4vw,16px);font-weight:700">Beispiel eines fertigen Ausweises (ausgedachte Angaben). <a href="#">Zurück zu meinem Ausweis</a></p>
+<main class="wrap">
+  <section class="card" aria-label="Dein Ausweis">
+    <div class="c-head"><b><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="none" stroke="#fff" stroke-width="4"/><path d="M25 25l9 9" stroke="#f2a31b" stroke-width="5" stroke-linecap="round"/></svg>KI-Detektiv</b><span id="nr">Nr. –</span></div>
+    <div class="stripe"></div>
+    <div class="c-id">
+      <div class="crest" id="crest" aria-hidden="true">🦊</div>
+      <div>
+        <p class="lbl">Detektivname</p>
+        <h2 id="name">Kluger Fuchs</h2>
+        <div class="meta">Ausgestellt am <span id="date"></span></div>
+        <span class="badge" id="status">In Ausbildung · 0 von 5 Stempeln</span>
+      </div>
+      <div class="valid" id="valid" aria-hidden="true">GÜLTIG</div>
+    </div>
+    <p class="lbl" style="padding:0 20px 6px">Meine Stempel</p>
+    <div class="stamps" id="stamps"></div>
+    <div class="back">
+      <h3>Meine Detektiv-Regeln</h3>
+      <ol id="rulesOut"></ol>
+    </div>
+    <p class="fold">Rückseite: zum Nachschlagen beim nächsten Bild oder Video.</p>
+  </section>
+
+<style>
+.steps{display:grid;gap:18px}
+.step{background:var(--paper);border-radius:18px;padding:20px;box-shadow:0 0 0 1px var(--line)}
+.step h2{font-size:22px;margin-bottom:4px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.animals{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.an{min-height:64px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:13px;padding:6px 2px;line-height:1.2}
+.an b{font-size:28px;font-weight:400}
+.an[aria-pressed=true]{border-color:var(--amber);background:light-dark(#fff3dc,#3a2c0c)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 180px}
+input[type=text]{min-height:46px;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#0f272e);color:var(--ink);width:100%}
+.btn{min-height:46px;padding:8px 18px;border-radius:12px;border:0;background:var(--petrol);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.msg{min-height:24px;margin:10px 0 0;font-weight:700}
+.msg.ok{color:var(--teal)}.msg.no{color:light-dark(#b3461f,#ff9b76)}
+.rules{display:grid;gap:8px}
+.note{font-size:14px;color:var(--soft);margin:0}
+</style>
+  <div class="steps">
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1">1 · Dein Detektivname</h2>
+      <p class="hint">Nimm nicht deinen echten Namen. Wähle eine Eigenschaft und ein Wappentier.</p>
+      <div class="chips" id="adjs" role="group" aria-label="Eigenschaft"></div>
+      <div class="animals" id="animals" role="group" aria-label="Wappentier"></div>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2">2 · Stempel einlösen</h2>
+      <p class="hint">Nach jeder Etappe zeigt deine Kursleitung einen Geheimcode. Tipp ihn hier ein.</p>
+      <form class="row" id="codeForm">
+        <input type="text" id="code" autocomplete="off" autocapitalize="characters" placeholder="Geheimcode" aria-label="Geheimcode">
+        <button class="btn" type="submit">Stempeln</button>
+      </form>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3">3 · Meine Detektiv-Regeln</h2>
+      <p class="hint">Schreib die Regeln in deinen eigenen Worten auf. Sie erscheinen auf der Rückseite.</p>
+      <div class="rules" id="rules"></div>
+    </section>
+
+    <section class="step" aria-labelledby="s4">
+      <h2 id="s4">4 · Ausweis mitnehmen</h2>
+      <div class="row">
+        <button class="btn" type="button" id="print">Ausdrucken oder als PDF speichern</button>
+        <button class="btn alt" type="button" id="reset">Neu anfangen</button>
+      </div>
+      <p class="msg" id="pmsg" aria-live="polite"></p>
+      <p class="note">Diese Seite speichert nichts auf einem Server. Dein Ausweis bleibt nur auf diesem Gerät.</p>
+      <p class="note" style="margin-top:8px"><a href="#beispiel">So sieht ein fertiger Ausweis aus</a></p>
+    </section>
+  </div>
+</main>
+
+<style>
+.lead{max-width:1180px;margin:0 auto 40px;padding:0 max(4vw,16px);display:none}
+.lead.show{display:block}
+.lead table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden}
+.lead td,.lead th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.lead td:first-child{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:24px;color:var(--petrol);white-space:nowrap}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
+@media print{
+  body{background:#fff}.top,.steps,.lead,footer,.fold{display:none!important}
+  .wrap{display:block;padding:0}.card{position:static;box-shadow:0 0 0 1px #999;max-width:16cm;margin:0 auto;break-inside:avoid}
+  .st svg{animation:none}
+}
+</style>
+<section class="lead" id="lead" aria-labelledby="lh">
+  <h2 id="lh" style="margin-bottom:10px">Für die Kursleitung: Geheimcodes</h2>
+  <table><thead><tr><th>Code</th><th>Stempel</th><th>Wann</th></tr></thead><tbody id="codes"></tbody></table>
+</section>
+<footer><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „KI-Detektive“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+
+<script>
+{
+const ADJ=[["Kluger","Kluge","Kluges"],["Flinker","Flinke","Flinkes"],["Mutiger","Mutige","Mutiges"],["Schlauer","Schlaue","Schlaues"],["Wacher","Wache","Waches"],["Listiger","Listige","Listiges"]];
+const ANI=[["🦊","Fuchs",0],["🦉","Eule",1],["🐺","Wolf",0],["🐱","Katze",1],["🦅","Adler",0],["🐢","Schildkröte",1],["🐼","Panda",0],["🐿️","Eichhörnchen",2],["🐬","Delfin",0],["🐝","Biene",1],["🐴","Pferd",2],["🦁","Löwe",0]];
+const ICON={
+  lupe:'<circle cx="44" cy="44" r="14" fill="none" stroke="currentColor" stroke-width="5"/><path d="M54 54l12 12" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+  rad:'<circle cx="50" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="7 4.4"/><circle cx="50" cy="50" r="6" fill="currentColor"/>',
+  team:'<circle cx="36" cy="44" r="8" fill="currentColor"/><circle cx="64" cy="44" r="8" fill="currentColor"/><circle cx="50" cy="38" r="9" fill="currentColor"/><path d="M26 66c2-9 9-13 24-13s22 4 24 13" fill="currentColor"/>',
+  regel:'<rect x="34" y="30" width="32" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><path d="M41 42h18M41 50h18M41 58h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  check:'<path d="M33 51l11 11 23-25" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'};
+const ST=[
+  {k:"LUPE",i:"lupe",t:"Scharfer Blick",w:"nach Phase 2: Echt oder KI?",c:"#f2a31b",r:-9},
+  {k:"ZAHNRAD",i:"rad",t:"Maschinen-Kenner",w:"nach Phase 3: Wie lernt eine Maschine?",c:"#1f8f8a",r:6},
+  {k:"TEAM",i:"team",t:"Team-Detektiv",w:"nach Phase 5: Detektiv-Runde",c:"#ef6f61",r:-4},
+  {k:"REGEL",i:"regel",t:"Regel-Finder",w:"nach Phase 6: Detektiv-Regeln",c:"#7b6cd9",r:10},
+  {k:"PRUEFER",i:"check",t:"Geprüft ohne KI",w:"nach Phase 7: Check ohne KI",c:"#3a9a4c",r:-7}];
+const DEMO={a:0,n:0,got:ST.map(x=>x.k),rules:["Woher kommt das?","Genau hinschauen: Hände, Schrift, Schatten","Steht es auch woanders?","Zu perfekt? Dann aufpassen!","Im Zweifel Erwachsene fragen"],nr:"4821",d:new Date().toLocaleDateString("de-DE")};
+let real=null;
+const KEY="ki-detektiv-ausweis-v1";
+let s={a:0,n:0,got:[],rules:["","","","",""],nr:"",d:""};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)s=Object.assign(s,x)}catch(e){}
+if(!s.nr)s.nr=String(1000+Math.floor(Math.random()*9000));
+if(!s.d)s.d=new Date().toLocaleDateString("de-DE");
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const save=()=>{if(real)return;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const nameOf=()=>{const an=ANI[s.n];return ADJ[s.a][an[2]]+" "+an[1]};
+const stampSvg=(st,on)=>on
+  ?`<svg viewBox="0 0 100 100" aria-hidden="true" style="color:${st.c};transform:rotate(${st.r}deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="2"/>${ICON[st.i]}</svg>`
+  :`<svg viewBox="0 0 100 100" aria-hidden="true" style="color:var(--line)"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="8 7"/></svg>`;
+
+function render(fresh){
+  $("adjs").innerHTML=ADJ.map((a,i)=>`<button type="button" class="chip" data-a="${i}" aria-pressed="${i===s.a}">${a[ANI[s.n][2]]}</button>`).join("");
+  $("animals").innerHTML=ANI.map((a,i)=>`<button type="button" class="an" data-n="${i}" aria-pressed="${i===s.n}"><b>${a[0]}</b>${a[1]}</button>`).join("");
+  $("crest").textContent=ANI[s.n][0];
+  $("name").textContent=nameOf();
+  $("nr").textContent="Nr. KD-"+s.nr;
+  $("date").textContent=s.d;
+  $("stamps").innerHTML=ST.map(st=>{const on=s.got.includes(st.k);return `<div class="st${on?" on":""}${on&&st.k===fresh?" new":""}">${stampSvg(st,on)}${esc(st.t)}</div>`}).join("");
+  document.querySelectorAll(".st.on:not(.new) svg").forEach(e=>e.style.animation="none");
+  const n=s.got.length,b=$("status");
+  b.textContent=n===5?"Ausbildung geschafft · 5 von 5 Stempeln":"In Ausbildung · "+n+" von 5 Stempeln";
+  b.classList.toggle("ok",n===5);
+  $("valid").classList.toggle("on",n===5);
+  const filled=s.rules.filter(r=>r.trim());
+  $("rulesOut").innerHTML=filled.length?filled.map(r=>`<li>${esc(r)}</li>`).join(""):`<li class="empty">Noch leer – deine Regeln kommen in Phase 6.</li>`;
+}
+
+$("rules").innerHTML=s.rules.map((r,i)=>`<input type="text" id="r${i}" maxlength="80" aria-label="Regel ${i+1}" placeholder="Regel ${i+1}${i===0?", z. B. Woher kommt das?":""}" value="${esc(r)}">`).join("");
+$("rules").addEventListener("input",e=>{const i=+e.target.id.slice(1);s.rules[i]=e.target.value;save();render()});
+$("adjs").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;s.a=+b.dataset.a;save();render()});
+$("animals").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;s.n=+b.dataset.n;save();render()});
+$("codeForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=$("code").value.trim().toUpperCase().replace(/Ü/g,"UE").replace(/Ä/g,"AE").replace(/Ö/g,"OE");
+  const st=ST.find(x=>x.k===v),m=$("msg");
+  if(!v){m.textContent="";return}
+  if(!st){m.className="msg no";m.textContent="Dieser Code passt nicht. Schau noch einmal genau hin, Detektiv!"}
+  else if(s.got.includes(st.k)){m.className="msg ok";m.textContent="Den Stempel „"+st.t+"“ hast du schon."}
+  else{s.got.push(st.k);save();m.className="msg ok";m.textContent="Stempel „"+st.t+"“ ist auf deinem Ausweis!";render(st.k)}
+  $("code").value="";
+});
+$("print").addEventListener("click",()=>{try{window.print();$("pmsg").textContent=""}catch(e){$("pmsg").className="msg no";$("pmsg").textContent="Drucken geht hier nicht. Öffne die Seite im Browser."}
+  setTimeout(()=>{if(!$("pmsg").textContent){$("pmsg").className="msg";$("pmsg").textContent="Kein Druckfenster? Dann öffne die Seite direkt im Browser und drucke dort."}},1500)});
+$("reset").addEventListener("click",()=>{
+  const p=$("pmsg");
+  if(p.dataset.sure!=="1"){p.dataset.sure="1";p.className="msg no";p.textContent="Wirklich alles löschen? Dann drück noch einmal auf „Neu anfangen“.";return}
+  p.dataset.sure="";s={a:0,n:0,got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
+  save();document.querySelectorAll("#rules input").forEach(i=>i.value="");p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
+});
+const lead=()=>{
+  $("lead").classList.toggle("show",location.hash==="#leitung");
+  const demo=location.hash==="#beispiel";
+  if(demo&&!real){real=s;s=JSON.parse(JSON.stringify(DEMO))}
+  else if(!demo&&real){s=real;real=null}
+  $("demoBar").hidden=!demo;
+  document.querySelectorAll("#rules input").forEach((el,i)=>el.value=s.rules[i]);
+  render();
+};
+$("codes").innerHTML=ST.map(st=>`<tr><td>${st.k}</td><td>${esc(st.t)}</td><td>${esc(st.w)}</td></tr>`).join("");
+window.addEventListener("hashchange",lead);lead();
+save();render();
+}
+</script>
+</body>
+</html>

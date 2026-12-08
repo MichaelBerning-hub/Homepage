@@ -71,6 +71,12 @@ button,input{font:inherit}
 .back li{min-height:30px;border-bottom:2px dotted var(--line);padding:3px 0}
 .back li::marker{color:var(--amber);font-weight:700}
 .back li.empty{color:var(--soft);font-style:italic}
+.fallout{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:17px;line-height:1.35;margin-top:8px}
+.fallout p{margin:4px 0}
+.fallout .empty{color:var(--soft);font-style:italic}
+.fall{display:grid;gap:8px}
+.urteil{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:4px 0 0}
+.urteil label{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer}
 .fold{font-size:13px;color:var(--soft);padding:0 20px 14px}
 </style>
 <style>
@@ -131,6 +137,8 @@ button,input{font:inherit}
     <div class="back">
       <h3>Meine Detektiv-Regeln</h3>
       <ol id="rulesOut"></ol>
+      <h3 style="margin-top:16px">Mein Fall der Woche</h3>
+      <div id="fallOut" class="fallout"></div>
     </div>
     <p class="fold">Rückseite: zum Nachschlagen beim nächsten Bild oder Video.</p>
     <div style="padding:0 20px 16px"><img class="lwlogo" src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam – KI &amp; Didaktik" width="64" height="58"></div>
@@ -193,8 +201,29 @@ input[type=text]{min-height:46px;font-size:16px;padding:8px 12px;border-radius:1
       <div class="rules" id="rules"></div>
     </section>
 
+    <section class="step" aria-labelledby="s4f">
+      <h2 id="s4f">4 · Mein Fall der Woche</h2>
+      <p class="hint">Dein Detektiv-Auftrag nach dem Workshop: Prüf ein Bild oder eine Nachricht aus deinem Alltag mit den drei Fragen. Schreib keine Namen und keine Telefonnummern auf.</p>
+      <div class="fall">
+        <label for="fw0">Was hast du geprüft?</label>
+        <input type="text" id="fw0" maxlength="80" autocomplete="off" placeholder="z. B. ein Foto aus dem Klassenchat">
+        <label for="fw1">Woher kommt das?</label>
+        <input type="text" id="fw1" maxlength="80" autocomplete="off">
+        <label for="fw2">Steht es auch woanders?</label>
+        <input type="text" id="fw2" maxlength="80" autocomplete="off">
+        <label for="fw3">Passt alles zusammen?</label>
+        <input type="text" id="fw3" maxlength="80" autocomplete="off">
+        <fieldset class="urteil" id="urteil">
+          <legend>Mein Urteil</legend>
+          <label><input type="radio" name="urteil" value="sicher KI"> sicher KI</label>
+          <label><input type="radio" name="urteil" value="sicher echt"> sicher echt</label>
+          <label><input type="radio" name="urteil" value="nicht sicher"> nicht sicher</label>
+        </fieldset>
+      </div>
+    </section>
+
     <section class="step" aria-labelledby="s4">
-      <h2 id="s4">4 · Ausweis mitnehmen</h2>
+      <h2 id="s4">5 · Ausweis mitnehmen</h2>
       <div class="row">
         <button class="btn" type="button" id="print">Ausdrucken oder als PDF speichern</button>
         <button class="btn alt" type="button" id="reset">Neu anfangen</button>
@@ -241,10 +270,10 @@ const ST=[
   {k:"TEAM",i:"team",t:"Team-Detektiv",w:"nach Phase 5: Detektiv-Runde",c:"#ef6f61",r:-4},
   {k:"REGEL",i:"regel",t:"Regel-Finder",w:"nach Phase 6: Detektiv-Regeln",c:"#7b6cd9",r:10},
   {k:"PRUEFER",i:"check",t:"Geprüft ohne KI",w:"nach Phase 7: Check ohne KI",c:"#3a9a4c",r:-7}];
-const DEMO={a:0,n:0,kid:"Mia",got:ST.map(x=>x.k),rules:["Woher kommt das?","Genau hinschauen: Hände, Schrift, Schatten","Steht es auch woanders?","Zu perfekt? Dann aufpassen!","Im Zweifel Erwachsene fragen"],nr:"4821",d:new Date().toLocaleDateString("de-DE")};
+const DEMO={a:0,n:0,kid:"Mia",got:ST.map(x=>x.k),rules:["Woher kommt das?","Genau hinschauen: Hände, Schrift, Schatten","Steht es auch woanders?","Zu perfekt? Dann aufpassen!","Im Zweifel Erwachsene fragen"],fall:["Foto vom Riesen-Eichhörnchen im Klassenchat","Nur „mein Cousin“, keine Quelle","Nirgends, keine Zeitung berichtet","Nein, Größe und Schatten stimmen nicht"],urteil:"sicher KI",nr:"4821",d:new Date().toLocaleDateString("de-DE")};
 let real=null;
 const KEY="ki-detektiv-ausweis-v1";
-let s={a:0,n:0,kid:"",got:[],rules:["","","","",""],nr:"",d:""};
+let s={a:0,n:0,kid:"",got:[],rules:["","","","",""],fall:["","","",""],urteil:"",nr:"",d:""};
 try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)s=Object.assign(s,x)}catch(e){}
 if(!s.nr)s.nr=String(1000+Math.floor(Math.random()*9000));
 if(!s.d)s.d=new Date().toLocaleDateString("de-DE");
@@ -270,12 +299,21 @@ function render(fresh){
   b.textContent=n===5?"Ausbildung geschafft · 5 von 5 Stempeln":"In Ausbildung · "+n+" von 5 Stempeln";
   b.classList.toggle("ok",n===5);
   $("valid").classList.toggle("on",n===5);
+  const F=Array.isArray(s.fall)?s.fall:["","","",""];
+  const FQ=["Geprüft","Woher kommt das?","Steht es auch woanders?","Passt alles zusammen?"];
+  const anyF=F.some(x=>x.trim())||s.urteil;
+  $("fallOut").innerHTML=anyF?F.map((x,i)=>x.trim()?`<p><b>${FQ[i]}</b> ${esc(x)}</p>`:"").join("")+(s.urteil?`<p><b>Urteil:</b> ${esc(s.urteil)}</p>`:""):`<p class="empty">Noch leer – dein Auftrag nach dem Workshop.</p>`;
   const filled=s.rules.filter(r=>r.trim());
   $("rulesOut").innerHTML=filled.length?filled.map(r=>`<li>${esc(r)}</li>`).join(""):`<li class="empty">Noch leer – deine Regeln kommen in Phase 6.</li>`;
 }
 
 $("rules").innerHTML=s.rules.map((r,i)=>`<input type="text" id="r${i}" maxlength="80" aria-label="Regel ${i+1}" placeholder="Regel ${i+1}${i===0?", z. B. Woher kommt das?":""}" value="${esc(r)}">`).join("");
 $("rules").addEventListener("input",e=>{const i=+e.target.id.slice(1);s.rules[i]=e.target.value;save();render()});
+if(!Array.isArray(s.fall))s.fall=["","","",""];
+const syncFall=()=>{[0,1,2,3].forEach(i=>$("fw"+i).value=(s.fall||[])[i]||"");document.querySelectorAll('#urteil input').forEach(r=>r.checked=r.value===s.urteil)};
+[0,1,2,3].forEach(i=>$("fw"+i).addEventListener("input",e=>{s.fall[i]=e.target.value;save();render()}));
+$("urteil").addEventListener("change",e=>{if(e.target.name==="urteil"){s.urteil=e.target.value;save();render()}});
+syncFall();
 $("kid").value=s.kid||"";
 $("kid").addEventListener("input",e=>{s.kid=e.target.value;save();render()});
 $("adjs").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;s.a=+b.dataset.a;save();render()});
@@ -295,8 +333,8 @@ $("print").addEventListener("click",()=>{try{window.print();$("pmsg").textConten
 $("reset").addEventListener("click",()=>{
   const p=$("pmsg");
   if(p.dataset.sure!=="1"){p.dataset.sure="1";p.className="msg no";p.textContent="Wirklich alles löschen? Dann drück noch einmal auf „Neu anfangen“.";return}
-  p.dataset.sure="";s={a:0,n:0,kid:"",got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
-  save();document.querySelectorAll("#rules input").forEach(i=>i.value="");$("kid").value="";p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
+  p.dataset.sure="";s={a:0,n:0,kid:"",got:[],rules:["","","","",""],fall:["","","",""],urteil:"",nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
+  save();document.querySelectorAll("#rules input").forEach(i=>i.value="");$("kid").value="";syncFall();p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
 });
 const TK="ki-detektiv-vorbereitung-v1";
 const boxes=[...document.querySelectorAll("#todo input")];
@@ -310,6 +348,7 @@ const lead=()=>{
   $("demoBar").hidden=!demo;
   document.querySelectorAll("#rules input").forEach((el,i)=>el.value=s.rules[i]);
   $("kid").value=s.kid||"";
+  syncFall();
   render();
 };
 $("codes").innerHTML=ST.map(st=>`<tr><td>${st.k}</td><td>${esc(st.t)}</td><td>${esc(st.w)}</td></tr>`).join("");

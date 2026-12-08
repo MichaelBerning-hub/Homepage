@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lern-Ausweis: Lernen statt Abschreiben</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Lern-Ausweis zum Workshop „Lernen statt Abschreiben“: Mathe-Thema wählen, fünf Etappen abhaken, Prompt-Bausteine und eigene Lernregeln mitnehmen. Läuft nur im Browser, ohne Konto.">
+<style>
+/* VOICE: sachlich, auf Augenhöhe, für 14- bis 17-Jährige. Kein Kinderton.
+   IDEA: eine Heftseite aus dem Matheheft – Karos, roter Rand, Textmarker.
+   SIGNATURE: erledigte Etappen werden mit gelbem Textmarker angestrichen.
+   COLOUR and TYPE: Heftpapier, Tinte (Navy), Randlinie (Rot), Textmarker (Gelb); Bricolage Grotesque + Atkinson Hyperlegible (lokal).
+   LAYOUT: Ausweis links, Schritte rechts; unter 860px untereinander. */
+:root{color-scheme:light dark;--bg:light-dark(#e9edf2,#0f1522);--paper:light-dark(#fdfdf8,#182133);--ink:light-dark(#1b2a4a,#e6ebf5);--soft:light-dark(#5a6680,#a3afc8);--grid:light-dark(rgba(27,42,74,.09),rgba(230,235,245,.07));--red:#d9534f;--mark:light-dark(#ffe45c,#8a7412);--line:light-dark(#cfd6e2,#2c3850);--btn:light-dark(#1b2a4a,#3d5a9e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0}
+button,input{font:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{padding:26px max(5vw,16px) 6px;max-width:1180px;margin:0 auto}
+.top h1{font-size:clamp(30px,5vw,46px)}
+.top p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+
+.prep{max-width:1180px;margin:0 auto;padding:18px max(4vw,16px) 0}
+.prep-in{background:var(--paper);border-radius:14px;padding:20px 22px;box-shadow:0 0 0 1px var(--line)}
+.prep h2{font-size:clamp(21px,3vw,26px);margin-bottom:4px}
+.todo{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.todo label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px;padding:6px 0}
+.todo input{width:24px;height:24px;flex:none;accent-color:var(--ink);margin-top:2px}
+.todo b{display:block}
+.todo span{color:var(--soft);font-size:15px}
+.parents{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.parents summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.parents p,.parents li{font-size:15px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,3vw,36px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Ausweis = Heftseite */
+.card{position:sticky;top:16px;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border-radius:6px 18px 18px 6px;box-shadow:0 18px 40px -24px rgba(27,42,74,.55),0 0 0 1px var(--line);padding:22px 22px 20px 64px}
+.card::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:2px;background:var(--red);opacity:.8}
+.holes{position:absolute;left:14px;top:40px;bottom:40px;display:flex;flex-direction:column;justify-content:space-around}
+.holes i{width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+@media(max-width:860px){.card{position:relative;top:0}}
+.c-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.c-head h2{font-size:clamp(26px,3.6vw,34px)}
+.c-head span{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.who{margin:14px 0 4px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px}
+.who dt{color:var(--soft);font-size:14px;align-self:end}
+.who dd{margin:0;font-weight:700;border-bottom:1px solid var(--line);min-height:26px}
+.status{margin:14px 0 6px;font-weight:700;font-size:15px}
+.legs{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.legs li{display:grid;grid-template-columns:28px 1fr;align-items:center;min-height:40px;font-size:17px}
+.legs .box{width:20px;height:20px;border:2px solid var(--ink);border-radius:4px;display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1}
+.legs .t{justify-self:start;padding:0 4px;color:var(--soft)}
+.legs li.on .t{color:var(--ink);font-weight:700;background:linear-gradient(100deg,transparent 2%,var(--mark) 4%,var(--mark) 94%,transparent 97%) no-repeat 0 60%/100% 70%}
+.legs li.new .t{animation:mark .6s ease-out}
+@keyframes mark{from{background-size:0 70%}to{background-size:100% 70%}}
+.valid{position:absolute;right:18px;top:62px;font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:24px;color:var(--red);border:3px solid var(--red);border-radius:8px;padding:2px 12px;transform:rotate(9deg);opacity:0;pointer-events:none}
+.valid.on{opacity:.9}
+.sec{margin-top:18px}
+.sec h3{font-size:19px;margin-bottom:6px}
+.sec ol{margin:0;padding-left:24px}
+.sec li{min-height:28px;border-bottom:1px solid var(--line);padding:3px 0}
+.sec li.empty{color:var(--soft);font-style:italic;list-style:none;margin-left:-24px}
+.mini{font-size:14px;color:var(--soft);margin:0 0 4px}
+.bricks{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.bricks li{font-size:15px}
+.bricks b{display:inline-block;min-width:8.5em}
+
+/* Schritte */
+.steps{display:grid;gap:16px}
+.step{background:var(--paper);border-radius:14px;padding:20px;box-shadow:0 0 0 1px var(--line)}
+.step h2{font-size:21px;margin-bottom:4px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{flex:1 1 180px}
+input[type=text]{min-height:46px;font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:light-dark(#fff,#111a2b);color:var(--ink);width:100%}
+.btn{min-height:46px;padding:8px 18px;border-radius:10px;border:0;background:var(--btn);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.msg{min-height:24px;margin:10px 0 0;font-weight:700}
+.msg.ok{color:light-dark(#2f7a3d,#7fd28f)}.msg.no{color:light-dark(#b3361f,#ff9b76)}
+.rules{display:grid;gap:8px}
+.imp[hidden]{display:none}
+.imp{border:2px solid var(--red);border-radius:12px;padding:14px 16px;margin-bottom:12px;display:grid;gap:8px}
+.imp ol{margin:0;padding-left:22px;font-weight:700}
+.prompt{border-left:4px solid var(--mark);padding:8px 12px;margin:0 0 10px;background:light-dark(#fbf8e6,#1f2738);border-radius:0 10px 10px 0}
+.prompt h3{font-size:17px}
+.prompt p{margin:4px 0 8px;font-size:15px}
+.prompt .btn{min-height:40px;padding:6px 14px;font-size:15px}
+.note{font-size:14px;color:var(--soft);margin:0}
+
+.lead{max-width:1180px;margin:0 auto 40px;padding:0 max(4vw,16px);display:none}
+.lead.show{display:block}
+.lead table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden}
+.lead td,.lead th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.lead td:first-child{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:22px;white-space:nowrap}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
+@media print{
+  body{background:#fff}.top,.prep,.steps,.lead,footer{display:none!important}
+  .wrap{display:block;padding:0}.card{position:static;max-width:17cm;margin:0 auto;box-shadow:0 0 0 1px #999;break-inside:avoid}
+  .legs li.on .t{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Lern-Ausweis</h1>
+  <p>Zum Workshop „Lernen statt Abschreiben“: KI als Lernpartner nutzen, nicht als Abkürzung.</p>
+</header>
+
+<section class="prep" aria-labelledby="ph">
+  <div class="prep-in">
+    <h2 id="ph">Vor dem Workshop</h2>
+    <p class="hint" style="margin:0">Vier Dinge, dann bist du startklar. Hak ab, was erledigt ist.</p>
+    <ul class="todo" id="todo">
+      <li><label><input type="checkbox"><div><b>Mathe-Thema wählen</b><span>Unten bei Schritt 1: Wo hakt es bei dir gerade? Daran übst du im Workshop.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Schulbuch oder Heft bereitlegen</b><span>Damit prüfst du, ob die KI recht hat. Stift und Papier zum Rechnen gehören dazu.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Technik testen</b><span>Zoom mit Ton. Als Namen im Meeting reicht dein Vorname oder ein Spitzname.</span></div></label></li>
+      <li><label><input type="checkbox"><div><b>Diese Seite bereithalten</b><span>Öffne sie zum Workshop wieder, am besten auf demselben Gerät. Hier hakst du die Etappen ab.</span></div></label></li>
+    </ul>
+    <details class="parents">
+      <summary>Für Eltern: Worum geht es?</summary>
+      <p>Im Online-Workshop „Lernen statt Abschreiben“ (90 Minuten, für 14- bis 17-Jährige) lernt Ihr Kind, KI beim Lernen so zu nutzen, dass es selbst denkt: als Tutor, der Fragen stellt, statt als Lösungsmaschine.</p>
+      <ul>
+        <li>Ihr Kind braucht kein Konto. Die KI bedient im Workshop nur die Kursleitung.</li>
+        <li>Diese Seite speichert alles nur in Ihrem Browser, nichts wird übertragen.</li>
+        <li>Die Kamera ist freiwillig, es wird nichts aufgezeichnet.</li>
+        <li>Termin, Zugangslink und Rückfragen laufen über den Veranstalter des Workshops.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<p id="demoBar" hidden style="max-width:1180px;margin:16px auto 0;padding:10px max(4vw,16px);font-weight:700">Beispiel eines fertigen Ausweises (ausgedachte Angaben). <a href="#">Zurück zu meinem Ausweis</a></p>
+
+<main class="wrap">
+  <section class="card" aria-label="Dein Lern-Ausweis">
+    <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="c-head"><h2>Lern-Ausweis</h2><span id="nr">Nr. –</span></div>
+    <dl class="who">
+      <dt>Name</dt><dd id="owner"></dd>
+      <dt>Mein Thema</dt><dd id="topicOut"></dd>
+      <dt>Ausgestellt</dt><dd id="date"></dd>
+    </dl>
+    <div class="valid" id="valid" aria-hidden="true">GÜLTIG</div>
+    <p class="status" id="status">0 von 5 Etappen</p>
+    <ul class="legs" id="legs"></ul>
+    <div class="sec">
+      <h3>Meine Lernregeln</h3>
+      <ol id="rulesOut"></ol>
+    </div>
+    <div class="sec">
+      <h3>Meine Prompt-Bausteine</h3>
+      <ul class="bricks">
+        <li><b>Tutor</b> Frag mich, verrate nichts.</li>
+        <li><b>Stufen-Hilfe</b> Frage, dann Tipp, dann Beispiel.</li>
+        <li><b>Fehler-Finder</b> Zeig mir die Zeile, nicht die Lösung.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="steps">
+    <section class="step" aria-labelledby="s1">
+      <h2 id="s1">1 · Du und dein Thema</h2>
+      <label class="hint" for="kid" style="display:block;margin-bottom:6px">Dein Vorname steht nur auf dem Ausweis, auf diesem Gerät.</label>
+      <input type="text" id="kid" maxlength="30" autocomplete="off" placeholder="Vorname" style="margin-bottom:14px">
+      <p class="hint">Wo hakt es in Mathe gerade?</p>
+      <div class="chips" id="topics" role="group" aria-label="Mathe-Thema"></div>
+      <input type="text" id="topicOwn" maxlength="40" autocomplete="off" placeholder="Eigenes Thema" aria-label="Eigenes Thema" style="margin-top:10px" hidden>
+    </section>
+
+    <section class="step" aria-labelledby="s2">
+      <h2 id="s2">2 · Etappe abhaken</h2>
+      <p class="hint">Nach jeder Etappe zeigt die Kursleitung einen Code. Tipp ihn hier ein.</p>
+      <form class="row" id="codeForm">
+        <input type="text" id="code" autocomplete="off" autocapitalize="characters" placeholder="Code" aria-label="Code">
+        <button class="btn" type="submit">Abhaken</button>
+      </form>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </section>
+
+    <section class="step" aria-labelledby="s3">
+      <h2 id="s3">3 · Prompt-Bausteine</h2>
+      <p class="hint">Kopieren, Aufgabe einsetzen, in den Chatbot deiner Wahl. Die KI erklärt dann, statt zu lösen. Sie hält sich nicht immer daran: Wenn sie doch die Lösung verrät, schreib „Bitte nur Fragen“.</p>
+      <div id="prompts"></div>
+      <p class="msg" id="cmsg" aria-live="polite"></p>
+    </section>
+
+    <section class="step" aria-labelledby="s4">
+      <h2 id="s4">4 · Meine Lernregeln</h2>
+      <p class="hint">Am Ende schickt die Kursleitung die Regeln der Gruppe als Link im Chat. Ein Klick, und sie stehen hier. Danach kannst du sie in deinen eigenen Worten ändern.</p>
+      <div class="imp" id="imp" hidden>
+        <b>Die Kursleitung hat dir <span id="impN"></span> Regeln geschickt:</b>
+        <ol id="impList"></ol>
+        <p class="hint" style="margin:0">Übernehmen ersetzt die Regeln, die schon hier stehen.</p>
+        <div class="row"><button class="btn" type="button" id="impYes">Regeln übernehmen</button><button class="btn alt" type="button" id="impNo">Nein, danke</button></div>
+      </div>
+      <div class="rules" id="rules"></div>
+    </section>
+
+    <section class="step" aria-labelledby="s5">
+      <h2 id="s5">5 · Ausweis mitnehmen</h2>
+      <div class="row">
+        <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button>
+        <button class="btn alt" type="button" id="reset">Neu anfangen</button>
+      </div>
+      <p class="msg" id="pmsg" aria-live="polite"></p>
+      <p class="note">Diese Seite speichert nichts auf einem Server. Dein Ausweis bleibt nur auf diesem Gerät.</p>
+      <p class="note" style="margin-top:8px"><a href="#beispiel">So sieht ein fertiger Ausweis aus</a></p>
+    </section>
+  </div>
+</main>
+
+<section class="lead" id="lead" aria-labelledby="lh">
+  <h2 id="lh" style="margin-bottom:10px">Für die Kursleitung: Codes</h2>
+  <table><thead><tr><th>Code</th><th>Etappe</th><th>Wann</th></tr></thead><tbody id="codes"></tbody></table>
+</section>
+<footer><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „Lernen statt Abschreiben“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+
+<script>
+{
+const TOP=["Prozentrechnung","Gleichungen","Funktionen","Pythagoras","Wahrscheinlichkeit","Anderes"];
+const ST=[
+  {k:"SELBST",t:"Selbst gerechnet",w:"nach Phase 1: Gesehen ist nicht gelernt"},
+  {k:"TUTOR",t:"Tutor statt Abkürzung",w:"nach Phase 2: Zwei Wege, eine Aufgabe"},
+  {k:"PRUEFEN",t:"KI-Antwort geprüft",w:"nach Phase 3: Lernlücke üben, mit Schulbuch prüfen"},
+  {k:"AMPEL",t:"Lernregeln gefunden",w:"nach Phase 4: Lern-Ampel und Regeln"},
+  {k:"ALLEIN",t:"Ohne KI gelöst",w:"nach Phase 5: Check ohne KI"}];
+const PR=[
+  {t:"Tutor",p:"Ich will diese Aufgabe selbst lösen. Gib mir nicht die Lösung. Stell mir immer nur eine Frage und warte auf meine Antwort. Wenn ich falsch liege, gib mir einen kleinen Tipp, nicht die Antwort. Aufgabe: "},
+  {t:"Stufen-Hilfe",p:"Hilf mir bei dieser Aufgabe in drei Stufen: erst eine Frage, dann ein Tipp, dann ein ähnliches Beispiel mit anderen Zahlen. Geh erst zur nächsten Stufe, wenn ich „weiter“ schreibe. Aufgabe: "},
+  {t:"Fehler-Finder",p:"Hier ist mein Rechenweg: [hier einfügen]. Sag mir nicht die richtige Lösung. Zeig mir nur, in welcher Zeile etwas nicht stimmt, und frag mich, warum."}];
+const DEMO={kid:"Jonas",topic:0,own:"",got:ST.map(x=>x.k),rules:["Erst selbst versuchen, dann fragen","KI soll fragen, nicht lösen","Jede KI-Antwort mit Buch oder Beispiel prüfen","Nach der Erklärung eine ähnliche Aufgabe allein rechnen","Keine Zeit ist kein Grund zum Abschreiben"],nr:"2718",d:new Date().toLocaleDateString("de-DE")};
+let real=null;
+const KEY="lern-ausweis-v1";
+let s={kid:"",topic:-1,own:"",got:[],rules:["","","","",""],nr:"",d:""};
+try{const x=JSON.parse(localStorage.getItem(KEY)||"null");if(x)s=Object.assign(s,x)}catch(e){}
+if(!s.nr)s.nr=String(1000+Math.floor(Math.random()*9000));
+if(!s.d)s.d=new Date().toLocaleDateString("de-DE");
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const save=()=>{if(real)return;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const topicName=()=>s.topic<0?"":(s.topic===TOP.length-1?(s.own||"").trim():TOP[s.topic]);
+
+function render(fresh){
+  $("topics").innerHTML=TOP.map((t,i)=>`<button type="button" class="chip" data-t="${i}" aria-pressed="${i===s.topic}">${t}</button>`).join("");
+  $("topicOwn").hidden=s.topic!==TOP.length-1;
+  $("nr").textContent="Nr. LA-"+s.nr;
+  $("date").textContent=s.d;
+  $("owner").textContent=(s.kid||"").trim()||" ";
+  $("topicOut").textContent=topicName()||" ";
+  $("legs").innerHTML=ST.map(st=>{const on=s.got.includes(st.k);return `<li class="${on?"on":""}${on&&st.k===fresh?" new":""}"><span class="box" aria-hidden="true">${on?"✓":""}</span><span class="t">${esc(st.t)}<span class="sr" style="position:absolute;left:-9999px">${on?" – erledigt":" – offen"}</span></span></li>`}).join("");
+  const n=s.got.length;
+  $("status").textContent=n===5?"5 von 5 Etappen · geschafft":n+" von 5 Etappen";
+  $("valid").classList.toggle("on",n===5);
+  const filled=s.rules.filter(r=>r.trim());
+  $("rulesOut").innerHTML=filled.length?filled.map(r=>`<li>${esc(r)}</li>`).join(""):`<li class="empty">Noch leer – die Regeln kommen gegen Ende des Workshops.</li>`;
+}
+
+$("prompts").innerHTML=PR.map((x,i)=>`<div class="prompt"><h3>${x.t}</h3><p>${esc(x.p)}</p><button type="button" class="btn" data-copy="${i}">Kopieren</button></div>`).join("");
+$("prompts").addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const m=$("cmsg");
+  try{await navigator.clipboard.writeText(PR[+b.dataset.copy].p);m.className="msg ok";m.textContent="„"+PR[+b.dataset.copy].t+"“ kopiert. Jetzt die Aufgabe dahinter einfügen."}
+  catch(err){m.className="msg no";m.textContent="Kopieren geht hier nicht. Markier den Text und kopier ihn von Hand."}});
+$("rules").innerHTML=s.rules.map((r,i)=>`<input type="text" id="r${i}" maxlength="80" aria-label="Regel ${i+1}" placeholder="Regel ${i+1}${i===0?", z. B. Erst selbst versuchen":""}" value="${esc(r)}">`).join("");
+$("rules").addEventListener("input",e=>{const i=+e.target.id.slice(1);s.rules[i]=e.target.value;save();render()});
+$("kid").value=s.kid||"";
+$("kid").addEventListener("input",e=>{s.kid=e.target.value;save();render()});
+$("topicOwn").value=s.own||"";
+$("topicOwn").addEventListener("input",e=>{s.own=e.target.value;save();render()});
+$("topics").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;s.topic=+b.dataset.t;save();render();if(s.topic===TOP.length-1)$("topicOwn").focus()});
+$("codeForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=$("code").value.trim().toUpperCase().replace(/Ü/g,"UE").replace(/Ä/g,"AE").replace(/Ö/g,"OE");
+  const st=ST.find(x=>x.k===v),m=$("msg");
+  if(!v){m.textContent="";return}
+  if(!st){m.className="msg no";m.textContent="Dieser Code passt nicht. Prüf die Schreibweise."}
+  else if(s.got.includes(st.k)){m.className="msg ok";m.textContent="„"+st.t+"“ ist schon abgehakt."}
+  else{s.got.push(st.k);save();m.className="msg ok";m.textContent="„"+st.t+"“ abgehakt.";render(st.k)}
+  $("code").value="";
+});
+$("print").addEventListener("click",()=>{try{window.print();$("pmsg").textContent=""}catch(e){$("pmsg").className="msg no";$("pmsg").textContent="Drucken geht hier nicht. Öffne die Seite im Browser."}});
+$("reset").addEventListener("click",()=>{
+  const p=$("pmsg");
+  if(p.dataset.sure!=="1"){p.dataset.sure="1";p.className="msg no";p.textContent="Wirklich alles löschen? Dann drück noch einmal auf „Neu anfangen“.";return}
+  p.dataset.sure="";s={kid:"",topic:-1,own:"",got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
+  save();document.querySelectorAll("#rules input").forEach(i=>i.value="");$("kid").value="";$("topicOwn").value="";p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
+});
+const TK="lern-ausweis-vorbereitung-v1";
+const boxes=[...document.querySelectorAll("#todo input")];
+try{const t=JSON.parse(localStorage.getItem(TK)||"[]");boxes.forEach((b,i)=>b.checked=!!t[i])}catch(e){}
+$("todo").addEventListener("change",()=>{try{localStorage.setItem(TK,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}});
+const lead=()=>{
+  $("lead").classList.toggle("show",location.hash==="#leitung");
+  const demo=location.hash==="#beispiel";
+  if(demo&&!real){real=s;s=JSON.parse(JSON.stringify(DEMO))}
+  else if(!demo&&real){s=real;real=null}
+  $("demoBar").hidden=!demo;if(demo)window.scrollTo(0,0);
+  document.querySelectorAll("#rules input").forEach((el,i)=>el.value=s.rules[i]);
+  $("kid").value=s.kid||"";$("topicOwn").value=s.own||"";
+  render();
+};
+$("codes").innerHTML=ST.map(st=>`<tr><td>${st.k}</td><td>${esc(st.t)}</td><td>${esc(st.w)}</td></tr>`).join("");
+const inc=new URLSearchParams(location.search).getAll("regel").map(x=>x.trim().slice(0,80)).filter(Boolean).slice(0,5);
+const cleanUrl=()=>{try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}};
+if(inc.length){
+  $("impN").textContent=inc.length;
+  $("impList").innerHTML=inc.map(r=>`<li>${esc(r)}</li>`).join("");
+  $("imp").hidden=false;
+  $("impYes").addEventListener("click",()=>{s.rules=[0,1,2,3,4].map(i=>inc[i]||"");save();document.querySelectorAll("#rules input").forEach((el,i)=>el.value=s.rules[i]);$("imp").hidden=true;cleanUrl();render()});
+  $("impNo").addEventListener("click",()=>{$("imp").hidden=true;cleanUrl()});
+  setTimeout(()=>{try{$("imp").scrollIntoView({block:"center"})}catch(e){}},300);
+}
+window.addEventListener("hashchange",lead);lead();
+save();render();
+}
+</script>
+</body>
+</html>

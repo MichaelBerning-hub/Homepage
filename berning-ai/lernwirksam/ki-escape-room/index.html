@@ -1,0 +1,176 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI-Escape-Room „Die Klassenfahrt in Gefahr“: Workshop für Klasse 7–8 | Berning AI · Lernwirksam</title>
+<meta name="description" content="KI-Escape-Room für Klasse 7–8, 90 Minuten: Die Klasse prüft den Klassenfahrt-Plan des KI-Helfers Kai, findet vier Fehler an echten Unterlagen, lernt die Datenampel kennen und stellt eigene KI-Regeln auf. Mit Escape-Room im Browser.">
+<link rel="canonical" href="https://berningai.com/berning-ai/lernwirksam/ki-escape-room/">
+<meta property="og:title" content="KI-Escape-Room „Die Klassenfahrt in Gefahr“: Workshop für Klasse 7–8">
+<meta property="og:description" content="KI-Escape-Room für Klasse 7–8, 90 Minuten: Die Klasse prüft den Klassenfahrt-Plan des KI-Helfers Kai, findet vier Fehler an echten Unterlagen, lernt die Datenampel kennen und stellt eigene KI-Regeln auf. Mit Escape-Room im Browser.">
+<meta property="og:url" content="https://berningai.com/berning-ai/lernwirksam/ki-escape-room/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://michaelberning.com/assets/og/michael-berning-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Michael Berning – Bildung trifft KI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+:root{color-scheme:dark;--ink:#ff8a3d;--muted:#a5a5ad;--line:#2c2c30;--green:#e85a0c;--deep:#131315;--surface:#111113;--kids:#9e6b1b;--teens:#376c85;--adults:#2e6a4e;--pros:#77568a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:#161618;line-height:1.62}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid #9e6b1b;outline-offset:4px}
+.skip{position:absolute;left:10px;top:-100px;background:#1b1b1d;padding:10px;z-index:20}.skip:focus{top:10px}
+.shell{width:min(1100px,calc(100% - 36px));margin-inline:auto}
+header{background:#1b1b1d;position:sticky;top:0;z-index:5;box-shadow:0 2px 14px rgba(10,37,48,0.051)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0;flex-wrap:wrap}
+.brand{font-size:1.13rem;font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;color:#ff8a3d}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{background:var(--deep);color:#ffffff;padding:78px 0 82px}
+.eyebrow{letter-spacing:.17em;font-size:.75rem;text-transform:uppercase;font-weight:800;color:#ff8a3d}
+h1{font-size:clamp(2.3rem,5.4vw,4.4rem);line-height:1.1;letter-spacing:-.045em;max-width:900px;margin:16px 0;overflow-wrap:anywhere}
+h2{font-size:clamp(1.6rem,3.3vw,2.35rem);line-height:1.18;letter-spacing:-.03em;margin:0 0 15px}
+.lead{font-size:clamp(1.06rem,2vw,1.3rem);max-width:800px;color:#ff8a3d;margin:0}
+.buttons{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.button{display:inline-block;text-decoration:none;font-weight:700;background:#161619;color:#ff8a3d;border:1px solid transparent;padding:13px 19px;border-radius:8px}
+.button.secondary{background:transparent;border-color:#6b3314;color:#ffffff}
+.section{padding:70px 0;scroll-margin-top:90px}.section.alt{background:var(--surface)}
+.prose{font-size:1.08rem;max-width:850px;color:#b0b0b7}.prose a{color:var(--green)}
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.principle{background:#1b1b1d;border:1px solid var(--line);border-radius:13px;padding:20px}
+.principle b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.08rem;margin-bottom:6px}
+.principle p{margin:0;color:#ababb3;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips a{text-decoration:none;font-weight:700;padding:9px 15px;border-radius:999px;background:#1b1b1d;border:2px solid var(--c);color:var(--ink)}
+.chips a:hover{background:var(--c);color:#ffffff}
+.group-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-left:6px solid var(--c);padding-left:16px;margin-bottom:8px}
+.group-head h2{margin:0}.age{color:var(--muted);font-weight:700}
+.group-intro{max-width:850px;color:#b0b0b7;margin:6px 0 24px}
+.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.format{background:#1b1b1d;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:13px;padding:22px;display:flex;flex-direction:column;min-width:0}
+.format h3{margin:4px 0 8px;font-size:1.15rem;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.meta li{font-size:.78rem;font-weight:700;background:#151517;color:#bdbdc3;border-radius:6px;padding:3px 8px}
+.format p{margin:0 0 10px;color:#b3b3ba;font-size:.97rem}
+.format details{border-top:1px solid #2c2c30;padding-top:10px;margin-top:auto}
+.format summary{cursor:pointer;font-weight:700;color:#ff8a3d;font-size:.92rem}
+.format ol{margin:10px 0 6px;padding-left:20px;font-size:.93rem;color:#b3b3ba}
+.format ol li{margin-bottom:4px}
+.result{font-size:.92rem;color:#bdbdc3;margin-top:8px!important}
+.link{font-size:.9rem;font-weight:700;color:#ff8a3d;margin-top:8px;display:inline-block}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.sample{background:#1b1b1d;border:1px solid var(--line);border-radius:13px;padding:22px}
+.sample h3{margin:0 0 6px;font-size:1.1rem}.sample p{margin:0 0 10px;color:#b3b3ba;font-size:.95rem}
+.sample a{display:block;font-weight:700;color:#ff8a3d;font-size:.92rem;margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.facts li{background:#1b1b1d;border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-weight:700;font-size:.93rem}
+.note{font-size:.88rem;color:var(--muted);max-width:850px;margin-top:22px}
+.goals{background:#1b1b1d;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:13px;padding:20px 24px;margin:0 0 22px;max-width:900px}
+.goals b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.08rem;margin-bottom:6px}
+.goals ul{margin:0;padding-left:20px;color:#bdbdc3}.goals li{margin-bottom:4px}
+.fosters{font-size:.92rem;background:#171719;border-radius:8px;padding:9px 12px;color:#c9c9ce}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;counter-reset:st}
+.step{background:#1b1b1d;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:13px;padding:20px;text-decoration:none;display:block}
+.step:hover{box-shadow:0 4px 15px rgba(18,35,57,0.0745)}
+.step small{display:block;font-weight:700;color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.step b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.25rem;margin:4px 0 6px}
+.step p{margin:0;color:#ababb3;font-size:.95rem}
+@media(max-width:950px){.path{grid-template-columns:1fr 1fr}}@media(max-width:650px){.path{grid-template-columns:1fr}}
+footer{background:var(--deep);color:#ff8a3d;padding:35px 0;font-size:.9rem}footer a{color:#eeffff}
+@media(max-width:950px){.formats,.samples{grid-template-columns:1fr 1fr}.principles{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){header{position:static}.shell{width:calc(100% - 32px)}.hero{padding:44px 0}.section{padding:46px 0}.formats,.samples,.principles{grid-template-columns:1fr}nav{gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.crumbs{font-size:.9rem;color:#a5a5ad;margin:0 0 14px}.crumbs a{color:#ff8a3d;text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.crumbs span[aria-current]{color:#ffffff}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:2px;margin-left:6px}
+.badge.ausgearbeitet{background:#e85a0c;color:#ffffff}.badge.online{background:#376c85;color:#ffffff}
+.num{color:#ff8a3d;font-weight:800;margin-right:4px}
+.cycle{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:22px 0}
+.cycle div{background:#1b1b1d;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.cycle b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:#ff8a3d}.cycle span{font-size:.88rem;color:#b3b3ba}
+.table-wrap{overflow-x:auto;margin-top:10px}
+table.plan{width:100%;border-collapse:collapse;font-size:.95rem;color:#c9c9ce;min-width:640px}
+table.plan th{text-align:left;color:#ff8a3d;border-bottom:2px solid #6b3314;padding:8px}
+table.plan td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.two .principle ol,.two .principle ul{margin:0;padding-left:20px;color:#bdbdc3}
+@media(max-width:950px){.cycle{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.cycle,.two{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
+<script src="/assets/js/posthog.min.js" defer></script><script src="/assets/js/statistik.js" defer></script>
+<style>
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.stamps div{background:#1b1b1d;border:1px solid var(--line);border-radius:13px;padding:16px;text-align:center}
+.stamps .e{font-size:2rem;display:block}.stamps b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:4px 0 2px}.stamps span{font-size:.86rem;color:#b3b3ba}
+
+.principles.three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:800px){.principles.three{grid-template-columns:1fr}}
+@media(max-width:800px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body><a class="skip" href="#main">Zum Inhalt</a>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Berning AI · Lernwirksam</small></span></a><nav class="mb-nav" aria-label="Abschnitte"><a href="#ablauf">Ablauf</a><a href="#stationen">Stationen</a><a href="#werkzeug">Escape-Room</a><a href="#datenschutz">Datenschutz</a><a href="#kontakt">Anfrage</a></nav><div class="mb-actions"><a class="mb-home" href="/">← Startseite</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>
+<main id="main">
+<section class="hero"><div class="shell">
+<nav class="crumbs" aria-label="Brotkrumen"><a href="/berning-ai/">Berning AI</a> › <a href="/berning-ai/lernwirksam/ki-kompetenz-workshops/">KI-Kompetenz-Workshops</a> › <span aria-current="page">KI-Escape-Room</span></nav>
+<div class="eyebrow">Workshop für Schulklassen · ausgearbeitet</div>
+<h1>KI-Escape-Room: Die Klassenfahrt in Gefahr</h1>
+<p class="lead">Erst prüfen, dann buchen. Die 7b fährt nach Waldhausen, und der KI-Planungshelfer Kai hat alles geplant. In seinem Plan stecken vier Fehler. Die Klasse findet sie in Teams an echten Unterlagen, bevor gebucht wird, und stellt danach eigene Regeln für KI auf.</p>
+<div class="buttons"><a class="button" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20KI-Escape-Room%20f%C3%BCr%20Schulklassen">Workshop anfragen</a><a class="button secondary" href="https://michaelberning.com/lernwirksam/ki-escape-room/">Escape-Room ansehen</a></div>
+</div></section>
+
+<section class="section alt" id="steckbrief"><div class="shell">
+<h2>Auf einen Blick</h2>
+<ul class="facts"><li>Klasse 7–8, ganze Klasse in 6–7 Teams</li><li>90 Minuten</li><li>Klasse im eigenen Raum, Leitung online oder vor Ort</li><li>ein Tablet oder Laptop pro Team, kein Konto</li></ul>
+<div class="principles three">
+<div class="principle"><b>KI verstehen</b><p>Kai wählt das wahrscheinlichste Wort, nicht das wahre. Die Klasse sieht, warum ein flüssiger Text trotzdem falsch sein kann.</p></div>
+<div class="principle"><b>KI prüfen</b><p>Abfahrtszeit und Unterkunft mit Fahrplan und Unterkunftsliste vergleichen und jeden Code begründen.</p></div>
+<div class="principle"><b>KI verantwortungsvoll nutzen</b><p>Mit der Datenampel entscheiden, welche Angaben über Kinder nie in eine KI gehören.</p></div>
+</div>
+</div></section>
+
+<section class="section" id="ablauf" style="--c:var(--teens)"><div class="shell">
+<h2>Ablauf</h2>
+<div class="table-wrap"><table class="plan"><thead><tr><th>Min.</th><th>Phase</th><th>Was passiert</th></tr></thead><tbody>
+<tr><td>0–10</td><td><b>Einstieg</b></td><td>Kais Plan am Beamer: Er klingt gut, enthält aber einen Fehler. Daumen-Abfrage: Kann man sich auf eine KI verlassen?</td></tr>
+<tr><td>10–15</td><td><b>Start</b></td><td>Teams nach Tieren, Rollen Leser, Prüferin und Schreiber, drei Regeln: flüstern, jeden Code begründen, ein Hinweis kostet eine Minute.</td></tr>
+<tr><td>15–60</td><td><b>Escape-Room</b></td><td>Vier Stationen im Browser, jede mit Kais Aussage, einer Unterlage, einem Codeschloss und zwei Hinweisen.</td></tr>
+<tr><td>60–70</td><td><b>Auflösung</b></td><td>Gemeinsam den Buchungsknopf freischalten und Kais vier Fehler mit Belegen aufdecken.</td></tr>
+<tr><td>70–80</td><td><b>Reflexion</b></td><td>Was hat beim Prüfen geholfen? Drei Klassenregeln für KI, gedruckt als Plakat.</td></tr>
+<tr><td>80–90</td><td><b>Check ohne KI</b></td><td>Jedes Kind beurteilt drei neue Fälle allein und anonym. Die Klasse bekommt eine Urkunde.</td></tr>
+</tbody></table></div>
+<p class="note">Der Einstieg nutzt die Methode „Position beziehen“ (nach Frank-Schagerl &amp; Frank-Schagerl 2026), umgesetzt mit eigenen Beispielen.</p>
+</div></section>
+
+<section class="section alt" id="stationen" style="--c:var(--teens)"><div class="shell">
+<h2>Die vier Stationen</h2>
+<div class="principles">
+<div class="principle"><b>1 · Wie Kai schreibt</b><p>Kai legt die Jugendherberge „direkt ans Meer“. Die Ortsbeschreibung zeigt: Waldhausen liegt im Mittelgebirge.</p></div>
+<div class="principle"><b>2 · Fahrplan-Check</b><p>Kais Abfahrtszeit gilt nur am Wochenende. Der Fahrplanauszug verrät die richtige Uhrzeit.</p></div>
+<div class="principle"><b>3 · Erfundene Unterkunft</b><p>Kai empfiehlt eine Jugendherberge mit Pool, die es laut Liste der Gemeinde nicht gibt.</p></div>
+<div class="principle"><b>4 · Datenampel</b><p>Acht Karten sortieren: Was darf zur Planung in eine KI, was bleibt draußen?</p></div>
+</div>
+<p class="note">Alle Orte, Züge und Unterkünfte sind ausgedacht.</p>
+</div></section>
+
+<section class="section" id="werkzeug"><div class="shell">
+<h2>Der Escape-Room im Browser</h2>
+<p class="prose">Eine Klassenfahrt-Mappe mit Kais Chatblasen und den echten Unterlagen daneben. Codeschlösser, Hinweise auf Knopfdruck, ein Timer und eine Stempelkarte führen durch die Stationen; am Ende öffnet sich der Buchungsknopf. Für die Leitung gibt es eine eigene Ansicht mit Kais Plan für den Beamer, den Fällen für den Check ohne KI, dem Regelplakat und der Klassenurkunde zum Drucken. <a href="https://michaelberning.com/lernwirksam/ki-escape-room/">Escape-Room ausprobieren.</a></p>
+</div></section>
+
+<section class="section alt" id="datenschutz"><div class="shell">
+<h2>Datenschutz</h2>
+<ul class="prose" style="padding-left:20px">
+<li>Die Kinder nutzen kein eigenes KI-Konto. Alle KI-Texte im Escape-Room sind vorbereitet; KI live zeigt nur die Leitung am Beamer.</li>
+<li>Die Teams heißen nach Tieren, niemand gibt einen Namen ein. Der Escape-Room speichert nichts auf einem Server.</li>
+<li>Der Check ohne KI läuft anonym, mit Karten und Kopf auf dem Tisch oder per Online-Umfrage.</li>
+</ul>
+</div></section>
+
+<section class="section" id="kontakt"><div class="shell">
+<h2>Anfrage</h2>
+<p class="prose">Für Schulen der Sekundarstufe I, als Unterrichtsbesuch oder Baustein eines Projekttags. Die Lehrkraft ist dabei; die Schule stellt Beamer und Geräte.</p>
+<div class="buttons"><a class="button" style="background:var(--deep);color:#ffffff" href="mailto:kontakt@michaelberning.com?subject=Anfrage%20KI-Escape-Room%20f%C3%BCr%20Schulklassen">E-Mail schreiben</a><a class="button" style="border-color:var(--line)" href="/berning-ai/lernwirksam/ki-kompetenz-workshops/#lernende">Alle Formate für Schülerinnen und Schüler</a></div>
+<p style="margin-top:28px"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="96" height="88" style="border-radius:10px"></p>
+</div></section>
+</main>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="https://michaelberning.com/">Startseite</a><a href="https://michaelberning.com/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="https://michaelberning.com/quellen/">Links &amp; Quellen</a><a href="https://michaelberning.com/impressum">Impressum</a><a href="https://michaelberning.com/datenschutz">Datenschutz</a></nav></div></footer>
+</body></html>

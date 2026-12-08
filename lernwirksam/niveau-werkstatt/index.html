@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Niveau-Werkstatt: Kursmaterial mit KI auf zwei Niveaus</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Werkzeug für Kursleitende in Sprach- und Integrationskursen: Kursmaterial mit KI auf A2 und B1 erstellen, mit Prüfliste prüfen, im Kurs erproben, Regeln für Lernende formulieren und einen Kompetenznachweis drucken. Läuft nur im Browser, ohne Konto.">
+<style>
+/* VOICE: kollegial, praxisnah, für Kursleitende nach dem Unterricht.
+   IDEA: ein aufgeschlagenes Kursheft mit zwei Spalten, links A2, rechts B1; am Rand die Prüfnotizen.
+   SIGNATURE: die beiden Niveau-Reiter A2 und B1 und die Satzlängen-Leiste unter jedem Text.
+   COLOUR: Tafelgrau-Blau als Tisch, Papier, Tinte Indigo, A2 in Salbeigrün, B1 in Pflaumenrot, Korrekturgelb für Treffer. */
+:root{--bg:#e8ebf1;--paper:#fff;--ink:#23264a;--soft:#5b5f78;--line:#d3d7e2;--wash:#f4f5f9;--a2:#3f7d5c;--a2w:#e6f1ea;--b1:#8a3d5e;--b1w:#f5e8ee;--hit:#fde68a;--warn:#b8432c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--b1);outline-offset:2px}
+.shell{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:30px 0 6px}
+header.top h1{font-size:clamp(28px,4.4vw,44px)}
+header.top p{margin:6px 0 0;color:var(--soft);max-width:68ch}
+header.top p.demo{display:none;margin-top:14px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700}
+header.top p.demo.on{display:block}
+.card{background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:clamp(18px,2.6vw,28px);margin:18px 0}
+.card h2{font-size:clamp(20px,2.4vw,25px);margin-bottom:4px}
+.card h2 small{font:600 14px 'Atkinson Hyperlegible',sans-serif;color:var(--soft);margin-left:8px}
+.card>p.hint{margin:0 0 14px;color:var(--soft)}
+.rule{margin:12px 0 0;border-left:4px solid var(--ink);background:var(--wash);padding:9px 13px;border-radius:0 8px 8px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.grid .wide{grid-column:1/-1}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
+label.f small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--wash);font-weight:400}
+textarea{resize:vertical;min-height:70px;line-height:1.5}
+input:focus,textarea:focus,select:focus{border-color:var(--ink);background:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.pool span{color:var(--soft);font-size:15px}
+.btn{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.sm{padding:4px 12px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+pre.prompt{white-space:pre-wrap;background:var(--wash);border:1.5px dashed var(--line);border-radius:10px;padding:12px 15px;margin:0 0 10px;font:15px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif}
+.msg{min-height:1.4em;color:var(--a2);font-weight:700;margin:6px 0 0;font-size:15px}
+.sub{font-weight:700;margin:16px 0 4px}
+.note{color:var(--soft);font-size:15px;margin:10px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.lv{border-radius:12px;padding:30px 14px 14px;position:relative;border:1.5px solid var(--line)}
+.lv::before{content:attr(data-lv);position:absolute;top:-1px;left:16px;padding:3px 14px 4px;border-radius:0 0 9px 9px;font:700 15px 'Bricolage Grotesque',sans-serif;color:#fff}
+.lv.a2{background:var(--a2w)}.lv.a2::before{background:var(--a2)}
+.lv.b1{background:var(--b1w)}.lv.b1::before{background:var(--b1)}
+.lv textarea{min-height:180px;background:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:8px 0 4px;color:var(--soft)}
+.stats b{color:var(--ink)}
+.bar{display:flex;gap:2px;align-items:flex-end;height:38px;margin:4px 0;background:#ffffffa0;border-radius:6px;padding:3px}
+.bar i{flex:1;min-width:3px;max-width:18px;border-radius:2px 2px 0 0;background:var(--soft)}
+.lv.a2 .bar i{background:var(--a2)}.lv.b1 .bar i{background:var(--b1)}
+.bar i.long{background:var(--warn)!important}
+.sig{font-size:14px;margin:4px 0 0}
+.sig mark{background:var(--hit);border-radius:4px;padding:0 4px;margin-right:4px}
+.checks{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.checks li{background:#fff;border-radius:9px;padding:8px 10px;border:1px solid var(--line)}
+.checks .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.checks .row span{font-weight:700;font-size:15px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.seg button{border:0;background:#fff;padding:3px 11px;cursor:pointer;font-size:14px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:700}
+.checks input[type=text]{margin-top:6px;display:none}
+.checks li.fix input[type=text]{display:block}
+.persp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+@media(max-width:720px){.persp{grid-template-columns:minmax(0,1fr)}}
+.persp label.f{background:var(--wash);border-radius:10px;padding:10px 12px}
+.circle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+@media(max-width:720px){.circle{grid-template-columns:minmax(0,1fr)}}
+.circle div{border-radius:12px;padding:12px;border:1.5px solid var(--line);min-height:90px}
+.circle div:nth-child(1){background:var(--a2w)}
+.circle div:nth-child(2){background:#fff7d6}
+.circle div:nth-child(3){background:var(--b1w)}
+.circle h3{font-size:16px;margin-bottom:6px}
+.circle ul{margin:0;padding-left:18px;font-size:15px}
+.hurdles{display:grid;gap:8px}
+.hurdles .h{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:8px}
+@media(max-width:600px){.hurdles .h{grid-template-columns:minmax(0,1fr)}}
+.rules{display:grid;gap:8px;counter-reset:r}
+.rules label{display:grid;grid-template-columns:34px minmax(0,1fr) 76px;gap:8px;align-items:center;counter-increment:r}
+.rules label::before{content:counter(r);width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+.cnt{font-size:14px;color:var(--soft)}
+.cnt.over{color:var(--warn);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+footer{padding:28px 0 40px;color:var(--soft);font-size:15px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer img{border-radius:9px}
+.pd{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;font-size:10.5pt;line-height:1.4}
+ .shell>*:not(.pd){display:none!important}
+ body.p-nachweis #pdN, body.p-regeln #pdR{display:block}
+ .pd-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+ .pd-h h1{font-size:17pt}
+ .pd-sec{border:1px solid #aaa;border-radius:3px;padding:5px 9px;margin:5px 0;break-inside:avoid}
+ .pd-sec h2{font-size:11pt;margin:0 0 3px}
+ .pd-sec dl{display:grid;grid-template-columns:38mm 1fr;gap:.8mm 4mm;margin:0}
+ .pd-sec dt{color:#555}.pd-sec dd{margin:0;white-space:pre-wrap}
+ .pd-sec ul{margin:2px 0 0;padding-left:16px}
+ .pd-foot{margin-top:8px;display:flex;justify-content:space-between;align-items:flex-end;font-size:8.5pt;color:#555}
+ #pdR h1{font-size:30pt;margin:8mm 0 10mm}
+ #pdR ol{font-size:20pt;line-height:1.5;padding-left:12mm}
+ #pdR ol li{margin-bottom:5mm}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+<h1>Niveau-Werkstatt</h1>
+<p>Zum Workshop „KI-Kompetenz für Kursleitende“: Kursmaterial mit KI auf A2 und B1 erstellen, Fassungen prüfen, im eigenen Kurs erproben, Regeln für Lernende formulieren und einen Kompetenznachweis mitnehmen.</p>
+<p class="demo" id="demoBar">Beispiel einer fertigen Werkstatt (Thema „Wohnung suchen“, fiktiv). <a href="#" id="demoBack" style="color:#fff">Zurück zu meiner Werkstatt</a></p>
+</header>
+
+<section class="card" aria-labelledby="h0">
+<h2 id="h0">Vor dem Start</h2>
+<p class="hint" style="margin:0">Das KI-Werkzeug öffnen, das Ihr Träger freigegeben hat. Ein Thema aus Ihrem aktuellen Kurs im Kopf haben.</p>
+<p class="rule"><b>Datenregel:</b> Keine Namen, Herkunft, Aufenthaltsstatus, Testergebnisse oder Fotos von Teilnehmenden in eine KI, und auch nicht hier. Was über Menschen im Kurs erzählt, bleibt draußen. Ihre Angaben bleiben nur in diesem Browser.</p>
+</section>
+
+<section class="card" aria-labelledby="h1">
+<h2 id="h1">1 · Thema und Textsorte <small>Termin 1</small></h2>
+<div class="pool" id="pool"><span>Beispiel laden:</span></div>
+<div class="grid">
+<label class="f">Thema<input type="text" data-k="thema" placeholder="z. B. Wohnung suchen"></label>
+<label class="f">Länge in Wörtern <small>je Fassung</small><input type="number" data-k="laenge" min="40" max="400" step="10" placeholder="z. B. 120"></label>
+<label class="f wide">Lernziel <small>Was sollen die Teilnehmenden danach können?</small><input type="text" data-k="ziel" placeholder="z. B. eine Wohnungsanzeige verstehen und Fragen zur Miete stellen"></label>
+</div>
+<p class="sub">Textsorte</p>
+<div class="chips" id="sorte"></div>
+</section>
+
+<section class="card" aria-labelledby="h2">
+<h2 id="h2">2 · Prompt mit Bauplan</h2>
+<p class="hint">In Ihr KI-Werkzeug kopieren. Die Antwort enthält beide Fassungen.</p>
+<pre class="prompt" id="p1"></pre>
+<button class="btn main" type="button" data-copy="p1">Prompt kopieren</button>
+<p class="msg" role="status" data-msg="p1"></p>
+</section>
+
+<section class="card" aria-labelledby="h3">
+<h2 id="h3">3 · Zwei Fassungen</h2>
+<p class="hint">Die Antworten der KI hier einfügen. Die Zahlen darunter sind nur eine Orientierung. Das Niveau bestimmen sie nicht.</p>
+<div class="two">
+<div class="lv a2" data-lv="A2"><label class="f">Fassung A2<textarea data-k="tA2" aria-label="Fassung A2"></textarea></label><div data-stat="tA2"></div></div>
+<div class="lv b1" data-lv="B1"><label class="f">Fassung B1<textarea data-k="tB1" aria-label="Fassung B1"></textarea></label><div data-stat="tB1"></div></div>
+</div>
+<p class="note">Rote Balken: Sätze mit mehr als 15 Wörtern. Gelb markiert: Verbindungswörter, die Nebensätze einleiten. Beides sind Erfahrungswerte aus Lehrwerken und Unterricht, keine Vorgaben des Referenzrahmens.</p>
+</section>
+
+<section class="card" aria-labelledby="h4">
+<h2 id="h4">4 · Prüfen zu zweit</h2>
+<p class="hint">Prüfen Sie die Fassungen Ihrer Partnerin oder Ihres Partners. Bei „ändern“ kurz notieren, was.</p>
+<div class="two">
+<div class="lv a2" data-lv="A2"><ul class="checks" data-checks="A2"></ul></div>
+<div class="lv b1" data-lv="B1"><ul class="checks" data-checks="B1"></ul></div>
+</div>
+<p class="sub">Drei Blickwinkel</p>
+<div class="persp">
+<label class="f">Als Lernende auf A2<textarea data-k="pL" rows="2" placeholder="Was würde ich nicht verstehen?"></textarea></label>
+<label class="f">Als Kursleitung<textarea data-k="pK" rows="2" placeholder="Passt es zum Lernziel und zur Stunde?"></textarea></label>
+<label class="f">Als Träger-Leitung<textarea data-k="pT" rows="2" placeholder="Darf das so in den Kurs?"></textarea></label>
+</div>
+<p class="note">Blickwinkel nach der Methode „Lösungssuche mit Perspektivenwechsel“ (Frank-Schagerl &amp; Frank-Schagerl 2026), eigene Umsetzung.</p>
+</section>
+
+<section class="card" aria-labelledby="h5">
+<h2 id="h5">5 · Nachsteuern</h2>
+<p class="hint">Der Korrektur-Prompt entsteht aus Ihren Notizen bei „ändern“.</p>
+<pre class="prompt" id="p2"></pre>
+<button class="btn main" type="button" data-copy="p2">Korrektur-Prompt kopieren</button>
+<p class="msg" role="status" data-msg="p2"></p>
+<label class="f" style="margin-top:10px">Was hat die Korrektur gebracht?<input type="text" data-k="korr"></label>
+</section>
+
+<section class="card" aria-labelledby="h6">
+<h2 id="h6">6 · Praxisauftrag <small>bis Termin 2</small></h2>
+<div class="grid">
+<label class="f">Kurs <small>ohne Namen</small><input type="text" data-k="kurs" placeholder="z. B. Integrationskurs, Modul 4, A2"></label>
+<label class="f">Eingesetzt am<input type="date" data-k="datum"></label>
+<label class="f">Haben die Teilnehmenden den Text verstanden?<input type="text" data-k="oVerst"></label>
+<label class="f">Welche Fragen kamen?<input type="text" data-k="oFragen"></label>
+<label class="f">Wie lange haben sie gebraucht?<input type="text" data-k="oZeit"></label>
+<label class="f">Was ändere ich am Material?<input type="text" data-k="oAendern"></label>
+</div>
+<p class="sub">Hürden sortieren <small style="font-weight:400;color:var(--soft)">(Termin 2)</small></p>
+<div class="hurdles" id="hurdles"></div>
+<div class="circle" id="circle"></div>
+<p class="note">Sortierung nach dem „Circle of Influence“ (Covey), wie bei Frank-Schagerl &amp; Frank-Schagerl (2026) beschrieben, eigene Umsetzung.</p>
+</section>
+
+<section class="card" aria-labelledby="h7">
+<h2 id="h7">7 · Regeln für Lernende <small>Termin 2</small></h2>
+<p class="hint">Höchstens fünf Regeln in einfacher Sprache. Kurze Sätze, Du-Form.</p>
+<div class="rules" id="rules"></div>
+<div class="actions" style="margin-top:12px"><button class="btn" type="button" id="prR">Regelblatt für den Kurs drucken</button></div>
+</section>
+
+<section class="card" aria-labelledby="h8">
+<h2 id="h8">8 · Kompetenznachweis <small>Termin 2</small></h2>
+<div class="grid">
+<label class="f">Ihr Name <small>steht nur auf dem Ausdruck</small><input type="text" data-k="name"></label>
+<label class="f">Träger <small>optional</small><input type="text" data-k="traeger"></label>
+<label class="f">Check ohne KI: richtig zugeordnet<select data-k="chk"><option value="">bitte wählen</option><option>3 von 3</option><option>2 von 3</option><option>1 von 3</option><option>0 von 3</option></select></label>
+<label class="f">Erfundene Angabe gefunden?<select data-k="chkF"><option value="">bitte wählen</option><option>ja</option><option>nein</option></select></label>
+<label class="f">Sicherheit beim Prüfen vorher <small>0–10</small><input type="number" min="0" max="10" data-k="sV"></label>
+<label class="f">Sicherheit beim Prüfen nachher <small>0–10</small><input type="number" min="0" max="10" data-k="sN"></label>
+</div>
+<p class="sub">Abschluss in fünf Fragen</p>
+<div class="grid">
+<label class="f">Antworten <small>Welche meiner Fragen ist jetzt beantwortet?</small><input type="text" data-k="a1"></label>
+<label class="f">Aber <small>Was brauche ich für meinen Kurs nicht?</small><input type="text" data-k="a2"></label>
+<label class="f">Aha <small>Was hat mich überrascht?</small><input type="text" data-k="a3"></label>
+<label class="f">Aussage <small>Was kann ich jetzt sicher sagen?</small><input type="text" data-k="a4"></label>
+<label class="f wide">Aktion <small>Was setze ich bis wann um?</small><input type="text" data-k="a5"></label>
+</div>
+<p class="note">Fünf Fragen nach der „5A-Abschlussmethode“ (Frank-Schagerl &amp; Frank-Schagerl 2026), eigene Formulierung. Der Nachweis ist eine Teilnahme- und Kompetenzdokumentation, kein Zertifikat.</p>
+<div class="actions" style="margin-top:12px">
+<button class="btn main" type="button" id="prN">Kompetenznachweis drucken oder als PDF speichern</button>
+<button class="btn" type="button" id="reset">Neu anfangen</button>
+</div>
+<p class="note">Diese Seite speichert nichts auf einem Server. <a href="#beispiel">So sieht eine fertige Werkstatt aus.</a></p>
+</section>
+
+<div class="pd" id="pdN" aria-hidden="true">
+<div class="pd-h"><div><h1>Kompetenznachweis: KI-Kompetenz für Kursleitende</h1><span id="nSub"></span></div><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam" width="70" height="64"></div>
+<div class="pd-sec"><h2>Inhalte (2 × 120 Minuten, mit Praxisauftrag)</h2><ul>
+<li>Wie Sprachmodelle Texte erzeugen, Stärken und Grenzen bei Kursmaterial</li>
+<li>Art. 4 KI-Verordnung (KI-Kompetenz fördern), Datenampel für den Kurs</li>
+<li>Niveau A2 und B1 nach dem GER erkennen, Prüfliste für KI-Texte</li>
+<li>Material auf zwei Niveaus erstellen, prüfen und nachsteuern</li>
+<li>Erprobung im eigenen Kurs, Regeln für Lernende, Regeln für den Träger</li></ul></div>
+<div class="pd-sec"><h2>Erprobtes Material</h2><dl id="nMat"></dl></div>
+<div class="pd-sec"><h2>Praxisauftrag</h2><dl id="nPrax"></dl></div>
+<div class="pd-sec"><h2>Regeln für Lernende</h2><ol id="nReg" style="margin:0;padding-left:18px"></ol></div>
+<div class="pd-sec"><h2>Check und Reflexion</h2><dl id="nChk"></dl></div>
+<div class="pd-foot"><span>Teilnahme- und Kompetenzdokumentation, kein Zertifikat · Niveau-Werkstatt · Lernwirksam – KI &amp; Didaktik · michaelberning.com/lernwirksam/niveau-werkstatt</span></div>
+</div>
+<div class="pd" id="pdR" aria-hidden="true">
+<div class="pd-h"><div><h1 id="rTitle">KI im Kurs: unsere Regeln</h1></div><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam" width="70" height="64"></div>
+<ol id="rList"></ol>
+</div>
+
+<footer><a href="/lernwirksam/"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="72" height="66"></a><span><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „KI-Kompetenz für Kursleitende“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></footer>
+</div>
+
+<script>
+(()=>{
+const KEY="niveau-werkstatt-v1";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const SORTEN=["Lesetext","Dialog","Lückentext"];
+const CHECK=[["satz","Satzlänge und Satzbau"],["wort","Wortschatz: Alltag oder Fachwort?"],["laenge","Textlänge"],["fakt","Fakten: Zeiten, Fristen, Abläufe"],["klischee","Klischees: Rollen und Namen"],["ziel","Passt zum Lernziel"]];
+const SIG=["weil","dass","wenn","ob","obwohl","nachdem","damit","während","sodass","bevor","seitdem","falls","als","deshalb","trotzdem"];
+const CIRC=[["selbst","kann ich selbst ändern"],["einfluss","kann ich beeinflussen"],["traeger","liegt beim Träger"]];
+const POOL={
+wohnung:{name:"Wohnung suchen",d:{thema:"Wohnung suchen",laenge:"120",ziel:"eine Wohnungsanzeige verstehen und Fragen zur Miete stellen",sorte:"Lesetext"}},
+eltern:{name:"Elternabend",d:{thema:"Elternabend in der Schule",laenge:"100",ziel:"eine Einladung zum Elternabend verstehen und antworten",sorte:"Dialog"}},
+amt:{name:"Termin beim Bürgeramt",d:{thema:"Einen Termin beim Bürgeramt vereinbaren",laenge:"110",ziel:"einen Termin vereinbaren und nötige Unterlagen nennen",sorte:"Dialog"}}};
+const DEMO=Object.assign({},POOL.wohnung.d,{
+tA2:"Familie Okafor sucht eine neue Wohnung. Die alte Wohnung ist zu klein. Herr Okafor liest im Internet eine Anzeige. Die Wohnung hat drei Zimmer, eine Küche und ein Bad. Sie liegt im zweiten Stock. Die Miete ist 650 Euro kalt. Dazu kommen 150 Euro Nebenkosten. Die Kaution ist zwei Monatsmieten. Herr Okafor ruft den Vermieter an. Er fragt: Gibt es einen Aufzug? Darf man Haustiere haben? Der Vermieter sagt: Es gibt keinen Aufzug. Haustiere sind erlaubt. Am Samstag kann die Familie die Wohnung besichtigen.",
+tB1:"Die Familie Okafor ist auf Wohnungssuche, weil ihre jetzige Wohnung für drei Kinder zu klein geworden ist. Im Internet findet Herr Okafor eine Anzeige, die gut klingt: drei Zimmer, Küche, Bad, zweiter Stock, 650 Euro Kaltmiete zuzüglich 150 Euro Nebenkosten. Obwohl die Kaution mit zwei Monatsmieten recht hoch ist, ruft er den Vermieter an. Er möchte wissen, ob es einen Aufzug gibt und ob Haustiere erlaubt sind. Der Vermieter erklärt, dass das Haus keinen Aufzug hat, Haustiere aber kein Problem sind. Für Samstag vereinbaren sie einen Besichtigungstermin.",
+ck:{A2:{satz:["ok",""],wort:["fix","Kaution und Nebenkosten erklären"],laenge:["ok",""],fakt:["ok",""],klischee:["ok",""],ziel:["ok",""]},B1:{satz:["ok",""],wort:["ok",""],laenge:["ok",""],fakt:["fix","„recht hoch“ ist eine Wertung; erlaubt sind höchstens drei Kaltmieten (§ 551 BGB)"],klischee:["ok",""],ziel:["ok",""]}},
+pL:"Kaution und kalt kenne ich nicht.",pK:"Gut für die Stunde zu Wohnungsanzeigen, Wortliste dazu.",pT:"Ausgedachte Familie, keine echten Daten: in Ordnung.",
+korr:"A2 jetzt mit kurzer Worterklärung, B1 ohne Wertung.",
+kurs:"Integrationskurs, Modul 4, A2",datum:"",oVerst:"Die meisten ja, Nebenkosten war schwierig.",oFragen:"Was heißt warm und kalt bei der Miete?",oZeit:"etwa 15 Minuten",oAendern:"Bild einer echten Anzeige dazu (ausgedacht).",
+hu:[["Kein freigegebenes KI-Werkzeug für Lernende","traeger"],["Zu wenig Zeit zum Prüfen vor der Stunde","selbst"],["Kolleginnen nutzen andere Prompts","einfluss"]],
+rules:["Schreib keine Namen und Adressen in die KI.","Frag die KI und prüf die Antwort.","Sag im Kurs, wenn du KI benutzt.","Lern Wörter selbst, nicht nur mit KI.","Im Test gibt es keine KI."],
+name:"",traeger:"",chk:"3 von 3",chkF:"ja",sV:"4",sN:"8",
+a1:"Wie ich ein Niveau prüfe, ohne zu raten.",a2:"Den B1-Teil brauche ich gerade nicht.",a3:"Dass die KI A2 schreibt und trotzdem obwohl benutzt.",a4:"KI-Texte prüfe ich immer, bevor sie in den Kurs gehen.",a5:"Bis Ende Januar zwei Texte pro Modul so erstellen und prüfen."});
+
+const blank=()=>({ck:{A2:{},B1:{}},hu:[["",""],["",""],["",""]],rules:["","","","",""]});
+let S=blank(),demo=false,saved=null;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(blank(),x)}catch(e){}
+const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const v=k=>(S[k]||"").toString().trim();
+
+/* Aufbau */
+Object.values(POOL).forEach(p=>{const b=el("button","btn sm",p.name);b.type="button";b.onclick=()=>{if(v("thema")&&!confirm("Ihre Angaben in Schritt 1 werden ersetzt. Weiter?"))return;Object.assign(S,p.d);fill();render();save()};$("#pool").appendChild(b)});
+SORTEN.forEach(t=>{const b=el("button",null,t);b.type="button";b.dataset.v=t;b.onclick=()=>{S.sorte=S.sorte===t?"":t;render();save()};$("#sorte").appendChild(b)});
+$$("[data-checks]").forEach(ul=>{const L=ul.dataset.checks;CHECK.forEach(([k,t])=>{const li=el("li");li.dataset.c=k;const row=el("div","row");row.appendChild(el("span",null,t));
+ const sg=el("span","seg");sg.setAttribute("role","group");sg.setAttribute("aria-label",L+": "+t);
+ [["ok","passt"],["fix","ändern"]].forEach(([val,lab])=>{const b=el("button",null,lab);b.type="button";b.dataset.v=val;b.onclick=()=>{const c=S.ck[L][k]||["",""];c[0]=c[0]===val?"":val;S.ck[L][k]=c;render();save()};sg.appendChild(b)});
+ row.appendChild(sg);const inp=el("input");inp.type="text";inp.placeholder="Was genau?";inp.setAttribute("aria-label",L+" "+t+": was ändern?");inp.oninput=()=>{const c=S.ck[L][k]||["fix",""];c[1]=inp.value;S.ck[L][k]=c;renderPrompts();save()};
+ li.append(row,inp);ul.appendChild(li)})});
+for(let i=0;i<4;i++){const d=el("div","h");const inp=el("input");inp.type="text";inp.placeholder="Hürde "+(i+1);inp.setAttribute("aria-label","Hürde "+(i+1));const sel=el("select");sel.setAttribute("aria-label","Hürde "+(i+1)+" einordnen");[["","einordnen …"]].concat(CIRC).forEach(([val,t])=>{const o=el("option",null,t);o.value=val;sel.appendChild(o)});
+ inp.oninput=()=>{(S.hu[i]=S.hu[i]||["",""])[0]=inp.value;renderCircle();save()};sel.onchange=()=>{(S.hu[i]=S.hu[i]||["",""])[1]=sel.value;renderCircle();save()};inp.dataset.hi=i;sel.dataset.hs=i;d.append(inp,sel);$("#hurdles").appendChild(d)}
+for(let i=0;i<5;i++){const lab=el("label");const inp=el("input");inp.type="text";inp.dataset.ri=i;inp.setAttribute("aria-label","Regel "+(i+1));inp.placeholder=i===0?"z. B. Schreib keine Namen und Adressen in die KI.":"";inp.oninput=()=>{S.rules[i]=inp.value;renderRules();save()};const c=el("span","cnt");c.dataset.rc=i;lab.append(inp);lab.appendChild(c);$("#rules").appendChild(lab)}
+
+function fill(){$$("[data-k]").forEach(e=>e.value=S[e.dataset.k]||"");
+ $$("[data-hi]").forEach(e=>e.value=(S.hu[+e.dataset.hi]||["",""])[0]);$$("[data-hs]").forEach(e=>e.value=(S.hu[+e.dataset.hs]||["",""])[1]);
+ $$("[data-ri]").forEach(e=>e.value=S.rules[+e.dataset.ri]||"");
+ $$("[data-checks]").forEach(ul=>{const L=ul.dataset.checks;ul.querySelectorAll("li").forEach(li=>{li.querySelector("input").value=((S.ck[L]||{})[li.dataset.c]||["",""])[1]})})}
+$$("[data-k]").forEach(e=>e.addEventListener("input",()=>{S[e.dataset.k]=e.value;render();save()}));
+
+/* Statistik */
+function stats(t){const txt=(t||"").replace(/\s+/g," ").trim();if(!txt)return null;
+ const sents=txt.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„"])/).filter(s=>s.trim());
+ const words=s=>(s.match(/[A-Za-zÄÖÜäöüß-]+/g)||[]).length;
+ const lens=sents.map(words).filter(n=>n>0);const total=lens.reduce((a,b)=>a+b,0);
+ const low=txt.toLowerCase();const found={};SIG.forEach(w=>{const m=low.match(new RegExp("(^|[^a-zäöüß])"+w+"(?=[^a-zäöüß]|$)","g"));if(m)found[w]=m.length});
+ return{n:total,s:lens.length,avg:lens.length?total/lens.length:0,max:Math.max(0,...lens),lens,found}}
+function renderStat(k){const box=$(`[data-stat="${k}"]`);box.textContent="";const st=stats(S[k]);if(!st){box.appendChild(el("p","note","Noch kein Text."));return}
+ const p=el("div","stats");[["Wörter",st.n],["Sätze",st.s],["Ø Wörter pro Satz",st.avg.toFixed(1).replace(".",",")],["längster Satz",st.max]].forEach(([a,b])=>{const s=el("span");s.append(a+": ");s.appendChild(el("b",null,String(b)));p.appendChild(s)});
+ const L=+v("laenge");if(L){const s=el("span");s.append("Ziel: ");s.appendChild(el("b",null,L+" Wörter"));p.appendChild(s)}
+ const bar=el("div","bar");bar.setAttribute("aria-hidden","true");const mx=Math.max(20,st.max);st.lens.forEach(n=>{const i=el("i");i.style.height=Math.max(8,n/mx*100)+"%";if(n>15)i.className="long";i.title=n+" Wörter";bar.appendChild(i)});
+ const sig=el("p","sig");const ks=Object.keys(st.found);if(ks.length){sig.append("Verbindungswörter: ");ks.forEach(w=>sig.appendChild(el("mark",null,w+(st.found[w]>1?" ×"+st.found[w]:""))))}else sig.append("Keine typischen Nebensatz-Verbindungswörter gefunden.");
+ box.append(p,bar,sig)}
+
+/* Prompts */
+const p1=()=>`Erstelle Kursmaterial für einen Deutschkurs (Deutsch als Zweitsprache) für Erwachsene.
+Thema: ${v("thema")||"[Thema]"}
+Textsorte: ${v("sorte")||"[Lesetext, Dialog oder Lückentext]"}
+Lernziel: ${v("ziel")||"[Lernziel]"}
+Schreibe zwei Fassungen mit je etwa ${v("laenge")||"[Anzahl]"} Wörtern:
+1. Niveau A2 nach dem Gemeinsamen Europäischen Referenzrahmen: kurze Hauptsätze, Alltagswortschatz, schwierige Wörter kurz erklären.
+2. Niveau B1: auch Nebensätze, etwas mehr Wortschatz, gleiche Inhalte.
+Nutze vielfältige Namen und Rollen ohne Klischees.
+Erfinde keine Öffnungszeiten, Fristen oder Gesetze. Wenn eine Angabe unsicher ist, markiere sie mit [prüfen].`;
+const p2=()=>{const out=[];["A2","B1"].forEach(L=>{CHECK.forEach(([k,t])=>{const c=(S.ck[L]||{})[k];if(c&&c[0]==="fix")out.push(`Fassung ${L}, ${t}: ${c[1]||"bitte verbessern"}`)})});
+ return out.length?`Überarbeite die beiden Fassungen. Ändere nur diese Punkte und lass den Rest gleich:\n- ${out.join("\n- ")}\nMarkiere unsichere Angaben weiter mit [prüfen].`:"Noch keine Punkte bei „ändern“. Markieren Sie in Schritt 4, was geändert werden soll."};
+async function copy(t,out){try{await navigator.clipboard.writeText(t);out.textContent="Kopiert."}catch(e){const ta=el("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();out.textContent=ok?"Kopiert.":"Kopieren ging nicht. Bitte markieren und mit Strg+C kopieren."}setTimeout(()=>out.textContent="",3000)}
+$$("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy==="p1"?p1():p2(),$(`[data-msg="${b.dataset.copy}"]`)));
+function renderPrompts(){$("#p1").textContent=p1();$("#p2").textContent=p2()}
+
+function renderCircle(){const c=$("#circle");c.textContent="";CIRC.forEach(([k,t])=>{const d=el("div");d.appendChild(el("h3",null,t[0].toUpperCase()+t.slice(1)));const ul=el("ul");(S.hu||[]).forEach(h=>{if(h&&h[0]&&h[1]===k)ul.appendChild(el("li",null,h[0]))});if(!ul.children.length)ul.appendChild(el("li",null,"–"));d.appendChild(ul);c.appendChild(d)})}
+function renderRules(){$$("[data-rc]").forEach(c=>{const t=(S.rules[+c.dataset.rc]||"").trim();const n=(t.match(/\S+/g)||[]).length;c.textContent=t?n+" Wörter":"";c.classList.toggle("over",n>10)})}
+function render(){$$("#sorte button").forEach(b=>b.setAttribute("aria-pressed",S.sorte===b.dataset.v));
+ renderStat("tA2");renderStat("tB1");renderPrompts();
+ $$("[data-checks]").forEach(ul=>{const L=ul.dataset.checks;ul.querySelectorAll("li").forEach(li=>{const c=(S.ck[L]||{})[li.dataset.c]||["",""];li.classList.toggle("fix",c[0]==="fix");li.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",c[0]===b.dataset.v))})});
+ renderCircle();renderRules()}
+
+/* Druck */
+const dd=(dl,rows)=>{dl.textContent="";rows.forEach(([t,x])=>dl.append(el("dt",null,t),el("dd",null,x||"–")))};
+function fixList(L){return CHECK.filter(([k])=>((S.ck[L]||{})[k]||[])[0]==="fix").map(([k,t])=>t+": "+(S.ck[L][k][1]||"ändern")).join("; ")}
+function renderPrint(){const st2=stats(S.tA2),st1=stats(S.tB1);
+ $("#nSub").textContent=[v("name")||"Name",v("traeger"),new Date().toLocaleDateString("de-DE")].filter(Boolean).join(" · ");
+ dd($("#nMat"),[["Thema",v("thema")],["Textsorte",v("sorte")],["Lernziel",v("ziel")],["A2",st2?st2.n+" Wörter, Ø "+st2.avg.toFixed(1).replace(".",",")+" Wörter pro Satz":""],["B1",st1?st1.n+" Wörter, Ø "+st1.avg.toFixed(1).replace(".",",")+" Wörter pro Satz":""],["Geändert nach Prüfung",[fixList("A2")&&"A2: "+fixList("A2"),fixList("B1")&&"B1: "+fixList("B1")].filter(Boolean).join(" | ")],["Ergebnis der Korrektur",v("korr")]]);
+ dd($("#nPrax"),[["Kurs",v("kurs")],["Eingesetzt am",v("datum")?new Date(v("datum")).toLocaleDateString("de-DE"):""],["Verstanden?",v("oVerst")],["Fragen",v("oFragen")],["Zeit",v("oZeit")],["Änderung",v("oAendern")]]);
+ const r=$("#nReg");r.textContent="";S.rules.filter(x=>x&&x.trim()).forEach(x=>r.appendChild(el("li",null,x)));if(!r.children.length)r.appendChild(el("li",null,"–"));
+ dd($("#nChk"),[["Check ohne KI",[v("chk")&&v("chk")+" Texte richtig zugeordnet",v("chkF")&&"erfundene Angabe gefunden: "+v("chkF")].filter(Boolean).join(", ")],["Sicherheit beim Prüfen",(v("sV")||v("sN"))?"vorher "+(v("sV")||"–")+", nachher "+(v("sN")||"–")+" (Skala 0–10, selbst eingeschätzt)":""],["Antworten",v("a1")],["Aber",v("a2")],["Aha",v("a3")],["Aussage",v("a4")],["Aktion",v("a5")]]);
+ const rl=$("#rList");rl.textContent="";S.rules.filter(x=>x&&x.trim()).forEach(x=>rl.appendChild(el("li",null,x)))}
+function doPrint(cls){document.body.classList.remove("p-nachweis","p-regeln");document.body.classList.add(cls);renderPrint();window.print()}
+$("#prN").onclick=()=>doPrint("p-nachweis");$("#prR").onclick=()=>doPrint("p-regeln");
+window.addEventListener("beforeprint",()=>{if(!document.body.classList.contains("p-regeln"))document.body.classList.add("p-nachweis");renderPrint()});
+window.addEventListener("afterprint",()=>document.body.classList.remove("p-nachweis","p-regeln"));
+$("#reset").onclick=()=>{if(!confirm("Alle Angaben in dieser Werkstatt löschen?"))return;S=blank();try{localStorage.removeItem(KEY)}catch(e){}fill();render()};
+
+function route(){if(location.hash==="#beispiel"){if(!demo){saved=JSON.parse(JSON.stringify(S));demo=true}S=Object.assign(blank(),JSON.parse(JSON.stringify(DEMO)));$("#demoBar").classList.add("on")}
+ else if(demo){demo=false;S=saved||blank();$("#demoBar").classList.remove("on")}fill();render()}
+$("#demoBack").onclick=e=>{e.preventDefault();history.replaceState(null,"",location.pathname);route()};
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>

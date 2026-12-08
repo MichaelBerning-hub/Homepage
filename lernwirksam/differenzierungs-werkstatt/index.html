@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Differenzierungs-Werkstatt: Zwei Wege, ein Lernziel</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Werkstatt für Lehrkräfte: eigene Aufgabe eintragen, Prompt nach ACTION+ kopieren, Fassung A und B mit der KI erstellen, mit vier Fragen prüfen und ausdrucken. Läuft nur im Browser, ohne Konto.">
+<style>
+/* VOICE: kollegial, knapp, von Lehrkraft zu Lehrkraft.
+   IDEA: zwei Kopiervorlagen nebeneinander auf dem Tisch im Lehrerzimmer, A und B mit Reitern.
+   SIGNATURE: das Doppelblatt mit Reiter A (petrol) und B (ocker), dazwischen der Prüfstempel.
+   COLOUR: Tisch Blaugrau, Papier Weiß, Tinte Tafelblau, A Petrol, B Ocker, Nein Ziegelrot.
+   LAYOUT: Schritte untereinander, das Doppelblatt über die ganze Breite. */
+:root{--bg:#e4e9ee;--paper:#fff;--ink:#1c2f45;--soft:#566679;--line:#cfd8e1;--a:#1f7a72;--b:#a8701a;--ok:#2f7a4f;--no:#b8432c;--wash:#f3f6f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.shell{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{padding:30px 0 6px}
+header.top h1{font-size:clamp(28px,4.4vw,44px)}
+header.top p{margin:6px 0 0;color:var(--soft);max-width:66ch}
+.demo{display:none;margin:14px 0 0;background:var(--ink);border-radius:10px;padding:10px 14px;font-weight:700}
+header.top p.demo{color:#fff}.demo.on{display:block}.demo a{color:#fff}
+.card{background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:clamp(18px,2.6vw,28px);margin:18px 0}
+.card h2{font-size:clamp(20px,2.4vw,25px);margin-bottom:4px}
+.card>p.hint{margin:0 0 14px;color:var(--soft)}
+.prep{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.prep label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.prep input{width:20px;height:20px;margin-top:3px;accent-color:var(--a);flex:none}
+.rule{margin:14px 0 0;border-left:4px solid var(--no);background:#fbefec;padding:9px 13px;border-radius:0 8px 8px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.grid .wide{grid-column:1/-1}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
+label.f small{font-weight:400;color:var(--soft)}
+input[type=text],input[type=number],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--wash)}
+input,textarea,select{font-weight:400}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+input:focus,textarea:focus,select:focus{border-color:var(--a);background:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+.pool span{color:var(--soft);font-size:15px}
+.btn{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.main:hover{background:#2a4462}
+.btn.sm{padding:4px 12px;font-size:14px}
+pre.prompt{white-space:pre-wrap;background:var(--wash);border:1.5px dashed var(--line);border-radius:10px;padding:14px 16px;margin:0 0 10px;font:15px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;max-height:420px;overflow:auto}
+pre.prompt b{color:var(--a)}
+.msg{min-height:1.4em;color:var(--ok);font-weight:700;margin:6px 0 0;font-size:15px}
+.missing{color:var(--no);font-size:15px;margin:0 0 10px}
+
+/* Doppelblatt */
+.twins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:6px}
+@media(max-width:760px){.twins{grid-template-columns:minmax(0,1fr)}}
+.sheet{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:30px 20px 18px;box-shadow:0 14px 30px -22px rgba(28,47,69,.6)}
+.sheet .tab{position:absolute;top:-14px;left:18px;color:#fff;font:700 15px/1 'Bricolage Grotesque',system-ui,sans-serif;padding:8px 14px 7px;border-radius:7px 7px 0 0}
+.sheet.a .tab{background:var(--a)}.sheet.b .tab{background:var(--b)}
+.sheet.a{border-top:4px solid var(--a)}.sheet.b{border-top:4px solid var(--b)}
+.sheet h3{font-size:17px;margin-bottom:6px}
+.sheet textarea{min-height:200px;background:#fff;border-style:dashed}
+.sheet .stamp{margin-top:12px;font-size:14px;font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.stamp i{font-style:normal;border:2px solid currentColor;border-radius:6px;padding:1px 8px;transform:rotate(-2deg);display:inline-block}
+.stamp .s-ok{color:var(--ok)}.stamp .s-no{color:var(--no)}.stamp .s-open{color:var(--soft)}
+
+/* Raster */
+table.raster{width:100%;border-collapse:collapse}
+.raster th,.raster td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.raster th{font-size:14px;color:var(--soft)}
+.raster td.q b{display:block}
+.raster td.q span{color:var(--soft);font-size:14px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:5px 11px;cursor:pointer;font-size:14px;font-weight:700}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true].y{background:var(--ok);color:#fff}
+.seg button[aria-pressed=true].n{background:var(--no);color:#fff}
+.seg button[aria-pressed=true].u{background:var(--soft);color:#fff}
+.raster .colA{color:var(--a)}.raster .colB{color:var(--b)}
+@media(max-width:640px){.raster thead{display:none}.raster tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-bottom:1px solid var(--line);padding:8px 0}.raster td{border:0;padding:2px}.raster td.q{grid-column:1/-1}.raster td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700}}
+
+.fix{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fix li{background:var(--wash);border-radius:10px;padding:11px 14px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.fix li span{flex:1}
+.fix li b{display:block;font-size:14px;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.note{color:var(--soft);font-size:15px;margin:10px 0 0}
+footer{padding:28px 0 40px;color:var(--soft);font-size:15px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+footer img{border-radius:9px}
+
+/* Druck */
+#printDoc{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;font-size:11pt}
+ .shell>*:not(#printDoc){display:none!important}
+ #printDoc{display:block}
+ .pd-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+ .pd-head h1{font-size:18pt}
+ .pd-meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:10.5pt;margin:0 0 10px}
+ .pd-meta dt{font-weight:700}.pd-meta dd{margin:0}
+ .pd-twins{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+ .pd-sheet{border:1px solid #999;border-top:4px solid var(--a);padding:6px 9px;break-inside:avoid}
+ .pd-sheet.b{border-top-color:var(--b)}
+ .pd-sheet h2{font-size:12pt;margin:0 0 4px}
+ .pd-sheet p{white-space:pre-wrap;margin:0}
+ .pd-raster{width:100%;border-collapse:collapse;margin-top:10px;font-size:10pt}
+ .pd-raster td,.pd-raster th{border:1px solid #bbb;padding:3px 6px;text-align:left}
+ .pd-extra{margin-top:10px;font-size:10.5pt}
+ .pd-foot{margin-top:12px;display:flex;justify-content:space-between;align-items:flex-end;font-size:9pt;color:#555}
+ .pd-mat{display:none}
+ body.class-only .pd-mat{display:block;margin-top:8px;border:1px solid #bbb;padding:5px 8px;font-size:10pt}
+ body.class-only .pd-teacher{display:none}
+ body.class-only .pd-twins{grid-template-columns:1fr;gap:0}
+ body.class-only .pd-sheet{border:0;border-top:0;padding:0 0 10mm;min-height:120mm}
+ body.class-only .pd-sheet.a{border-bottom:1px dashed #999;margin-bottom:10mm}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+<h1>Differenzierungs-Werkstatt</h1>
+<p>Zwei Wege, ein Lernziel. Zum Workshop „Lernwirksam unterrichten mit KI“: Aus Ihrer eigenen Aufgabe entstehen Fassung A mit gezielter Hilfe und Fassung B mit weniger Hilfe, geprüft mit vier Fragen.</p>
+<p class="demo" id="demoBar">Beispiel einer fertigen Werkstatt (Biologie Klasse 9, fiktive Werte). Die Fassungen sind ein Zielbild von Michael Berning, keine echte KI-Ausgabe. <a href="#" id="demoBack">Zurück zu meiner Werkstatt</a></p>
+</header>
+
+<section class="card" aria-labelledby="h0">
+<h2 id="h0">Vor dem Start</h2>
+<ul class="prep">
+<li><label><input type="checkbox" data-prep="0"><span>Eine eigene Aufgabe bereithalten, am besten mit Text, Tabelle oder Abbildung.</span></label></li>
+<li><label><input type="checkbox" data-prep="1"><span>Die KI öffnen: die Schul-KI Ihres Landes oder ein vom Träger freigegebenes Werkzeug.</span></label></li>
+<li><label><input type="checkbox" data-prep="2"><span>Diese Seite offen lassen. Ihre Angaben bleiben nur in diesem Browser.</span></label></li>
+</ul>
+<p class="rule"><b>Datenregel:</b> Keine Namen, Noten, Förderbedarfe oder anderen personenbezogenen Daten von Lernenden eintragen, weder hier noch in der KI.</p>
+</section>
+
+<section class="card" aria-labelledby="h1">
+<h2 id="h1">1 · Ihre Aufgabe</h2>
+<p class="hint">Je genauer Lernziel und Lernhürde, desto besser setzt die KI ihre Hilfe an der richtigen Stelle an.</p>
+<div class="pool" id="pool"><span>Keine eigene Aufgabe dabei? Beispiel laden:</span></div>
+<div class="grid">
+<label class="f">Fach<input type="text" data-k="fach" placeholder="z. B. Biologie"></label>
+<label class="f">Schulstufe oder Klasse<input type="text" data-k="stufe" placeholder="z. B. Klasse 9"></label>
+<label class="f wide">Thema<input type="text" data-k="thema" placeholder="z. B. Enzyme und Temperatur"></label>
+<label class="f wide">Lernziel <small>Die Schülerinnen und Schüler können …</small><input type="text" data-k="ziel" placeholder="… aus einer Messreihe das Temperaturoptimum ableiten und begründen"></label>
+<label class="f wide">Lernprodukt <small>Was liegt am Ende vor?</small><input type="text" data-k="produkt" placeholder="z. B. ein Satz mit Temperatur und Beleg"></label>
+<label class="f wide">Lernhürde <small>Viele Lernende …</small><input type="text" data-k="huerde" placeholder="… lesen die Tabelle nicht Zeile für Zeile"></label>
+<label class="f wide">Material <small>Text, Tabelle oder Beschreibung der Abbildung</small><textarea data-k="material" rows="4"></textarea></label>
+<label class="f wide">Ausgangsaufgabe im Wortlaut<textarea data-k="aufgabe" rows="2"></textarea></label>
+<label class="f">Höchstens Wörter je Fassung<input type="number" data-k="woerter" min="20" max="400" step="10" placeholder="80"></label>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h2">
+<h2 id="h2">2 · Prompt nach ACTION+</h2>
+<p class="hint">Kopieren und in die KI geben. Die Bausteine folgen dem ACTION+-Prinzip von Leaders of AI, angepasst für die Differenzierung.</p>
+<p class="missing" id="missing"></p>
+<pre class="prompt" id="prompt"></pre>
+<button class="btn main" id="copyPrompt" type="button">Prompt kopieren</button>
+<p class="msg" id="promptMsg" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="h3">
+<h2 id="h3">3 · Fassung A und B</h2>
+<p class="hint">Die Antwort der KI hier einfügen und bei Bedarf direkt überarbeiten.</p>
+<div class="twins">
+<div class="sheet a"><span class="tab">A · gezielte Hilfe</span><h3 id="la">Fassung A</h3><textarea data-k="fa" aria-labelledby="la" placeholder="Fassung A aus der KI-Antwort einfügen"></textarea><div class="stamp" id="stampA"></div></div>
+<div class="sheet b"><span class="tab">B · weniger Hilfe</span><h3 id="lb">Fassung B</h3><textarea data-k="fb" aria-labelledby="lb" placeholder="Fassung B aus der KI-Antwort einfügen"></textarea><div class="stamp" id="stampB"></div></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h4">
+<h2 id="h4">4 · Prüfen mit vier Fragen</h2>
+<p class="hint">Für jede Fassung: ja, nein oder unsicher. Ein Nein heißt: nachsteuern.</p>
+<table class="raster"><thead><tr><th>Frage</th><th class="colA">Fassung A</th><th class="colB">Fassung B</th></tr></thead><tbody id="raster"></tbody></table>
+<label class="f" style="margin-top:14px">Was ist mir aufgefallen?<textarea data-k="notiz" rows="2" placeholder="z. B. A verrät die Temperatur, B verlangt keinen Beleg"></textarea></label>
+</section>
+
+<section class="card" aria-labelledby="h5">
+<h2 id="h5">5 · Nachsteuern</h2>
+<p class="hint">Passt etwas nicht, kopieren Sie den passenden Satz in denselben Chat. Die überarbeitete Fassung dann oben ersetzen und neu prüfen.</p>
+<ul class="fix" id="fix"></ul>
+<p class="msg" id="fixMsg" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="h6">
+<h2 id="h6">6 · Meine Regel und mein Vorhaben</h2>
+<div class="grid">
+<label class="f wide">Meine Regel für KI in der Unterrichtsvorbereitung<input type="text" data-k="regel" placeholder="z. B. Keine Fassung geht ungeprüft in die Klasse."></label>
+<label class="f wide">Mein Vorhaben für die nächste Woche<input type="text" data-k="vorhaben" placeholder="z. B. Fassung A und B in der 7b einsetzen und beobachten, wer welche wählt"></label>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h7">
+<h2 id="h7">7 · Mitnehmen</h2>
+<div class="actions">
+<button class="btn main" type="button" id="printDocBtn">Dokumentation drucken oder als PDF</button>
+<button class="btn" type="button" id="printClassBtn">Nur die Fassungen für die Klasse drucken</button>
+<button class="btn" type="button" id="reset">Neu anfangen</button>
+</div>
+<p class="note">Diese Seite speichert nichts auf einem Server. Alles bleibt in diesem Browser. <a href="#beispiel">So sieht eine fertige Werkstatt aus.</a></p>
+</section>
+
+<div id="printDoc" aria-hidden="true">
+<div class="pd-teacher">
+<div class="pd-head"><h1>Zwei Wege, ein Lernziel</h1><span id="pdDate"></span></div>
+<dl class="pd-meta" id="pdMeta"></dl>
+</div>
+<div class="pd-twins">
+<div class="pd-sheet a"><h2 id="pdTa">Fassung A</h2><p id="pdA"></p><p class="pd-mat"></p></div>
+<div class="pd-sheet b"><h2 id="pdTb">Fassung B</h2><p id="pdB"></p><p class="pd-mat"></p></div>
+</div>
+<div class="pd-teacher">
+<table class="pd-raster" id="pdRaster"></table>
+<div class="pd-extra" id="pdExtra"></div>
+<div class="pd-foot"><span>Differenzierungs-Werkstatt · Lernwirksam – KI &amp; Didaktik · michaelberning.com/lernwirksam/differenzierungs-werkstatt</span><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Lernwirksam – KI &amp; Didaktik" width="64" height="58"></div>
+</div>
+</div>
+
+<footer><a href="/lernwirksam/"><img src="/lernwirksam/assets/logo-lernwirksam-wortmarke.jpg" alt="Logo Lernwirksam – KI &amp; Didaktik" width="72" height="66"></a><span><a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a> · Workshop „Lernwirksam unterrichten mit KI“ · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></footer>
+</div>
+
+<script>
+(()=>{
+const KEY="diff-werkstatt-v1";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const FIELDS=["fach","stufe","thema","ziel","produkt","huerde","material","aufgabe","woerter","fa","fb","notiz","regel","vorhaben"];
+const Q=[["Lernziel gleich?","Verlangen A und B dasselbe Lernziel und dasselbe Lernprodukt?"],["Hilfe an der Hürde?","Setzt die Hilfe genau an der Lernhürde an?"],["Denkschritt bei den Lernenden?","Bleibt der entscheidende Denkschritt bei den Lernenden?"],["Fachlich richtig?","Stimmen alle fachlichen Aussagen mit dem Material überein?"]];
+const POOL={
+bio:{name:"Biologie 9",d:{fach:"Biologie",stufe:"Klasse 9",thema:"Enzyme und Temperatur",ziel:"aus einer Messreihe das Temperaturoptimum eines Enzyms ableiten und mit Werten begründen",produkt:"ein Satz mit Temperatur und Beleg aus der Tabelle",huerde:"lesen die Tabelle nicht Zeile für Zeile und halten die längste Zeit für die schnellste Reaktion",material:"Messreihe (fiktiv): Zeit, bis eine Stärkelösung mit dem Enzym Amylase beim Iod-Nachweis nicht mehr blau wird.\n10 °C: 180 s · 20 °C: 95 s · 30 °C: 55 s · 37 °C: 40 s · 45 °C: 60 s · 55 °C: 150 s · 70 °C: nach 300 s noch blau",aufgabe:"Bestimme, bei welcher Temperatur das Enzym am schnellsten arbeitet, und begründe deine Antwort.",woerter:"80"}},
+mathe:{name:"Mathe 7",d:{fach:"Mathematik",stufe:"Klasse 7",thema:"Tarife vergleichen",ziel:"zwei Tarife für eine gegebene Nutzung berechnen und begründet entscheiden, welcher günstiger ist",produkt:"die Rechnung für beide Tarife und ein Antwortsatz mit Begründung",huerde:"vergleichen nur die Grundgebühr oder nur den Minutenpreis, statt die Gesamtkosten zu berechnen",material:"Tarif A: 4 € im Monat plus 9 Cent pro Minute.\nTarif B: 10 € im Monat, alle Minuten inklusive.\nLea telefoniert etwa 60 Minuten im Monat. (fiktiv)",aufgabe:"Begründe, welcher Tarif für Lea günstiger ist.",woerter:"80"}},
+deutsch:{name:"Deutsch 6",d:{fach:"Deutsch",stufe:"Klasse 6",thema:"Sachtexte zusammenfassen",ziel:"einem Sachtext die wichtigsten Informationen entnehmen und in eigenen Worten wiedergeben",produkt:"eine Zusammenfassung in fünf Sätzen",huerde:"schreiben ganze Sätze aus dem Text ab, statt das Wichtige in eigenen Worten zu formulieren",material:"Die Sonne erwärmt das Wasser in Meeren, Seen und Flüssen. Dabei verdunstet ein Teil des Wassers und steigt als unsichtbarer Wasserdampf in die Luft. Weiter oben ist es kälter. Der Wasserdampf kühlt ab und kondensiert zu winzigen Tröpfchen. So entstehen Wolken. Werden die Tröpfchen größer und schwerer, fallen sie als Regen, Schnee oder Hagel zur Erde. Ein Teil des Wassers versickert im Boden und wird zu Grundwasser. Ein anderer Teil fließt über Bäche und Flüsse zurück ins Meer. Dann beginnt alles von vorn.",aufgabe:"Fasse den Text in fünf Sätzen mit eigenen Worten zusammen.",woerter:"90"}},
+englisch:{name:"Englisch 8",d:{fach:"Englisch",stufe:"Klasse 8",thema:"Eine E-Mail an die Gastfamilie",ziel:"in einer kurzen E-Mail sich vorstellen und auf die Fragen der Gastfamilie antworten",produkt:"eine E-Mail mit 60 bis 80 Wörtern",huerde:"wissen nicht, wie sie anfangen und aufbauen sollen, und übersetzen Wort für Wort aus dem Deutschen",material:"Hi! We are the Millers from Brighton. We are happy that you are coming to stay with us in July. Please tell us a bit about yourself: What do you like doing in your free time? Is there any food you don't eat? Best wishes, Sarah and Tom (fiktiv)",aufgabe:"Write an email to the Millers. Introduce yourself and answer their questions.",woerter:"90"}},
+erdkunde:{name:"Erdkunde 7",d:{fach:"Erdkunde",stufe:"Klasse 7",thema:"Klimatabellen auswerten",ziel:"aus einer Klimatabelle den wärmsten Monat und den niederschlagsreichsten Monat ablesen und das Klima beschreiben",produkt:"drei Sätze zum Klima mit Werten aus der Tabelle",huerde:"verwechseln die Zeilen für Temperatur und Niederschlag und lesen nur einzelne Monate",material:"Klimastation Berghausen (fiktiv), Temperatur in °C / Niederschlag in mm:\nJan −1/62 · Feb 0/48 · Mär 4/55 · Apr 8/50 · Mai 13/68 · Jun 16/85 · Jul 18/98 · Aug 17/90 · Sep 14/66 · Okt 9/60 · Nov 4/64 · Dez 1/70",aufgabe:"Beschreibe das Klima von Berghausen mithilfe der Tabelle.",woerter:"80"}}};
+const DEMO=Object.assign({},POOL.bio.d,{
+fa:"Lies die Tabelle Zeile für Zeile. Achtung: Je kürzer die Zeit, desto schneller arbeitet das Enzym.\n1. Markiere in der Spalte „Zeit“ den kleinsten Wert.\n2. Lies die Temperatur in derselben Zeile ab.\n3. Vervollständige: „Das Enzym arbeitet bei ___ °C am schnellsten, weil die Stärke dort schon nach ___ s abgebaut ist.“",
+fb:"Bestimme mithilfe der Tabelle, bei welcher Temperatur das Enzym am schnellsten arbeitet. Begründe deine Antwort in einem Satz mit mindestens einem Wert aus der Tabelle.",
+notiz:"Erste Fassung A hatte 37 °C verraten. Nachgesteuert mit Satz 1.",
+regel:"Keine Fassung geht ungeprüft in die Klasse.",
+vorhaben:"A und B in der 9b einsetzen und beobachten, wer welche Fassung wählt.",
+r:{a:["y","y","y","y"],b:["y","u","y","y"]},prep:[true,true,true]});
+
+let S={r:{a:["","","",""],b:["","","",""]},prep:[false,false,false]};
+let demo=false;
+const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(S,x)}catch(e){}};
+const save=()=>{if(demo)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const v=k=>(S[k]||"").trim();
+const ph=(k,t)=>v(k)||"["+t+"]";
+
+/* Pool */
+const pool=$("#pool");
+Object.entries(POOL).forEach(([id,p])=>{const b=document.createElement("button");b.type="button";b.className="btn sm";b.textContent=p.name;
+ b.onclick=()=>{const has=FIELDS.slice(0,8).some(k=>v(k));if(has&&!confirm("Ihre Angaben in Schritt 1 werden ersetzt. Weiter?"))return;Object.assign(S,p.d);fill();render();save()};pool.appendChild(b)});
+
+/* Felder */
+function fill(){$$("[data-k]").forEach(el=>{el.value=S[el.dataset.k]||""});$$("[data-prep]").forEach(el=>{el.checked=!!S.prep[+el.dataset.prep]})}
+$$("[data-k]").forEach(el=>el.addEventListener("input",()=>{S[el.dataset.k]=el.value;render();save()}));
+$$("[data-prep]").forEach(el=>el.addEventListener("change",()=>{S.prep[+el.dataset.prep]=el.checked;save()}));
+
+/* Prompt */
+function promptParts(){const w=v("woerter")||"80";return[
+["A – Act as",`Du bist eine erfahrene Lehrkraft für ${ph("fach","Fach")} in ${ph("stufe","Schulstufe")} und hilfst mir, eine Aufgabe zu differenzieren.`],
+["C – Context",`Lerngruppe: ${ph("stufe","Stufe")}. Thema: ${ph("thema","Thema")}.\nLernziel: Die Schülerinnen und Schüler können ${ph("ziel","Lernziel")}.\nLernprodukt: ${ph("produkt","was am Ende vorliegt")}.\nLernhürde: Viele Lernende ${ph("huerde","woran sie typischerweise scheitern")}.\nMaterial: ${ph("material","Text, Tabelle, Abbildung")}\nAusgangsaufgabe: ${ph("aufgabe","Aufgabe im Wortlaut")}`],
+["T – Task","1. Erstelle Fassung A mit gezielter Hilfe genau an der Lernhürde.\n2. Erstelle Fassung B mit weniger Hilfe.\n3. Beide Fassungen verlangen dasselbe Lernziel und dasselbe Lernprodukt. Verrate die Lösung nicht.\n4. Prüfe alle fachlichen Aussagen gegen das Material und markiere, was du nicht sicher belegen kannst."],
+["IO – Iterate Output",`Gib beide Fassungen als Arbeitsauftrag aus, je höchstens ${w} Wörter, in der Sprache von ${ph("stufe","Stufe")}. Ergänze eine kurze Tabelle: Was unterscheidet A und B?`],
+["N – Netiquette","Das Material wird im Unterricht eingesetzt. Arbeite sorgfältig und Schritt für Schritt. Erfinde keine Werte und keine Quellen."]]}
+function renderPrompt(){const pre=$("#prompt");pre.textContent="";promptParts().forEach(([h,t],i)=>{const b=document.createElement("b");b.textContent=h;pre.append(b,"\n"+t+(i<4?"\n\n":""))});
+ const miss=[["fach","Fach"],["stufe","Stufe"],["ziel","Lernziel"],["huerde","Lernhürde"],["aufgabe","Ausgangsaufgabe"]].filter(([k])=>!v(k)).map(x=>x[1]);
+ $("#missing").textContent=miss.length?"Noch offen: "+miss.join(", ")+". Die Lücken stehen im Prompt in eckigen Klammern.":""}
+const promptText=()=>promptParts().map(([h,t])=>h+"\n"+t).join("\n\n");
+async function copy(t,out){try{await navigator.clipboard.writeText(t);out.textContent="Kopiert."}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();out.textContent=ok?"Kopiert.":"Kopieren ging nicht. Bitte markieren und mit Strg+C kopieren."}setTimeout(()=>out.textContent="",3000)}
+$("#copyPrompt").onclick=()=>copy(promptText(),$("#promptMsg"));
+
+/* Raster */
+const LBL={y:"ja",n:"nein",u:"unsicher"};
+function renderRaster(){const tb=$("#raster");tb.textContent="";Q.forEach(([t,d],i)=>{const tr=document.createElement("tr");
+ const q=document.createElement("td");q.className="q";const b=document.createElement("b");b.textContent=(i+1)+" · "+t;const s=document.createElement("span");s.textContent=d;q.append(b,s);tr.appendChild(q);
+ ["a","b"].forEach(f=>{const td=document.createElement("td");td.dataset.l="Fassung "+f.toUpperCase();const g=document.createElement("div");g.className="seg";g.setAttribute("role","group");g.setAttribute("aria-label",t+" Fassung "+f.toUpperCase());
+  ["y","n","u"].forEach(c=>{const bt=document.createElement("button");bt.type="button";bt.className=c;bt.textContent=LBL[c];bt.setAttribute("aria-pressed",S.r[f][i]===c);
+   bt.onclick=()=>{S.r[f][i]=S.r[f][i]===c?"":c;render();save()};g.appendChild(bt)});td.appendChild(g);tr.appendChild(td)});tb.appendChild(tr)})}
+function stamp(f){const r=S.r[f],y=r.filter(x=>x==="y").length,n=r.filter(x=>x==="n").length,o=r.filter(x=>!x).length;const el=$("#stamp"+f.toUpperCase());el.textContent="";
+ const i=document.createElement("i");if(n){i.className="s-no";i.textContent="nachsteuern"}else if(!o&&y===4){i.className="s-ok";i.textContent="geprüft"}else{i.className="s-open";i.textContent="noch prüfen"}
+ el.append("Prüfstempel: ",i,` ${y} von 4 ja`)}
+
+/* Nachsteuern */
+function renderFix(){const ul=$("#fix");ul.textContent="";const h=v("huerde")||"[Lernhürde]";const z=v("ziel")||"[Lernziel]";
+ [["Lösung verraten","Du hast die Lösung verraten. Formuliere Fassung A so, dass die Lernenden das Ergebnis selbst finden. Gib Hinweise, aber keine Lösung."],
+  ["Lernziel verschoben","Fassung A und B verlangen nicht dasselbe. Beide sollen dieses Lernziel verlangen: Die Schülerinnen und Schüler können "+z+". Passe die Fassung an, die abweicht."],
+  ["Hilfe an der falschen Stelle","Die Hilfe in Fassung A setzt nicht an der Lernhürde an. Die Hürde ist: Viele Lernende "+h+". Setze die Hilfe genau dort an und streiche die übrige Hilfe."],
+  ["Beleg fehlt","Fassung B verlangt keinen Beleg. Ergänze, dass die Lernenden ihre Antwort mit einer Stelle oder einem Wert aus dem Material begründen."],
+  ["Fachlich unsicher","Prüfe jede fachliche Aussage in beiden Fassungen gegen das Material. Nenne zu jeder Aussage die Stelle im Material oder streiche sie."],
+  ["Zu viel Hilfe in B","Fassung B hilft fast so viel wie Fassung A. Kürze die Hilfe in B auf einen einzigen Hinweis."]].forEach(([t,x])=>{
+  const li=document.createElement("li");const sp=document.createElement("span");const b=document.createElement("b");b.textContent=t;sp.append(b,x);const bt=document.createElement("button");bt.type="button";bt.className="btn sm";bt.textContent="Kopieren";bt.setAttribute("aria-label","Satz „"+t+"“ kopieren");bt.onclick=()=>copy(x,$("#fixMsg"));li.append(sp,bt);ul.appendChild(li)})}
+
+/* Druck */
+function renderPrint(){const m=$("#pdMeta");m.textContent="";[["Fach",v("fach")+(v("stufe")?" · "+v("stufe"):"")],["Thema",v("thema")],["Lernziel",v("ziel")?"Die Schülerinnen und Schüler können "+v("ziel")+".":""],["Lernprodukt",v("produkt")],["Lernhürde",v("huerde")?"Viele Lernende "+v("huerde")+".":""],["Ausgangsaufgabe",v("aufgabe")]].forEach(([a,b])=>{if(!b)return;const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=a;dd.textContent=b;m.append(dt,dd)});
+ $("#pdA").textContent=v("fa")||"–";$$(".pd-mat").forEach(p=>{p.textContent=v("material")?"Material: "+v("material"):"";p.style.display=v("material")?"":"none"});$("#pdB").textContent=v("fb")||"–";
+ const cls=document.body.classList.contains("class-only");$("#pdTa").textContent=cls?(v("thema")||"Aufgabe")+" · A":"Fassung A · gezielte Hilfe";$("#pdTb").textContent=cls?(v("thema")||"Aufgabe")+" · B":"Fassung B · weniger Hilfe";
+ const t=$("#pdRaster");t.textContent="";const hr=t.insertRow();["Prüffrage","A","B"].forEach(x=>{const th=document.createElement("th");th.textContent=x;hr.appendChild(th)});
+ Q.forEach(([q],i)=>{const r=t.insertRow();r.insertCell().textContent=q;r.insertCell().textContent=LBL[S.r.a[i]]||"–";r.insertCell().textContent=LBL[S.r.b[i]]||"–"});
+ const e=$("#pdExtra");e.textContent="";[["Aufgefallen",v("notiz")],["Meine Regel",v("regel")],["Mein Vorhaben",v("vorhaben")]].forEach(([a,b])=>{if(!b)return;const p=document.createElement("p");p.style.margin="2px 0";const s=document.createElement("b");s.textContent=a+": ";p.append(s,b);e.appendChild(p)});
+ $("#pdDate").textContent=new Date().toLocaleDateString("de-DE")}
+$("#printDocBtn").onclick=()=>{document.body.classList.remove("class-only");renderPrint();window.print()};
+$("#printClassBtn").onclick=()=>{document.body.classList.add("class-only");renderPrint();window.print();setTimeout(()=>document.body.classList.remove("class-only"),500)};
+$("#reset").onclick=()=>{if(!confirm("Alle Angaben in dieser Werkstatt löschen?"))return;S={r:{a:["","","",""],b:["","","",""]},prep:[false,false,false]};try{localStorage.removeItem(KEY)}catch(e){}fill();render()};
+
+function render(){renderPrompt();renderRaster();stamp("a");stamp("b");renderFix()}
+
+/* Beispiel */
+let saved=null;
+function route(){if(location.hash==="#beispiel"){if(!demo){saved=JSON.parse(JSON.stringify(S));demo=true}S=JSON.parse(JSON.stringify(DEMO));$("#demoBar").classList.add("on")}
+ else if(demo){demo=false;S=saved||S;$("#demoBar").classList.remove("on")}fill();render()}
+$("#demoBack").onclick=e=>{e.preventDefault();history.replaceState(null,"",location.pathname);route()};
+window.addEventListener("hashchange",route);
+load();route();
+})();
+</script>
+</body>
+</html>

@@ -185,6 +185,10 @@ footer img{height:auto}
 <label class="f">Was hat geklappt?<textarea data-k="tOk" rows="2"></textarea></label>
 <label class="f">Was nicht?<textarea data-k="tNicht" rows="2" placeholder="z. B. erfundene Angaben, falsches Format"></textarea></label>
 <label class="f wide">Was muss ein Mensch nachprüfen?<input type="text" data-k="tPruef"></label>
+<label class="f">Gesamtzeit pro Durchgang <small>inklusive Prüfung und Nacharbeit</small><input type="text" data-k="tZeit" placeholder="z. B. 4 Minuten (ohne KI: 5)"></label>
+<label class="f">Anzahl geprüfter Ergebnisse<input type="number" min="0" data-k="tGepr" placeholder="z. B. 10"></label>
+<label class="f">Anzahl fehlerhafter Ergebnisse<input type="number" min="0" data-k="tFehl" placeholder="z. B. 2"></label>
+<p class="note wide" id="fq" aria-live="polite"></p>
 </div>
 <p class="sub">Ergebnis des Tests</p>
 <div class="chips" id="tErg"></div>
@@ -218,6 +222,11 @@ footer img{height:auto}
 <label class="f wide">Testfrage<input type="text" data-k="pocFrage" placeholder="z. B. Liest das Werkzeug 20 Beispielrechnungen korrekt aus?"></label>
 <label class="f">Erfolgsschwelle<input type="text" data-k="pocSchwelle" placeholder="z. B. mindestens 18 von 20 richtig"></label>
 <label class="f">Zeitrahmen<input type="text" data-k="pocZeit" placeholder="z. B. 4 Wochen"></label>
+<label class="f">Starttermin<input type="text" data-k="pocStart" placeholder="z. B. 15.1."></label>
+<label class="f wide">Abbruchkriterium<input type="text" data-k="pocAbbruch" placeholder="z. B. Fehlerquote über 10 % (fehlerhafte geteilt durch geprüfte Ergebnisse)"></label>
+<label class="f wide">Größtes Risiko <small>aus der Vorab-Rückschau</small><input type="text" data-k="pocRisiko" placeholder="z. B. Unter Zeitdruck prüft niemand mehr nach."></label>
+<label class="f wide">Gegenmaßnahme<input type="text" data-k="pocGegen" placeholder="z. B. Stichprobe: 5 Ergebnisse pro Woche prüft die Leitung"></label>
+<label class="f wide">Entscheidung <small>Start, Nachprüfung oder Verzicht, mit Begründung</small><input type="text" list="entsch" data-k="entsch" placeholder="z. B. Nachprüfung: erst Freigabe des Werkzeugs klären"><datalist id="entsch"><option value="Start"><option value="Nachprüfung"><option value="Verzicht"></datalist></label>
 </div>
 <p class="sub">Ready-Check: Was trifft schon zu?</p>
 <ul class="ready" id="ready"></ul>
@@ -273,10 +282,10 @@ const DEMO=Object.assign({},POOL.rechnung.d,{
 w1:"Wie könnten wir erreichen, dass Rechnungsdaten ohne Abtippen im System landen?",n1:"hoch",d1:"hoch",
 w2:"Wie könnten wir die Wartezeit bei der sachlichen Prüfung verkürzen?",n2:"hoch",d2:"niedrig",wahl:"1",
 wert:"0",eingabe:"Rechnung als PDF (ausgedachte Beispiele)",ergebnis:"Tabelle mit Lieferant, Rechnungsnummer, Datum, Netto, Umsatzsteuer, Brutto",pruefer:"Buchhaltung prüft jede Zeile vor der Buchung",typ:"1",amp:"y",
-tOk:"Lieferant, Rechnungsnummer und Beträge bei 4 von 5 Rechnungen richtig.",tNicht:"Bei einer Rechnung mit zwei Steuersätzen eine falsche Summe.",tPruef:"Beträge und Steuersätze",tErg:"teils",
+tOk:"Lieferant, Rechnungsnummer und Beträge bei 4 von 5 Rechnungen richtig.",tNicht:"Bei einer Rechnung mit zwei Steuersätzen eine falsche Summe.",tPruef:"Beträge und Steuersätze",tErg:"teils",tZeit:"3 Minuten pro Rechnung inklusive Prüfung (ohne KI: 6)",tGepr:"5",tFehl:"1",
 imp:[4,3,4,2],auf:[2,3,2,2],
 name:"Rechnungen auslesen",rolle:"Leitung Buchhaltung",aufgabe:"Die Buchhaltung erhält vorbefüllte Rechnungsdaten und prüft sie vor der Buchung.",messgr:"Minuten pro Rechnung; Anteil fehlerfrei ausgelesener Felder",
-pocFrage:"Liest das freigegebene Werkzeug 20 ausgedachte Beispielrechnungen korrekt aus?",pocSchwelle:"mindestens 18 von 20 ohne Korrektur",pocZeit:"4 Wochen",
+pocFrage:"Liest das freigegebene Werkzeug 20 ausgedachte Beispielrechnungen korrekt aus?",pocSchwelle:"mindestens 18 von 20 ohne Korrektur",pocZeit:"4 Wochen",pocStart:"in zwei Wochen",pocAbbruch:"mehr als 2 von 20 Rechnungen mit falschem Betrag",pocRisiko:"Unter Zeitdruck werden Beträge nicht mehr nachgerechnet.",pocGegen:"Leitung prüft jede Woche 5 Rechnungen stichprobenartig.",entsch:"Nachprüfung: erst Freigabe des Werkzeugs durch die IT klären",
 ready:[true,true,true,true,true,false,true,true,false,true],naechst:"Bis 15.1. kläre ich mit der IT, welches Werkzeug für Rechnungen freigegeben ist."});
 
 const blank=()=>({steps:[["",""],["",""],["",""],["",""],["",""],["",""]],imp:[0,0,0,0],auf:[0,0,0,0],ready:Array(10).fill(false)});
@@ -330,6 +339,7 @@ function drawMx(svg,i,a,small){const NS="http://www.w3.org/2000/svg";svg.textCon
 /* Schritt 5 */
 READY.forEach((t,i)=>{const li=el("li");const lab=el("label");const cb=el("input");cb.type="checkbox";cb.dataset.r=i;cb.onchange=()=>{S.ready[i]=cb.checked;render();save()};lab.append(cb,el("span",null,t));li.appendChild(lab);$("#ready").appendChild(li)});
 
+function fq(){const g=+S.tGepr||0,f=+S.tFehl||0;if(!S.tGepr)return "";return g>0?f+" von "+g+" geprüften Ergebnissen fehlerhaft = "+Math.round(f/g*100)+" %":"Fehlerquote nicht bestimmbar (keine geprüften Ergebnisse)"}
 function fill(){$$("[data-k]").forEach(e=>e.value=S[e.dataset.k]||"");
  $$("[data-si]").forEach(e=>e.value=(S.steps[+e.dataset.si]||["",""])[0]);$$("[data-sp]").forEach(e=>e.value=(S.steps[+e.dataset.sp]||["",""])[1]);
  $$("input[name=wahl]").forEach(r=>r.checked=S.wahl===r.value);$$("#ready input").forEach(cb=>cb.checked=!!S.ready[+cb.dataset.r])}
@@ -351,8 +361,9 @@ function render(){
  const n=S.ready.filter(Boolean).length,c=$("#count");c.textContent="";c.append(n+" von 10 · ");const m=el("mark",null,n>=8?"startklar":"noch nicht startklar");c.appendChild(m);c.append(n>=8?"":" (ab 8 von 10)");
  const ol=$("#openList");ol.textContent="";READY.forEach((t,k)=>{if(!S.ready[k]){ol.appendChild(el("li",null,"Offen: "+t))}});
  $("#bTitle").textContent=v("name")||"Pilotsteckbrief";
+ {const e=$("#fq");if(e)e.textContent=S.tGepr?"Fehlerquote: "+fq():"Fehlerquote: erst bestimmbar, wenn die Anzahl geprüfter Ergebnisse eingetragen ist.";}
  const typ=TYP[+S.typ],wert=WERT[+S.wert],ampl=AMP.find(x=>x[0]===S.amp),te=TERG.find(x=>x[0]===S.tErg);
- dd($("#bList"),[["Frage",frage()],["Aufgabe",v("aufgabe")],["Verantwortlich",v("rolle")],["Wert",S.wert!==""&&wert?wert[0]:""],["Typ",S.typ!==""&&typ?typ[0]:""],["Daten",ampl?ampl[1]+": "+ampl[2]:""],["Messgröße",v("messgr")],["Einordnung",q?QUAD[q][0]+" (Impact "+fmt(i)+", Aufwand "+fmt(a)+")":""],["Live-Test",te?te[1]:""],["PoC",[v("pocFrage"),v("pocSchwelle"),v("pocZeit")].filter(Boolean).join(" · ")],["Ready-Check",n+" von 10"]]);
+ dd($("#bList"),[["Frage",frage()],["Aufgabe",v("aufgabe")],["Verantwortlich",v("rolle")],["Wert",S.wert!==""&&wert?wert[0]:""],["Typ",S.typ!==""&&typ?typ[0]:""],["Daten",ampl?ampl[1]+": "+ampl[2]:""],["Messgröße",v("messgr")],["Einordnung",q?QUAD[q][0]+" (Impact "+fmt(i)+", Aufwand "+fmt(a)+")":""],["Live-Test",[te?te[1]:"",v("tZeit")&&"Gesamtzeit "+v("tZeit"),fq()].filter(Boolean).join(" · ")],["PoC",[v("pocFrage"),v("pocSchwelle"),v("pocZeit")].filter(Boolean).join(" · ")],["Start",v("pocStart")],["Abbruch",v("pocAbbruch")],["Risiko",[v("pocRisiko"),v("pocGegen")&&"Gegenmaßnahme: "+v("pocGegen")].filter(Boolean).join(" · ")],["Ready-Check",n+" von 10"],["Entscheidung",v("entsch")]]);
 }
 
 /* Druck */
@@ -363,7 +374,7 @@ function renderPrint(){const i=mean(S.imp),a=mean(S.auf),q=quad(i,a),typ=TYP[+S.
  dd($("#pdL"),[["Wert",S.wert!==""&&wert?wert[0]:""],["Typ",S.typ!==""&&typ?typ[0]:""],["Eingabe → Ergebnis",[v("eingabe"),v("ergebnis")].filter(Boolean).join(" → ")],["Prüfung durch",v("pruefer")],["Daten",ampl?ampl[1]+": "+ampl[2]:""],["Live-Test",(te?te[1]+". ":"")+[v("tOk")&&"Geklappt: "+v("tOk"),v("tNicht")&&"Nicht: "+v("tNicht"),v("tPruef")&&"Nachprüfen: "+v("tPruef")].filter(Boolean).join(" ")]]);
  drawMx($("#pdMx"),i,a,true);
  dd($("#pdB"),[["Impact",fmt(i)+(i!=null?" ("+IMP.map((f,k)=>f[0]+" "+S.imp[k]).join(", ")+")":"")],["Aufwand",fmt(a)+(a!=null?" ("+AUF.map((f,k)=>f[0]+" "+S.auf[k]).join(", ")+")":"")],["Einordnung",q?QUAD[q][0]+". "+QUAD[q][1]:""],["Messgröße",v("messgr")]]);
- dd($("#pdP"),[["Testfrage",v("pocFrage")],["Erfolgsschwelle",v("pocSchwelle")],["Zeitrahmen",v("pocZeit")]]);
+ dd($("#pdP"),[["Testfrage",v("pocFrage")],["Erfolgsschwelle",v("pocSchwelle")],["Zeitrahmen",v("pocZeit")],["Starttermin",v("pocStart")],["Abbruchkriterium",v("pocAbbruch")],["Größtes Risiko",v("pocRisiko")],["Gegenmaßnahme",v("pocGegen")],["Live-Test",[v("tZeit")&&"Gesamtzeit "+v("tZeit"),fq()].filter(Boolean).join(" · ")],["Entscheidung",v("entsch")]]);
  const n=S.ready.filter(Boolean).length;$("#pdR").textContent=n+" von 10 Kriterien erfüllt: "+(n>=8?"startklar.":"noch nicht startklar (ab 8 von 10).");
  const ul=$("#pdO");ul.textContent="";READY.forEach((t,k)=>{if(!S.ready[k])ul.appendChild(el("li",null,"Offen: "+t))});
  $("#pdN").textContent=v("naechst")||"–"}

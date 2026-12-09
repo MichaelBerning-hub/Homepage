@@ -270,7 +270,7 @@ const ST=[
   {k:"TEAM",i:"team",t:"Team-Detektiv",w:"nach Phase 5: Detektiv-Runde",c:"#ef6f61",r:-4},
   {k:"REGEL",i:"regel",t:"Regel-Finder",w:"nach Phase 6: Detektiv-Regeln",c:"#7b6cd9",r:10},
   {k:"PRUEFER",i:"check",t:"Geprüft ohne KI",w:"nach Phase 7: Check ohne KI",c:"#3a9a4c",r:-7}];
-const DEMO={a:0,n:0,kid:"Mia",got:ST.map(x=>x.k),rules:["Woher kommt das?","Genau hinschauen: Hände, Schrift, Schatten","Steht es auch woanders?","Zu perfekt? Dann aufpassen!","Im Zweifel Erwachsene fragen"],fall:["Foto vom Riesen-Eichhörnchen im Klassenchat","Nur „mein Cousin“, keine Quelle","Nirgends, keine Zeitung berichtet","Nein, Größe und Schatten stimmen nicht"],urteil:"sicher KI",nr:"4821",d:new Date().toLocaleDateString("de-DE")};
+const DEMO={a:0,n:0,kid:"Mia",got:ST.map(x=>x.k),rules:["Woher kommt das?","Genau hinschauen: Hände, Schrift, Schatten","Steht es auch woanders?","Zu perfekt? Dann aufpassen!","Im Zweifel Erwachsene fragen"],fall:["Foto vom weißen Eichhörnchen im Klassenchat","Nur „mein Cousin“, keine Quelle","Nirgends, keine Zeitung berichtet","Nicht ganz: Pfote und Schatten wirken unecht"],urteil:"nicht sicher",nr:"4821",d:new Date().toLocaleDateString("de-DE")};
 let real=null;
 const KEY="ki-detektiv-ausweis-v1";
 let s={a:0,n:0,kid:"",got:[],rules:["","","","",""],fall:["","","",""],urteil:"",nr:"",d:""};

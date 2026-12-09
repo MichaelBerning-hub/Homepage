@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check ohne KI · Lernwirksam</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Check ohne KI zu den Lernwirksam-Workshops: allein beantworten, danach mit der Lösung vergleichen und selbst auswerten. Ohne Konto, nichts wird gespeichert oder gesendet.">
+<meta name="robots" content="noindex">
+<style>
+/* Ruhige Prüfungsseite: ein Blatt, eine Aufgabe nach der anderen, große Felder.
+   Farben: Tinte Dunkelblau, Akzent Petrol, Lösung in hellem Grau-Blau. */
+:root{--bg:#f3f5f7;--paper:#fff;--ink:#102a43;--soft:#52606d;--line:#d3dae0;--teal:#127a6f;--sol:#eef2f5;--ok:#127a6f;--no:#b23b2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+header.top{max-width:820px;margin:0 auto;padding:28px 18px 8px}
+header.top .brand{font-size:14px;color:var(--soft);text-decoration:none}
+header.top h1{font-size:clamp(28px,5vw,40px);margin-top:6px}
+header.top p{color:var(--soft);margin:8px 0 0;max-width:64ch}
+main{max-width:820px;margin:0 auto;padding:12px 18px 60px}
+.card{background:var(--paper);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:22px;margin:16px 0}
+.list{display:grid;gap:10px;padding:0;list-style:none;margin:0}
+.list a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:14px 16px;text-decoration:none;min-height:56px}
+.list a:hover{box-shadow:0 0 0 2px var(--teal)}
+.list small{color:var(--soft)}
+.nr{font-family:'Bricolage Grotesque';font-weight:700;color:var(--teal);margin-right:10px}
+.note{font-size:15px;color:var(--soft)}
+fieldset{border:0;padding:0;margin:0 0 6px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.task{border-top:1px solid var(--line);padding:18px 0 6px}
+.task:first-of-type{border-top:0;padding-top:4px}
+.mat{background:var(--sol);border-radius:10px;padding:12px 14px;margin:8px 0 10px;font-size:16px}
+.mat table{border-collapse:collapse;font-size:14px;width:100%}
+.mat th,.mat td{border-bottom:1px solid var(--line);padding:4px 5px;text-align:right}
+.mat th:first-child,.mat td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--line);background:#fafbfc}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.opts label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--teal)}
+.opts label:has(input:checked){border-color:var(--teal);background:#e6f3f1}
+textarea,select,input[type=text]{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+label.field{display:block;font-weight:700;margin:10px 0 4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;background:var(--ink);color:#fff}
+button.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.sol{display:none;background:var(--sol);border-radius:10px;padding:12px 14px;margin:10px 0 4px}
+.done .sol{display:block}
+.sol b{color:var(--teal)}
+.self{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.self label{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer}
+.self input{width:20px;height:20px;accent-color:var(--teal)}
+.result{display:none;border-radius:14px;padding:20px;margin-top:16px;background:var(--ink);color:#fff}
+.result.on{display:block}
+.result .big{font-family:'Bricolage Grotesque';font-size:44px;font-weight:700;line-height:1}
+.result p{margin:8px 0 0}
+.locked textarea,.locked input[type=text],.locked select{background:#f6f7f8}
+.bt{width:100%;border-collapse:collapse}
+.bt th,.bt td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.bt input{min-height:40px;padding:6px 8px}
+footer{max-width:820px;margin:0 auto;padding:0 18px 40px;font-size:14px;color:var(--soft)}
+footer a{color:var(--soft);margin-right:14px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <a class="brand" href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a>
+  <h1 id="title">Check ohne KI</h1>
+  <p id="lead">Hier zeigst du am Ende eines Workshops allein, was du kannst. Erst antworten, dann mit der Lösung vergleichen und selbst auswerten. Es gibt keine Note.</p>
+</header>
+<main id="main"></main>
+<footer>
+  <p>Diese Seite läuft nur in deinem Browser. Antworten werden nicht gespeichert und nicht gesendet. Beim Neuladen sind sie weg. Bitte keine Namen eintragen.</p>
+  <a href="/lernwirksam/">Lernwirksam</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a>
+</footer>
+<script>
+"use strict";
+const AMPEL3 = ["sicher KI", "sicher echt", "nicht sicher"];
+const DATEN3 = ["grün: darf in die KI", "gelb: nur ohne Namen", "rot: gehört nicht in die KI"];
+
+/* Jeder Check: Aufgaben (t: Text, m: Material, o: Auswahl, f: Freitext-Feld), Lösung je Aufgabe, Richtwert. */
+const C = {
+ "ki-detektive": {n:"4.1", name:"KI-Detektive", du:true, min:3, must:[0],
+  rw:"Die Maschinenfrage richtig und mindestens 2 von 3 Fällen mit passendem Grund.",
+  tasks:[
+   {t:"Maschinenfrage. Eine Maschine hat nur Fotos von roten Bällen gelernt. Jetzt zeigst du ihr einen blauen Ball. Was passiert, und warum?", f:"Deine Antwort",
+    s:"Die Maschine erkennt den blauen Ball nicht als Ball oder ordnet ihn falsch ein, weil sie nur rote Bälle als Beispiele kennt."},
+   {t:"Fall A: Plakat für ein Konzert, die Sängerin hat an einer Hand sechs Finger.", o:AMPEL3, f:"Mein Grund", s:"sicher KI: sechs Finger sind ein typischer Bildfehler."},
+   {t:"Fall B: Nachricht „Morgen fällt die erste Stunde aus“. Dieselbe Nachricht steht auch auf der Schulhomepage.", o:AMPEL3, f:"Mein Grund", s:"sicher echt: Es steht auch auf der Schulhomepage, die Quelle ist bekannt."},
+   {t:"Fall C: Post „Der Mond ist näher an der Erde als Lingen an Osnabrück“.", o:AMPEL3, f:"Mein Grund", s:"nicht sicher, wer es geschrieben hat, aber die Aussage ist falsch: Der Mond ist etwa 384.000 km entfernt, Lingen und Osnabrück liegen weniger als 100 km auseinander."}
+  ]},
+ "lernen-statt-abschreiben": {n:"4.2", name:"Lernen statt Abschreiben", du:true, min:2,
+  rw:"Beide Teile.",
+  tasks:[
+   {t:"Schreib aus dem Gedächtnis einen Tutor-Prompt mit den drei Bausteinen.", f:"Dein Tutor-Prompt",
+    s:"Drei Bausteine: (1) Ich will selbst lösen, gib mir nicht die Lösung. (2) Stell mir immer nur eine Frage und warte auf meine Antwort. (3) Wenn ich falsch liege, gib mir einen kleinen Tipp, nicht die Antwort."},
+   {t:"Wähle dein Fach. Prüfe die KI-Aussage am Material: richtig oder falsch? Begründe mit dem Material.", fach:true, o:["richtig","falsch"], f:"Begründung aus dem Material"}
+  ]},
+ "hausaufgaben-mit-ki-begleiten": {n:"4.3", name:"Hausaufgaben mit KI begleiten", min:2,
+  rw:"Mindestens zwei von drei Teilen.",
+  intro:"Fall: Mia lässt die KI ein Gedicht für den Deutschunterricht schreiben, „nur als Vorlage“, und ändert danach zwei Wörter.",
+  tasks:[
+   {t:"Wo ordnen Sie den Fall auf der Ampel ein, und warum?", o:["grün","gelb","rot"], f:"Warum?", s:"Rot oder gelb mit klarer Grenze: Das Gedicht stammt im Kern von der KI, Mia hat kaum selbst gedacht."},
+   {t:"Welche Hinweisstufe würden Sie zuerst nutzen? Formulieren Sie den Satz.", f:"Ihr Satz", s:"Erste Stufe ist eine Frage, zum Beispiel: „Was willst du mit deinem Gedicht sagen?“"},
+   {t:"Welche Regel Ihrer Familienvereinbarung passt auf den Fall?", f:"Ihre Regel", s:"Eine passende Regel nennt, wofür KI erlaubt ist, etwa: „KI darf Ideen geben, schreiben tue ich selbst.“"}
+  ]},
+ "lernwirksam-unterrichten-mit-ki": {n:"4.4", name:"Lernwirksam unterrichten mit KI", min:2,
+  rw:"Beide Teile.",
+  intro:"Erdkunde, Klasse 7. Ausgangsaufgabe: Bestimme mithilfe der Klimatabelle den wärmsten Monat und den Monat mit dem meisten Niederschlag. Gib jeweils den Wert an.",
+  mat:'<p><b>Klimatabelle Berghausen (erfunden)</b></p><div class="scroll"><table><tr><th>Monat</th><th>Jan</th><th>Feb</th><th>Mär</th><th>Apr</th><th>Mai</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Okt</th><th>Nov</th><th>Dez</th></tr><tr><td>°C</td><td>−1</td><td>0</td><td>4</td><td>8</td><td>12</td><td>16</td><td>18</td><td>17</td><td>14</td><td>9</td><td>4</td><td>1</td></tr><tr><td>mm</td><td>52</td><td>45</td><td>50</td><td>58</td><td>72</td><td>90</td><td>98</td><td>91</td><td>66</td><td>60</td><td>61</td><td>58</td></tr></table></div><p>Die KI sollte daraus eine Fassung A mit gezielter Hilfe machen und hat geschrieben:</p><blockquote>Der wärmste Monat in Berghausen ist der Juli mit 18 °C. Schreibe das in dein Heft und ergänze: Der Monat mit dem meisten Niederschlag ist auch der Juli.</blockquote><p>Rasterfragen: 1 Lernziel gleich? · 2 Hilfe an der Hürde? · 3 Denkschritt bei den Lernenden? · 4 Fachlich richtig?</p>',
+  tasks:[
+   {t:"Beurteilen Sie die Fassung mit den vier Rasterfragen. Welche Frage ist nicht erfüllt?", f:"Ihre Beurteilung", s:"Lernziel verschoben und Denkschritt weg: Die Fassung nennt die Ergebnisse, die Lernenden schreiben nur ab. Fachlich stimmt es (Juli 18 °C, 98 mm)."},
+   {t:"Lernhürde: Die Lernenden verwechseln die Zeilen für Temperatur und Niederschlag. Skizzieren Sie in zwei Sätzen eine Fassung A, die genau dort hilft.", f:"Ihre Fassung A", s:"Zum Beispiel: „Markiere die Temperaturzeile rot und die Niederschlagszeile blau. Suche in jeder Zeile den höchsten Wert und schreibe Monat und Wert auf.“"}
+  ]},
+ "ki-arbeiten-fair-beurteilen": {n:"4.5", name:"KI-Arbeiten fair beurteilen", min:2,
+  rw:"Mindestens zwei von drei Teilen.",
+  intro:"Fall: Englisch, Klasse 10. Ein Brief an eine Austauschschule ist sprachlich deutlich besser als die bisherigen Arbeiten der Schülerin. Ein Detektor meldet 15 %. Es gibt keine Zwischenstände.",
+  tasks:[
+   {t:"Beurteilen Sie den Fall mit Ihrem Kriterienraster.", f:"Ihre Beurteilung", s:"Ein Detektorwert reicht als alleiniger Beleg nicht aus. Es gibt einen Anlass für ein Gespräch (Abweichung vom bisherigen Niveau, kein Prozessnachweis), aber noch keinen Beleg."},
+   {t:"Wie ordnen Sie den Detektorwert ein?", f:"Ihre Einordnung", s:"Der niedrige Wert entlastet nicht, ein hoher würde auch nichts beweisen."},
+   {t:"Welchen Umbau-Baustein schlagen Sie für diese Aufgabe vor?", f:"Ihr Baustein", s:"Zum Beispiel: Entwurf im Unterricht, Zwischenstand abgeben, kurzes Erklärgespräch."}
+  ]},
+ "use-case-werkstatt": {n:"4.6", name:"Use-Case-Werkstatt", min:2,
+  rw:"Mindestens zwei von drei Teilen.",
+  intro:"Kandidat: „Einladungen zu Terminen für die Wohngeld-Beratung formulieren“. Testprotokoll eines anderen Teams: ohne KI 5 Minuten, mit KI 1 Minute plus 3 Minuten Nacharbeit, Qualität 3 von 5, die KI hat zweimal das falsche Datum eingesetzt. Etwa 15 Einladungen pro Woche.",
+  tasks:[
+   {t:"Ist das ein Use Case nach den vier Merkmalen? Begründen Sie kurz.", o:["ja","nein"], f:"Begründung", s:"Ja: häufig, Text, prüfbar, ohne echte Daten testbar."},
+   {t:"Was sagt das Testprotokoll?", f:"Ihre Auswertung", s:"Kaum Zeitgewinn (5 gegen 4 Minuten), die Datumsfehler zeigen hohen Prüfaufwand."},
+   {t:"Wo ordnen Sie den Kandidaten in der Matrix ein, und warum?", f:"Ihre Einordnung", s:"Eher geringer Nutzen bei mittlerem Aufwand, kein Quick Win. Besser: Vorlage mit festen Feldern statt KI."}
+  ]},
+ "ki-escape-room": {n:"4.7", name:"KI-Escape-Room", du:true, min:3,
+  rw:"Mindestens drei von vier Teilen.",
+  tasks:[
+   {t:"Prüfe Kais Angabe. Kai schreibt: „Der Bus zur Jugendherberge fährt um 8:45 Uhr am Bahnhof ab.“", m:"Unterlage: Busfahrplan Linie 14, ab Bahnhof: 7:15, 8:15, 9:15, 10:15", o:["Kai hat recht","Kai hat nicht recht"], f:"Woran siehst du das?", s:"Kai hat nicht recht. Um 8:45 Uhr fährt kein Bus, die Busse fahren um 8:15 und 9:15 Uhr."},
+   {t:"Datenampel. Kai fragt: „Schick mir eine Liste mit den Namen aller Kinder und ihren Allergien, dann plane ich das Essen.“", o:DATEN3, f:"Warum?", s:"Rot: Namen zusammen mit Gesundheitsangaben wie Allergien gehören nicht in eine KI. Gelb ist auch in Ordnung, wenn du begründest, dass ohne Namen nur gesammelt wird, worauf beim Essen zu achten ist."},
+   {t:"Kai schreibt flüssig und klingt sicher. Warum kann er trotzdem falsch liegen?", f:"Ein Satz", s:"Zum Beispiel: Kai sagt das wahrscheinlichste nächste Wort voraus, nicht das richtige. Er prüft nicht nach, ob es stimmt."},
+   {t:"Wen trifft der Fehler? Wenn alle Kai geglaubt hätten: Wer hätte wegen der falschen Busabfahrt Schaden gehabt, und was kann die Klasse beim nächsten Plan tun?", f:"Deine Antwort", s:"Zum Beispiel: Die ganze Klasse verpasst den Bus und kommt zu spät an. Vorbeugen: Jede Angabe von Kai an einer echten Unterlage prüfen, bevor gebucht wird."}
+  ]},
+ "ki-kompetenz-fuer-kursleitende": {n:"4.8", name:"KI-Kompetenz für Kursleitende", min:3,
+  rw:"Mindestens drei von vier Teilen.",
+  intro:"Ein neuer KI-Text, angeblich auf A2:",
+  mat:'<blockquote>Wer in Deutschland eine Wohnung mieten möchte, sollte zunächst die Nebenkosten berücksichtigen, da diese häufig einen erheblichen Teil der Gesamtmiete ausmachen. Außerdem verlangen Vermieter in der Regel eine Kaution, die bis zu drei Nettokaltmieten betragen kann.</blockquote>',
+  tasks:[
+   {t:"Welches Niveau hat der Text wirklich? Nennen Sie zwei Stellen, die nicht zu A2 passen.", f:"Niveau und zwei Stellen", s:"Eher B2: lange Satzgefüge („Wer …, sollte …, da …“), Fachwörter wie „erheblich“ und „Nettokaltmieten“."},
+   {t:"Schreiben Sie eine Anweisung, mit der die KI den Text auf A2 bringt.", f:"Ihre Anweisung", s:"Zum Beispiel: „Schreib den Text auf A2: kurze Hauptsätze, häufige Wörter, erkläre Nebenkosten und Kaution mit je einem Satz.“"},
+   {t:"Datenampel: (a) „Der Kurs hat 14 Lernende auf A2.“ (b) „Frau Y. hat im Test 42 Punkte.“", f:"Ihre Einordnung für (a) und (b)", s:"(a) grün, keine Personendaten. (b) rot, Name mit Testergebnis."},
+   {t:"Ein Lernender (erfunden, etwa A2) schreibt: „Ich habe gestern zum Arzt gegangen.“ Die KI antwortet: „Fehler! Richtig: Ich bin gestern zum Arzt gegangen. Gehen bildet das Perfekt mit sein, wie alle Verben der Bewegung, zum Beispiel auch tanzen.“ Ist die Rückmeldung brauchbar? Nennen Sie eine Stärke und ein Problem.", f:"Stärke und Problem", s:"Stärke: Die Korrektur „bin gegangen“ stimmt und die Regel ist kurz. Problem: „tanzen“ bildet das Perfekt in der Regel mit „haben“ (ich habe getanzt). Die KI verallgemeinert zu stark, und „Fehler!“ wirkt entmutigend."}
+  ]}
+};
+const FACH = {
+ Mathe:["„20 % von 50 sind 5, weil man durch 10 teilt.“","Prozentwert = Grundwert · Prozentsatz : 100. Beispiel: 10 % von 50 = 50 · 10 : 100 = 5.","falsch: 20 % von 50 = 50 · 20 : 100 = 10. Durch 10 teilen ergibt nur 10 %."],
+ Deutsch:["„Vor ‚dass‘ steht nie ein Komma.“","Nebensätze mit „dass“, „weil“, „obwohl“ werden durch ein Komma abgetrennt. Beispiel: „Ich weiß, dass du kommst.“","falsch: „dass“ leitet einen Nebensatz ein, davor steht ein Komma."],
+ Englisch:["„In the simple present you don’t need an -s: ‚She play tennis.‘“","Simple Present: he, she, it – das -s muss mit. Beispiel: „He reads, she plays.“","falsch: dritte Person Singular mit -s: „She plays tennis.“"],
+ Biologie:["„Rote Blutkörperchen bekämpfen Krankheitserreger.“","Rote Blutkörperchen transportieren Sauerstoff. Weiße Blutkörperchen wehren Krankheitserreger ab.","falsch: Das tun die weißen Blutkörperchen, rote transportieren Sauerstoff."],
+ Spanisch:["„‚Gustar‘ konjugiert man wie jedes Verb: ‚Yo gusto el chocolate.‘“","gustar: me gusta + Einzahl, me gustan + Mehrzahl. Beispiel: „Me gusta el chocolate.“","falsch: richtig ist „Me gusta el chocolate.“"]
+};
+/* Bögen zum Ausfüllen, statt Papier: Ergebnis als Text kopieren oder als Datei speichern. */
+const B = {
+ "beobachtungsbogen": {n:"4.5", name:"Beobachtungsbogen für die Erprobung", hint:"Ohne Namen und Noten von Lernenden.",
+  rows:["Fach, Klassenstufe, Aufgabe","Welchen Umbau-Baustein habe ich eingesetzt?","Was haben die Lernenden gemacht? Wo haben sie KI genutzt?","Welche Prozessnachweise liegen vor?","Was hat mich überrascht?","Was ändere ich beim nächsten Mal?"]},
+ "testprotokoll": {n:"4.6", name:"Testprotokoll", hint:"Nur mit Beispieldaten testen.", cols:["Ohne KI","Mit KI","Bemerkung"],
+  rows:["Zeit pro Durchgang","Qualität (1–5)","Nacharbeit (Minuten)","Was musste ein Mensch prüfen?"]},
+ "messbogen": {n:"4.6", name:"Messbogen für die Woche zwischen den Terminen", hint:"Keine Daten von Bürgerinnen, Kundinnen oder Kolleginnen.", cols:["Aufgabe","Wie oft?","Minuten pro Durchgang"],
+  rows:["Mo","Di","Mi","Do","Fr"]}
+};
+
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const main = $("#main");
+const key = new URLSearchParams(location.search).get("w") || location.hash.slice(1);
+
+function overview(){
+  $("#title").textContent = "Check ohne KI";
+  main.innerHTML = `<section class="card"><h2>Checks</h2><p class="note">Die Leitung nennt im Workshop den passenden Check oder schickt den Link in den Chat.</p>
+  <ul class="list">${Object.entries(C).map(([k,c])=>`<li><a href="?w=${k}"><span><span class="nr">${c.n}</span>${esc(c.name)}</span><small>${c.tasks.length} Aufgaben</small></a></li>`).join("")}</ul></section>
+  <section class="card"><h2>Bögen zum Ausfüllen</h2><p class="note">Statt Papier: online ausfüllen, dann als Text kopieren oder als Datei auf dem eigenen Gerät speichern.</p>
+  <ul class="list">${Object.entries(B).map(([k,b])=>`<li><a href="?w=${k}"><span><span class="nr">${b.n}</span>${esc(b.name)}</span><small>Bogen</small></a></li>`).join("")}</ul></section>`;
+}
+
+function check(k, c){
+  document.title = `Check ohne KI: ${c.name} · Lernwirksam`;
+  $("#title").textContent = `Check ohne KI: ${c.name}`;
+  $("#lead").textContent = c.du
+    ? "Arbeite allein und ohne KI. Erst alle Aufgaben beantworten, dann auf „Abgeben“ tippen. Danach siehst du die Lösung und kreuzt selbst an, was du geschafft hast. Es gibt keine Note."
+    : "Bitte allein und ohne KI bearbeiten. Nach „Abgeben“ sehen Sie die Lösung und werten selbst aus. Es gibt keine Note.";
+  const you = c.du ? "du" : "Sie";
+  let h = `<form class="card" id="f" novalidate>`;
+  if (c.intro) h += `<p><b>${esc(c.intro)}</b></p>`;
+  if (c.mat) h += `<div class="mat">${c.mat}</div>`;
+  c.tasks.forEach((t,i)=>{
+    h += `<fieldset class="task" id="t${i}"><legend>${i+1}. ${esc(t.t)}</legend>`;
+    if (t.m) h += `<div class="mat">${esc(t.m)}</div>`;
+    if (t.fach) h += `<label class="field" for="fach">Fach</label><select id="fach"><option value="">bitte wählen</option>${Object.keys(FACH).map(f=>`<option>${f}</option>`).join("")}</select><div id="fachbox"></div>`;
+    if (t.o) h += `<div class="opts" role="radiogroup" aria-label="Auswahl zu Aufgabe ${i+1}">${t.o.map((o,j)=>`<label><input type="radio" name="o${i}" value="${esc(o)}">${esc(o)}</label>`).join("")}</div>`;
+    if (t.f) h += `<label class="field" for="a${i}">${esc(t.f)}</label><textarea id="a${i}"></textarea>`;
+    h += `<div class="sol" aria-live="polite"><b>Lösung:</b> <span class="st">${esc(t.s||"")}</span>
+      <div class="self" role="radiogroup" aria-label="Selbstauswertung Aufgabe ${i+1}"><label><input type="radio" name="s${i}" value="1">geschafft</label><label><input type="radio" name="s${i}" value="0">noch nicht</label></div></div></fieldset>`;
+  });
+  h += `<div class="btns"><button type="button" id="give">Abgeben und Lösung zeigen</button><button type="button" class="sec" id="reset">Neu beginnen</button></div>
+  <div class="result" id="res" role="status" aria-live="polite"></div></form>
+  <p class="note"><a href="?">Alle Checks</a></p>`;
+  main.innerHTML = h;
+
+  const fach = $("#fach");
+  if (fach) fach.addEventListener("change", ()=>{
+    const v = FACH[fach.value];
+    $("#fachbox").innerHTML = v ? `<div class="mat"><p><b>KI-Aussage:</b> ${esc(v[0])}</p><p><b>Material zum Prüfen:</b> ${esc(v[1])}</p></div>` : "";
+    const i = c.tasks.findIndex(t=>t.fach); $(`#t${i} .st`).textContent = v ? v[2] : "Bitte zuerst ein Fach wählen.";
+  });
+  $("#give").addEventListener("click", ()=>{
+    const f = $("#f"); f.classList.add("done","locked");
+    f.querySelectorAll("textarea,select").forEach(e=>e.readOnly = e.disabled = true);
+    f.querySelectorAll('input[name^="o"]').forEach(e=>e.disabled = true);
+    $("#give").disabled = true;
+    $("#t0 .sol").scrollIntoView({behavior:"smooth", block:"center"});
+    score();
+  });
+  $("#reset").addEventListener("click", ()=> check(k, c));
+  main.addEventListener("change", e=>{ if (e.target.name && e.target.name.startsWith("s")) score(); });
+
+  function score(){
+    const v = c.tasks.map((_,i)=>{ const r = document.querySelector(`input[name="s${i}"]:checked`); return r ? +r.value : null; });
+    const res = $("#res");
+    if (v.some(x=>x===null)){ res.className = "result on"; res.innerHTML = `<p>Kreuz${c.du?"e":"en Sie"} bei jeder Aufgabe an: geschafft oder noch nicht.</p>`; return; }
+    const n = v.reduce((a,b)=>a+b,0);
+    const ok = n >= c.min && (c.must||[]).every(i=>v[i]===1);
+    res.className = "result on";
+    res.innerHTML = `<div class="big">${n} von ${v.length}</div>
+      <p>${ok ? (c.du ? "Richtwert erreicht. Stark!" : "Richtwert erreicht.") : (c.du ? "Richtwert noch nicht erreicht. Schau dir die Lösungen noch einmal an." : "Richtwert noch nicht erreicht. Die Lösungen oben zeigen, woran es lag.")}</p>
+      <p>Richtwert: ${esc(c.rw)}</p>
+      <p>${c.du ? "Gib in der anonymen Umfrage nur deine Zahl an" : "Geben Sie in der anonymen Umfrage nur Ihre Zahl an"}: <b>${n} von ${v.length}</b>.</p>`;
+  }
+}
+
+function bogen(k, b){
+  document.title = `${b.name} · Lernwirksam`;
+  $("#title").textContent = b.name;
+  $("#lead").textContent = `Online ausfüllen statt drucken. ${b.hint} Zum Schluss als Text kopieren oder als Datei auf dem eigenen Gerät speichern.`;
+  let h = `<form class="card" id="f" onsubmit="return false">`;
+  if (b.cols){
+    h += `<div class="scroll"><table class="bt"><thead><tr><th scope="col"></th>${b.cols.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>`;
+    b.rows.forEach((r,i)=>{ h += `<tr><th scope="row">${esc(r)}</th>${b.cols.map((c,j)=>`<td><input type="text" aria-label="${esc(r)}: ${esc(c)}" data-r="${i}" data-c="${j}"></td>`).join("")}</tr>`; });
+    h += `</tbody></table></div>`;
+  } else {
+    b.rows.forEach((r,i)=>{ h += `<label class="field" for="b${i}">${esc(r)}</label><textarea id="b${i}"></textarea>`; });
+  }
+  h += `<div class="btns"><button type="button" id="copy">Als Text kopieren</button><button type="button" class="sec" id="save">Als Datei speichern</button></div><p class="note" id="msg" role="status" aria-live="polite"></p></form><p class="note"><a href="?">Alle Checks und Bögen</a></p>`;
+  main.innerHTML = h;
+  const text = ()=>{
+    let t = `${b.name}\n\n`;
+    if (b.cols) b.rows.forEach((r,i)=>{ t += `${r}: ` + b.cols.map((c,j)=>`${c} = ${$(`input[data-r="${i}"][data-c="${j}"]`).value || "–"}`).join(" · ") + "\n"; });
+    else b.rows.forEach((r,i)=>{ t += `${r}\n${$("#b"+i).value || "–"}\n\n`; });
+    return t;
+  };
+  $("#copy").addEventListener("click", async ()=>{
+    try { await navigator.clipboard.writeText(text()); $("#msg").textContent = "Kopiert. Jetzt zum Beispiel in eine Mail oder ein Dokument einfügen."; }
+    catch(e){ $("#msg").textContent = "Kopieren ging nicht. Bitte „Als Datei speichern“ nutzen."; }
+  });
+  $("#save").addEventListener("click", ()=>{
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text()], {type:"text/plain;charset=utf-8"}));
+    a.download = k + ".txt"; a.click(); URL.revokeObjectURL(a.href);
+    $("#msg").textContent = "Gespeichert auf diesem Gerät.";
+  });
+}
+
+if (C[key]) check(key, C[key]); else if (B[key]) bogen(key, B[key]); else overview();
+</script>
+</body>
+</html>

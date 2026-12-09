@@ -159,6 +159,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
     <div class="sec">
       <h3>Meine Lernregeln</h3>
       <ol id="rulesOut"></ol>
+      <p id="planOut" style="margin:.4em 0 0;font-size:.92em"></p>
     </div>
     <div class="sec">
       <h3>Meine Prompt-Bausteine</h3>
@@ -195,7 +196,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 
     <section class="step" aria-labelledby="s3">
       <h2 id="s3">3 · Prompt-Bausteine</h2>
-      <p class="hint">Kopieren, Aufgabe einsetzen, in den Chatbot deiner Wahl. Die KI erklärt dann, statt zu lösen. Sie hält sich nicht immer daran: Wenn sie doch die Lösung verrät, schreib „Bitte nur Fragen“.</p>
+      <p class="hint">Die Bausteine erscheinen, sobald du Etappe 2 „Tutor statt Abkürzung“ abgehakt hast, also nachdem du deinen eigenen Tutor-Prompt geschrieben hast. Dann: kopieren, Aufgabe einsetzen, in den Chatbot deiner Wahl. Die KI erklärt dann, statt zu lösen. Sie hält sich nicht immer daran: Wenn sie doch die Lösung verrät, schreib „Bitte nur Fragen“.</p>
       <div id="prompts"></div>
       <p class="msg" id="cmsg" aria-live="polite"></p>
     </section>
@@ -210,6 +211,8 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
         <div class="row"><button class="btn" type="button" id="impYes">Regeln übernehmen</button><button class="btn alt" type="button" id="impNo">Nein, danke</button></div>
       </div>
       <div class="rules" id="rules"></div>
+      <label for="plan" style="display:block;font-weight:700;margin-top:14px">Mein Plan für den nächsten Sonntag</label>
+      <textarea id="plan" maxlength="220" rows="3" style="width:100%;font:inherit;padding:8px;border-radius:10px" placeholder="Wenn ich bei … hänge, dann schreibe ich … (erste Zeile meines Prompts) und prüfe … mit … (Strategie)."></textarea>
     </section>
 
     <section class="step" aria-labelledby="s5">
@@ -244,11 +247,11 @@ const TOP=()=>s.fach>=0?TOPS[s.fach]:[];
 const ST=[
   {k:"SELBST",t:"Selbst versucht",w:"nach Phase 1: Hausaufgaben-Sonntag (Min. 8)"},
   {k:"TUTOR",t:"Tutor statt Abkürzung",w:"nach Phase 3: Tutor-Prompt im eigenen Fach (Min. 38)"},
-  {k:"PRUEFEN",t:"KI-Antwort geprüft",w:"nach Phase 5: Fehler-Finder am Material (Min. 55)"},
+  {k:"PRUEFEN",t:"KI-Antwort geprüft",w:"nach Phase 5: Fehler-Finder (Min. 55)"},
   {k:"AMPEL",t:"Lernregeln gefunden",w:"nach Phase 7: Regeln im Hauptraum gesammelt (Min. 70)"},
   {k:"ALLEIN",t:"Ohne KI geschafft",w:"nach Phase 8: Check ohne KI (Min. 82)"}];
 const PR=[
-  {t:"Tutor",p:"Ich will diese Aufgabe selbst lösen. Gib mir nicht die Lösung. Stell mir immer nur eine Frage und warte auf meine Antwort. Wenn ich falsch liege, gib mir einen kleinen Tipp, nicht die Antwort. Aufgabe: "},
+  {t:"Tutor",p:"Ich will diese Aufgabe selbst lösen. Gib mir nicht die Lösung. Stell mir immer nur eine Frage und warte auf meine Antwort. Wenn ich falsch liege, gib mir einen kleinen Tipp, nicht die Antwort. Auch wenn ich nach der Lösung frage, gib sie mir nicht. Frag stattdessen, wo ich hänge. Aufgabe: "},
   {t:"Stufen-Hilfe",p:"Hilf mir bei dieser Aufgabe in drei Stufen: erst eine Frage, dann ein Tipp, dann ein ähnliches Beispiel. Geh erst zur nächsten Stufe, wenn ich „weiter“ schreibe. Aufgabe: "},
   {t:"Fehler-Finder",p:"Hier ist mein Lösungsweg oder mein Text: [hier einfügen]. Sag mir nicht die richtige Lösung. Zeig mir nur, an welcher Stelle etwas nicht stimmt, und frag mich, warum."}];
 const DEMO={kid:"Jonas",fach:0,topic:0,own:"",got:ST.map(x=>x.k),rules:["Erst selbst versuchen, dann fragen","KI soll fragen, nicht lösen","Jede KI-Antwort am Material oder an einem Beispiel prüfen","Nach der Erklärung eine ähnliche Aufgabe allein lösen","Keine Zeit ist kein Grund zum Abschreiben"],nr:"2718",d:new Date().toLocaleDateString("de-DE")};
@@ -278,16 +281,19 @@ function render(fresh){
   const n=s.got.length;
   $("status").textContent=n===5?"5 von 5 Etappen · geschafft":n+" von 5 Etappen";
   $("valid").classList.toggle("on",n===5);
+  $("prompts").innerHTML=s.got.includes("TUTOR")?PR.map((x,i)=>`<div class="prompt"><h3>${x.t}</h3><p>${esc(x.p)}</p><button type="button" class="btn" data-copy="${i}">Kopieren</button></div>`).join(""):`<p class="hint">🔒 Noch gesperrt: Schreib zuerst deinen eigenen Tutor-Prompt.</p>`;
+  $("planOut").textContent=(s.plan||"").trim()?"Mein Sonntag: "+s.plan.trim():"";
   const filled=s.rules.filter(r=>r.trim());
   $("rulesOut").innerHTML=filled.length?filled.map(r=>`<li>${esc(r)}</li>`).join(""):`<li class="empty">Noch leer – die Regeln kommen gegen Ende des Workshops.</li>`;
 }
 
-$("prompts").innerHTML=PR.map((x,i)=>`<div class="prompt"><h3>${x.t}</h3><p>${esc(x.p)}</p><button type="button" class="btn" data-copy="${i}">Kopieren</button></div>`).join("");
 $("prompts").addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const m=$("cmsg");
   try{await navigator.clipboard.writeText(PR[+b.dataset.copy].p);m.className="msg ok";m.textContent="„"+PR[+b.dataset.copy].t+"“ kopiert. Jetzt die Aufgabe dahinter einfügen."}
   catch(err){m.className="msg no";m.textContent="Kopieren geht hier nicht. Markier den Text und kopier ihn von Hand."}});
 $("rules").innerHTML=s.rules.map((r,i)=>`<input type="text" id="r${i}" maxlength="80" aria-label="Regel ${i+1}" placeholder="Regel ${i+1}${i===0?", z. B. Erst selbst versuchen":""}" value="${esc(r)}">`).join("");
 $("rules").addEventListener("input",e=>{const i=+e.target.id.slice(1);s.rules[i]=e.target.value;save();render()});
+$("plan").value=s.plan||"";
+$("plan").addEventListener("input",e=>{s.plan=e.target.value;save();render()});
 $("kid").value=s.kid||"";
 $("kid").addEventListener("input",e=>{s.kid=e.target.value;save();render()});
 $("topicOwn").value=s.own||"";
@@ -309,7 +315,7 @@ $("reset").addEventListener("click",()=>{
   const p=$("pmsg");
   if(p.dataset.sure!=="1"){p.dataset.sure="1";p.className="msg no";p.textContent="Wirklich alles löschen? Dann drück noch einmal auf „Neu anfangen“.";return}
   p.dataset.sure="";s={kid:"",fach:-1,topic:-1,own:"",got:[],rules:["","","","",""],nr:String(1000+Math.floor(Math.random()*9000)),d:new Date().toLocaleDateString("de-DE")};
-  save();document.querySelectorAll("#rules input").forEach(i=>i.value="");$("kid").value="";$("topicOwn").value="";p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
+  save();document.querySelectorAll("#rules input").forEach(i=>i.value="");$("kid").value="";$("topicOwn").value="";$("plan").value="";p.className="msg";p.textContent="Neuer Ausweis angelegt.";render();
 });
 const TK="lern-ausweis-vorbereitung-v1";
 const boxes=[...document.querySelectorAll("#todo input")];
@@ -322,7 +328,7 @@ const lead=()=>{
   else if(!demo&&real){s=real;real=null}
   $("demoBar").hidden=!demo;if(demo)window.scrollTo(0,0);
   document.querySelectorAll("#rules input").forEach((el,i)=>el.value=s.rules[i]);
-  $("kid").value=s.kid||"";$("topicOwn").value=s.own||"";
+  $("kid").value=s.kid||"";$("topicOwn").value=s.own||"";$("plan").value=s.plan||"";
   render();
 };
 $("codes").innerHTML=ST.map(st=>`<tr><td>${st.k}</td><td>${esc(st.t)}</td><td>${esc(st.w)}</td></tr>`).join("");

@@ -6,7 +6,7 @@
 <title>Familienvereinbarung: KI bei den Hausaufgaben</title>
 <link rel="stylesheet" href="/fonts.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<meta name="description" content="Vorlage für eine Familienvereinbarung zur KI-Nutzung bei Hausaufgaben: ankreuzen, ergänzen, mit dem Kind besprechen, ausdrucken. Läuft nur im Browser, ohne Konto.">
+<meta name="description" content="Vorlage für eine Familienvereinbarung zur KI-Nutzung bei Hausaufgaben: ankreuzen, ergänzen, mit dem Kind besprechen, als PDF speichern. Läuft nur im Browser, ohne Konto.">
 <style>
 /* VOICE: ruhig, respektvoll, auf Augenhöhe mit Eltern. Keine Belehrung.
    IDEA: ein Blatt am Kühlschrank – Papier, zwei Magnete, mit Stift ausgefüllt.
@@ -79,7 +79,7 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
 <body>
 <header class="top">
   <h1>Unsere Familienvereinbarung</h1>
-  <p>KI bei den Hausaufgaben: ankreuzen, ergänzen, mit dem Kind besprechen, ausdrucken. Ein Entwurf, den Sie zu Hause gemeinsam fertig machen.</p>
+  <p>KI bei den Hausaufgaben: ankreuzen, ergänzen, mit dem Kind besprechen, als PDF speichern. Ein Entwurf, den Sie zu Hause gemeinsam fertig machen.</p>
 </header>
 <p id="demoBar" hidden style="max-width:1200px;margin:16px auto 0;padding:0 max(4vw,16px);font-weight:700">Beispiel einer ausgefüllten Vereinbarung (ausgedachte Angaben). <a href="#">Zurück zu meiner Vereinbarung</a></p>
 
@@ -161,11 +161,11 @@ footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 30px}
     </section>
 
     <section class="step" aria-labelledby="sG">
-      <h2 id="sG">8 · Wiedervorlage und Ausdruck</h2>
+      <h2 id="sG">8 · Wiedervorlage und PDF</h2>
       <label class="hint" for="rev" style="display:block;margin-bottom:6px">Wann schauen Sie gemeinsam wieder drauf?</label>
       <input type="date" id="rev" style="max-width:220px">
       <div class="row" style="margin-top:14px">
-        <button class="btn" type="button" id="print">Drucken oder als PDF speichern</button>
+        <button class="btn" type="button" id="print">Als PDF speichern</button>
         <button class="btn alt" type="button" id="reset">Neu anfangen</button>
       </div>
       <p class="msg" id="pmsg" aria-live="polite"></p>

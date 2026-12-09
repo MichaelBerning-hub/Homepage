@@ -63,6 +63,11 @@ button[disabled]{opacity:.45;cursor:not-allowed}
 .result.on{display:block}
 .result .big{font-family:'Bricolage Grotesque';font-size:44px;font-weight:700;line-height:1}
 .result p{margin:8px 0 0}
+.result .big{font-size:34px}
+.result .code{font-size:26px}
+.skipq{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--soft);margin:8px 0 0;min-height:36px}
+.skipq input{width:18px;height:18px}
+.err{color:var(--no);font-weight:700;margin:12px 0 0}
 .locked textarea,.locked input[type=text],.locked select{background:#f6f7f8}
 .bt{width:100%;border-collapse:collapse}
 .bt th,.bt td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
@@ -94,17 +99,17 @@ const C = {
   rw:"Die Maschinenfrage richtig und mindestens 2 von 3 Fällen mit passendem Grund.",
   tasks:[
    {t:"Maschinenfrage. Eine Maschine hat nur Fotos von roten Bällen gelernt. Jetzt zeigst du ihr einen blauen Ball. Was passiert, und warum?", f:"Deine Antwort",
-    s:"Die Maschine erkennt den blauen Ball nicht als Ball oder ordnet ihn falsch ein, weil sie nur rote Bälle als Beispiele kennt."},
-   {t:"Fall A: Plakat für ein Konzert, die Sängerin hat an einer Hand sechs Finger.", o:AMPEL3, f:"Mein Grund", s:"sicher KI: sechs Finger sind ein typischer Bildfehler."},
-   {t:"Fall B: Nachricht „Morgen fällt die erste Stunde aus“. Dieselbe Nachricht steht auch auf der Schulhomepage.", o:AMPEL3, f:"Mein Grund", s:"sicher echt: Es steht auch auf der Schulhomepage, die Quelle ist bekannt."},
-   {t:"Fall C: Post „Der Mond ist näher an der Erde als Lingen an Osnabrück“.", o:AMPEL3, f:"Mein Grund", s:"nicht sicher, wer es geschrieben hat, aber die Aussage ist falsch: Der Mond ist etwa 384.000 km entfernt, Lingen und Osnabrück liegen weniger als 100 km auseinander."}
+    s:"Die Maschine kann den blauen Ball falsch einordnen oder nicht als Ball erkennen, weil sie nur rote Bälle als Beispiele kennt. Geschafft, wenn du die fehlenden Beispiele als Grund nennst."},
+   {t:"Fall A: Plakat für ein Konzert, die Sängerin hat an einer Hand sechs Finger.", o:AMPEL3, f:"Mein Grund", s:"Sechs Finger sind ein typischer Fehler von KI-Bildern und damit ein starker Prüfanlass. „sicher KI“ oder „nicht sicher“ zählt, wenn du die sechs Finger als Grund nennst. Woher das Plakat wirklich kommt, wüsstest du erst nach einer Prüfung der Quelle."},
+   {t:"Fall B: Nachricht „Morgen fällt die erste Stunde aus“. Dieselbe Nachricht steht auch auf der Schulhomepage.", o:["stimmt","stimmt nicht","nicht sicher"], f:"Mein Grund", s:"Die Aussage stimmt, denn sie steht auch auf der Schulhomepage. Wer den Text geschrieben hat, ein Mensch oder eine KI, klärt das nicht. Geschafft, wenn du die Schulhomepage als Beleg nennst; „sicher echt“ oder „nicht sicher“ zählt mit dieser Begründung."},
+   {t:"Fall C: Post „Der Mond ist näher an der Erde als Lingen an Osnabrück“.", o:AMPEL3, f:"Mein Grund", s:"Nicht sicher, wer es geschrieben hat, aber die Aussage ist falsch: Der Mond ist etwa 384.000 km entfernt, Lingen und Osnabrück liegen weniger als 100 km auseinander. Geschafft, wenn du erklärst, warum die Aussage falsch ist."}
   ]},
  "lernen-statt-abschreiben": {n:"4.2", name:"Lernen statt Abschreiben", du:true, min:2,
   rw:"Beide Teile.",
   tasks:[
    {t:"Schreib aus dem Gedächtnis einen Tutor-Prompt mit den drei Bausteinen.", f:"Dein Tutor-Prompt",
     s:"Drei Bausteine: (1) Ich will selbst lösen, gib mir nicht die Lösung. (2) Stell mir immer nur eine Frage und warte auf meine Antwort. (3) Wenn ich falsch liege, gib mir einen kleinen Tipp, nicht die Antwort."},
-   {t:"Wähle dein Fach. Prüfe die KI-Aussage am Material: richtig oder falsch? Begründe mit dem Material.", fach:true, o:["richtig","falsch"], f:"Begründung aus dem Material"}
+   {t:"Wähle dein Fach. Prüfe die KI-Aussage am Material: richtig oder falsch? Begründe mit einer Stelle aus dem Material.", fach:true, o:["richtig","falsch"], f:"Begründung aus dem Material", s:"Bitte zuerst ein Fach wählen."}
   ]},
  "hausaufgaben-mit-ki-begleiten": {n:"4.3", name:"Hausaufgaben mit KI begleiten", min:2,
   rw:"Mindestens zwei von drei Teilen.",
@@ -117,10 +122,10 @@ const C = {
  "lernwirksam-unterrichten-mit-ki": {n:"4.4", name:"Lernwirksam unterrichten mit KI", min:2,
   rw:"Beide Teile.",
   intro:"Erdkunde, Klasse 7. Ausgangsaufgabe: Bestimme mithilfe der Klimatabelle den wärmsten Monat und den Monat mit dem meisten Niederschlag. Gib jeweils den Wert an.",
-  mat:'<p><b>Klimatabelle Berghausen (erfunden)</b></p><div class="scroll"><table><tr><th>Monat</th><th>Jan</th><th>Feb</th><th>Mär</th><th>Apr</th><th>Mai</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Okt</th><th>Nov</th><th>Dez</th></tr><tr><td>°C</td><td>−1</td><td>0</td><td>4</td><td>8</td><td>12</td><td>16</td><td>18</td><td>17</td><td>14</td><td>9</td><td>4</td><td>1</td></tr><tr><td>mm</td><td>52</td><td>45</td><td>50</td><td>58</td><td>72</td><td>90</td><td>98</td><td>91</td><td>66</td><td>60</td><td>61</td><td>58</td></tr></table></div><p>Die KI sollte daraus eine Fassung A mit gezielter Hilfe machen und hat geschrieben:</p><blockquote>Der wärmste Monat in Berghausen ist der Juli mit 18 °C. Schreibe das in dein Heft und ergänze: Der Monat mit dem meisten Niederschlag ist auch der Juli.</blockquote><p>Rasterfragen: 1 Lernziel gleich? · 2 Hilfe an der Hürde? · 3 Denkschritt bei den Lernenden? · 4 Fachlich richtig?</p>',
+  mat:'<p><b>Klimatabelle Berghausen (erfunden)</b></p><div class="scroll"><table><tr><th>Monat</th><th>Jan</th><th>Feb</th><th>Mär</th><th>Apr</th><th>Mai</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Okt</th><th>Nov</th><th>Dez</th></tr><tr><td>Zeile 1: Temperatur in °C</td><td>−1</td><td>0</td><td>4</td><td>8</td><td>13</td><td>16</td><td>18</td><td>17</td><td>14</td><td>9</td><td>4</td><td>1</td></tr><tr><td>Zeile 2: Niederschlag in mm</td><td>62</td><td>48</td><td>55</td><td>50</td><td>68</td><td>85</td><td>98</td><td>90</td><td>66</td><td>60</td><td>64</td><td>70</td></tr></table></div><p>Die KI sollte daraus eine Fassung A mit gezielter Hilfe machen und hat geschrieben:</p><blockquote>Der wärmste Monat in Berghausen ist der Juli mit 18 °C. Schreibe das in dein Heft und ergänze: Der Monat mit dem meisten Niederschlag ist auch der Juli.</blockquote><p>Rasterfragen: 1 Lernziel gleich? · 2 Hilfe an der Hürde? · 3 Denkschritt bei den Lernenden? · 4 Fachlich richtig?</p>',
   tasks:[
-   {t:"Beurteilen Sie die Fassung mit den vier Rasterfragen. Welche Frage ist nicht erfüllt?", f:"Ihre Beurteilung", s:"Lernziel verschoben und Denkschritt weg: Die Fassung nennt die Ergebnisse, die Lernenden schreiben nur ab. Fachlich stimmt es (Juli 18 °C, 98 mm)."},
-   {t:"Lernhürde: Die Lernenden verwechseln die Zeilen für Temperatur und Niederschlag. Skizzieren Sie in zwei Sätzen eine Fassung A, die genau dort hilft.", f:"Ihre Fassung A", s:"Zum Beispiel: „Markiere die Temperaturzeile rot und die Niederschlagszeile blau. Suche in jeder Zeile den höchsten Wert und schreibe Monat und Wert auf.“"}
+   {t:"Welche Kriterien verletzt die KI-Fassung? Begründen Sie Ihre Einschätzung am Material.", f:"Ihre Beurteilung", s:"Verletzt sind „Lernziel gleich?“ und „Denkschritt bei den Lernenden?“: Die Anforderung ändert sich von „Werte in der Tabelle bestimmen“ zu „Ergebnis abschreiben“, und die KI nimmt das Ablesen, also den entscheidenden Denkschritt, vorweg. Eine Hilfe an der eigentlichen Hürde fehlt ebenfalls. Fachlich stimmen die Werte (Juli 18 °C, 98 mm). Geschafft, wenn Sie mindestens die veränderte Anforderung und den vorweggenommenen Denkschritt am Material begründen."},
+   {t:"Lernhürde: Die Lernenden verwechseln die Zeilen für Temperatur und Niederschlag. Skizzieren Sie in zwei Sätzen eine Fassung A, die genau dort hilft.", f:"Ihre Fassung A", s:"Zum Beispiel: „Zeile 1 zeigt die Temperatur, Zeile 2 den Niederschlag. Suche in Zeile 1 den höchsten Wert und schreibe Monat und Wert auf. Mach dasselbe mit Zeile 2.“ Farben können zusätzlich helfen. Geschafft, wenn Ihre Hilfe die beiden Zeilen unterscheidbar macht (beschriften oder nummerieren) und das Ablesen bei den Lernenden bleibt."}
   ]},
  "ki-arbeiten-fair-beurteilen": {n:"4.5", name:"KI-Arbeiten fair beurteilen", min:2,
   rw:"Mindestens zwei von drei Teilen.",
@@ -142,7 +147,7 @@ const C = {
   rw:"Mindestens drei von vier Teilen.",
   tasks:[
    {t:"Prüfe Kais Angabe. Kai schreibt: „Der Bus zur Jugendherberge fährt um 8:45 Uhr am Bahnhof ab.“", m:"Unterlage: Busfahrplan Linie 14, ab Bahnhof: 7:15, 8:15, 9:15, 10:15", o:["Kai hat recht","Kai hat nicht recht"], f:"Woran siehst du das?", s:"Kai hat nicht recht. Um 8:45 Uhr fährt kein Bus, die Busse fahren um 8:15 und 9:15 Uhr."},
-   {t:"Datenampel. Kai fragt: „Schick mir eine Liste mit den Namen aller Kinder und ihren Allergien, dann plane ich das Essen.“", o:DATEN3, f:"Warum?", s:"Rot: Namen zusammen mit Gesundheitsangaben wie Allergien gehören nicht in eine KI. Gelb ist auch in Ordnung, wenn du begründest, dass ohne Namen nur gesammelt wird, worauf beim Essen zu achten ist."},
+   {t:"Datenampel. Kai fragt: „Schick mir eine Liste mit den Namen aller Kinder und ihren Allergien, dann plane ich das Essen.“", o:DATEN3, f:"Warum?", s:"Rot: Namen von Kindern zusammen mit Allergien sind Gesundheitsangaben. Sie gehören nicht in eine KI. Geschafft, wenn du „rot“ wählst und das begründest."},
    {t:"Kai schreibt flüssig und klingt sicher. Warum kann er trotzdem falsch liegen?", f:"Ein Satz", s:"Zum Beispiel: Kai sagt das wahrscheinlichste nächste Wort voraus, nicht das richtige. Er prüft nicht nach, ob es stimmt."},
    {t:"Wen trifft der Fehler? Wenn alle Kai geglaubt hätten: Wer hätte wegen der falschen Busabfahrt Schaden gehabt, und was kann die Klasse beim nächsten Plan tun?", f:"Deine Antwort", s:"Zum Beispiel: Die ganze Klasse verpasst den Bus und kommt zu spät an. Vorbeugen: Jede Angabe von Kai an einer echten Unterlage prüfen, bevor gebucht wird."}
   ]},
@@ -151,18 +156,18 @@ const C = {
   intro:"Ein neuer KI-Text, angeblich auf A2:",
   mat:'<blockquote>Wer in Deutschland eine Wohnung mieten möchte, sollte zunächst die Nebenkosten berücksichtigen, da diese häufig einen erheblichen Teil der Gesamtmiete ausmachen. Außerdem verlangen Vermieter in der Regel eine Kaution, die bis zu drei Nettokaltmieten betragen kann.</blockquote>',
   tasks:[
-   {t:"Welches Niveau hat der Text wirklich? Nennen Sie zwei Stellen, die nicht zu A2 passen.", f:"Niveau und zwei Stellen", s:"Eher B2: lange Satzgefüge („Wer …, sollte …, da …“), Fachwörter wie „erheblich“ und „Nettokaltmieten“."},
+   {t:"Welches Niveau hat der Text wirklich? Nennen Sie zwei Stellen, die nicht zu A2 passen.", f:"Niveau und zwei Stellen", s:"Nach den GER-Kriterien eher B2 (begründetes Arbeitsurteil): lange Satzgefüge („Wer …, sollte …, da …“), Fachwörter wie „erheblich“ und „Nettokaltmieten“. Hinweis zum Inhalt: Nach § 551 BGB darf die Kaution höchstens drei Monatsmieten ohne Nebenkosten betragen (gesetze-im-internet.de/bgb/__551.html)."},
    {t:"Schreiben Sie eine Anweisung, mit der die KI den Text auf A2 bringt.", f:"Ihre Anweisung", s:"Zum Beispiel: „Schreib den Text auf A2: kurze Hauptsätze, häufige Wörter, erkläre Nebenkosten und Kaution mit je einem Satz.“"},
    {t:"Datenampel: (a) „Der Kurs hat 14 Lernende auf A2.“ (b) „Frau Y. hat im Test 42 Punkte.“", f:"Ihre Einordnung für (a) und (b)", s:"(a) grün, keine Personendaten. (b) rot, Name mit Testergebnis."},
    {t:"Ein Lernender (erfunden, etwa A2) schreibt: „Ich habe gestern zum Arzt gegangen.“ Die KI antwortet: „Fehler! Richtig: Ich bin gestern zum Arzt gegangen. Gehen bildet das Perfekt mit sein, wie alle Verben der Bewegung, zum Beispiel auch tanzen.“ Ist die Rückmeldung brauchbar? Nennen Sie eine Stärke und ein Problem.", f:"Stärke und Problem", s:"Stärke: Die Korrektur „bin gegangen“ stimmt und die Regel ist kurz. Problem: „tanzen“ bildet das Perfekt in der Regel mit „haben“ (ich habe getanzt). Die KI verallgemeinert zu stark, und „Fehler!“ wirkt entmutigend."}
   ]}
 };
 const FACH = {
- Mathe:["„20 % von 50 sind 5, weil man durch 10 teilt.“","Prozentwert = Grundwert · Prozentsatz : 100. Beispiel: 10 % von 50 = 50 · 10 : 100 = 5.","falsch: 20 % von 50 = 50 · 20 : 100 = 10. Durch 10 teilen ergibt nur 10 %."],
- Deutsch:["„Vor ‚dass‘ steht nie ein Komma.“","Nebensätze mit „dass“, „weil“, „obwohl“ werden durch ein Komma abgetrennt. Beispiel: „Ich weiß, dass du kommst.“","falsch: „dass“ leitet einen Nebensatz ein, davor steht ein Komma."],
- Englisch:["„In the simple present you don’t need an -s: ‚She play tennis.‘“","Simple Present: he, she, it – das -s muss mit. Beispiel: „He reads, she plays.“","falsch: dritte Person Singular mit -s: „She plays tennis.“"],
- Biologie:["„Rote Blutkörperchen bekämpfen Krankheitserreger.“","Rote Blutkörperchen transportieren Sauerstoff. Weiße Blutkörperchen wehren Krankheitserreger ab.","falsch: Das tun die weißen Blutkörperchen, rote transportieren Sauerstoff."],
- Spanisch:["„‚Gustar‘ konjugiert man wie jedes Verb: ‚Yo gusto el chocolate.‘“","gustar: me gusta + Einzahl, me gustan + Mehrzahl. Beispiel: „Me gusta el chocolate.“","falsch: richtig ist „Me gusta el chocolate.“"]
+ Mathe:["„20 % von 50 sind 5, weil man durch 10 teilt.“","Prozentwert = Grundwert · Prozentsatz : 100. Beispiel: 10 % von 50 = 50 · 10 : 100 = 5.","falsch: 20 % von 50 = 50 · 20 : 100 = 10. Durch 10 teilen ergibt nur 10 %. Geschafft, wenn du „falsch“ wählst und die Formel aus dem Material als Beleg nennst."],
+ Deutsch:["„Vor ‚dass‘ steht nie ein Komma.“","Nebensätze mit „dass“, „weil“, „obwohl“ werden durch ein Komma abgetrennt. Beispiel: „Ich weiß, dass du kommst.“","falsch: „dass“ leitet einen Nebensatz ein, davor steht ein Komma. Geschafft, wenn du „falsch“ wählst und die passende Stelle aus dem Material nennst."],
+ Englisch:["„In the simple present you don’t need an -s: ‚She play tennis.‘“","Simple Present: he, she, it – das -s muss mit. Beispiel: „He reads, she plays.“","falsch: dritte Person Singular mit -s: „She plays tennis.“ Geschafft, wenn du „falsch“ wählst und die passende Stelle aus dem Material nennst."],
+ Biologie:["„Rote Blutkörperchen bekämpfen Krankheitserreger.“","Rote Blutkörperchen transportieren Sauerstoff. Weiße Blutkörperchen wehren Krankheitserreger ab.","falsch: Das tun die weißen Blutkörperchen, rote transportieren Sauerstoff. Geschafft, wenn du „falsch“ wählst und die passende Stelle aus dem Material nennst."],
+ Spanisch:["„‚Gustar‘ konjugiert man wie jedes Verb: ‚Yo gusto el chocolate.‘“","gustar: me gusta + Einzahl, me gustan + Mehrzahl. Beispiel: „Me gusta el chocolate.“","falsch: richtig ist „Me gusta el chocolate.“ Geschafft, wenn du „falsch“ wählst und die passende Stelle aus dem Material nennst."]
 };
 /* Bögen zum Ausfüllen, statt Papier: Ergebnis als Text kopieren oder als Datei speichern. */
 const B = {
@@ -203,10 +208,11 @@ function check(k, c){
     if (t.fach) h += `<label class="field" for="fach">Fach</label><select id="fach"><option value="">bitte wählen</option>${Object.keys(FACH).map(f=>`<option>${f}</option>`).join("")}</select><div id="fachbox"></div>`;
     if (t.o) h += `<div class="opts" role="radiogroup" aria-label="Auswahl zu Aufgabe ${i+1}">${t.o.map((o,j)=>`<label><input type="radio" name="o${i}" value="${esc(o)}">${esc(o)}</label>`).join("")}</div>`;
     if (t.f) h += `<label class="field" for="a${i}">${esc(t.f)}</label><textarea id="a${i}"></textarea>`;
+    h += `<label class="skipq"><input type="checkbox" name="k${i}"> ${c.du ? "Diese Aufgabe überspringe ich" : "Diese Aufgabe überspringe ich"} (zählt als „noch nicht“)</label>`;
     h += `<div class="sol" aria-live="polite"><b>Lösung:</b> <span class="st">${esc(t.s||"")}</span>
       <div class="self" role="radiogroup" aria-label="Selbstauswertung Aufgabe ${i+1}"><label><input type="radio" name="s${i}" value="1">geschafft</label><label><input type="radio" name="s${i}" value="0">noch nicht</label></div></div></fieldset>`;
   });
-  h += `<div class="btns"><button type="button" id="give">Abgeben und Lösung zeigen</button><button type="button" class="sec" id="reset">Neu beginnen</button></div>
+  h += `<p class="err" id="err" role="alert"></p><div class="btns"><button type="button" id="give">Abgeben und Lösung zeigen</button><button type="button" class="sec" id="reset">Neu beginnen</button></div>
   <div class="result" id="res" role="status" aria-live="polite"></div></form>
   <p class="note"><a href="?">Alle Checks</a></p>`;
   main.innerHTML = h;
@@ -218,7 +224,24 @@ function check(k, c){
     const i = c.tasks.findIndex(t=>t.fach); $(`#t${i} .st`).textContent = v ? v[2] : "Bitte zuerst ein Fach wählen.";
   });
   $("#give").addEventListener("click", ()=>{
+    const missing = [];
+    c.tasks.forEach((t,i)=>{
+      if ($(`input[name="k${i}"]`).checked) return;
+      let ok = true, el = null;
+      if (t.fach && !$("#fach").value){ ok = false; el = $("#fach"); }
+      if (t.o && !document.querySelector(`input[name="o${i}"]:checked`)){ ok = false; el = el || document.querySelector(`input[name="o${i}"]`); }
+      if (t.f && !$("#a"+i).value.trim()){ ok = false; el = el || $("#a"+i); }
+      if (!ok) missing.push([i+1, el]);
+    });
+    if (missing.length){
+      $("#err").textContent = (c.du ? "Bitte beantworte noch Aufgabe " : "Bitte beantworten Sie noch Aufgabe ") + missing.map(m=>m[0]).join(", ") + (c.du ? " oder kreuze dort „überspringe ich“ an." : " oder kreuzen Sie dort „überspringe ich“ an.");
+      if (missing[0][1]) missing[0][1].focus();
+      return;
+    }
+    $("#err").textContent = "";
     const f = $("#f"); f.classList.add("done","locked");
+    c.tasks.forEach((t,i)=>{ if ($(`input[name="k${i}"]`).checked){ const no = $(`input[name="s${i}"][value="0"]`); no.checked = true; f.querySelectorAll(`input[name="s${i}"]`).forEach(e=>e.disabled = true); } });
+    f.querySelectorAll('input[name^="k"]').forEach(e=>e.disabled = true);
     f.querySelectorAll("textarea,select").forEach(e=>e.readOnly = e.disabled = true);
     f.querySelectorAll('input[name^="o"]').forEach(e=>e.disabled = true);
     $("#give").disabled = true;
@@ -235,10 +258,10 @@ function check(k, c){
     const n = v.reduce((a,b)=>a+b,0);
     const ok = n >= c.min && (c.must||[]).every(i=>v[i]===1);
     res.className = "result on";
-    res.innerHTML = `<div class="big">${n} von ${v.length}</div>
-      <p>${ok ? (c.du ? "Richtwert erreicht. Stark!" : "Richtwert erreicht.") : (c.du ? "Richtwert noch nicht erreicht. Schau dir die Lösungen noch einmal an." : "Richtwert noch nicht erreicht. Die Lösungen oben zeigen, woran es lag.")}</p>
-      <p>Richtwert: ${esc(c.rw)}</p>
-      <p>${c.du ? "Gib in der anonymen Umfrage nur deine Zahl an" : "Geben Sie in der anonymen Umfrage nur Ihre Zahl an"}: <b>${n} von ${v.length}</b>.</p>`;
+    res.innerHTML = `<div class="big">${ok ? "Richtwert erreicht" : "Noch nicht erreicht"}</div>
+      <p>Geschafft: ${n} von ${v.length} Teilen. Richtwert: ${esc(c.rw)}</p>
+      <p>${ok ? (c.du ? "Stark!" : "") : (c.du ? "Schau dir die Lösungen oben noch einmal an." : "Die Lösungen oben zeigen, woran es lag.")}</p>
+      <p>${c.du ? "Gib in der anonymen Umfrage nur diese Zahl ein" : "Geben Sie in der anonymen Umfrage nur diese Zahl ein"}: <b class="code">${ok ? 1 : 0}</b> (1 = Richtwert erreicht, 0 = noch nicht).</p>`;
   }
 }
 

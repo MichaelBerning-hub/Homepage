@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fallkarten · KI-Detektive</title>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex">
+<meta name="description" content="Fallkarten für die Detektiv-Runde im Workshop KI-Detektive. Für die Arbeit in Gruppenräumen.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef4f3,#0b1f24);--paper:light-dark(#fffdf7,#13303a);--ink:light-dark(#0f2f37,#e8f1ef);--soft:light-dark(#4f6b70,#a9c2c0);--petrol:light-dark(#0d4a57,#1f8a9c);--line:light-dark(#c9dad7,#2c4c55);--amber:#ff8a1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.top{background:#0d4a57;color:#fff;padding:20px max(5vw,16px)}
+.top h1{font-size:clamp(26px,5vw,38px)}
+.top p{margin:6px 0 0;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,16px) 48px}
+.auftrag{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.auftrag ol{margin:8px 0 0;padding-left:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tabs button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:#0d4a57;border-color:#0d4a57;color:#fff}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card .nr{display:inline-block;background:var(--amber);color:#1a1a1a;border-radius:8px;padding:0 8px;margin-right:6px;font-size:15px}
+.card blockquote{margin:8px 0;padding:10px 14px;border-left:4px solid var(--petrol);background:light-dark(#f2f7f6,#0f2a32);border-radius:0 10px 10px 0}
+.card img{display:block;max-width:100%;height:auto;border-radius:10px;margin:8px 0}
+.bildfehlt{border:2px dashed var(--line);border-radius:10px;padding:14px;margin:8px 0;color:var(--soft)}
+.fragen{margin:10px 0 0;color:var(--soft);font-size:15px}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 32px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Fallkarten für Detektiv-Teams</h1>
+  <p>KI-Detektive · Detektiv-Runde im Gruppenraum</p>
+</header>
+<main>
+  <section class="auftrag" aria-labelledby="auftrag-h">
+    <h2 id="auftrag-h">Euer Auftrag</h2>
+    <ol>
+      <li>Entscheidet für jeden Fall: <b>sicher KI</b>, <b>sicher echt</b> oder <b>nicht sicher</b>.</li>
+      <li>Schreibt einen Grund dazu: Welche Spur habt ihr gefunden?</li>
+      <li>Schreibt einen Prüfschritt dazu: Wie finden wir einen Beweis? Denkt dran: Eine Spur ist noch kein Beweis.</li>
+      <li>Wählt am Ende einen Fall, bei dem ihr sicher seid, und einen, bei dem ihr streitet.</li>
+    </ol>
+    <p class="fragen">Eure drei Detektiv-Fragen: Woher kommt das? Steht es auch woanders? Passt alles zusammen?</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Stufe wählen">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Stufe 1 (10–12 Jahre)</button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Stufe 2 (13–14 Jahre)</button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Für Schnelle</button>
+  </div>
+
+  <section role="tabpanel" id="p1" aria-labelledby="t1">
+    <article class="card"><h3><span class="nr">1</span>Flyer der Hundeschule „Pfotenglück“</h3>
+      <img src="bilder/hundeschule.jpg" alt="Flyer der Hundeschule Pfotenglück mit einem Golden Retriever auf einer Wiese." loading="lazy">
+    </article>
+    <article class="card"><h3><span class="nr">2</span>Nachricht auf der Schulhomepage</h3>
+      <blockquote>Unser Schulfest findet am Samstag, 13. Juni, ab 14 Uhr in der Turnhalle statt. Fragen an das Sekretariat.</blockquote>
+    </article>
+    <article class="card"><h3><span class="nr">3</span>Foto eines Schildes</h3>
+      <img src="bilder/schild.jpg" alt="Handgeschriebenes Schild am Zaun eines Freibads, darauf steht: Freibad heute geschlossn." loading="lazy">
+    </article>
+    <article class="card"><h3><span class="nr">4</span>Post</h3>
+      <blockquote>Wusstest du? Pinguine leben am Nordpol!</blockquote>
+    </article>
+  </section>
+
+  <section role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <article class="card"><h3><span class="nr">1</span>Werbebild einer Schule: „Unser neues Hallenbad“</h3>
+      <img src="bilder/hallenbad.jpg" alt="Foto eines hellen Hallenbads mit großen Fenstern." loading="lazy">
+    </article>
+    <article class="card"><h3><span class="nr">2</span>Produktbewertung</h3>
+      <blockquote>Dieser Rucksack ist ein echter Meilenstein. Er überzeugt auf ganzer Linie durch Qualität und Design. Insgesamt lässt sich sagen: absolute Kaufempfehlung!</blockquote>
+      <p>Derselbe Text steht unter fünf verschiedenen Produkten.</p>
+    </article>
+    <article class="card"><h3><span class="nr">3</span>Nachricht von unbekannter Nummer</h3>
+      <blockquote>Hallo Schatz, hier ist Mama. Mein Handy ist kaputt, das ist meine neue Nummer. Kannst du mir schnell den Code schicken, der gleich auf deinem Handy ankommt?</blockquote>
+    </article>
+    <article class="card"><h3><span class="nr">4</span>Absatz aus einem Referat</h3>
+      <blockquote>Laut einer Studie von Prof. Dr. Klaus Beispiel aus dem Jahr 2025 schlafen Katzen 22 Stunden am Tag.</blockquote>
+    </article>
+  </section>
+
+  <section role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <article class="card"><h3><span class="nr">Bonus</span>Ein Foto mit starkem Filter</h3>
+      <p>Die Leitung schickt euch dieses Foto in den Gruppenraum: Der Himmel ist knallbunt, die Haut ganz glatt. Ist es von einer KI erfunden?</p>
+    </article>
+    <article class="card"><h3><span class="nr">Profi</span>Drei Quellen, ein Termin</h3>
+      <blockquote>Im Klassenchat: „Schulfest fällt aus!!!“ (Screenshot ohne Datum und ohne Absender)</blockquote>
+      <blockquote>Auf der Schulhomepage, Stand 2. Juni: „Schulfest am 13. Juni ab 14 Uhr.“</blockquote>
+      <blockquote>In der Stadtzeitung vom 9. Juni: „Wegen Bauarbeiten an der Turnhalle verlegt die Schule ihr Fest auf den 20. Juni.“</blockquote>
+      <p><b>Welche Angabe gilt wahrscheinlich, und was prüft ihr als Nächstes?</b></p>
+    </article>
+  </section>
+</main>
+<footer><a href="/lernwirksam/ki-detektive/">Zum Detektiv-Ausweis</a> · <a href="/impressum">Impressum</a></footer>
+<script>
+document.querySelectorAll('.card img').forEach(function(img){
+  img.addEventListener('error',function(){
+    var d=document.createElement('p');d.className='bildfehlt';
+    d.textContent='Bild: '+img.alt+' (Fragt die Leitung, wenn sie in euren Raum kommt.)';
+    img.replaceWith(d);
+  });
+  if(img.complete&&img.naturalWidth===0)img.dispatchEvent(new Event('error'));
+});
+var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});t.focus();}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')sel(tabs[(i+1)%tabs.length]);if(e.key==='ArrowLeft')sel(tabs[(i+tabs.length-1)%tabs.length]);});});
+</script>
+</body>
+</html>

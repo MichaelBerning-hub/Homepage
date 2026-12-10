@@ -67,9 +67,9 @@ TEXT = {
     'Redaktion': ('Redacción', 'Editing'),
     'Schulmaterial': ('material escolar', 'school material'),
     'Workshops': ('Talleres', 'Workshops'),
-    'Ich bin Master of Education in Biologie und Spanisch und arbeite seit 2016 in der Bildung: an Schulen, in der Biologiedidaktik an den Universitäten Halle und Bremen und in der Erwachsenenbildung. Den IHK-Lehrgang KI-Manager schließe ich im Januar 2027 ab.':
-        ('Tengo un Master of Education en Biología y Español y trabajo en educación desde 2016: en escuelas, en didáctica de la biología en las universidades de Halle y Bremen y en la educación de adultos. En enero de 2027 termino el curso IHK de AI Manager.',
-         'I hold a Master of Education in Biology and Spanish and have worked in education since 2016: in schools, in biology education at the universities of Halle and Bremen, and in adult education. I complete the IHK course AI Manager in January 2027.'),
+    'Ich bin Master of Education in Biologie und Spanisch und arbeite seit 2016 in der Bildung: an Schulen, in der Biologiedidaktik an den Universitäten Halle und Bremen und in der Erwachsenenbildung. Im November 2026 habe ich den Lehrgang KI-Manager/-in (IHK) bei der IHK-Akademie Koblenz gGmbH besucht; Prüfung und Zertifikat folgen im Januar 2027.':
+        ('Tengo un Master of Education en Biología y Español y trabajo en educación desde 2016: en escuelas, en didáctica de la biología en las universidades de Halle y Bremen y en la educación de adultos. En noviembre de 2026 asistí al curso «KI-Manager/-in (IHK)» (gestor de IA, Cámara de Comercio) en la IHK-Akademie Koblenz gGmbH; el examen y el certificado siguen en enero de 2027.',
+         'I hold a Master of Education in Biology and Spanish and have worked in education since 2016: in schools, in biology education at the universities of Halle and Bremen, and in adult education. In November 2026 I attended the course “KI-Manager/-in (IHK)” (AI Manager, Chamber of Commerce) at IHK-Akademie Koblenz gGmbH; the exam and certificate follow in January 2027.'),
     'KI nutze ich jeden Tag. Mit ChatGPT, Claude und Claude Code entwickle ich Lernmaterial und eigene Lern-Apps.':
         ('Uso la IA a diario. Con ChatGPT, Claude y Claude Code desarrollo material didáctico y mis propias apps de aprendizaje.',
          'I use AI every day. With ChatGPT, Claude and Claude Code I develop learning material and my own learning apps.'),
@@ -86,9 +86,9 @@ TEXT = {
         ('Lingen (Ems) y alrededores, remoto en toda Alemania, híbrido en grandes ciudades previo acuerdo',
          'Lingen (Ems) and surrounding area, remote across Germany, hybrid in larger cities by arrangement'),
     'Abschlüsse': ('Titulaciones', 'Qualifications'),
-    'M.Ed. Biologie &amp; Spanisch · BAMF-zugelassener Dozent DaF/DaZ · IHK-Lehrgang KI-Manager (Abschluss Januar 2027)':
-        ('M.Ed. Biología y Español · Profesor de alemán acreditado por la BAMF · Curso IHK de AI Manager (finaliza en enero de 2027)',
-         'M.Ed. Biology &amp; Spanish · BAMF-approved teacher of German as a second language · IHK course AI Manager (completion January 2027)'),
+    'M.Ed. Biologie &amp; Spanisch · BAMF-zugelassener Dozent DaF/DaZ · Lehrgang KI-Manager/-in (IHK) besucht, Prüfung Januar 2027':
+        ('M.Ed. Biología y Español · Profesor de alemán acreditado por la BAMF · Curso «KI-Manager/-in (IHK)» realizado, examen en enero de 2027',
+         'M.Ed. Biology &amp; Spanish · BAMF-approved teacher of German as a second language · Course “KI-Manager/-in (IHK)” attended, exam January 2027'),
     'Sprachen': ('Idiomas', 'Languages'),
     'Deutsch (Muttersprache), Spanisch C1, Englisch B2': ('Alemán (lengua materna), español C1, inglés B2', 'German (native), Spanish C1, English B2'),
     'Lebenslauf (PDF)': ('CV (PDF)', 'CV (PDF)'),

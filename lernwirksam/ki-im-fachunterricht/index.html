@@ -15,31 +15,87 @@
 <meta property="og:url" content="https://michaelberning.com/lernwirksam/ki-im-fachunterricht/">
 <meta property="og:image" content="https://michaelberning.com/assets/og/michael-berning-og.jpg">
 <style>
-:root{color-scheme:dark;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
+:root{color-scheme:dark;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--blue:#818cf8;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
 h1,h2,h3{font-family:var(--display);margin:0}
-.wrap{max-width:920px;margin:0 auto;padding:0 22px}
-.hero{padding:clamp(34px,6vw,64px) 0 10px}
-.tag{display:inline-block;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
-h1{font-size:clamp(2rem,5vw,3.2rem);text-wrap:balance}
-.lead{color:#d4d4d8;font-size:1.1rem;max-width:62ch;margin:12px 0}
-.meta{color:var(--muted);font-size:.95rem}
-.concept{padding:10px 0 50px}
-.concept h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:36px 0 12px}
-.concept p{max-width:68ch}
-.concept ol,.concept ul{padding-left:1.3em}.concept li{margin:6px 0}
-.tbl{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-table{border-collapse:collapse;width:100%;font-size:.95rem}
-th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
-th{color:var(--accent2);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;background:var(--card2)}
-tr:last-child td{border-bottom:0}
-td:first-child{white-space:nowrap;font-weight:700}
-.note{background:var(--card2);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0;max-width:68ch}
+main h1,main h2{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{padding:clamp(34px,6vw,70px) 0 18px}
+.tag{display:inline-flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pill.hot{color:#0a0a0a;background:var(--accent);border-color:var(--accent)}
+.pill.warn{color:var(--accent2);border-color:rgba(255,106,19,.5)}
+h1{font-size:clamp(2rem,5vw,3.4rem);text-wrap:balance;max-width:20ch}
+.lead{color:#d4d4d8;font-size:1.15rem;max-width:60ch;margin:16px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:30px 0 0;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.facts b{display:block;color:var(--accent2);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.facts span{font-size:.97rem}
+.sec{padding:clamp(30px,5vw,54px) 0 0}
+.sec h2{font-size:clamp(1.5rem,3.2vw,2.1rem);margin:0 0 6px}
+.kicker{color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px}
+.sec>.wrap>p,.intro{max-width:68ch;color:#d4d4d8}
+.goals{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:g}
+.goals li{counter-increment:g;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 58px;position:relative}
+.goals li::before{content:counter(g);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:rgba(255,106,19,.15);color:var(--accent2);font:700 1rem/30px var(--display);text-align:center}
+.lens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:20px 0 0}
+.lens article{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.lens article:nth-child(2){border-top-color:var(--accent2)}.lens article:nth-child(3){border-top-color:var(--blue)}
+.lens h3{font-size:1.15rem}
+.lens .src{font-size:.85rem;color:var(--muted)}
+.lens .src a{color:var(--accent2)}
+.lens p{margin:0}
+.lens .take{margin-top:auto;background:var(--card2);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.lens .take b{color:var(--accent2)}
+.debate{margin:16px 0 0;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;max-width:860px}
+.debate div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.96rem}
+.debate .vs{background:none;border:0;align-self:center;font:700 1.1rem var(--display);color:var(--accent)}
+.timeline{list-style:none;margin:22px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:86px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line) 60%,var(--blue))}
+.timeline li{display:grid;grid-template-columns:72px 1fr;gap:30px;padding:0 0 14px;position:relative}
+.timeline li::after{content:"";position:absolute;left:81px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #050505}
+.timeline li.pause::after{background:var(--line)}
+.timeline li.later::after{background:var(--blue)}
+.timeline time{font-weight:700;font-size:.9rem;color:var(--muted);padding-top:12px;text-align:right}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.step h3{font-size:1.05rem;margin-bottom:4px}
+.step h3 small{font:700 .72rem var(--display);letter-spacing:.12em;color:var(--accent2);text-transform:uppercase;margin-right:8px}
+.step p{margin:0;color:#d4d4d8;font-size:.97rem}
+.step .out{display:inline-block;margin-top:8px;font-size:.85rem;background:rgba(255,106,19,.12);color:var(--accent2);border-radius:999px;padding:2px 10px}
+.timeline li.pause .step{background:transparent;border-style:dashed;padding:8px 16px;color:var(--muted)}
+.timeline li.later .step{border-color:rgba(129,140,248,.45)}
+.timeline li.later .out{background:rgba(129,140,248,.14);color:#c7d2fe}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.checks li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.checks h3{font-size:1.05rem;display:flex;gap:10px;align-items:center}
+.checks h3::before{content:"✓";flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,106,19,.15);color:var(--accent2);font-size:.95rem;display:grid;place-items:center}
+.checks p{margin:8px 0 0;font-size:.95rem;color:#d4d4d8}
+.checks .no{color:var(--muted)}.checks .no b{color:var(--accent2)}
+.ladder{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}
+.ladder li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ladder li:nth-child(1){opacity:.85}
+.ladder li:nth-child(4){border-color:var(--accent);background:linear-gradient(180deg,rgba(255,106,19,.14),var(--card))}
+.ladder .lv{font:700 .74rem var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
+.ladder h3{font-size:1.05rem;margin:4px 0 6px}
+.ladder p{margin:0;font-size:.93rem;color:#d4d4d8}
+.ladder .ins{margin-top:8px;color:var(--muted);font-size:.88rem}
+.note{background:var(--card2);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 18px;margin:36px 0 0;max-width:76ch}
 .small{color:var(--muted);font-size:.9rem}
-.concept a{color:var(--accent2)}
+.wrap a{color:var(--accent2)}
+.end{padding:10px 0 60px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);color:var(--ink)!important;font-weight:700;text-decoration:none;margin-top:10px}
+.btn:hover{border-color:var(--accent)}
 .btn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+@media (max-width:760px){
+.ladder{grid-template-columns:1fr 1fr}
+.debate{grid-template-columns:1fr}.debate .vs{text-align:center}
+.timeline::before{left:7px}
+.timeline li{grid-template-columns:1fr;gap:4px;padding-left:30px}
+.timeline li::after{left:2px;top:6px}
+.timeline time{text-align:left;padding-top:0}
+}
+@media (max-width:460px){.ladder{grid-template-columns:1fr}main h1{font-size:1.72rem}main h2{font-size:1.4rem}}
 </style>
 <script src="/assets/js/posthog.min.js" defer></script><script src="/assets/js/statistik.js" defer></script>
 </head>
@@ -47,83 +103,87 @@ td:first-child{white-space:nowrap;font-weight:700}
 <header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="https://michaelberning.com/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Fortbildungskonzept</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/lernwirksam/#arbeitsproben">← Arbeitsproben</a><a class="mb-btn" href="https://michaelberning.com/#kontakt">Kontakt</a></div></div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
-<span class="tag">Arbeitsprobe · Fortbildungskonzept · noch nicht durchgeführt</span>
+<div class="tag"><span class="pill hot">Arbeitsprobe</span><span class="pill">Fortbildungskonzept</span><span class="pill warn">Noch nicht durchgeführt</span></div>
 <h1>KI im Fachunterricht – lernwirksam einsetzen</h1>
 <p class="lead">Lehrkräfte gehen in drei Schritten von der Zweckfrage über eine erprobte KI-Übung im eigenen Fach zu einer getesteten Unterrichtssequenz.</p>
-<p class="meta">Workshop 3 Stunden · Transferphase 4 Wochen · Reflexion 90 Minuten</p>
+<ul class="facts">
+<li><b>Zielgruppe</b><span>Lehrkräfte Sek&nbsp;I und II, alle Fächer, vom Einstieg bis zu ersten KI-Erfahrungen</span></li>
+<li><b>Format</b><span>Workshop 3&nbsp;Std. (Präsenz oder live online) · Transfer 4&nbsp;Wochen · Reflexion 90&nbsp;Min. online</span></li>
+<li><b>Gruppe</b><span>12–20 Personen</span></li>
+<li><b>Voraussetzung</b><span>Eigenes Gerät und ein KI-Werkzeug, das Schule oder Land datenschutzkonform freigegeben haben (vorher klären)</span></li>
+<li><b>Ergebnis</b><span>Eine im eigenen Fach erprobte und geprüfte Unterrichtssequenz mit KI</span></li>
+</ul>
 </div></section>
 
-<section class="concept"><div class="wrap">
-<h2>Überblick</h2>
-<div class="tbl"><table>
-<thead><tr><th>Merkmal</th><th>Festlegung</th></tr></thead>
-<tbody>
-<tr><td>Zielgruppe</td><td>Lehrkräfte Sek&nbsp;I und II, alle Fächer, vom Einstieg bis zu ersten Erfahrungen mit KI</td></tr>
-<tr><td>Gruppengröße</td><td>12–20 Personen</td></tr>
-<tr><td>Format</td><td>Workshop 3 Stunden (Präsenz oder live online), Transferphase 4 Wochen, Reflexion 90 Minuten online</td></tr>
-<tr><td>Voraussetzungen</td><td>Eigenes Endgerät; Zugang zu einem KI-Werkzeug, das Schule oder Land datenschutzkonform freigegeben haben (vorher klären)</td></tr>
-<tr><td>Ergebnis</td><td>Eine im eigenen Fach erprobte und geprüfte Unterrichtssequenz mit KI</td></tr>
-</tbody></table></div>
-<p><strong>Lernziele.</strong> Die Teilnehmenden können …</p>
-<ol>
+<section class="sec" id="lernziele"><div class="wrap">
+<p class="kicker">Lernziele</p>
+<h2>Die Teilnehmenden können …</h2>
+<ol class="goals">
 <li>für eine konkrete Lernhürde in ihrem Fach begründen, ob und wozu KI eingesetzt werden soll.</li>
 <li>zwei bis drei Rollen von KI im Unterricht unterscheiden (z.&nbsp;B. Tutor, Feedbackgeber, Simulator) und mit eigenen Prompts erproben.</li>
 <li>KI-Ausgaben anhand einer Checkliste auf Fachrichtigkeit, Verzerrungen und Datenschutz prüfen.</li>
 <li>eine eigene Sequenz planen, im Unterricht testen und ihre Wirkung auf das Lernen einschätzen.</li>
 </ol>
+</div></section>
 
-<h2>Leitidee: Zweck vor Werkzeug</h2>
-<p>Jede Arbeitsphase beginnt mit einer konkreten Lernhürde im Fach; das Werkzeug kommt erst danach. Die Teilnehmenden erproben KI-Hilfe, prüfen das Ergebnis und zeigen an einer neuen Aufgabe, was die Lernenden ohne KI können. Das Konzept verbindet drei Ansätze, die sich bewusst widersprechen:</p>
-<div class="tbl"><table>
-<thead><tr><th>Ansatz</th><th>Kerngedanke</th><th>Was die Fortbildung übernimmt</th></tr></thead>
-<tbody>
-<tr><td><a href="https://informahealthcare.com/doi/abs/10.1080/21532974.2023.2247480" target="_blank" rel="noopener">Mishra: TPACK</a></td><td>Fachwissen, Didaktik und Technik werden zusammen gedacht. Generative KI ist wandelbar, undurchsichtig und instabil, erzeugt Inhalte und wirkt sozial.</td><td>Jede Übung findet im eigenen Fach statt; keine Werkzeugschulung ohne Fachbezug.</td></tr>
-<tr><td><a href="https://arxiv.org/abs/2306.10052" target="_blank" rel="noopener">Mollick &amp; Mollick: sieben Rollen</a></td><td>KI als Tutor, Coach, Mentor, Teammitglied, Werkzeug, Simulator oder Schüler, jeweils mit eigenen Prompts und Risiken. Lernende bleiben die prüfende Instanz.</td><td>Praxisphase mit zwei bis drei Rollen; Lehrkräfte bauen eigene Prompts.</td></tr>
-<tr><td><a href="https://education.ec.europa.eu/selfie/whats-new/news/generative-ai-in-education-needs-media-literacy-and-critical-thinking-insights-from-an-interview-with-wayne-holmes" target="_blank" rel="noopener">Holmes: kritische Perspektive</a></td><td>Die Wirksamkeit vieler KI-Einsätze ist noch nicht belegt. Erst Zweck, Belege und Rechte klären, Medienkompetenz und kritisches Denken stärken.</td><td>Zweckklärung am Anfang, Prüf-Checkliste, Datenschutz und offene Wirkungsfrage im Abschluss.</td></tr>
-</tbody></table></div>
-<p>Ein Streitpunkt bleibt offen: Mollick setzt auf frühes, breites Ausprobieren, Holmes mahnt zur Zurückhaltung, bis Belege vorliegen. In Modul&nbsp;4 prüfen die Teilnehmenden diese Frage an ihren eigenen Erfahrungen aus der Transferphase.</p>
+<section class="sec" id="leitidee"><div class="wrap">
+<p class="kicker">Leitidee</p>
+<h2>Zweck vor Werkzeug</h2>
+<p>Jede Arbeitsphase beginnt mit einer konkreten Lernhürde im Fach; das Werkzeug kommt erst danach. Die Teilnehmenden erproben KI-Hilfe, prüfen das Ergebnis und zeigen an einer neuen Aufgabe, was die Lernenden ohne KI können. Das Konzept verbindet drei Ansätze, die sich ergänzen und in einem Punkt widersprechen.</p>
+<div class="lens">
+<article><h3>Fach, Didaktik und Technik zusammen denken</h3><p class="src"><a href="https://doi.org/10.1080/21532974.2023.2247480" target="_blank" rel="noopener">Mishra, Warr &amp; Islam (2023): TPACK und generative KI</a></p><p>Fachwissen, Didaktik und Technik gehören zusammen. Generative KI ist wandelbar, undurchsichtig und instabil, erzeugt Inhalte und wirkt sozial.</p><p class="take"><b>Übernommen:</b> Jede Übung findet im eigenen Fach statt, keine Werkzeugschulung ohne Fachbezug.</p></article>
+<article><h3>KI in klaren Rollen einsetzen</h3><p class="src"><a href="https://arxiv.org/abs/2306.10052" target="_blank" rel="noopener">Mollick &amp; Mollick (2023): sieben Rollen</a></p><p>KI als Tutor, Coach, Mentor, Teammitglied, Werkzeug, Simulator oder Schüler, jeweils mit eigenen Prompts und Risiken. Lernende bleiben die prüfende Instanz.</p><p class="take"><b>Übernommen:</b> Praxisphase mit zwei bis drei Rollen; Lehrkräfte bauen eigene Prompts.</p></article>
+<article><h3>Erst Zweck und Belege klären</h3><p class="src"><a href="https://education.ec.europa.eu/selfie/whats-new/news/generative-ai-in-education-needs-media-literacy-and-critical-thinking-insights-from-an-interview-with-wayne-holmes" target="_blank" rel="noopener">Holmes (2026): kritische Perspektive, Interview</a></p><p>Für viele KI-Einsätze im Unterricht ist die Wirksamkeit noch nicht belegt. Medienkompetenz und kritisches Denken haben Vorrang vor Prompt-Technik.</p><p class="take"><b>Übernommen:</b> Zweckklärung am Anfang, Prüf-Checkliste, Datenschutz und offene Wirkungsfrage im Abschluss.</p></article>
+</div>
+<p style="margin-top:22px"><strong>Der offene Streitpunkt</strong>, den die Teilnehmenden in Modul&nbsp;4 an ihren eigenen Erfahrungen prüfen:</p>
+<div class="debate"><div><b>Mollick:</b> früh und breit ausprobieren.</div><span class="vs">oder</span><div><b>Holmes:</b> zurückhaltend bleiben, bis Belege vorliegen.</div></div>
+</div></section>
 
-<h2>Ablauf</h2>
+<section class="sec" id="ablauf"><div class="wrap">
+<p class="kicker">Ablauf</p>
+<h2>Workshop, Transfer, Reflexion</h2>
 <p>Der Workshop dauert 180 Minuten mit 15 Minuten Pause. Modul&nbsp;4 ist ein eigener Termin nach der Transferphase.</p>
-<div class="tbl"><table>
-<thead><tr><th>Zeit</th><th>Modul</th><th>Aktivitäten</th><th>Ergebnis</th></tr></thead>
-<tbody>
-<tr><td>0:00–0:30</td><td>1&nbsp;Zweck klären</td><td>Kurzimpuls „Wozu Bildung, wozu KI?“; jede Person notiert eine konkrete Lernhürde aus ihrem Fach; Partnergespräch: Wo könnte KI helfen, wo schaden?</td><td>Steckbrief: Lernhürde, Ziel, Grenze</td></tr>
-<tr><td>0:30–1:00</td><td>2a&nbsp;KI-Grundlagen kompakt</td><td>Live-Demo: dieselbe Fachfrage dreimal stellen, Abweichungen vergleichen; typische Fehler (erfundene Quellen, Fachfehler) gemeinsam finden</td><td>Gemeinsame Fehlerliste</td></tr>
-<tr><td>1:00–1:15</td><td>Pause</td><td></td><td></td></tr>
-<tr><td>1:15–2:15</td><td>2b&nbsp;Rollen erproben</td><td>Stationen in Fachgruppen: KI als Tutor, als Feedbackgeber, als Simulator; Prompt-Vorlagen anpassen und an der eigenen Lernhürde testen</td><td>Zwei getestete eigene Prompts</td></tr>
-<tr><td>2:15–2:45</td><td>3&nbsp;Prüfen</td><td>Ergebnisse mit der Prüf-Checkliste bewerten; Gruppen tauschen und prüfen gegenseitig</td><td>Überarbeitete Prompts</td></tr>
-<tr><td>2:45–3:00</td><td>Transferauftrag</td><td>Planungsraster: Lernziel, KI-Rolle, Prüfschritt, Aufgabe ohne KI am Ende</td><td>Plan für eine Sequenz</td></tr>
-<tr><td>4 Wochen</td><td>Transferphase</td><td>Sequenz durchführen, Schülerprodukte und Beobachtungen sammeln</td><td>Erprobte Sequenz mit Belegen</td></tr>
-<tr><td>90 Min.</td><td>4&nbsp;Reflexion</td><td>Ergebnisse vorstellen; Leitfrage: Was konnten die Lernenden danach ohne KI? Diskussion: früh ausprobieren oder Belege abwarten?</td><td>Überarbeitete Sequenz zum Teilen</td></tr>
-</tbody></table></div>
-<p class="small">Für einen halbtägigen Studientag passt der Workshop unverändert; bei nur 90 Minuten entfallen Modul&nbsp;2a und die Station „Simulator“.</p>
+<ol class="timeline">
+<li><time>0:00–0:30</time><div class="step"><h3><small>Modul 1</small>Zweck klären</h3><p>Kurzimpuls „Wozu Bildung, wozu KI?“. Jede Person notiert eine konkrete Lernhürde aus ihrem Fach. Partnergespräch: Wo könnte KI helfen, wo schaden?</p><span class="out">Steckbrief: Lernhürde, Ziel, Grenze</span></div></li>
+<li><time>0:30–1:00</time><div class="step"><h3><small>Modul 2a</small>KI-Grundlagen kompakt</h3><p>Live-Demo: dieselbe Fachfrage dreimal stellen und die Abweichungen vergleichen. Typische Fehler wie erfundene Quellen oder Fachfehler gemeinsam finden.</p><span class="out">Gemeinsame Fehlerliste</span></div></li>
+<li class="pause"><time>1:00–1:15</time><div class="step">Pause</div></li>
+<li><time>1:15–2:15</time><div class="step"><h3><small>Modul 2b</small>Rollen erproben</h3><p>Stationen in Fachgruppen: KI als Tutor, als Feedbackgeber, als Simulator. Prompt-Vorlagen anpassen und an der eigenen Lernhürde testen.</p><span class="out">Zwei getestete eigene Prompts</span></div></li>
+<li><time>2:15–2:45</time><div class="step"><h3><small>Modul 3</small>Prüfen</h3><p>Ergebnisse mit der Prüf-Checkliste bewerten. Die Gruppen tauschen und prüfen gegenseitig.</p><span class="out">Überarbeitete Prompts</span></div></li>
+<li><time>2:45–3:00</time><div class="step"><h3><small>Abschluss</small>Transferauftrag</h3><p>Planungsraster: Lernziel, KI-Rolle, Prüfschritt, Aufgabe ohne KI am Ende.</p><span class="out">Plan für eine Sequenz</span></div></li>
+<li class="later"><time>4 Wochen</time><div class="step"><h3><small>Transfer</small>Im eigenen Unterricht erproben</h3><p>Sequenz durchführen, Schülerprodukte und Beobachtungen sammeln.</p><span class="out">Erprobte Sequenz mit Belegen</span></div></li>
+<li class="later"><time>90 Min.</time><div class="step"><h3><small>Modul 4</small>Reflexion</h3><p>Ergebnisse vorstellen. Leitfrage: Was konnten die Lernenden danach ohne KI? Diskussion: früh ausprobieren oder Belege abwarten?</p><span class="out">Überarbeitete Sequenz zum Teilen</span></div></li>
+</ol>
+<p class="small">Für einen halbtägigen Studientag passt der Workshop unverändert. Bei nur 90 Minuten entfallen Modul&nbsp;2a und die Station „Simulator“.</p>
+</div></section>
 
-<h2>Prüf-Checkliste</h2>
-<p>Jede KI-Ausgabe wird vor dem Einsatz im Unterricht mit sechs Fragen geprüft.</p>
-<div class="tbl"><table>
-<thead><tr><th>Prüffrage</th><th>Woran man es erkennt</th><th>Wenn nein</th></tr></thead>
-<tbody>
-<tr><td>Fachlich richtig?</td><td>Abgleich mit Schulbuch, Fachliteratur oder eigener Expertise</td><td>Korrigieren oder verwerfen</td></tr>
-<tr><td>Quellen echt?</td><td>Jede genannte Quelle selbst aufrufen</td><td>Quelle streichen, nie ungeprüft weitergeben</td></tr>
-<tr><td>Passt zu Ziel und Niveau?</td><td>Vergleich mit dem Steckbrief aus Modul&nbsp;1</td><td>Prompt um Zielgruppe und Niveau ergänzen</td></tr>
-<tr><td>Einseitig oder verzerrt?</td><td>Perspektiven, Beispiele und Personen prüfen</td><td>Gegenperspektive anfordern oder ergänzen</td></tr>
-<tr><td>Datenschutz eingehalten?</td><td>Keine Namen, Noten oder anderen personenbezogenen Daten im Prompt</td><td>Prompt anonymisieren</td></tr>
-<tr><td>Denkarbeit bei Lernenden?</td><td>Am Ende steht eine Aufgabe ohne KI</td><td>Aufgabe ohne KI ergänzen</td></tr>
-</tbody></table></div>
+<section class="sec" id="checkliste"><div class="wrap">
+<p class="kicker">Prüf-Checkliste</p>
+<h2>Sechs Fragen vor jedem Einsatz</h2>
+<p>Jede KI-Ausgabe wird geprüft, bevor sie in den Unterricht geht.</p>
+<ul class="checks">
+<li><h3>Fachlich richtig?</h3><p>Abgleich mit Schulbuch, Fachliteratur oder eigener Expertise.</p><p class="no"><b>Wenn nein:</b> korrigieren oder verwerfen.</p></li>
+<li><h3>Quellen echt?</h3><p>Jede genannte Quelle selbst aufrufen.</p><p class="no"><b>Wenn nein:</b> Quelle streichen, nie ungeprüft weitergeben.</p></li>
+<li><h3>Passt zu Ziel und Niveau?</h3><p>Vergleich mit dem Steckbrief aus Modul&nbsp;1.</p><p class="no"><b>Wenn nein:</b> Prompt um Zielgruppe und Niveau ergänzen.</p></li>
+<li><h3>Einseitig oder verzerrt?</h3><p>Perspektiven, Beispiele und Personen prüfen.</p><p class="no"><b>Wenn ja:</b> Gegenperspektive anfordern oder ergänzen.</p></li>
+<li><h3>Datenschutz eingehalten?</h3><p>Keine Namen, Noten oder anderen personenbezogenen Daten im Prompt.</p><p class="no"><b>Wenn nein:</b> Prompt anonymisieren.</p></li>
+<li><h3>Denkarbeit bei Lernenden?</h3><p>Am Ende steht eine Aufgabe ohne KI.</p><p class="no"><b>Wenn nein:</b> Aufgabe ohne KI ergänzen.</p></li>
+</ul>
+</div></section>
 
-<h2>Evaluation</h2>
-<p>Den Erfolg misst die Fortbildung daran, was die Lernenden nach der Sequenz ohne KI können. Die Zufriedenheit mit dem Workshop ist nur die erste von vier Ebenen.</p>
-<div class="tbl"><table>
-<thead><tr><th>Ebene</th><th>Frage</th><th>Instrument</th></tr></thead>
-<tbody>
-<tr><td>Reaktion</td><td>War die Fortbildung nützlich und praxisnah?</td><td>Kurzer Feedbackbogen am Ende des Workshops</td></tr>
-<tr><td>Lernen</td><td>Prüfen die Teilnehmenden KI-Ausgaben sicher?</td><td>Bewertung einer fehlerhaften Beispielausgabe mit der Checkliste</td></tr>
-<tr><td>Verhalten</td><td>Wurde die Sequenz im Unterricht erprobt?</td><td>Vorgestellte Sequenz mit Belegen in Modul&nbsp;4</td></tr>
-<tr><td>Wirkung</td><td>Was konnten die Lernenden danach ohne KI?</td><td>Schülerprodukte aus der Abschlussaufgabe ohne KI</td></tr>
-</tbody></table></div>
+<section class="sec" id="evaluation"><div class="wrap">
+<p class="kicker">Evaluation</p>
+<h2>Gemessen am Lernen, nicht an der Zufriedenheit</h2>
+<p>Den Erfolg misst die Fortbildung daran, was die Lernenden nach der Sequenz ohne KI können. Die vier Ebenen folgen dem Evaluationsmodell von Kirkpatrick; die Zufriedenheit mit dem Workshop ist nur die erste.</p>
+<ol class="ladder">
+<li><span class="lv">Ebene 1</span><h3>Reaktion</h3><p>War die Fortbildung nützlich und praxisnah?</p><p class="ins">Kurzer Feedbackbogen am Ende des Workshops</p></li>
+<li><span class="lv">Ebene 2</span><h3>Lernen</h3><p>Prüfen die Teilnehmenden KI-Ausgaben sicher?</p><p class="ins">Bewertung einer fehlerhaften Beispielausgabe mit der Checkliste</p></li>
+<li><span class="lv">Ebene 3</span><h3>Verhalten</h3><p>Wurde die Sequenz im Unterricht erprobt?</p><p class="ins">Vorgestellte Sequenz mit Belegen in Modul&nbsp;4</p></li>
+<li><span class="lv">Ebene 4</span><h3>Wirkung</h3><p>Was konnten die Lernenden danach ohne KI?</p><p class="ins">Schülerprodukte aus der Abschlussaufgabe ohne KI</p></li>
+</ol>
 
 <div class="note"><strong>Stand:</strong> Konzept, noch nicht durchgeführt. Die Kerngedanken der drei Ansätze stammen aus den verlinkten Quellen; Zeiten, Gruppengröße, Checkliste und Evaluation sind mein Entwurf. Der Ansatz von Mollick und Mollick stammt aus der Hochschullehre und ist hier auf die Schule übertragen.</div>
+</div></section>
+<section class="end"><div class="wrap">
 <p class="small">Konzept: Michael Berning, erarbeitet mit KI-Unterstützung und selbst geprüft. Stand: Dezember 2026.</p>
 <p><a class="btn" href="/lernwirksam/#angebote">Zu meinen Fortbildungsangeboten →</a></p>
 </div></section>

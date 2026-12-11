@@ -109,6 +109,7 @@ TEXT = {
          'Learning modules, learning apps and teaching material – designed from the learning problem, built with AI support and checked.'),
     'Meine Learnings': ('Mis aprendizajes', 'My learnings'),
     'Referenzen': ('Referencias', 'References'),
+    'Home': ('Inicio', 'Home'),
     'Zertifikate und Abschlüsse': ('Certificados y titulaciones', 'Certificates and qualifications'),
     'Welche Weiterbildungen und Abschlüsse hinter meiner Arbeit stehen.': ('La formación continua y las titulaciones que respaldan mi trabajo.', 'The training and qualifications behind my work.'),
     'KI &amp; digitale Bildung': ('IA y educación digital', 'AI &amp; digital education'),

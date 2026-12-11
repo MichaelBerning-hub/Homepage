@@ -108,7 +108,6 @@ TEXT = {
         ('Módulos, apps de aprendizaje y material didáctico: pensados desde el problema de aprendizaje, creados con apoyo de IA y revisados.',
          'Learning modules, learning apps and teaching material – designed from the learning problem, built with AI support and checked.'),
     'Meine Learnings': ('Mis aprendizajes', 'My learnings'),
-    'Referenzen': ('Referencias', 'References'),
     'Bildungsmanagement &amp; DaF/DaZ': ('Gestión educativa y alemán como lengua extranjera', 'Education Management &amp; German as a Second Language'),
     'Sprach- und Qualifizierungskurse nach BAMF-Vorgaben koordiniert und als BAMF-zugelassener Dozent unterrichtet, auch live online.':
         ('He coordinado cursos de idiomas y de cualificación según las normas de la BAMF y he dado clase como profesor acreditado por la BAMF, también en línea en directo.',

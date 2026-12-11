@@ -108,6 +108,16 @@ TEXT = {
         ('Módulos, apps de aprendizaje y material didáctico: pensados desde el problema de aprendizaje, creados con apoyo de IA y revisados.',
          'Learning modules, learning apps and teaching material – designed from the learning problem, built with AI support and checked.'),
     'Meine Learnings': ('Mis aprendizajes', 'My learnings'),
+    'Referenzen': ('Referencias', 'References'),
+    'Zertifikate und Abschlüsse': ('Certificados y titulaciones', 'Certificates and qualifications'),
+    'Welche Weiterbildungen und Abschlüsse hinter meiner Arbeit stehen.': ('La formación continua y las titulaciones que respaldan mi trabajo.', 'The training and qualifications behind my work.'),
+    'KI &amp; digitale Bildung': ('IA y educación digital', 'AI &amp; digital education'),
+    'Zertifikatslehrgang KI-Manager/-in (IHK), Abschluss Januar 2027 · AI Foundations, OpenAI Academy': ('Curso certificado IHK de AI Manager (finaliza en enero de 2027) · AI Foundations, OpenAI Academy', 'IHK certificate course AI Manager (completion January 2027) · AI Foundations, OpenAI Academy'),
+    'Erwachsenenbildung &amp; Pädagogik': ('Educación de adultos y pedagogía', 'Adult education &amp; pedagogy'),
+    'Zugelassene Lehrkraft für Integrationskurse (BAMF) · Ausbildung zum Mediator (2014)': ('Profesor acreditado para cursos de integración (BAMF) · Formación como mediador (2014)', 'Approved teacher for integration courses (BAMF) · Mediator training (2014)'),
+    'Studium': ('Estudios', 'Studies'),
+    'Master of Education (2015) und Bachelor of Arts (2013) in Biologie und Spanisch, Universität Osnabrück': ('Master of Education (2015) y Bachelor of Arts (2013) en Biología y Español, Universidad de Osnabrück', 'Master of Education (2015) and Bachelor of Arts (2013) in Biology and Spanish, Osnabrück University'),
+    'Alle Referenzen': ('Todas las referencias', 'All references'),
     'Bildungsmanagement &amp; DaF/DaZ': ('Gestión educativa y alemán como lengua extranjera', 'Education Management &amp; German as a Second Language'),
     'Sprach- und Qualifizierungskurse nach BAMF-Vorgaben koordiniert und als BAMF-zugelassener Dozent unterrichtet, auch live online.':
         ('He coordinado cursos de idiomas y de cualificación según las normas de la BAMF y he dado clase como profesor acreditado por la BAMF, también en línea en directo.',
@@ -190,7 +200,9 @@ def build(idx: int, folder: str) -> None:
     body = "".join(parts)
     # Prüfung: kein deutscher Textknoten mehr übrig
     left = [t.strip() for t in re.findall(r">([^<>]+)<", re.sub(r"<script.*?</script>|<style.*?</style>", "", body, flags=re.S))
-            if t.strip() and GERMAN.search(t) and t.strip() not in ("KI-fit in 10 Schritten (en alemán)",)]
+            if t.strip() and GERMAN.search(t) and t.strip() not in ("KI-fit in 10 Schritten (en alemán)",
+                "Master of Education (2015) y Bachelor of Arts (2013) en Biología y Español, Universidad de Osnabrück",
+                "Master of Education (2015) and Bachelor of Arts (2013) in Biology and Spanish, Osnabrück University")]
     if left:
         raise SystemExit(f"[{folder}] noch deutsch: {left}")
     path = ROOT / folder / "index.html"

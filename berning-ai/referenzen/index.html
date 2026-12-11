@@ -15,24 +15,29 @@
 <meta property="og:url" content="https://berningai.com/berning-ai/referenzen/">
 <meta property="og:image" content="https://michaelberning.com/assets/og/michael-berning-og.jpg">
 <style>
+:root{color-scheme:dark;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--gold:#e2a748;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color:var(--ink);font:16px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif}
 h1,h2,h3{font-family:var(--display);margin:0}
 .wrap{max-width:900px;margin:0 auto;padding:0 22px}
 .hero{padding:clamp(34px,6vw,64px) 0 8px}
 .tag{display:inline-block;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(2.1rem,5.5vw,3.4rem)}
+.lead{color:#d4d4d8;font-size:1.1rem;max-width:62ch;margin:12px 0 0}
 .group{margin:34px 0 0}
 .group h2{font-size:clamp(1.4rem,3.4vw,2rem);margin:0 0 12px}
 .refs{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.ref{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:start}
-.ref h3{font-size:1.15rem;line-height:1.25}
-.ref .who{color:var(--muted);margin:0;grid-column:1}
-.ref .when{color:var(--gold);font-weight:700;white-space:nowrap;grid-column:2;grid-row:1}
-.ref .st{grid-column:2;grid-row:2;justify-self:end;font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap;color:#d4d4d8}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:52px 1fr auto;gap:4px 16px;align-items:start}
+.ref .ico{grid-column:1;grid-row:1/span 3;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#2a1a0f,var(--card2));border:1px solid var(--line);display:grid;place-items:center}
+.ref .ico svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ref h3{font-size:1.15rem;line-height:1.25;grid-column:2}
+.ref .who{color:var(--muted);margin:0;grid-column:2}
+.ref .when{color:var(--gold);font-weight:700;white-space:nowrap;grid-column:3;grid-row:1}
+.ref .st{grid-column:3;grid-row:2;justify-self:end;font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap;color:#d4d4d8}
 .ref .st.run{border-color:var(--accent);color:var(--accent2)}
-.ref .more{grid-column:1/-1;margin:4px 0 0;font-size:.95rem;color:#d4d4d8}
+.ref .more{grid-column:2/-1;margin:4px 0 0;font-size:.95rem;color:#d4d4d8}
 .ref a{color:var(--accent2)}
-@media (max-width:560px){.ref{grid-template-columns:1fr}.ref .when,.ref .st{grid-column:1;grid-row:auto;justify-self:start}}
+@media (max-width:560px){.ref{grid-template-columns:44px 1fr}.ref .ico{width:44px;height:44px;grid-row:1/span 2}.ref h3,.ref .who,.ref .when,.ref .st,.ref .more{grid-column:2;grid-row:auto;justify-self:start}}
 .outro{padding:30px 0 50px}
 .small{color:var(--muted);font-size:.9rem;max-width:68ch}
 .small a{color:var(--accent2)}
@@ -53,24 +58,24 @@ h1,h2,h3{font-family:var(--display);margin:0}
 <section class="group" aria-labelledby="ki-h">
 <h2 id="ki-h">KI und digitale Bildung</h2>
 <ul class="refs">
-<li class="ref" id="ihk-ki-manager"><h3>Zertifikatslehrgang KI-Manager/-in (IHK)</h3><span class="when">11/2026</span><p class="who">IHK-Akademie Koblenz · Lehrgang vom 16. bis 27. November 2026</p><span class="st run">laufend, Abschluss Jan. 2027</span><p class="more">Themen: KI-Strategie, Use Cases, Daten, Recht, Projektmanagement und Change. <a href="https://michaelberning.com/learnings/#ihk-ki-manager">Meine Learnings dazu</a></p></li>
-<li class="ref" id="openai-ai-foundations"><h3>AI Foundations</h3><span class="when"></span><p class="who">OpenAI Academy · Online-Kurs</p><span class="st">abgeschlossen</span><p class="more"><a href="https://michaelberning.com/learnings/#openai-ai-foundations">Meine Learnings dazu</a></p></li>
+<li class="ref" id="ihk-ki-manager"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span><h3>Zertifikatslehrgang KI-Manager/-in (IHK)</h3><span class="when">11/2026</span><p class="who">IHK-Akademie Koblenz · Lehrgang vom 16. bis 27. November 2026</p><span class="st run">laufend, Abschluss Jan. 2027</span><p class="more">Themen: KI-Strategie, Use Cases, Daten, Recht, Projektmanagement und Change. <a href="https://michaelberning.com/learnings/#ihk-ki-manager">Meine Learnings dazu</a></p></li>
+<li class="ref" id="openai-ai-foundations"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></span><h3>AI Foundations</h3><span class="when"></span><p class="who">OpenAI Academy · Online-Kurs</p><span class="st">abgeschlossen</span><p class="more"><a href="https://michaelberning.com/learnings/#openai-ai-foundations">Meine Learnings dazu</a></p></li>
 </ul>
 </section>
 
 <section class="group" aria-labelledby="eb-h">
 <h2 id="eb-h">Erwachsenenbildung und Pädagogik</h2>
 <ul class="refs">
-<li class="ref" id="bamf"><h3>Zugelassene Lehrkraft für Integrationskurse (DaF/DaZ)</h3><span class="when"></span><p class="who">Bundesamt für Migration und Flüchtlinge (BAMF)</p><span class="st">Zulassung</span></li>
-<li class="ref" id="mediator"><h3>Ausbildung zum Mediator</h3><span class="when">2014</span><p class="who">Konfliktlösung im schulischen und sozialen Umfeld</p><span class="st">abgeschlossen</span></li>
+<li class="ref" id="bamf"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></span><h3>Zugelassene Lehrkraft für Integrationskurse (DaF/DaZ)</h3><span class="when"></span><p class="who">Bundesamt für Migration und Flüchtlinge (BAMF)</p><span class="st">Zulassung</span></li>
+<li class="ref" id="mediator"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12l4-4 4 3 4-3 6 4"/><path d="M7 8v8l5 4 5-4v-8"/></svg></span><h3>Ausbildung zum Mediator</h3><span class="when">2014</span><p class="who">Konfliktlösung im schulischen und sozialen Umfeld</p><span class="st">abgeschlossen</span></li>
 </ul>
 </section>
 
 <section class="group" aria-labelledby="studium-h">
 <h2 id="studium-h">Studium</h2>
 <ul class="refs">
-<li class="ref" id="med"><h3>Master of Education Biologie und Spanisch</h3><span class="when">2015</span><p class="who">Universität Osnabrück · Lehramt an Gymnasien · Note 1,5</p><span class="st">abgeschlossen</span></li>
-<li class="ref" id="ba"><h3>Bachelor of Arts Biologie und Spanisch</h3><span class="when">2013</span><p class="who">Universität Osnabrück · Note 1,9 · ERASMUS-Jahr an der Universidad de Valladolid</p><span class="st">abgeschlossen</span></li>
+<li class="ref" id="med"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></span><h3>Master of Education Biologie und Spanisch</h3><span class="when">2015</span><p class="who">Universität Osnabrück · Lehramt an Gymnasien · Note 1,5</p><span class="st">abgeschlossen</span></li>
+<li class="ref" id="ba"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></span><h3>Bachelor of Arts Biologie und Spanisch</h3><span class="when">2013</span><p class="who">Universität Osnabrück · Note 1,9 · ERASMUS-Jahr an der Universidad de Valladolid</p><span class="st">abgeschlossen</span></li>
 </ul>
 </section>
 </div>
@@ -79,6 +84,6 @@ h1,h2,h3{font-family:var(--display);margin:0}
 <p class="small">Die Zertifikate zeige ich gern im Gespräch. Den vollständigen Werdegang finden Sie im <a href="https://michaelberning.com/lebenslauf_michael_berning.pdf" target="_blank" rel="noopener">Lebenslauf (PDF)</a>.</p>
 </div></section>
 </main>
-<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="https://michaelberning.com/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/berning-ai/material/">Interner Bereich</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="https://michaelberning.com/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/berning-ai/referenzen/">Referenzen</a><a href="/quellen/">Links &amp; Quellen</a><a href="/berning-ai/material/">Interner Bereich</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
 </body>
 </html>

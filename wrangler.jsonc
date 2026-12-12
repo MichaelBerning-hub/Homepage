@@ -14,7 +14,13 @@
     // Trainerbereich (/berning-ai/trainer/), eigenes Secret TRAINER_PASSWORD
     { "binding": "TRAINER", "bucket_name": "berning-ai-trainer" }
   ],
-  // Previews (Pull Requests) lesen denselben Bucket; der Worker liest nur, schreibt nie
+  // Lernmodul: Lernstand der Teilnehmenden (Kurscode, Spitzname, Ergebnisse). Erst einkommentieren,
+  // wenn die Datenbank angelegt ist: npx wrangler d1 create berning-ai-lernstand
+  // dann: npx wrangler d1 migrations apply berning-ai-lernstand --remote
+  // "d1_databases": [
+  //   { "binding": "LERNSTAND", "database_name": "berning-ai-lernstand", "database_id": "<ID aus d1 create>", "migrations_dir": "migrations" }
+  // ],
+  // Previews (Pull Requests) lesen denselben Bucket; der Worker liest R2 nur, schreibt nie
   "previews": {
     "r2_buckets": [
       { "binding": "MATERIAL", "bucket_name": "berning-ai-material" },

@@ -12,3 +12,4 @@ CLAUDE.md
 README.md
 __pycache__
 .DS_Store
+migrations

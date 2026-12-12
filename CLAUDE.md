@@ -16,6 +16,7 @@ Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert
 - Secret `MATERIAL_PASSWORD`: Passwortschutz für `/berning-ai/material` und `/berning-ai/downloads`
 - R2-Bucket `berning-ai-trainer` (Bindung `TRAINER`) und Secret `TRAINER_PASSWORD`: getrennter Trainerbereich `/berning-ai/trainer/` nur für Michael (Konzepte, Lösungen). Das Workshop-Passwort öffnet ihn nicht. Ohne Secret bleibt der Bereich zu
 - `netlify.toml` stammt aus der Netlify-Zeit und wird nicht mehr genutzt
+- **Berning AI offline (seit 12.12.2026):** Schalter `BAI_OFFLINE` in `worker.js`. `true` zeigt unter `/berning-ai/` eine Pausenseite und blendet Links auf den Zweig auf allen Seiten aus (Startseiten-Karten `#berning-ai`, `#projekt-berning-ai` und Elemente mit Klasse `bai-only` fallen weg). Referenzen, Material- und Trainerbereich bleiben erreichbar. Wieder einschalten: `false` setzen, nichts sonst nötig
 
 ## Befehle
 | Befehl | Zweck |

@@ -197,6 +197,37 @@ function hostRedirect(url) {
   return null;
 }
 
+// ── Berning AI vorübergehend offline (Michael, 12.12.2026) ─────────────────────
+// true: Alle Seiten unter /berning-ai/ zeigen einen Pausen-Hinweis, und Links auf diesen Zweig
+// werden auf allen Seiten ausgeblendet. Nichts ist gelöscht: Zum Wiedereinschalten auf false setzen.
+// Ausgenommen bleiben Referenzen (Michael als Person) und die passwortgeschützten Bereiche.
+const BAI_OFFLINE = true;
+const BAI_KEEP = ['/berning-ai/referenzen', '/berning-ai/material', '/berning-ai/downloads', '/berning-ai/trainer', '/berning-ai/assets/'];
+const baiHidden = p => isBai(p) && !BAI_KEEP.some(k => p.startsWith(k));
+
+const PAUSED = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Berning AI | Michael Berning</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<style>body{margin:0;background:#121214;color:#e7eee8;font-family:system-ui,sans-serif;line-height:1.6;display:grid;place-items:center;min-height:100vh}main{max-width:520px;padding:24px}h1{font-size:1.6rem;margin:0 0 12px}a{color:#ff6a13;font-weight:700}</style></head>
+<body><main><h1>Berning AI ist pausiert</h1><p>Dieses Angebot ist derzeit nicht verfügbar.</p><p>Mehr über mich finden Sie auf <a href="https://michaelberning.com/">michaelberning.com</a>.</p></main></body></html>`;
+
+// Links auf den ausgeblendeten Zweig: in Menüs, Fußzeilen und Linklisten entfernen, im Fließtext nur den Link lösen.
+// Auf der Startseite fallen die beiden Berning-AI-Karten ganz weg, ebenso alles mit der Klasse bai-only.
+function hideBaiLinks(res, requestUrl) {
+  let depth = 0;
+  const container = { element(el) { depth++; el.onEndTag(() => { depth--; }); } };
+  return new HTMLRewriter()
+    .on('#berning-ai, #projekt-berning-ai, .bai-only', { element(el) { el.remove(); } })
+    .on('nav, header, footer, .links, .buttons', container)
+    .on('a[href]', { element(el) {
+      let u;
+      try { u = new URL(el.getAttribute('href'), requestUrl); } catch { return; }
+      if (![BAI_HOST, 'www.' + BAI_HOST, PERSON_HOST, 'www.' + PERSON_HOST, new URL(requestUrl).hostname].includes(u.hostname)) return;
+      if (!baiHidden(u.pathname)) return;
+      if (depth > 0) el.remove(); else el.removeAndKeepContent();
+    } })
+    .transform(res);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -204,7 +235,15 @@ export default {
     if (moved) return moved;
     const { pathname } = url;
     if (pathname === '/berning-ai/trainer' || pathname.startsWith(TRAINER)) return trainerArea(request, env, pathname);
-    if (!PROTECTED.some(p => pathname.startsWith(p))) return env.ASSETS.fetch(request);
+    if (BAI_OFFLINE && baiHidden(pathname)) {
+      return new Response(request.method === 'HEAD' ? null : PAUSED, { status: 200, headers: {
+        'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+    }
+    if (!PROTECTED.some(p => pathname.startsWith(p))) {
+      const res = await env.ASSETS.fetch(request);
+      if (BAI_OFFLINE && (res.headers.get('Content-Type') || '').includes('text/html')) return hideBaiLinks(res, request.url);
+      return res;
+    }
     if (!authorized(request, env)) {
       return new Response(DENIED, { status: 401, headers: {
         'WWW-Authenticate': 'Basic realm="Berning AI Workshop-Material", charset="UTF-8"',

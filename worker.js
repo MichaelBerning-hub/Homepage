@@ -201,7 +201,7 @@ function hostRedirect(url) {
 // true: Alle Seiten unter /berning-ai/ zeigen einen Pausen-Hinweis, und Links auf diesen Zweig
 // werden auf allen Seiten ausgeblendet. Nichts ist gelöscht: Zum Wiedereinschalten auf false setzen.
 // Ausgenommen bleiben Referenzen (Michael als Person) und die passwortgeschützten Bereiche.
-const BAI_OFFLINE = true;
+const BAI_OFFLINE = false;
 const BAI_KEEP = ['/berning-ai/referenzen', '/berning-ai/material', '/berning-ai/downloads', '/berning-ai/trainer', '/berning-ai/assets/'];
 const baiHidden = p => isBai(p) && !BAI_KEEP.some(k => p.startsWith(k));
 

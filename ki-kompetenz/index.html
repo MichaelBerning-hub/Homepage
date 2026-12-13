@@ -57,7 +57,7 @@ h2{font-size:clamp(1.6rem,3.3vw,2.35rem);line-height:1.18;letter-spacing:-.03em;
 .result{font-size:.92rem;color:#bdbdc3;margin-top:8px!important}
 .link{font-size:.9rem;font-weight:700;color:#ff8a3d;margin-top:8px;display:inline-block}
 .samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.sample{background:#1b1b1d;border:1px solid var(--line);border-radius:13px;padding:22px}
+.erg{margin:14px 0 0}.erg img{display:block;width:100%;max-width:560px;height:auto;border-radius:10px;border:1px solid var(--line)}.erg.tall img{max-width:240px}.erg figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}.sample .thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);margin-bottom:12px}.sample{background:#1b1b1d;border:1px solid var(--line);border-radius:13px;padding:22px}
 .sample h3{margin:0 0 6px;font-size:1.1rem}.sample p{margin:0 0 10px;color:#b3b3ba;font-size:.95rem}
 .sample a{display:block;font-weight:700;color:#ff8a3d;font-size:.92rem;margin-top:4px}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
@@ -125,7 +125,7 @@ footer{background:var(--deep);color:#ff8a3d;padding:35px 0;font-size:.9rem}foote
 <article class="format"><ul class="meta"><li>Detektivspiel</li><li>45–60 Min.</li><li>Prüfen</li></ul>
 <h3>KI-Detektive: Mensch oder Maschine?</h3>
 <p>Kinder vergleichen kurze Texte und Bilder, von denen einige mit KI erstellt wurden. Sie sammeln Hinweise, besprechen Zweifelsfälle und lernen, nachzufragen, bevor sie etwas glauben.</p>
-<p class="fosters"><b>Gefördert:</b> KI-Inhalte erkennen und kritisch hinterfragen.</p><details><summary>Ablauf</summary><ol><li>Detektivausweis und Lupe: Material in Kleingruppen untersuchen</li><li>Hinweise auf einem Plakat sammeln</li><li>Auflösung und Gespräch: Woran erkennt man es – und woran nicht?</li></ol>
+<p class="fosters"><b>Gefördert:</b> KI-Inhalte erkennen und kritisch hinterfragen.</p><figure class="erg tall"><img src="/assets/workshops/ki-detektive-ausweis.webp" width="640" height="1022" alt="Digitaler KI-Detektiv-Ausweis mit Detektivname, gesammelten Stempeln und Detektiv-Regeln." loading="lazy" decoding="async"><figcaption>Beispiel: KI-Detektiv-Ausweis aus dem Online-Workshop</figcaption></figure><details><summary>Ablauf</summary><ol><li>Detektivausweis und Lupe: Material in Kleingruppen untersuchen</li><li>Hinweise auf einem Plakat sammeln</li><li>Auflösung und Gespräch: Woran erkennt man es – und woran nicht?</li></ol>
 <p class="result"><b>Ergebnis:</b> eine Detektiv-Checkliste mit drei Fragen für den Alltag.</p></details></article>
 
 <article class="format"><ul class="meta"><li>Draußen</li><li>Projekttag</li><li>Anwenden · Prüfen</li></ul>
@@ -149,7 +149,7 @@ footer{background:var(--deep);color:#ff8a3d;padding:35px 0;font-size:.9rem}foote
 <article class="format"><ul class="meta"><li>Werkstatt</li><li>90 Min.</li><li>Anwenden</li></ul>
 <h3>Prompt-Werkstatt: Lernen statt Abschreiben</h3>
 <p>Jugendliche vergleichen zwei Wege: KI schreibt die Lösung – oder KI stellt Fragen und gibt Hinweise. Sie formulieren eigene Prompts, die sie beim Lernen unterstützen, statt ihnen das Denken abzunehmen.</p>
-<p class="fosters"><b>Gefördert:</b> KI gezielt als Lernhilfe einsetzen und das eigene Denken behalten.</p><details><summary>Ablauf</summary><ol><li>Dieselbe Aufgabe mit „Lösung“-Prompt und mit „Tutor“-Prompt bearbeiten</li><li>Vergleichen: Was habe ich jeweils gelernt?</li><li>Eigene Lern-Prompts sammeln und testen</li></ol>
+<p class="fosters"><b>Gefördert:</b> KI gezielt als Lernhilfe einsetzen und das eigene Denken behalten.</p><figure class="erg tall"><img src="/assets/workshops/lern-ausweis.webp" width="640" height="952" alt="Digitaler Lern-Ausweis mit erreichten Etappen, eigenen Lernregeln und Prompt-Bausteinen." loading="lazy" decoding="async"><figcaption>Beispiel: Lern-Ausweis aus dem Workshop „Lernen statt Abschreiben“</figcaption></figure><details><summary>Ablauf</summary><ol><li>Dieselbe Aufgabe mit „Lösung“-Prompt und mit „Tutor“-Prompt bearbeiten</li><li>Vergleichen: Was habe ich jeweils gelernt?</li><li>Eigene Lern-Prompts sammeln und testen</li></ol>
 <p class="result"><b>Ergebnis:</b> eine Sammlung guter Lern-Prompts. Grundlage ist mein <a href="https://lernbegleiter.michaelberning.com" target="_blank" rel="noopener">sokratischer KI-Lernbegleiter ↗</a>.</p></details></article>
 
 <article class="format"><ul class="meta"><li>Projekttag</li><li>4–6 Std.</li><li>Prüfen · Mitgestalten</li></ul>
@@ -229,9 +229,9 @@ footer{background:var(--deep);color:#ff8a3d;padding:35px 0;font-size:.9rem}foote
 <h2>Arbeitsproben</h2>
 <p class="prose">Diese Projekte habe ich selbst entwickelt. Sie zeigen, wie ich KI didaktisch einsetze.</p>
 <div class="samples">
-<div class="sample"><h3>Sokratischer KI-Lernbegleiter</h3><p>Prototyp: Lernende schreiben eigene Prompts, prüfen Ergebnisse und leiten Regeln ab – Fragen statt fertiger Antworten.</p><a href="https://lernbegleiter.michaelberning.com" target="_blank" rel="noopener">Prototyp öffnen ↗</a><a href="/lernwirksam/lernbegleiter-konzept.html">Konzept lesen →</a></div>
-<div class="sample"><h3>Handreichung „KI im Unterricht vorbereiten“</h3><p>Für Lehrkräfte und Dozent:innen: Prompt-Formel, Prüfliste, Datenschutz, Beispiele aus Biologie und DaF/DaZ.</p><a href="/assets/projekte/ki-im-unterricht-handreichung.pdf" target="_blank" rel="noopener">Handreichung öffnen (PDF) ↗</a></div>
-<div class="sample"><h3>Lern-Apps für BAMF-Sprachkurse</h3><p>Berufssprachkurs-App und Integrationskurs-App mit Rollenspielen, Prüfungstraining und Lernstand für Lehrkräfte.</p><a href="https://app.michaelberning.com/demo" target="_blank" rel="noopener">Demo Berufssprachkurs-App ↗</a><a href="/apps/integrationskurs/" target="_blank" rel="noopener">Demo Integrationskurs-App ↗</a></div>
+<div class="sample"><img class="thumb" src="/lernwirksam/assets/shots/work-lernbegleiter.jpg" width="880" height="550" alt="Startseite des sokratischen KI-Lernbegleiters" loading="lazy" decoding="async"><h3>Sokratischer KI-Lernbegleiter</h3><p>Prototyp: Lernende schreiben eigene Prompts, prüfen Ergebnisse und leiten Regeln ab – Fragen statt fertiger Antworten.</p><a href="https://lernbegleiter.michaelberning.com" target="_blank" rel="noopener">Prototyp öffnen ↗</a><a href="/lernwirksam/lernbegleiter-konzept.html">Konzept lesen →</a></div>
+<div class="sample"><img class="thumb" src="/lernwirksam/assets/shots/work-handreichung.jpg" width="880" height="550" alt="Erste Seite der Handreichung KI im Unterricht vorbereiten" loading="lazy" decoding="async"><h3>Handreichung „KI im Unterricht vorbereiten“</h3><p>Für Lehrkräfte und Dozent:innen: Prompt-Formel, Prüfliste, Datenschutz, Beispiele aus Biologie und DaF/DaZ.</p><a href="/assets/projekte/ki-im-unterricht-handreichung.pdf" target="_blank" rel="noopener">Handreichung öffnen (PDF) ↗</a></div>
+<div class="sample"><img class="thumb" src="/lernwirksam/assets/shots/work-bsk.jpg" width="880" height="550" alt="Lehrkraft-Ansicht der Berufssprachkurs-App mit Lernstand der Teilnehmenden" loading="lazy" decoding="async"><h3>Lern-Apps für BAMF-Sprachkurse</h3><p>Berufssprachkurs-App und Integrationskurs-App mit Rollenspielen, Prüfungstraining und Lernstand für Lehrkräfte.</p><a href="https://app.michaelberning.com/demo" target="_blank" rel="noopener">Demo Berufssprachkurs-App ↗</a><a href="/apps/integrationskurs/" target="_blank" rel="noopener">Demo Integrationskurs-App ↗</a></div>
 </div>
 <p class="prose" style="margin-top:22px">Mehr zu meinem Gesamtkonzept steht auf der Seite <a href="/lernwirksam/">Lernwirksam – KI &amp; Didaktik</a>.</p>
 </div></section>

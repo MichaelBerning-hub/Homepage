@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hintergrund und Methode | Berning AI</title>
+<meta name="description" content="Warum und wie Berning AI arbeitet: Studien zur KI-Nutzung in Unternehmen, fünf Phasen vom Workshop zum KI-Projekt, Lerndesign, Erfolgsmessung auf vier Ebenen und rechtlicher Rahmen.">
+<link rel="canonical" href="https://berningai.com/berning-ai/methode/">
+<link rel="stylesheet" href="/fonts.css">
+<style>button.cta{font:inherit;border:0;cursor:pointer}.cta.play{display:inline-flex;align-items:center;gap:10px}.cta.play svg{width:16px;height:16px}.hero-docs{margin:12px 0 0;font-size:.95rem;color:#a1a1aa}.hero-docs a{color:#ff8a3d;font-weight:700;white-space:nowrap}dialog.vid{border:0;padding:0;background:transparent;width:min(1000px,94vw);max-width:none}dialog.vid::backdrop{background:rgba(16,16,18,.82)}.vid-inner{background:#131315;border-radius:18px;padding:16px;color:#fff}.vid-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px 12px}.vid-head h2{margin:0;font-size:1.25rem;color:#fff;border:0;padding:0}.vid-head button{font:inherit;font-weight:700;background:#1c1c1f;color:#ff8a3d;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#0b0b0d}.vid-note{color:#a1a1aa;font-size:.88rem;margin:10px 4px 0}.vid-note a{color:#ff8a3d}
+ul.cards.fp li.fp-main{border-color:#ff6a13}
+details.more{margin:14px 0;border:1px solid #2a2a2f;border-radius:14px;background:#141416;padding:0 18px}details.more>summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;color:#ff6a13}details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:" +"}details.more[open]>summary::after{content:" −"}details.more[open]{padding-bottom:16px}details.more.bg>summary{color:#f4f4f5;font-size:1.08rem}details.more.bg[open]>summary{color:#ff6a13}details.more{scroll-margin-top:90px}
+
+:root{--paper:#161618;--surface:#1b1b1d;--ink:#ff8a3d;--muted:#a5a5ad;--line:#2c2c30;--leaf:#e85a0c;--pollen:#b87912;--leaf-soft:#111113}
+@media (min-width:0px){:root{--paper:#121214;--surface:#151517;--ink:#e7eee8;--muted:#9daea4;--line:#303036;--leaf:#ff6a13;--pollen:#e2a748;--leaf-soft:#131315}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;line-height:1.65}
+a{color:var(--leaf)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 22px}
+header{padding-top:28px}
+.back{font-size:.95rem}
+.hero{display:flex;gap:20px;align-items:center;margin:26px 0 8px}
+.hero img{width:140px;height:140px;border-radius:20px;flex:none}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(1.7rem,4vw,2.3rem);margin:0}
+.status{display:inline-block;margin-top:8px;color:var(--pollen);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:1.35rem;margin:38px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.lead{font-size:1.12rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0;padding:0;list-style:none}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.facts b{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.facts strong{display:block;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.6rem;color:var(--pollen);line-height:1.2;margin:4px 0 2px}
+blockquote{margin:0;background:var(--surface);border-left:4px solid var(--leaf);border-radius:0 12px 12px 0;padding:14px 18px}
+.note{color:var(--muted);font-size:.92rem}
+.modules{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.modules li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:12px;padding:12px 16px}
+.modules h3{margin:2px 0 4px;font-size:1.05rem}
+.modules p{margin:0}
+.num{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:520px){.hero{flex-direction:column;align-items:flex-start}}
+.dl{display:inline-block;background:var(--leaf);color:#0a0a0a;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+@media (min-width:0px){.dl{color:#e5e5e7}}
+.banner{background:linear-gradient(135deg,var(--leaf-soft),var(--surface));border:1px solid var(--line);border-radius:18px;padding:26px 22px;margin:20px 0 8px}
+.banner .brand{margin:0 0 10px}
+.claim{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.35rem;font-weight:700;margin:0 0 4px}
+.sub{color:var(--muted);margin:0}
+ol.path{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:p}
+ol.path li{counter-increment:p;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ol.path b{display:block;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.05rem;margin-bottom:4px}
+ol.path b::before{content:counter(p) ". ";color:var(--pollen)}
+ol.path span{font-size:.95rem}
+.themes li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--leaf-soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.95rem}
+.brand{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:clamp(2.2rem,7vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin:28px 0 4px;line-height:1}
+.brand span{color:var(--pollen)}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cards li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:14px 16px}
+.cards li.wide{grid-column:1/-1;border-top-color:var(--pollen)}
+.cards li.wide .kit{max-width:440px}.kit.shot img{aspect-ratio:16/10;object-fit:cover;object-position:top}.kit.doc img{aspect-ratio:4/3;object-fit:cover;object-position:top}.bai-fig.doc img{aspect-ratio:auto;max-width:620px}.portrait{float:right;width:132px;height:132px;border-radius:50%;object-fit:cover;margin:4px 0 12px 20px;border:1px solid var(--line)}.portrait.sm{width:96px;height:96px}@media(max-width:560px){.portrait{width:96px;height:96px}.portrait.sm{width:72px;height:72px}}.clear{clear:both}.bai-fig{margin:18px 0}.bai-fig img{aspect-ratio:16/9;object-fit:cover}.bai-fig img,.kit img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.bai-fig figcaption,.kit figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}.kit{margin:2px 0 10px}
+.cards h3{margin:4px 0 6px;font-size:1.08rem}
+.cards p{margin:0 0 6px}
+.meta{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.res{color:var(--muted);font-size:.95rem}
+ol.steps{padding-left:1.2em}ol.steps li{margin:6px 0}
+.cta{display:inline-block;background:var(--leaf);color:#0a0a0a;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;margin-top:6px}
+@media (min-width:0px){.cta{color:#e5e5e7}}
+.learn-card{background:linear-gradient(135deg,#1d130c,var(--surface));border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:8px 0 16px}
+.learn-kicker{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.learn-claim{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:clamp(1.4rem,4vw,2rem);font-weight:800;line-height:1.15;margin:0 0 6px}
+ol.path.learn{grid-template-columns:1fr}
+.berg{margin:16px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.berg>div{padding:16px 18px 18px}
+.berg .above{background:linear-gradient(180deg,#1e1e22,#232328)}
+.berg .below{background:linear-gradient(180deg,#10202c,#0b141c);border-top:2px dashed #5aa9d6}
+.berg h3{margin:0 0 8px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.berg .below h3{color:#8cc8ea}
+.berg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.berg li{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.berg .below li{border-color:#1f3a4d}
+.berg .below li i{display:block;color:#9fb8c8;font-size:.9rem}
+footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
+ol.layers{list-style:none;padding:0;margin:16px 0 8px;display:flex;flex-direction:column-reverse;gap:8px}
+ol.layers li{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 16px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
+ol.layers .lv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+ol.layers .no{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:700;color:var(--c);font-size:1.1rem}
+ol.layers b{font-size:1.05rem}
+ol.layers .verb{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+ol.layers p{margin:4px 0 0}
+ol.layers .ex{color:var(--muted);font-size:.92rem}
+.flow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:4px 0 12px;font-size:.88rem;color:var(--muted)}
+.flow span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#e7eee8}
+.dlnote{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+.dlnote a{color:var(--leaf);font-weight:700}
+.qp-intro{background:linear-gradient(135deg,#1d130c,var(--surface));border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:8px 0 16px}
+.qp-intro p:last-child{margin-bottom:0}
+.cards.qp{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cards.qp li.qp-main{border-top-color:var(--pollen);background:linear-gradient(135deg,#1d130c,var(--surface))}
+.cards.qp li.qp-main h3{font-size:1.25rem}
+.qp-limit{border:1px dashed var(--pollen);border-radius:12px;padding:12px 16px;margin:14px 0}
+/* Feinschliff */.banner{display:grid;gap:20px}@media(min-width:760px){.banner{grid-template-columns:minmax(0,1fr) 300px;align-items:center}}.hero-video{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0b0d;cursor:pointer;font:inherit;color:inherit;text-align:left}.hero-video img,.hero-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .35s ease}.hero-video:hover img,.hero-video:hover video{transform:scale(1.03)}.hero-video:hover .hv-play{background:var(--pollen)}.hero-video:focus-visible{outline:3px solid var(--pollen);outline-offset:3px}.hv-play{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;background:var(--leaf);color:#0a0a0a;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.45)}.hv-play svg{width:20px;height:20px;margin-left:3px}.hv-cap{display:block;padding:10px 14px;font-weight:700;font-size:.95rem;background:#141416}.hv-cap small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}@media(prefers-reduced-motion:reduce){.hero-video img{transition:none}}.principles{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px}.principles li{border-left:3px solid var(--pollen);padding:2px 0 2px 16px}.principles h3{margin:0 0 4px;font-size:1.1rem}.principles p{margin:0;color:var(--muted)}.meta,.status,.num,.learn-kicker,.facts b{text-transform:none;letter-spacing:0}.cards li{border-top-width:1px;border-top-color:var(--line)}.cards li.wide,.cards.qp li.qp-main{border-top:4px solid var(--pollen)}
+.cards.bereiche{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.bereiche .bl{margin:.6em 0 0;padding-left:1.1em}.cards.bereiche .bl li{border:0;background:none;padding:0;margin:.25em 0}@media(max-width:760px){.cards.bereiche{grid-template-columns:1fr}}h3.fgroup{margin:2.2em 0 .4em}
+</style>
+<style>.pilot-card .themes{margin:8px 0 14px;padding-left:1.2em}.pilot-price{font-size:1.15rem;margin:10px 0 4px}.pilot-price strong{color:var(--pollen)}.cta-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 0}.cta-row .cta{margin-top:0}.link2{font-weight:700}.hero-text h1{margin:6px 0 12px;font-size:clamp(1.65rem,4.6vw,2.5rem);line-height:1.12;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}.hero-text .brand{font-size:1.1rem;margin:0 0 4px}.ex-label{color:var(--pollen);font-weight:700}.hero-text .sub+.sub{margin-top:10px}</style>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hintergrund und Methode | Berning AI">
+<meta property="og:description" content="Firmenpilot von Berning AI: In zwei Stunden erprobt Ihr Büro-, Verwaltungs- oder kaufmännisches Team KI an einer wiederkehrenden Aufgabe, entwickelt eine Vorlage mit Prüfhinweisen und zieht nach vier Wochen Bilanz. Auf Anfrage, online oder in Lingen (Ems) und Umgebung.">
+<meta property="og:url" content="https://berningai.com/berning-ai/methode/">
+<meta property="og:image" content="https://berningai.com/berning-ai/assets/berning-ai-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/js/posthog.min.js" defer></script><script src="/assets/js/statistik.js" defer></script>
+
+</head>
+<body>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="https://berningai.com/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Berning AI</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/profil/">Über mich</a><a class="mb-btn" href="/berning-ai/#kontakt">Kontakt</a></div></div></header>
+<main>
+<p class="crumbs" style="margin:28px 0 0;font-size:.92rem"><a href="/berning-ai/">Berning AI</a> › Hintergrund und Methode</p>
+<h1 style="margin:10px 0 8px">Hintergrund und Methode</h1>
+<p>Für alle, die genauer wissen wollen, warum und wie ich arbeite. Das Angebot selbst steht auf der <a href="/berning-ai/">Startseite</a>: Einstieg ist der <a href="/berning-ai/#pilot">Firmenpilot</a>.</p>
+<h2>Was ich anbiete</h2>
+<p>Ich entwickle KI-Workshops und Schulungen für Unternehmen, Bildungsträger und Organisationen. Themen sind zum Beispiel:</p>
+<ul class="themes">
+<li>KI für Einsteiger: ChatGPT, Claude und Co. verstehen und sicher bedienen</li>
+<li>KI im Arbeitsalltag: wiederkehrende Aufgaben mit guten Prompts schneller erledigen</li>
+<li>KI-Kompetenz für Mitarbeitende nach Art. 4 der EU-KI-Verordnung</li>
+<li>KI in der Erwachsenenbildung, in Sprach- und Integrationskursen</li>
+<li>Ergebnisse prüfen: Fehler, Verzerrungen und Datenschutz im Blick</li>
+<li>KI-Potenziale finden: welche Aufgaben sich für KI lohnen und welche nicht</li>
+<li>KI-Regeln und Verantwortung: EU-KI-Verordnung, Datenschutz, klare Zuständigkeiten</li>
+<li>Veränderung begleiten: Bedenken ernst nehmen, KI-Champions im Team aufbauen</li>
+</ul>
+<p>Ihr Team hat ganz andere Fragen? Dann entwickeln wir gemeinsam ein Format, das passt.</p>
+<p><strong>Für Personal- und Weiterbildungsverantwortliche,</strong> die KI-Kompetenz in ihrer Organisation nachweisbar aufbauen wollen: Ich plane mit Ihnen, welche Teams was brauchen, und dokumentiere, was am Ende im Arbeitsalltag angekommen ist.</p>
+
+
+<h2>Drei Prinzipien</h2>
+<ul class="principles">
+<li><h3>Erst absichern</h3><p>Datenrechte und Zuständigkeiten sind geklärt, bevor es losgeht.</p></li>
+<li><h3>Kompetenz statt Teilnahme</h3><p>Praktische Aufgaben zeigen, was jemand kann. Eine Teilnahmebescheinigung allein zeigt das nicht.</p></li>
+<li><h3>Entscheiden nach Nachweisen</h3><p>KI wird erst ausgeweitet, wenn der Pilot einen messbaren Erfolg zeigt.</p></li>
+</ul>
+
+<h2>So läuft die Zusammenarbeit</h2>
+<ol class="steps">
+<li><strong>Kurzes Vorgespräch:</strong> Welche Aufgaben, welche Werkzeuge, welche Fragen gibt es im Team?</li>
+<li><strong>Zuschnitt:</strong> Inhalte und Übungen passe ich an Ihre Arbeitsabläufe an.</li>
+<li><strong>Workshop:</strong> vor Ort oder online, mit viel Zeit zum Ausprobieren.</li>
+<li><strong>Dranbleiben:</strong> Praxis-Sprechstunden in den Wochen danach, damit Fragen aus der echten Arbeit geklärt werden.</li>
+<li><strong>Wirkung festhalten:</strong> Zum Abschluss hält das Team fest, welche Aufgaben es jetzt mit KI erledigt und wo es bewusst ohne KI bleibt, und vergleicht das Ergebnis mit dem Ausgangswert, den wir vorher festgelegt haben.</li>
+</ol>
+
+<h2>Warum, wie und mit welchem Rahmen</h2>
+<details class="more bg"><summary>Was mir wichtig ist</summary>
+<blockquote>Nach dem Workshop soll niemand nur staunen, was KI alles kann. Jede und jeder soll wissen, wofür sie im eigenen Job taugt und was man vor dem Weitergeben prüft.</blockquote>
+<p>Deshalb arbeiten wir nicht mit möglichst vielen Tools, sondern mit Aufgaben, die die Teilnehmenden mitbringen. Als Pädagoge weiß ich: Verstanden ist erst, was man selbst ausprobiert hat.</p>
+</details>
+<details class="more bg" id="studien"><summary>Warum das nötig ist: Was Studien zeigen</summary>
+<p>Viele Unternehmen sehen in KI eine Chance, nutzen sie aber noch nicht im Alltag. Zwei Studien von 2023 haben das deutlich gezeigt. Neuere Zahlen des Bitkom zeigen, dass sich das schnell ändert, die Kompetenz der Beschäftigten aber nicht mithält.</p>
+<ul class="facts">
+<li><b>Bitkom 2023</b><strong>2&nbsp;%</strong> der 605 befragten Unternehmen setzten generative KI zentral ein. Gleichzeitig sahen 68&nbsp;% KI als Chance.</li>
+<li><b>TUM Mittelstand 2023</b><strong>3&nbsp;%</strong> von 373 mittelständischen Unternehmen nutzten KI bereits, 62&nbsp;% hatten keine Digitalisierungsstrategie.</li>
+<li><b>Bitkom 2024 → 2026</b><strong>20&nbsp;% → 36&nbsp;% → 57&nbsp;%</strong> der Unternehmen nutzen KI. Erstmals ist es die Mehrheit.</li>
+<li><b>Bitkom 2026</b><strong>66&nbsp;%</strong> schätzen die KI-Kompetenz ihrer Beschäftigten als gering ein. 25&nbsp;% bieten gar keine KI-Schulung an.</li>
+</ul>
+<p>Die Studien fragen nicht dasselbe: Bitkom 2023 fragt nach dem zentralen Einsatz generativer KI, die TUM-Studie nach KI allgemein und nur im Mittelstand der Region Heilbronn-Franken (befragt 2022). Die Zahlen sind deshalb nicht direkt vergleichbar.</p>
+<h3>Was die Unternehmen bremst und was hilft</h3>
+<ul class="themes">
+<li><strong>Fehlendes Know-how:</strong> Für 85&nbsp;% der Unternehmen ohne KI ist das die größte Hürde (Bitkom 2026). Schon 2023 nannten es 84&nbsp;% der Unternehmen, die sich mit generativer KI beschäftigten.</li>
+<li><strong>Rechtliche Unsicherheit und Datenschutz:</strong> 66&nbsp;% der Unternehmen ohne KI nennen rechtliche Unsicherheit, bei den KI-Anwendern steht Datenschutz mit 66&nbsp;% vorn (Bitkom 2026).</li>
+<li><strong>Akzeptanz:</strong> 42&nbsp;% der KI-Anwender nennen fehlende Akzeptanz der Beschäftigten als Hemmnis (Bitkom 2026).</li>
+<li><strong>Erfolgsfaktoren im Mittelstand:</strong> Rückendeckung der Geschäftsleitung (87&nbsp;%), Einbindung der Beschäftigten (65&nbsp;%), klare Ziele (64&nbsp;%) und die systematische Überführung von Pilotprojekten (54&nbsp;%) (TUM 2023).</li>
+</ul>
+<p><strong>Meine Einordnung</strong> (eigene Schlussfolgerung, kein Studienergebnis): Die Technik ist selten das Problem. Es fehlen Wissen, klare Regeln und die Einbindung der Menschen. Genau dort setzen meine Formate an: <a href="/berning-ai/#formate">KI-Kompetenz für Mitarbeitende</a> und die mehrwöchige Begleitung gegen das fehlende Know-how, <em>KI-Regeln und Verantwortung</em> gegen die rechtliche Unsicherheit, <em>KI-Champions</em> und offene Gespräche über Bedenken für die Akzeptanz, <em>KI-Strategie</em> und <em>Business Case und Pilot</em> für klare Ziele und den Weg vom Pilot in den Alltag.</p>
+<p class="note">Quellen: Bitkom Research, <a href="https://www.bitkom.org/Presse/Presseinformation/Deutsche-Wirtschaft-drueckt-bei-Kuenstlicher-Intelligenz-aufs-Tempo" target="_blank" rel="noopener">„Künstliche Intelligenz – Wo steht die deutsche Wirtschaft?“</a>, 14.09.2023 (605 Unternehmen ab 20 Beschäftigten, telefonisch) · Förderer, Geier &amp; Lindenmayr, TUM Campus Heilbronn, <a href="https://mgt.tum.de/fileadmin/mgt.tum.de/campus_heilbronn/center_for_digital_transformation/tum-school-of-management-center-of-digital-transformation-fortschrittsbarometer-digitale-tranformation-mittelstand-whitepaper.pdf" target="_blank" rel="noopener">„Fortschrittsbarometer Digitale Transformation Mittelstand 2023“</a> (373 IHK-Mitgliedsunternehmen aus Heilbronn-Franken, S.&nbsp;9, 17, 21) · Bitkom Research, <a href="https://www.bitkom.org/Presse/Presseinformation/Durchbruch-Kuenstliche-Intelligenz" target="_blank" rel="noopener">15.09.2025</a> (604 Unternehmen) und <a href="https://www.bitkom.org/Presse/Presseinformation/Erstmals-nutzt-Mehrheit-Unternehmen-KI" target="_blank" rel="noopener">14.09.2026</a> (603 Unternehmen). Beide Studien von 2023 stellt Prof. Helmut Krcmar (TUM) im KI-Campus-Kurs „Identifikation geeigneter KI-Anwendungsfälle“ vor. Geprüft am 6. Dezember 2026.</p>
+</details>
+<details class="more bg"><summary>Vom Workshop zum KI-Projekt: fünf Phasen</summary>
+<p>Schulung ist der Anfang, nicht das Ziel. Aus dem IHK-Lehrgang KI-Manager bringe ich Methoden mit, um KI Schritt für Schritt einzuführen. Ich verbinde sie mit dem, was ich als Pädagoge kann: Menschen so begleiten, dass Neues im Alltag ankommt.</p>
+<ol class="path">
+<li><b>Analyse (KI-Check)</b><span>Prozesse aufnehmen, KI-Reifegrad einschätzen, Ideen nach Nutzen und Umsetzbarkeit ordnen und einen Pilotfall festlegen. Betriebsrat und Datenschutz sind von Anfang an dabei.</span></li>
+<li><b>Grundlagen</b><span>KI-Richtlinie, Rollen und Zuständigkeiten festlegen: Was darf hinein, wer prüft, wer gibt frei?</span></li>
+<li><b>Pilot</b><span>Das Pilotteam schulen und Ergebnisse messen. Testfälle, Erfolgsschwelle und Abbruchkriterien stehen vorher fest. Ein gelungener Test ist noch keine Freigabe für den Betrieb.</span></li>
+<li><b>Befähigung</b><span>Power User und KI-Champions ausbilden, die ihr Team anleiten und Fragen sammeln.</span></li>
+<li><b>Regelbetrieb</b><span>Das interne Team schult selbst weiter, die Kennzahlen werden regelmäßig geprüft.</span></li>
+</ol>
+</details>
+<details class="more bg"><summary>Vier Stufen zur KI-Kompetenz</summary>
+<ol class="path">
+<li><b>Orientierung</b><span>Alle wissen, was KI kann und welche Regeln gelten.</span></li>
+<li><b>Anwender</b><span>KI-Entwürfe im eigenen Arbeitsablauf erstellen und prüfen.</span></li>
+<li><b>Power User</b><span>Fehler erkennen und Prompts und Vorlagen verbessern.</span></li>
+<li><b>Champions</b><span>Teammitglieder anleiten und Fragen sammeln.</span></li>
+</ol>
+</details>
+<details class="more bg"><summary>Wie ich unterrichte</summary>
+<p>Die Qualifizierung folgt den Prinzipien der Erwachsenenbildung:</p>
+<ul class="themes">
+<li><strong>Eigene Aufgaben:</strong> gelernt wird an Aufgaben aus dem eigenen Arbeitsalltag.</li>
+<li><strong>Plausibilität und Datenschutz:</strong> Ergebnisse prüfen ist Kernkompetenz, Übungen laufen ohne Kundendaten.</li>
+<li><strong>Schnelle Rückmeldung:</strong> kurze Lerneinheiten mit direktem Feedback.</li>
+<li><strong>Fragen und Ängste:</strong> werden ernst genommen, dafür ist Zeit eingeplant.</li>
+</ul>
+<p>Dabei orientiere ich mich am „Serious eLearning Manifesto“, das unter anderem Clark Quinn mitverfasst hat. Es stellt typischen Schulungen gutes Lernen gegenüber:</p>
+<ul class="themes">
+<li><strong>Können statt Stoff:</strong> Es zählt, was jemand danach bei der Arbeit tun kann, nicht wie viele Folien gezeigt wurden.</li>
+<li><strong>Echte Entscheidungen statt Faktenabfrage:</strong> Übungen bilden Situationen aus dem Arbeitsalltag ab, mit Folgen, die man nachvollziehen kann.</li>
+<li><strong>Verteilt üben statt einmal schulen:</strong> Wer nach dem Workshop in Abständen wiederholt und anwendet, behält mehr.</li>
+</ul>
+</details>
+<details class="more bg" id="eisberg"><summary>Was unter der Oberfläche liegt</summary>
+<p>Bei einer KI-Einführung sieht man zuerst Lizenzen, Pilotprojekte und Richtlinien. Ob KI im Alltag ankommt, entscheidet sich aber meist darunter: bei dem, was Mitarbeitende denken, aber selten laut sagen.</p>
+<div class="berg" role="group" aria-label="Eisberg der KI-Einführung">
+<div class="above"><h3>Sichtbar</h3>
+<ul>
+<li>Neue Tools und Lizenzen</li>
+<li>Pilotprojekte, die nie in den Betrieb gehen</li>
+<li>Große Pläne und Effizienzversprechen</li>
+<li>Richtlinien, an die sich kaum jemand hält</li>
+<li>Eine einmalige Prompt-Schulung</li>
+</ul></div>
+<div class="below"><h3>Unter der Oberfläche</h3>
+<ul>
+<li>Sorge um die eigene Rolle<i>„Was ist meine Erfahrung noch wert?“</i></li>
+<li>Angst um den Arbeitsplatz<i>„Brauchen die mich in zwei Jahren noch?“</i></li>
+<li>Wunsch, mitzuentscheiden<i>„Ich will mitreden, wie ich arbeite.“</i></li>
+<li>Fehlendes Vertrauen<i>„Wer hat am Ende etwas davon?“</i></li>
+<li>Schweigen und Heimlich-Nutzung<i>„Ich sage lieber nichts und nutze privat ChatGPT.“</i></li>
+<li>Zurückgehaltenes Wissen<i>„Meine Tricks behalte ich für mich.“</i></li>
+</ul></div>
+</div>
+<p>Die Selbstbestimmungstheorie der Motivation erklärt, warum das wichtig ist. Menschen ziehen mit, wenn drei Bedürfnisse erfüllt sind: <strong>Autonomie</strong> (ich entscheide mit), <strong>Kompetenzerleben</strong> (ich merke, dass ich es kann) und <strong>Eingebundenheit</strong> (ich gehöre dazu). Die Sorgen unter der Oberfläche berühren genau diese drei Bedürfnisse. Wird eine KI-Einführung nur verordnet, bleiben Menschen höchstens aus Pflicht dabei.</p>
+<p><strong>Was das für meine Workshops heißt:</strong></p>
+<ul class="themes">
+<li><strong>Bedenken zuerst:</strong> Jeder Workshop hat Zeit für die Fragen unter der Oberfläche, nicht nur für Funktionen.</li>
+<li><strong>Erfahrung sichtbar machen:</strong> Die Teilnehmenden zeigen, wo ihr Fachwissen die KI-Ergebnisse besser macht. KI ist Werkzeug, die Prüfung bleibt beim Menschen.</li>
+<li><strong>Mitgestalten statt verordnen:</strong> Teamregeln und Prompt-Sammlung entstehen gemeinsam. Wer gute Tricks teilt, wird dafür sichtbar.</li>
+<li><strong>Heimliche Nutzung ansprechen:</strong> Wir klären offen, was erlaubt ist. So gibt es weniger Grund, Werkzeuge heimlich zu nutzen.</li>
+<li><strong>Begleiten statt einmal schulen:</strong> Deshalb gibt es die <a href="/berning-ai/#formate">KI-Einführung im Team</a> über mehrere Wochen.</li>
+</ul>
+</details>
+<details class="more bg"><summary>Erfolg auf vier Ebenen messen</summary>
+<p>Nach dem Evaluationsmodell von Kirkpatrick schaue ich nicht nur auf die Zufriedenheit nach dem Workshop:</p>
+<ol class="path">
+<li><b>Reaktion</b><span>Wie bewerten die Teilnehmenden den Workshop?</span></li>
+<li><b>Lernen</b><span>Können sie die Praxisaufgabe lösen?</span></li>
+<li><b>Anwendung</b><span>Nutzen sie KI nach einigen Wochen wirklich im Alltag?</span></li>
+<li><b>Ergebnis</b><span>Was hat sich für das Team verändert, etwa Zeit, Qualität oder Durchlaufzeit?</span></li>
+</ol>
+</details>
+<details class="more bg"><summary>Rechtlicher Rahmen</summary>
+<ul class="themes">
+<!-- RECHTLICH PRÜFEN: Art. 4 in der Fassung der Verordnung (EU) 2026/1744 -->
+<li><strong>EU-KI-Verordnung:</strong> die KI-Kompetenz des Personals und weiterer im Auftrag Handelnder fördern (Art. 4, geändert durch Verordnung (EU) 2026/1744) und das nachvollziehbar festhalten, KI-Inhalte wo nötig kennzeichnen.</li>
+<li><strong>DSGVO:</strong> Datenschutz von Anfang an, keine Kundendaten in Übungen.</li>
+<li><strong>Mitbestimmung:</strong> den Betriebsrat schon in der Analysephase einbinden.</li>
+</ul>
+<p class="note">Keine Rechtsberatung. Bei Bedarf ziehen Sie Datenschutz oder Rechtsberatung hinzu.</p>
+</details>
+<details class="more bg" id="learnings"><summary>Meine Learnings: IHK-Lehrgang KI-Manager</summary>
+<div class="learn-card">
+<p class="learn-kicker">IHK-Akademie Koblenz · 16.–27. November 2026</p>
+<p class="learn-claim">2 Wochen. 1 Lehrgang. 1 eigenes Projekt.</p>
+<p class="sub">Abschluss mit Zertifikat im Januar 2027</p>
+</div>
+<p><strong>Das Projekt:</strong> Für den Lehrgang habe ich mir mit Claude Code eine eigene Lernplattform gebaut, den KI-Lernkompass. Sie bereitet die Inhalte Modul für Modul auf: Lernziele, Karteikarten, Quiz, Mind-Maps, ein Glossar mit über 80 Fachbegriffen und die Lernbegleiterin „KIrsten“, die Fragen zu den Inhalten beantwortet.</p>
+<p>Was ich aus dem Lehrgang mitnehme und wie ich es umsetze, steht auf meiner Seite <a href="/learnings/#ihk-ki-manager">Meine Learnings</a>.</p>
+<p>Alle Zertifikate, Kurse und Abschlüsse im Überblick: <a href="/berning-ai/referenzen/">Referenzen</a>.</p>
+<p class="note">Die Plattform ist nicht öffentlich, weil sie Kursmaterial enthält. Gern zeige ich sie im Gespräch.</p>
+</details>
+<details class="more bg" id="szenario"><summary>Arbeitsprobe: „Wir brauchen eine KI-Schulung! Oder?“</summary>
+<p>Bevor ich einen Workshop plane, kläre ich, was er im Arbeitsalltag ändern soll. Wie das aussieht, zeigt ein kurzes Entscheidungsszenario: Eine Geschäftsführerin will sofort eine KI-Schulung für alle. In vier Gesprächen und drei Entscheidungen finden Sie heraus, was das Team wirklich braucht.</p>
+<p><a class="cta" href="/lernwirksam/ki-schulung-szenario/">Szenario ausprobieren (ca. 5 Min.)</a></p>
+</details>
+
+<p style="margin:28px 0"><a class="cta" href="/berning-ai/#pilot">Zum Firmenpilot</a></p>
+</main>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/berning-ai/">Berning AI</a><a href="/profil/">Über mich</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/referenzen/">Referenzen</a><a href="/quellen/">Links &amp; Quellen</a><a href="/berning-ai/material/">Interner Bereich</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
+<script>(function(){function o(){var h=location.hash;if(!h)return;var t;try{t=document.querySelector(h)}catch(e){return}if(!t)return;var d=t.matches("details")?t:t.closest("details");if(d&&!d.open){d.open=true;t.scrollIntoView()}}addEventListener("hashchange",o);o()})();</script>
+</body>
+</html>

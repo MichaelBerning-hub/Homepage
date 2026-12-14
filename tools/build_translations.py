@@ -67,9 +67,9 @@ TEXT = {
     'Redaktion': ('Redacción', 'Editing'),
     'Schulmaterial': ('material escolar', 'school material'),
     'Workshops': ('Talleres', 'Workshops'),
-    'Ich bin Master of Education in Biologie und Spanisch und arbeite seit 2016 in der Bildung: an Schulen, in der Biologiedidaktik an den Universitäten Halle und Bremen und in der Erwachsenenbildung. Den IHK-Lehrgang KI-Manager schließe ich im Januar 2027 ab.':
-        ('Tengo un Master of Education en Biología y Español y trabajo en educación desde 2016: en escuelas, en didáctica de la biología en las universidades de Halle y Bremen y en la educación de adultos. En enero de 2027 termino el curso IHK de AI Manager.',
-         'I hold a Master of Education in Biology and Spanish and have worked in education since 2016: in schools, in biology education at the universities of Halle and Bremen, and in adult education. I complete the IHK course AI Manager in January 2027.'),
+    'Ich bin Master of Education in Biologie und Spanisch und arbeite seit 2016 in der Bildung: an Schulen, in der Biologiedidaktik an den Universitäten Halle und Bremen und in der Erwachsenenbildung. Den IHK-Lehrgang KI-Manager habe ich im November 2026 bei der IHK-Akademie Koblenz besucht, der Abschluss ist für Januar 2027 geplant.':
+        ('Tengo un Master of Education en Biología y Español y trabajo en educación desde 2016: en escuelas, en didáctica de la biología en las universidades de Halle y Bremen y en la educación de adultos. En noviembre de 2026 asistí al curso IHK de AI Manager en la IHK-Akademie Koblenz; la finalización está prevista para enero de 2027.',
+         'I hold a Master of Education in Biology and Spanish and have worked in education since 2016: in schools, in biology education at the universities of Halle and Bremen, and in adult education. I attended the IHK course AI Manager at IHK-Akademie Koblenz in November 2026; completion is planned for January 2027.'),
     'KI nutze ich jeden Tag. Mit ChatGPT, Claude und Claude Code entwickle ich Lernmaterial und eigene Lern-Apps.':
         ('Uso la IA a diario. Con ChatGPT, Claude y Claude Code desarrollo material didáctico y mis propias apps de aprendizaje.',
          'I use AI every day. With ChatGPT, Claude and Claude Code I develop learning material and my own learning apps.'),
@@ -86,9 +86,9 @@ TEXT = {
         ('Lingen (Ems) y alrededores, remoto en toda Alemania, híbrido en grandes ciudades previo acuerdo',
          'Lingen (Ems) and surrounding area, remote across Germany, hybrid in larger cities by arrangement'),
     'Abschlüsse': ('Titulaciones', 'Qualifications'),
-    'M.Ed. Biologie &amp; Spanisch · BAMF-zugelassener Dozent DaF/DaZ · IHK-Lehrgang KI-Manager (Abschluss Januar 2027)':
-        ('M.Ed. Biología y Español · Profesor de alemán acreditado por la BAMF · Curso IHK de AI Manager (finaliza en enero de 2027)',
-         'M.Ed. Biology &amp; Spanish · BAMF-approved teacher of German as a second language · IHK course AI Manager (completion January 2027)'),
+    'M.Ed. Biologie &amp; Spanisch · BAMF-zugelassener Dozent DaF/DaZ · IHK-Lehrgang KI-Manager (Abschluss geplant für Januar 2027)':
+        ('M.Ed. Biología y Español · Profesor de alemán acreditado por la BAMF · Curso IHK de AI Manager (finalización prevista para enero de 2027)',
+         'M.Ed. Biology &amp; Spanish · BAMF-approved teacher of German as a second language · IHK course AI Manager (completion planned for January 2027)'),
     'Sprachen': ('Idiomas', 'Languages'),
     'Deutsch (Muttersprache), Spanisch C1, Englisch B2': ('Alemán (lengua materna), español C1, inglés B2', 'German (native), Spanish C1, English B2'),
     'Lebenslauf (PDF)': ('CV (PDF)', 'CV (PDF)'),
@@ -113,7 +113,7 @@ TEXT = {
     'Zertifikate und Abschlüsse': ('Certificados y titulaciones', 'Certificates and qualifications'),
     'Welche Weiterbildungen und Abschlüsse hinter meiner Arbeit stehen.': ('La formación continua y las titulaciones que respaldan mi trabajo.', 'The training and qualifications behind my work.'),
     'KI &amp; digitale Bildung': ('IA y educación digital', 'AI &amp; digital education'),
-    'Zertifikatslehrgang KI-Manager/-in (IHK), Abschluss Januar 2027 · AI Foundations, OpenAI Academy': ('Curso certificado IHK de AI Manager (finaliza en enero de 2027) · AI Foundations, OpenAI Academy', 'IHK certificate course AI Manager (completion January 2027) · AI Foundations, OpenAI Academy'),
+    'Zertifikatslehrgang KI-Manager/-in (IHK-Akademie Koblenz), Abschluss geplant für Januar 2027 · AI Foundations, OpenAI Academy': ('Curso certificado IHK de AI Manager (IHK-Akademie Koblenz), finalización prevista para enero de 2027 · AI Foundations, OpenAI Academy', 'IHK certificate course AI Manager (IHK-Akademie Koblenz), completion planned for January 2027 · AI Foundations, OpenAI Academy'),
     'Erwachsenenbildung &amp; Pädagogik': ('Educación de adultos y pedagogía', 'Adult education &amp; pedagogy'),
     'Zugelassene Lehrkraft für Integrationskurse (BAMF) · Ausbildung zum Mediator (2014)': ('Profesor acreditado para cursos de integración (BAMF) · Formación como mediador (2014)', 'Approved teacher for integration courses (BAMF) · Mediator training (2014)'),
     'Studium': ('Estudios', 'Studies'),
@@ -151,7 +151,7 @@ TEXT = {
         ('Itinerario para docentes y formadores sin conocimientos previos: de los fundamentos a los prompts, la verificación y la protección de datos, hasta el uso en clase. Cada paso con ejemplo y tarea práctica.',
          'Learning path for teachers and course leaders with no prior knowledge: from the basics to prompts, checking and data protection through to classroom use. Each step with an example and a practical task.'),
     'Konzept und Text': ('concepto y texto', 'concept and text'),
-    'PDF öffnen (12 MB)': ('Abrir PDF (12 MB)', 'Open PDF (12 MB)'),
+    'PDF öffnen (4 MB)': ('Abrir PDF (4 MB)', 'Open PDF (4 MB)'),
     'Alle Projekte und Lernangebote': ('Todos los proyectos y ofertas', 'All projects and learning offers'),
     'KI als Werkzeug. Nicht als Ersatz.': ('La IA como herramienta. No como sustituto.', 'AI as a tool. Not a replacement.'),
     'Lassen Sie uns sprechen.': ('Hablemos.', 'Let’s talk.'),

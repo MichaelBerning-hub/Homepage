@@ -1,14 +1,14 @@
-# Homepage (michaelberning.com, berningai.com)
+# Homepage (berningai.com, früher michaelberning.com)
 
 ## Zweck
 Persönliche Website von Michael Berning: Profil, Lebenslauf, Lernwirksam, Berning AI (Workshops), Ratgeber, kleine Apps (Integrationskurs, RefKompass-Vorschau), Visitenkarte. Mehrsprachig: Deutsch (Wurzel), `en/`, `es/`.
 
 ## Live-Adressen
-- https://michaelberning.com (auch www): Michael als Person (Startseite, Lebenslauf, Lernwirksam, Ratgeber, Apps). canonical aller Seiten außerhalb von `/berning-ai/`
-- https://berningai.com (auch www): Berning AI. `berningai.com/` führt auf `/berning-ai/` (302), `michaelberning.com/berning-ai/…` auf berningai.com (302). Logik in `worker.js` (`hostRedirect`)
-- Profilseiten bleiben auch unter berningai.com erreichbar (keine Rückleitung, weil Browser die frühere 301 michaelberning.com → berningai.com gespeichert haben; sonst Schleifen)
-- Links von Berning AI zur Startseite und zwischen den Bereichen absolut setzen (`https://michaelberning.com/`, `https://berningai.com/berning-ai/`)
-- Sitemaps: `sitemap.xml` (michaelberning.com) und `berning-ai/sitemap.xml` (berningai.com)
+- **Eine Domain (seit Entwurf 14.12.2026):** https://berningai.com (auch www). Alle Seiten liegen dort, alle internen Links und canonical-Angaben zeigen auf berningai.com.
+- michaelberning.com (auch www) leitet dauerhaft (301) auf denselben Pfad unter berningai.com. Logik in `worker.js` (`hostRedirect`). Die Domain bleibt in `wrangler.jsonc` eingetragen, damit die Weiterleitung greift.
+- `ROOT_TO_BAI` in `worker.js`: true = `berningai.com/` führt auf `/berning-ai/`, false = `/` zeigt die persönliche Startseite.
+- Subdomains (app., lernbegleiter., refmanager., karrierekompass.michaelberning.com) und die E-Mail kontakt@michaelberning.com bleiben unverändert.
+- Sitemaps: `sitemap.xml` und `berning-ai/sitemap.xml`, beide mit berningai.com-Adressen
 
 ## Hosting
 Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert den ganzen Repo-Ordner als statische Dateien aus (`assets.directory = "."`).

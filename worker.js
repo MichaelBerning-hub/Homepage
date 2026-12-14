@@ -1,7 +1,8 @@
 // Passwortschutz für den internen Bereich (Workshop-Material).
 // Das Passwort liegt als Cloudflare-Secret MATERIAL_PASSWORD, nicht im Code.
 // Die Downloads kommen aus dem R2-Bucket "berning-ai-material" (Bindung MATERIAL).
-const PROTECTED = ['/berning-ai/material', '/berning-ai/downloads'];
+// Fallkarten der KI-Detektive: nur für Workshop-Teilnehmende, gleiches Workshop-Passwort.
+const PROTECTED = ['/berning-ai/material', '/berning-ai/downloads', '/lernwirksam/ki-detektive/fallkarten'];
 const DL = '/berning-ai/downloads/';
 
 // Zweiter, getrennter Bereich nur für Michael (Trainermaterial: Konzepte, Lösungen, Methodenkarten).

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Erzeugt es/index.html und en/index.html aus der deutschen index.html.
+"""Erzeugt es/index.html und en/index.html aus der deutschen profil/index.html.
 
-Die deutsche Seite ist die Quelle. Nach jeder Änderung an index.html:
+Die deutsche Seite ist die Quelle. Nach jeder Änderung an profil/index.html:
     python3 tools/build_translations.py
 Übersetzt werden ganze Textknoten (Text zwischen zwei Tags) und Attribute.
 Bleibt danach ein deutscher Textknoten übrig, bricht das Skript ab und nennt
@@ -11,17 +11,17 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = (ROOT / "index.html").read_text(encoding="utf-8")
+SRC = (ROOT / "profil" / "index.html").read_text(encoding="utf-8")
 BASE = "https://berningai.com"
 
 # Feste Ersetzungen im Quelltext: (Deutsch, Spanisch, Englisch)
 RAW = [
     ('<html lang="de">', '<html lang="es">', '<html lang="en">'),
-    ('<div class="lang" aria-label="Sprache"><a href="./" aria-current="true">DE</a><a href="es/" lang="es" hreflang="es">ES</a><a href="en/" lang="en" hreflang="en">EN</a></div>',
-     '<div class="lang" aria-label="Idioma"><a href="https://berningai.com/" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="../en/" lang="en" hreflang="en">EN</a></div>',
-     '<div class="lang" aria-label="Language"><a href="https://berningai.com/" lang="de" hreflang="de">DE</a><a href="../es/" lang="es" hreflang="es">ES</a><a href="./" aria-current="true">EN</a></div>'),
-    (f'<link rel="canonical" href="{BASE}/">', f'<link rel="canonical" href="{BASE}/es/">', f'<link rel="canonical" href="{BASE}/en/">'),
-    (f'<meta property="og:url" content="{BASE}/">', f'<meta property="og:url" content="{BASE}/es/">', f'<meta property="og:url" content="{BASE}/en/">'),
+    ('<div class="lang" aria-label="Sprache"><a href="./" aria-current="true">DE</a><a href="/es/" lang="es" hreflang="es">ES</a><a href="/en/" lang="en" hreflang="en">EN</a></div>',
+     '<div class="lang" aria-label="Idioma"><a href="https://berningai.com/profil/" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="../en/" lang="en" hreflang="en">EN</a></div>',
+     '<div class="lang" aria-label="Language"><a href="https://berningai.com/profil/" lang="de" hreflang="de">DE</a><a href="../es/" lang="es" hreflang="es">ES</a><a href="./" aria-current="true">EN</a></div>'),
+    (f'<link rel="canonical" href="{BASE}/profil/">', f'<link rel="canonical" href="{BASE}/es/">', f'<link rel="canonical" href="{BASE}/en/">'),
+    (f'<meta property="og:url" content="{BASE}/profil/">', f'<meta property="og:url" content="{BASE}/es/">', f'<meta property="og:url" content="{BASE}/en/">'),
     ('<meta property="og:locale" content="de_DE">', '<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_GB">'),
     ('href="/lernwirksam/"', 'href="/lernwirksam/es/"', 'href="/lernwirksam/en/"'),
     ('href="/lernwirksam/#arbeitsproben"', 'href="/lernwirksam/es/#arbeitsproben"', 'href="/lernwirksam/en/#arbeitsproben"'),

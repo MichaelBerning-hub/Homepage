@@ -169,11 +169,12 @@ async function trainerArea(request, env, pathname) {
 // Pfad unter berningai.com. Früher leitete michaelberning.com/berning-ai/… mit 302 auf berningai.com; die
 // Gegenrichtung gibt es nicht, daher keine Schleifen.
 // ROOT_TO_BAI: true = berningai.com/ führt auf /berning-ai/ (302), dann ist die persönliche Startseite
-// (index.html) nicht mehr unter / erreichbar. false = berningai.com/ zeigt die persönliche Startseite.
-// Michael entschied am 14.12.2026: false (persönliche Startseite unter /).
+// (profil/index.html) liegt unter /profil/. false = berningai.com/ zeigt /profil/ nicht automatisch, dann
+// müsste profil/index.html zurück nach index.html.
+// Michael entschied am 14.12.2026 (Expertenrat): true, das Angebot steht vorne, das Profil liegt unter /profil/.
 const BAI_HOST = 'berningai.com';
 const BAI_START = '/berning-ai/';
-const ROOT_TO_BAI = false;
+const ROOT_TO_BAI = true;
 const isBai = p => p === '/berning-ai' || p.startsWith('/berning-ai/');
 
 function hostRedirect(url) {

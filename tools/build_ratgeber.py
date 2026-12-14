@@ -91,7 +91,7 @@ def main():
 <h1>{TITLE}</h1>
 <p class="sub">{SUB}</p>
 <p class="meta">Michael Berning · Stand: Dezember 2026</p>
-<div class="toolbar noprint"><a class="btn" href="/lernwirksam/bio-trifft-bot/bio-trifft-bot-ratgeber.pdf" download>Gestaltete PDF herunterladen (9 MB)</a></div>
+<div class="toolbar noprint"><a class="btn" href="/lernwirksam/bio-trifft-bot/bio-trifft-bot-ratgeber.pdf?v=20261214" download>Gestaltete PDF herunterladen (7,5 MB)</a></div>
 </div></section>
 <div class="wrap">
 <article>

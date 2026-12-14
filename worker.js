@@ -169,7 +169,7 @@ async function trainerArea(request, env, pathname) {
 // Gegenrichtung gibt es nicht, daher keine Schleifen.
 // ROOT_TO_BAI: true = berningai.com/ führt auf /berning-ai/ (302), dann ist die persönliche Startseite
 // (index.html) nicht mehr unter / erreichbar. false = berningai.com/ zeigt die persönliche Startseite.
-// ENTSCHEIDUNG MICHAEL offen; bis dahin false.
+// Michael entschied am 14.12.2026: false (persönliche Startseite unter /).
 const BAI_HOST = 'berningai.com';
 const BAI_START = '/berning-ai/';
 const ROOT_TO_BAI = false;

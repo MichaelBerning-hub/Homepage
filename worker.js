@@ -163,35 +163,27 @@ async function trainerArea(request, env, pathname) {
   return out;
 }
 
-// Zwei Adressen, zwei Rollen:
-//   michaelberning.com  Michael als Person (Startseite, Lebenslauf, Lernwirksam, Ratgeber, Apps)
-//   berningai.com       Berning AI (alles unter /berning-ai/)
-// www.* und weitere Domains (z. B. berningai.de) leiten dauerhaft (301) auf die passende Hauptadresse.
-// berningai.com/ führt auf /berning-ai/, michaelberning.com/berning-ai/… auf berningai.com.
-// Bewusst KEINE Weiterleitung von berningai.com auf michaelberning.com: Bis 08.12.2026 leitete
-// michaelberning.com dauerhaft auf berningai.com, Browser haben das gespeichert; ein Rückweg gäbe
-// Endlosschleifen. Profilseiten bleiben deshalb auch unter berningai.com erreichbar, die
-// canonical-Angaben in den Seiten zeigen auf michaelberning.com.
-// Die beiden neuen Weiterleitungen sind vorerst vorübergehend (302); nach der Probezeit auf 301 stellen.
-const PERSON_HOST = 'michaelberning.com';
+// Eine Adresse (Michael, 14.12.2026): Alles liegt unter berningai.com.
+// michaelberning.com, www.* und weitere Domains (z. B. berningai.de) leiten dauerhaft (301) auf denselben
+// Pfad unter berningai.com. Früher leitete michaelberning.com/berning-ai/… mit 302 auf berningai.com; die
+// Gegenrichtung gibt es nicht, daher keine Schleifen.
+// ROOT_TO_BAI: true = berningai.com/ führt auf /berning-ai/ (302), dann ist die persönliche Startseite
+// (index.html) nicht mehr unter / erreichbar. false = berningai.com/ zeigt die persönliche Startseite.
+// Michael entschied am 14.12.2026: false (persönliche Startseite unter /).
 const BAI_HOST = 'berningai.com';
 const BAI_START = '/berning-ai/';
+const ROOT_TO_BAI = false;
 const isBai = p => p === '/berning-ai' || p.startsWith('/berning-ai/');
 
 function hostRedirect(url) {
   const host = url.hostname;
   if (host.endsWith('.workers.dev') || host === 'localhost' || host === '127.0.0.1') return null;
-  const target = host.includes('berningai') ? BAI_HOST : PERSON_HOST;
-  if (host !== target) {
-    url.hostname = target; url.protocol = 'https:'; url.port = '';
+  if (host !== BAI_HOST) {
+    url.hostname = BAI_HOST; url.protocol = 'https:'; url.port = '';
     return Response.redirect(url.toString(), 301);
   }
-  if (host === BAI_HOST && url.pathname === '/') {
+  if (ROOT_TO_BAI && url.pathname === '/') {
     url.pathname = BAI_START;
-    return Response.redirect(url.toString(), 302);
-  }
-  if (host === PERSON_HOST && isBai(url.pathname)) {
-    url.hostname = BAI_HOST;
     return Response.redirect(url.toString(), 302);
   }
   return null;
@@ -208,7 +200,7 @@ const baiHidden = p => isBai(p) && !BAI_KEEP.some(k => p.startsWith(k));
 const PAUSED = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Berning AI | Michael Berning</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
 <style>body{margin:0;background:#121214;color:#e7eee8;font-family:system-ui,sans-serif;line-height:1.6;display:grid;place-items:center;min-height:100vh}main{max-width:520px;padding:24px}h1{font-size:1.6rem;margin:0 0 12px}a{color:#ff6a13;font-weight:700}</style></head>
-<body><main><h1>Berning AI ist pausiert</h1><p>Dieses Angebot ist derzeit nicht verfügbar.</p><p>Mehr über mich finden Sie auf <a href="https://michaelberning.com/">michaelberning.com</a>.</p></main></body></html>`;
+<body><main><h1>Berning AI ist pausiert</h1><p>Dieses Angebot ist derzeit nicht verfügbar.</p><p>Mehr über mich finden Sie auf <a href="https://berningai.com/">berningai.com</a>.</p></main></body></html>`;
 
 // Links auf den ausgeblendeten Zweig: in Menüs, Fußzeilen und Linklisten entfernen, im Fließtext nur den Link lösen.
 // Auf der Startseite fallen die beiden Berning-AI-Karten ganz weg, ebenso alles mit der Klasse bai-only.
@@ -221,7 +213,7 @@ function hideBaiLinks(res, requestUrl) {
     .on('a[href]', { element(el) {
       let u;
       try { u = new URL(el.getAttribute('href'), requestUrl); } catch { return; }
-      if (![BAI_HOST, 'www.' + BAI_HOST, PERSON_HOST, 'www.' + PERSON_HOST, new URL(requestUrl).hostname].includes(u.hostname)) return;
+      if (![BAI_HOST, 'www.' + BAI_HOST, 'michaelberning.com', 'www.michaelberning.com', new URL(requestUrl).hostname].includes(u.hostname)) return;
       if (!baiHidden(u.pathname)) return;
       if (depth > 0) el.remove(); else el.removeAndKeepContent();
     } })

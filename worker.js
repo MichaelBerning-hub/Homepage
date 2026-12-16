@@ -1,3 +1,5 @@
+import { EmailMessage } from "cloudflare:email";
+
 // Passwortschutz für den internen Bereich (Workshop-Material).
 // Das Passwort liegt als Cloudflare-Secret MATERIAL_PASSWORD, nicht im Code.
 // Die Downloads kommen aus dem R2-Bucket "berning-ai-material" (Bindung MATERIAL).
@@ -222,12 +224,73 @@ function hideBaiLinks(res, requestUrl) {
     .transform(res);
 }
 
+
+// ── Anfrageformular Firmenpilot (/berning-ai/anfrage) ─────────────────────────
+// Sendet die Anfrage über die Cloudflare-Bindung KONTAKT (send_email) als E-Mail.
+// Empfänger steht im Secret ANFRAGE_TO (eine in Email Routing bestätigte Zieladresse),
+// Absender ist formular@michaelberning.com, Antworten gehen per Reply-To an die anfragende Person.
+const ANFRAGE = '/berning-ai/anfrage';
+const AF_FIELDS = [
+  ['name', 'Name', true, 120], ['firma', 'Unternehmen', true, 160], ['email', 'E-Mail', true, 200],
+  ['telefon', 'Telefon', false, 60], ['team', 'Team oder Bereich', true, 160], ['groesse', 'Anzahl Personen', true, 10],
+  ['aufgabe', 'Wiederkehrende Aufgabe', true, 2000], ['zeitraum', 'Bevorzugter Zeitraum', true, 160],
+  ['format', 'Online oder vor Ort', true, 20], ['nachricht', 'Weitere Hinweise', false, 2000],
+];
+const b64 = s => { const b = new TextEncoder().encode(s); let t = ''; for (const c of b) t += String.fromCharCode(c); return btoa(t); };
+const oneLine = s => String(s).replace(/[\r\n]+/g, ' ').trim();
+
+async function anfrage(request, env) {
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  const reply = (ok, fehler, status) => wantsJson
+    ? new Response(JSON.stringify(ok ? { ok: true } : { ok: false, fehler }), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } })
+    : (ok ? Response.redirect(new URL('/berning-ai/?anfrage=ok#anfrage', request.url), 303)
+          : new Response(`<!doctype html><meta charset="utf-8"><title>Anfrage | Berning AI</title><p>${esc(fehler)}</p><p><a href="/berning-ai/#anfrage">Zurück zum Formular</a></p>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+  if (request.method !== 'POST') return new Response('Nur POST', { status: 405, headers: { Allow: 'POST' } });
+  let form;
+  try { form = await request.formData(); } catch { return reply(false, 'Die Anfrage konnte nicht gelesen werden.', 400); }
+  if ((form.get('website') || '').toString().trim()) return reply(true, null, 200); // Honeypot: Bots bekommen „ok“, es wird nichts gesendet
+  const v = {};
+  for (const [key, label, required, max] of AF_FIELDS) {
+    const val = (form.get(key) || '').toString().trim();
+    if (required && !val) return reply(false, `Bitte füllen Sie das Feld „${label}“ aus.`, 400);
+    if (val.length > max) return reply(false, `Das Feld „${label}“ ist zu lang.`, 400);
+    v[key] = val;
+  }
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v.email)) return reply(false, 'Bitte prüfen Sie die E-Mail-Adresse.', 400);
+  if (!/^\d{1,4}$/.test(v.groesse) || +v.groesse < 1) return reply(false, 'Bitte geben Sie die ungefähre Anzahl Personen als Zahl an.', 400);
+  if (!['Online', 'Vor Ort', 'Noch offen'].includes(v.format)) return reply(false, 'Bitte wählen Sie online, vor Ort oder noch offen.', 400);
+  if (v.aufgabe.length < 10) return reply(false, 'Bitte beschreiben Sie die Aufgabe in einem Satz.', 400);
+  if (form.get('datenschutz') !== 'ja') return reply(false, 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.', 400);
+  if (!env.KONTAKT || !env.ANFRAGE_TO) return reply(false, 'Das Formular ist gerade nicht erreichbar. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 503);
+
+  const from = 'formular@michaelberning.com';
+  const subject = `Anfrage Firmenpilot: ${oneLine(v.firma)} (${oneLine(v.name)})`;
+  const text = 'Neue Anfrage über das Formular auf berningai.com\n\n' +
+    AF_FIELDS.map(([k, label]) => `${label}: ${v[k] || '–'}`).join('\n') +
+    `\n\nEingegangen: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}\nAntworten Sie direkt auf diese E-Mail, die Antwort geht an ${oneLine(v.email)}.\n`;
+  const raw = [
+    `From: "Berning AI Formular" <${from}>`, `To: <${env.ANFRAGE_TO}>`, `Reply-To: ${oneLine(v.email)}`,
+    `Subject: =?UTF-8?B?${b64(subject)}?=`, `Date: ${new Date().toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@michaelberning.com>`, 'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64', '',
+    b64(text).replace(/.{1,76}/g, '$&\r\n'),
+  ].join('\r\n');
+  try {
+    await env.KONTAKT.send(new EmailMessage(from, env.ANFRAGE_TO, raw));
+  } catch (e) {
+    console.error('Anfrage nicht gesendet', e && e.message);
+    return reply(false, 'Das hat leider nicht geklappt. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 502);
+  }
+  return reply(true, null, 200);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const moved = hostRedirect(new URL(url));
     if (moved) return moved;
     const { pathname } = url;
+    if (pathname === ANFRAGE) return anfrage(request, env);
     if (pathname === '/berning-ai/trainer' || pathname.startsWith(TRAINER)) return trainerArea(request, env, pathname);
     if (BAI_OFFLINE && baiHidden(pathname)) {
       return new Response(request.method === 'HEAD' ? null : PAUSED, { status: 200, headers: {

@@ -9,6 +9,8 @@
     { "pattern": "berningai.com", "custom_domain": true },
     { "pattern": "www.berningai.com", "custom_domain": true }
   ],
+  // Anfrageformular Firmenpilot: E-Mail über Cloudflare Email Routing. Empfänger im Secret ANFRAGE_TO.
+  "send_email": [{ "name": "KONTAKT" }],
   "r2_buckets": [
     { "binding": "MATERIAL", "bucket_name": "berning-ai-material" },
     // Trainerbereich (/berning-ai/trainer/), eigenes Secret TRAINER_PASSWORD

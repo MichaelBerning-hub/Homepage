@@ -261,7 +261,8 @@ async function anfrage(request, env) {
   if (!['Online', 'Vor Ort', 'Noch offen'].includes(v.format)) return reply(false, 'Bitte wählen Sie online, vor Ort oder noch offen.', 400);
   if (v.aufgabe.length < 10) return reply(false, 'Bitte beschreiben Sie die Aufgabe in einem Satz.', 400);
   if (form.get('datenschutz') !== 'ja') return reply(false, 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.', 400);
-  if (!env.KONTAKT || !env.ANFRAGE_TO) return reply(false, 'Das Formular ist gerade nicht erreichbar. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 503);
+  const to = (env.ANFRAGE_TO || '').trim().replace(/^<|>$/g, '').toLowerCase();
+  if (!env.KONTAKT || !to) return reply(false, 'Das Formular ist gerade nicht erreichbar. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 503);
 
   const from = 'formular@michaelberning.com';
   const subject = `Anfrage Firmenpilot: ${oneLine(v.firma)} (${oneLine(v.name)})`;
@@ -269,17 +270,19 @@ async function anfrage(request, env) {
     AF_FIELDS.map(([k, label]) => `${label}: ${v[k] || '–'}`).join('\n') +
     `\n\nEingegangen: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}\nAntworten Sie direkt auf diese E-Mail, die Antwort geht an ${oneLine(v.email)}.\n`;
   const raw = [
-    `From: "Berning AI Formular" <${from}>`, `To: <${env.ANFRAGE_TO}>`, `Reply-To: ${oneLine(v.email)}`,
+    `From: "Berning AI Formular" <${from}>`, `To: <${to}>`, `Reply-To: ${oneLine(v.email)}`,
     `Subject: =?UTF-8?B?${b64(subject)}?=`, `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@michaelberning.com>`, 'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64', '',
     b64(text).replace(/.{1,76}/g, '$&\r\n'),
   ].join('\r\n');
   try {
-    await env.KONTAKT.send(new EmailMessage(from, env.ANFRAGE_TO, raw));
+    await env.KONTAKT.send(new EmailMessage(from, to, raw));
   } catch (e) {
-    console.error('Anfrage nicht gesendet', e && e.message);
-    return reply(false, 'Das hat leider nicht geklappt. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 502);
+    const detail = String((e && e.message) || e).slice(0, 300);
+    console.error('Anfrage nicht gesendet', detail);
+    // Vorübergehend: technische Ursache mit anzeigen, damit der Fehler ohne Dashboard-Zugang sichtbar ist (Michael, 16.12.2026)
+    return reply(false, `Das hat leider nicht geklappt. Bitte schreiben Sie mir an kontakt@michaelberning.com. (Technischer Hinweis: ${detail})`, 502);
   }
   return reply(true, null, 200);
 }

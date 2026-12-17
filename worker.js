@@ -236,6 +236,32 @@ const AF_FIELDS = [
   ['aufgabe', 'Wiederkehrende Aufgabe', true, 2000], ['zeitraum', 'Bevorzugter Zeitraum', true, 160],
   ['format', 'Online oder vor Ort', true, 20], ['nachricht', 'Weitere Hinweise', false, 2000],
 ];
+// Spam-Schutz: Cloudflare Turnstile. Ist das Secret TURNSTILE_SECRET gesetzt, muss jede Anfrage
+// ein gültiges Turnstile-Token mitbringen. Den Websiteschlüssel (Secret TURNSTILE_SITEKEY) setzt der Worker
+// beim Ausliefern von /berning-ai/ in die Seite ein. Ohne beide Secrets läuft das Formular wie bisher (nur Honeypot).
+const TS_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+async function turnstileOk(token, request, env) {
+  if (!token) return false;
+  const body = new FormData();
+  body.append('secret', env.TURNSTILE_SECRET);
+  body.append('response', token);
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) body.append('remoteip', ip);
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+    const d = await r.json();
+    return d.success === true;
+  } catch (e) {
+    console.error('Turnstile-Prüfung fehlgeschlagen', e && e.message);
+    return false;
+  }
+}
+const withTurnstile = (res, env) => new HTMLRewriter()
+  .on('#af-turnstile', { element(el) { el.setAttribute('class', 'cf-turnstile'); el.setAttribute('data-sitekey', env.TURNSTILE_SITEKEY); } })
+  .on('head', { element(el) { el.append(`<script src="${TS_SCRIPT}" async defer></script>`, { html: true }); } })
+  .transform(res);
+const urlCount = s => (String(s).match(/https?:\/\/|www\./gi) || []).length;
+
 const b64 = s => { const b = new TextEncoder().encode(s); let t = ''; for (const c of b) t += String.fromCharCode(c); return btoa(t); };
 const oneLine = s => String(s).replace(/[\r\n]+/g, ' ').trim();
 
@@ -261,6 +287,10 @@ async function anfrage(request, env) {
   if (!['Online', 'Vor Ort', 'Noch offen'].includes(v.format)) return reply(false, 'Bitte wählen Sie online, vor Ort oder noch offen.', 400);
   if (v.aufgabe.length < 10) return reply(false, 'Bitte beschreiben Sie die Aufgabe in einem Satz.', 400);
   if (form.get('datenschutz') !== 'ja') return reply(false, 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.', 400);
+  if (urlCount(v.aufgabe) + urlCount(v.nachricht) > 2) return reply(false, 'Bitte senden Sie Ihre Anfrage ohne Links.', 400);
+  if (env.TURNSTILE_SECRET && !(await turnstileOk((form.get('cf-turnstile-response') || '').toString(), request, env))) {
+    return reply(false, 'Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis das Häkchen erscheint, und senden Sie erneut.', 400);
+  }
   if (!env.KONTAKT || !env.ANFRAGE_TO) return reply(false, 'Das Formular ist gerade nicht erreichbar. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 503);
 
   const from = 'formular@michaelberning.com';
@@ -298,6 +328,8 @@ export default {
     }
     if (!PROTECTED.some(p => pathname.startsWith(p))) {
       const res = await env.ASSETS.fetch(request);
+      if (env.TURNSTILE_SITEKEY && (pathname === '/berning-ai/' || pathname === '/berning-ai/index.html')
+          && (res.headers.get('Content-Type') || '').includes('text/html')) return withTurnstile(res, env);
       if (BAI_OFFLINE && (res.headers.get('Content-Type') || '').includes('text/html')) return hideBaiLinks(res, request.url);
       return res;
     }

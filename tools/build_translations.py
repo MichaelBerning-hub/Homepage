@@ -53,6 +53,7 @@ TEXT = {
     'Mit': ('Con', 'With'),
     'KI': ('IA', 'AI'),
     'Für Menschen.': ('Para personas.', 'For people.'),
+    'Ich helfe Teams und Lehrkräften, KI so zu nutzen, dass sie mehr lernen statt weniger.': ('Ayudo a equipos y docentes a usar la IA de forma que aprendan más, no menos.', 'I help teams and teachers use AI so that they learn more, not less.'),
     'Ich entwickle': ('Desarrollo', 'I develop'),
     'digitale Lernangebote': ('ofertas de aprendizaje digitales', 'digital learning'),
     ', koordiniere': (', coordino', ', coordinate'),

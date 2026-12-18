@@ -238,7 +238,7 @@ const AF_FIELDS = [
 ];
 // Spam-Schutz: Cloudflare Turnstile. Ist das Secret TURNSTILE_SECRET gesetzt, muss jede Anfrage
 // ein gültiges Turnstile-Token mitbringen. Den Websiteschlüssel (Secret TURNSTILE_SITEKEY) setzt der Worker
-// beim Ausliefern von /berning-ai/ in die Seite ein. Ohne beide Secrets läuft das Formular wie bisher (nur Honeypot).
+// beim Ausliefern von /berning-ai/ in die Seite ein. Ohne beide Secrets schützen nur Honeypot, Zeitprüfung und Link-Grenze.
 const TS_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
 async function turnstileOk(token, request, env) {
   if (!token) return false;
@@ -256,10 +256,20 @@ async function turnstileOk(token, request, env) {
     return false;
   }
 }
-const withTurnstile = (res, env) => new HTMLRewriter()
-  .on('#af-turnstile', { element(el) { el.setAttribute('class', 'cf-turnstile'); el.setAttribute('data-sitekey', env.TURNSTILE_SITEKEY); } })
-  .on('head', { element(el) { el.append(`<script src="${TS_SCRIPT}" async defer></script>`, { html: true }); } })
-  .transform(res);
+// Zeitprüfung (ohne Cookies, ohne Dritte): Beim Ausliefern von /berning-ai/ schreibt der Worker den Zeitpunkt
+// des Seitenaufrufs in das versteckte Feld „t“. Wer schneller als AF_MIN_MS absendet, ist sehr wahrscheinlich ein Bot.
+const AF_MIN_MS = 4000;
+const withFormGuards = (res, env) => {
+  const rw = new HTMLRewriter()
+    .on('#af-t', { element(el) { el.setAttribute('value', String(Date.now())); } });
+  if (env.TURNSTILE_SITEKEY) rw
+    .on('#af-turnstile', { element(el) { el.setAttribute('class', 'cf-turnstile'); el.setAttribute('data-sitekey', env.TURNSTILE_SITEKEY); } })
+    .on('head', { element(el) { el.append(`<script src="${TS_SCRIPT}" async defer></script>`, { html: true }); } });
+  const out = rw.transform(res);
+  const h = new Headers(out.headers);
+  h.set('Cache-Control', 'no-store');
+  return new Response(out.body, { status: out.status, statusText: out.statusText, headers: h });
+};
 const urlCount = s => (String(s).match(/https?:\/\/|www\./gi) || []).length;
 
 const b64 = s => { const b = new TextEncoder().encode(s); let t = ''; for (const c of b) t += String.fromCharCode(c); return btoa(t); };
@@ -275,6 +285,9 @@ async function anfrage(request, env) {
   let form;
   try { form = await request.formData(); } catch { return reply(false, 'Die Anfrage konnte nicht gelesen werden.', 400); }
   if ((form.get('website') || '').toString().trim()) return reply(true, null, 200); // Honeypot: Bots bekommen „ok“, es wird nichts gesendet
+  const t = Number((form.get('t') || '').toString());
+  if (!t) return reply(false, 'Bitte laden Sie die Seite neu und senden Sie die Anfrage dann noch einmal.', 400);
+  if (Date.now() - t < AF_MIN_MS) return reply(true, null, 200); // zu schnell für einen Menschen: „ok“, es wird nichts gesendet
   const v = {};
   for (const [key, label, required, max] of AF_FIELDS) {
     const val = (form.get(key) || '').toString().trim();
@@ -328,8 +341,8 @@ export default {
     }
     if (!PROTECTED.some(p => pathname.startsWith(p))) {
       const res = await env.ASSETS.fetch(request);
-      if (env.TURNSTILE_SITEKEY && (pathname === '/berning-ai/' || pathname === '/berning-ai/index.html')
-          && (res.headers.get('Content-Type') || '').includes('text/html')) return withTurnstile(res, env);
+      if ((pathname === '/berning-ai/' || pathname === '/berning-ai/index.html')
+          && (res.headers.get('Content-Type') || '').includes('text/html')) return withFormGuards(res, env);
       if (BAI_OFFLINE && (res.headers.get('Content-Type') || '').includes('text/html')) return hideBaiLinks(res, request.url);
       return res;
     }

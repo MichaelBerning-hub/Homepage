@@ -327,6 +327,70 @@ async function anfrage(request, env) {
   return reply(true, null, 200);
 }
 
+// ── Interessenliste Webinarreihe (/lernwirksam/webinar-anmeldung) ─────────────
+// Gleicher Weg wie das Anfrageformular: Honeypot, Zeitprüfung, Link-Grenze, optional Turnstile,
+// Versand als E-Mail über KONTAKT an ANFRAGE_TO. Gespeichert wird auf der Website nichts.
+const WEBINAR = '/lernwirksam/webinar-anmeldung';
+const WEBINAR_PAGE = '/lernwirksam/webinare/';
+const WF_FIELDS = [
+  ['name', 'Name', true, 120], ['email', 'E-Mail', true, 200],
+  ['rolle', 'Rolle', false, 60], ['thema', 'Thema', true, 120],
+];
+const WF_ROLLEN = ['', 'Lehrkraft', 'Dozierende oder Kursleitung', 'Ausbildung', 'Leitung oder Träger', 'Sonstiges'];
+const WF_THEMEN = ['Alle Themen', 'Zehn Irrtümer über KI-Chats', 'KI-Detektoren', 'Aufgaben neu denken', 'Prompts für Lehrende',
+  'KI-Regeln in der Bildungseinrichtung', 'Lernende prüfen lassen', 'KI und Umwelt'];
+
+async function webinarAnmeldung(request, env) {
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  const reply = (ok, fehler, status) => wantsJson
+    ? new Response(JSON.stringify(ok ? { ok: true } : { ok: false, fehler }), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } })
+    : (ok ? Response.redirect(new URL(WEBINAR_PAGE + '?anmeldung=ok#anmelden', request.url), 303)
+          : new Response(`<!doctype html><meta charset="utf-8"><title>Anmeldung | Lernwirksam</title><p>${esc(fehler)}</p><p><a href="${WEBINAR_PAGE}#anmelden">Zurück zum Formular</a></p>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+  if (request.method !== 'POST') return new Response('Nur POST', { status: 405, headers: { Allow: 'POST' } });
+  let form;
+  try { form = await request.formData(); } catch { return reply(false, 'Die Anmeldung konnte nicht gelesen werden.', 400); }
+  if ((form.get('website') || '').toString().trim()) return reply(true, null, 200);
+  const t = Number((form.get('t') || '').toString());
+  if (!t) return reply(false, 'Bitte laden Sie die Seite neu und senden Sie die Anmeldung dann noch einmal.', 400);
+  if (Date.now() - t < AF_MIN_MS) return reply(true, null, 200);
+  const v = {};
+  for (const [key, label, required, max] of WF_FIELDS) {
+    const val = (form.get(key) || '').toString().trim();
+    if (required && !val) return reply(false, `Bitte füllen Sie das Feld „${label}“ aus.`, 400);
+    if (val.length > max) return reply(false, `Das Feld „${label}“ ist zu lang.`, 400);
+    v[key] = val;
+  }
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v.email)) return reply(false, 'Bitte prüfen Sie die E-Mail-Adresse.', 400);
+  if (!WF_ROLLEN.includes(v.rolle)) return reply(false, 'Bitte wählen Sie eine Rolle aus der Liste.', 400);
+  if (!WF_THEMEN.includes(v.thema)) return reply(false, 'Bitte wählen Sie ein Thema aus der Liste.', 400);
+  if (urlCount(v.name) > 0) return reply(false, 'Bitte geben Sie Ihren Namen ohne Links an.', 400);
+  if (form.get('datenschutz') !== 'ja') return reply(false, 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.', 400);
+  if (env.TURNSTILE_SECRET && !(await turnstileOk((form.get('cf-turnstile-response') || '').toString(), request, env))) {
+    return reply(false, 'Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis das Häkchen erscheint, und senden Sie erneut.', 400);
+  }
+  if (!env.KONTAKT || !env.ANFRAGE_TO) return reply(false, 'Die Anmeldung ist gerade nicht erreichbar. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 503);
+
+  const from = 'formular@michaelberning.com';
+  const subject = `Webinar-Interesse: ${oneLine(v.thema)} (${oneLine(v.name)})`;
+  const text = 'Neue Interessenmeldung für die Webinarreihe „KI und Bildung kompakt“\n\n' +
+    WF_FIELDS.map(([k, label]) => `${label}: ${v[k] || '–'}`).join('\n') +
+    `\nEinwilligung Datenschutz: ja\n\nEingegangen: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}\nAntworten Sie direkt auf diese E-Mail, die Antwort geht an ${oneLine(v.email)}.\n`;
+  const raw = [
+    `From: "Lernwirksam Webinar" <${from}>`, `To: <${env.ANFRAGE_TO}>`, `Reply-To: ${oneLine(v.email)}`,
+    `Subject: =?UTF-8?B?${b64(subject)}?=`, `Date: ${new Date().toUTCString()}`,
+    `Message-ID: <${crypto.randomUUID()}@michaelberning.com>`, 'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64', '',
+    b64(text).replace(/.{1,76}/g, '$&\r\n'),
+  ].join('\r\n');
+  try {
+    await env.KONTAKT.send(new EmailMessage(from, env.ANFRAGE_TO, raw));
+  } catch (e) {
+    console.error('Webinar-Anmeldung nicht gesendet', e && e.message);
+    return reply(false, 'Das hat leider nicht geklappt. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 502);
+  }
+  return reply(true, null, 200);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -334,6 +398,7 @@ export default {
     if (moved) return moved;
     const { pathname } = url;
     if (pathname === ANFRAGE) return anfrage(request, env);
+    if (pathname === WEBINAR) return webinarAnmeldung(request, env);
     if (pathname === '/berning-ai/trainer' || pathname.startsWith(TRAINER)) return trainerArea(request, env, pathname);
     if (BAI_OFFLINE && baiHidden(pathname)) {
       return new Response(request.method === 'HEAD' ? null : PAUSED, { status: 200, headers: {
@@ -341,7 +406,7 @@ export default {
     }
     if (!PROTECTED.some(p => pathname.startsWith(p))) {
       const res = await env.ASSETS.fetch(request);
-      if ((pathname === '/berning-ai/' || pathname === '/berning-ai/index.html')
+      if ((pathname === '/berning-ai/' || pathname === '/berning-ai/index.html' || pathname === WEBINAR_PAGE || pathname === WEBINAR_PAGE + 'index.html')
           && (res.headers.get('Content-Type') || '').includes('text/html')) return withFormGuards(res, env);
       if (BAI_OFFLINE && (res.headers.get('Content-Type') || '').includes('text/html')) return hideBaiLinks(res, request.url);
       return res;

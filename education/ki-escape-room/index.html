@@ -242,7 +242,7 @@ footer img{border-radius:9px}
 
 <div id="print"></div>
 
-<footer class="shell"><a href="/education/"><img src="/education/assets/logo-berning-education-wortmarke.jpg" alt="Logo Berning Education – KI &amp; Didaktik" width="72" height="66"></a><span><a href="/education/">Berning Education – KI &amp; Didaktik</a> · KI-Escape-Room „Die Klassenfahrt in Gefahr“ · <a href="#leitung">Für die Leitung</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></footer>
+<footer class="shell"><a href="/education/"><img src="/education/assets/logo-berning-education-wortmarke.jpg?v=20261220" alt="Logo Berning Education – KI &amp; Didaktik" width="72" height="66"></a><span><a href="/education/">Berning Education – KI &amp; Didaktik</a> · KI-Escape-Room „Die Klassenfahrt in Gefahr“ · <a href="#leitung">Für die Leitung</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></span></footer>
 
 <script>
 (function(){
@@ -311,7 +311,7 @@ $('#casePrev').onclick=()=>{ci=(ci+2)%3;renderCase();};
 $('#caseNext').onclick=()=>{ci=(ci+1)%3;renderCase();};
 $('#caseSol').onclick=()=>{$('#caseSolOut').textContent=CASES[ci].s;};
 renderCase();
-const logo='<img src="/education/assets/logo-berning-education-wortmarke.jpg" alt="Berning Education" width="90" height="82">';
+const logo='<img src="/education/assets/logo-berning-education-wortmarke.jpg?v=20261220" alt="Berning Education" width="90" height="82">';
 $('#pRules').onclick=()=>{$('#print').innerHTML=`<div class="pp">${logo}<h1>KI-Regeln der ${esc($('#cls').value)}</h1><ol><li>${esc($('#r1').value)}</li><li>${esc($('#r2').value)}</li><li>${esc($('#r3').value)}</li></ol></div>`;window.print();};
 $('#pCert').onclick=()=>{const d=new Date().toLocaleDateString('de-DE');$('#print').innerHTML=`<div class="pp"><div class="u">${logo}<p style="font-size:18pt;margin:0">Urkunde</p><h1>KI-Prüfteam der ${esc($('#cls').value)}</h1><div class="s">GEPRÜFT!</div><p style="font-size:16pt">Die Klasse hat Kais Klassenfahrt-Plan geprüft, vier Fehler mit Belegen gefunden und eigene Regeln für den Umgang mit KI aufgestellt.</p><p style="font-size:13pt">${d} · KI-Escape-Room „Die Klassenfahrt in Gefahr“ · Berning Education – KI &amp; Didaktik</p></div></div>`;window.print();};
 

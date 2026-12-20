@@ -174,9 +174,10 @@ async function trainerArea(request, env, pathname) {
 // (profil/index.html) liegt unter /profil/. false = berningai.com/ zeigt /profil/ nicht automatisch, dann
 // müsste profil/index.html zurück nach index.html.
 // Michael entschied am 14.12.2026 (Expertenrat): true, das Angebot steht vorne, das Profil liegt unter /profil/.
+// Seit 20.12.2026 false: berningai.com/ zeigt index.html, eine Weiche zu Berning AI (KMU) und Lernwirksam (Bildung).
 const BAI_HOST = 'berningai.com';
 const BAI_START = '/berning-ai/';
-const ROOT_TO_BAI = true;
+const ROOT_TO_BAI = false;
 const isBai = p => p === '/berning-ai' || p.startsWith('/berning-ai/');
 
 function hostRedirect(url) {

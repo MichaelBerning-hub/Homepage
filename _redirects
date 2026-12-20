@@ -1,4 +1,3 @@
-/ /berning-ai/ 302
 /refkompass /ref-manager/ 301
 /refkompass/ /ref-manager/ 301
 /refkompass/* /ref-manager/:splat 301
@@ -6,5 +5,6 @@
 /lernwirksam/bio-trifft-bot/vollansicht/ /lernwirksam/bio-trifft-bot/lesen/ 301
 /berning-ai/lernwirksam /lernwirksam/ 301
 /berning-ai/lernwirksam/ /lernwirksam/ 301
+/berning-ai/lernwirksam/* /lernwirksam/angebote/:splat 301
 /lernwirksam/use-case-werkstatt /berning-ai/use-case-werkstatt/werkstatt/ 301
 /lernwirksam/use-case-werkstatt/ /berning-ai/use-case-werkstatt/werkstatt/ 301

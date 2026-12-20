@@ -6,7 +6,7 @@ Persönliche Website von Michael Berning: Profil, Lebenslauf, Lernwirksam, Berni
 ## Live-Adressen
 - **Eine Domain (seit Entwurf 14.12.2026):** https://berningai.com (auch www). Alle Seiten liegen dort, alle internen Links und canonical-Angaben zeigen auf berningai.com.
 - michaelberning.com (auch www) leitet dauerhaft (301) auf denselben Pfad unter berningai.com. Logik in `worker.js` (`hostRedirect`). Die Domain bleibt in `wrangler.jsonc` eingetragen, damit die Weiterleitung greift.
-- `ROOT_TO_BAI` in `worker.js` ist seit 14.12.2026 true: `berningai.com/` führt auf `/berning-ai/`. Das persönliche Profil (früher `index.html`) liegt unter `profil/index.html` (`/profil/`), die Übersetzungen bleiben unter `/en/` und `/es/` und werden aus `profil/index.html` erzeugt.
+- **Zwei Bereiche (seit 20.12.2026):** Berning AI (`/berning-ai/`) für KMU und Büroteams, Lernwirksam (`/lernwirksam/`) für Lehrkräfte, Schulen und Bildungsträger. `ROOT_TO_BAI` in `worker.js` ist false: `berningai.com/` zeigt `index.html`, eine Weiche mit zwei Türen. Bildungsangebote liegen unter `/lernwirksam/angebote/` (früher `/berning-ai/lernwirksam/`, 301 in `_redirects`). Bildungsseiten nicht mit „Berning AI · Lernwirksam“ beschriften, sondern mit „Lernwirksam“. Das persönliche Profil (früher `index.html`) liegt unter `profil/index.html` (`/profil/`), die Übersetzungen bleiben unter `/en/` und `/es/` und werden aus `profil/index.html` erzeugt.
 - Subdomains (app., lernbegleiter., refmanager., karrierekompass.michaelberning.com) und die E-Mail kontakt@michaelberning.com bleiben unverändert.
 - Sitemaps: `sitemap.xml` und `berning-ai/sitemap.xml`, beide mit berningai.com-Adressen
 

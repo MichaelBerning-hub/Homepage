@@ -4,7 +4,7 @@ import { EmailMessage } from "cloudflare:email";
 // Das Passwort liegt als Cloudflare-Secret MATERIAL_PASSWORD, nicht im Code.
 // Die Downloads kommen aus dem R2-Bucket "berning-ai-material" (Bindung MATERIAL).
 // Fallkarten der KI-Detektive: nur für Workshop-Teilnehmende, gleiches Workshop-Passwort.
-const PROTECTED = ['/berning-ai/material', '/berning-ai/downloads', '/lernwirksam/ki-detektive/fallkarten'];
+const PROTECTED = ['/berning-ai/material', '/berning-ai/downloads', '/education/ki-detektive/fallkarten'];
 const DL = '/berning-ai/downloads/';
 
 // Zweiter, getrennter Bereich nur für Michael (Trainermaterial: Konzepte, Lösungen, Methodenkarten).
@@ -174,7 +174,7 @@ async function trainerArea(request, env, pathname) {
 // (profil/index.html) liegt unter /profil/. false = berningai.com/ zeigt /profil/ nicht automatisch, dann
 // müsste profil/index.html zurück nach index.html.
 // Michael entschied am 14.12.2026 (Expertenrat): true, das Angebot steht vorne, das Profil liegt unter /profil/.
-// Seit 20.12.2026 false: berningai.com/ zeigt index.html, eine Weiche zu Berning AI (KMU) und Lernwirksam (Bildung).
+// Seit 20.12.2026 false: berningai.com/ zeigt index.html, eine Weiche zu Berning AI (KMU) und Berning Education (Bildung).
 const BAI_HOST = 'berningai.com';
 const BAI_START = '/berning-ai/';
 const ROOT_TO_BAI = false;
@@ -328,11 +328,11 @@ async function anfrage(request, env) {
   return reply(true, null, 200);
 }
 
-// ── Interessenliste Webinarreihe (/lernwirksam/webinar-anmeldung) ─────────────
+// ── Interessenliste Webinarreihe (/education/webinar-anmeldung) ─────────────
 // Gleicher Weg wie das Anfrageformular: Honeypot, Zeitprüfung, Link-Grenze, optional Turnstile,
 // Versand als E-Mail über KONTAKT an ANFRAGE_TO. Gespeichert wird auf der Website nichts.
-const WEBINAR = '/lernwirksam/webinar-anmeldung';
-const WEBINAR_PAGE = '/lernwirksam/webinare/';
+const WEBINAR = '/education/webinar-anmeldung';
+const WEBINAR_PAGE = '/education/webinare/';
 const WF_FIELDS = [
   ['name', 'Name', true, 120], ['email', 'E-Mail', true, 200],
   ['rolle', 'Rolle', false, 60], ['thema', 'Thema', true, 120],
@@ -346,7 +346,7 @@ async function webinarAnmeldung(request, env) {
   const reply = (ok, fehler, status) => wantsJson
     ? new Response(JSON.stringify(ok ? { ok: true } : { ok: false, fehler }), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } })
     : (ok ? Response.redirect(new URL(WEBINAR_PAGE + '?anmeldung=ok#anmelden', request.url), 303)
-          : new Response(`<!doctype html><meta charset="utf-8"><title>Anmeldung | Lernwirksam</title><p>${esc(fehler)}</p><p><a href="${WEBINAR_PAGE}#anmelden">Zurück zum Formular</a></p>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+          : new Response(`<!doctype html><meta charset="utf-8"><title>Anmeldung | Berning Education</title><p>${esc(fehler)}</p><p><a href="${WEBINAR_PAGE}#anmelden">Zurück zum Formular</a></p>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
   if (request.method !== 'POST') return new Response('Nur POST', { status: 405, headers: { Allow: 'POST' } });
   let form;
   try { form = await request.formData(); } catch { return reply(false, 'Die Anmeldung konnte nicht gelesen werden.', 400); }
@@ -377,7 +377,7 @@ async function webinarAnmeldung(request, env) {
     WF_FIELDS.map(([k, label]) => `${label}: ${v[k] || '–'}`).join('\n') +
     `\nEinwilligung Datenschutz: ja\n\nEingegangen: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}\nAntworten Sie direkt auf diese E-Mail, die Antwort geht an ${oneLine(v.email)}.\n`;
   const raw = [
-    `From: "Lernwirksam Webinar" <${from}>`, `To: <${env.ANFRAGE_TO}>`, `Reply-To: ${oneLine(v.email)}`,
+    `From: "Berning Education Webinar" <${from}>`, `To: <${env.ANFRAGE_TO}>`, `Reply-To: ${oneLine(v.email)}`,
     `Subject: =?UTF-8?B?${b64(subject)}?=`, `Date: ${new Date().toUTCString()}`,
     `Message-ID: <${crypto.randomUUID()}@michaelberning.com>`, 'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64', '',

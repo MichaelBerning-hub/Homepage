@@ -17,14 +17,14 @@ MARK = "mb-theme"
 
 PAGES = [  # (Datei, Kopf/Fuß tauschen)
     ("berning-ai/index.html", True), ("ki-kompetenz/index.html", True),
-    ("lernwirksam/index.html", True), ("lernwirksam/en/index.html", True), ("lernwirksam/es/index.html", True),
-    ("lernwirksam/lernbegleiter-konzept.html", True), ("lernwirksam/praxisempfang/index.html", True),
-    ("lernwirksam/prompt-werkstatt/index.html", True), ("oekoambulanz/index.html", True),
+    ("education/index.html", True), ("education/en/index.html", True), ("education/es/index.html", True),
+    ("education/lernbegleiter-konzept.html", True), ("education/praxisempfang/index.html", True),
+    ("education/prompt-werkstatt/index.html", True), ("oekoambulanz/index.html", True),
     ("quellen/index.html", True), ("quellen/en/index.html", True), ("quellen/es/index.html", True),
     ("impressum.html", True), ("datenschutz.html", True),
     ("visitenkarte/index.html", False), ("apps/integrationskurs/index.html", False),
 ]
-CSS_FILES = ["legal.css", "lernwirksam/assets/foerderkreislauf.css"]
+CSS_FILES = ["legal.css", "education/assets/foerderkreislauf.css"]
 
 # ---------------------------------------------------------------- Farben
 SEMANTIC = {"kids", "teens", "adults", "pros", "der", "die", "das", "good", "crit", "warn", "signal",
@@ -168,11 +168,11 @@ LOGO = ('<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 3
         '<path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg>')
 T = {
     "de": dict(home="Startseite", contact="Kontakt", nav="Abschnitte", legal="Impressum", privacy="Datenschutz",
-               sources="Links &amp; Quellen", root="/", lw="/lernwirksam/", q="/quellen/", logo="Michael Berning – zur Startseite"),
+               sources="Links &amp; Quellen", root="/", lw="/education/", q="/quellen/", logo="Michael Berning – zur Startseite"),
     "en": dict(home="Home", contact="Contact", nav="Sections", legal="Legal notice", privacy="Privacy",
-               sources="Links &amp; sources", root="/en/", lw="/lernwirksam/en/", q="/quellen/en/", logo="Michael Berning – home"),
+               sources="Links &amp; sources", root="/en/", lw="/education/en/", q="/quellen/en/", logo="Michael Berning – home"),
     "es": dict(home="Inicio", contact="Contacto", nav="Secciones", legal="Aviso legal", privacy="Privacidad",
-               sources="Enlaces y fuentes", root="/es/", lw="/lernwirksam/es/", q="/quellen/es/", logo="Michael Berning – inicio"),
+               sources="Enlaces y fuentes", root="/es/", lw="/education/es/", q="/quellen/es/", logo="Michael Berning – inicio"),
 }
 
 def section_label(doc, header):
@@ -198,7 +198,7 @@ def build_header(lang, label, nav_links, langs):
             f'<a class="mb-btn" href="{t["root"]}#kontakt">{t["contact"]}</a></div></div></header>')
 
 STD = ("/", "/en/", "/es/", "/impressum", "/impressum.html", "/datenschutz", "/datenschutz.html",
-       "/quellen/", "/quellen/en/", "/quellen/es/", "/lernwirksam/", "/lernwirksam/en/", "/lernwirksam/es/")
+       "/quellen/", "/quellen/en/", "/quellen/es/", "/education/", "/education/en/", "/education/es/")
 
 def build_footer(lang, old_footer):
     t = T[lang]
@@ -208,7 +208,7 @@ def build_footer(lang, old_footer):
             extras.append(f'<a href="{m[1]}">{m[2].strip()}</a>')
     ex = f'<p class="mb-extra">{" · ".join(extras)}</p>' if extras else ""
     return (f'<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span>'
-            f'<nav><a href="{t["root"]}">{t["home"]}</a><a href="{t["lw"]}">Lernwirksam</a><a href="/berning-ai/">Berning AI</a>'
+            f'<nav><a href="{t["root"]}">{t["home"]}</a><a href="{t["lw"]}">Berning Education</a><a href="/berning-ai/">Berning AI</a>'
             f'<a href="{t["q"]}">{t["sources"]}</a><a href="/impressum">{t["legal"]}</a><a href="/datenschutz">{t["privacy"]}</a></nav>'
             f'{ex}</div></footer>')
 

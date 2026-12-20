@@ -1,10 +1,12 @@
 /refkompass /ref-manager/ 301
 /refkompass/ /ref-manager/ 301
 /refkompass/* /ref-manager/:splat 301
-/lernwirksam/bio-trifft-bot/leseprobe/ /lernwirksam/bio-trifft-bot/lesen/ 301
-/lernwirksam/bio-trifft-bot/vollansicht/ /lernwirksam/bio-trifft-bot/lesen/ 301
-/berning-ai/lernwirksam /lernwirksam/ 301
-/berning-ai/lernwirksam/ /lernwirksam/ 301
-/berning-ai/lernwirksam/* /lernwirksam/angebote/:splat 301
+/lernwirksam/bio-trifft-bot/leseprobe/ /education/bio-trifft-bot/lesen/ 301
+/lernwirksam/bio-trifft-bot/vollansicht/ /education/bio-trifft-bot/lesen/ 301
 /lernwirksam/use-case-werkstatt /berning-ai/use-case-werkstatt/werkstatt/ 301
 /lernwirksam/use-case-werkstatt/ /berning-ai/use-case-werkstatt/werkstatt/ 301
+/berning-ai/lernwirksam /education/ 301
+/berning-ai/lernwirksam/ /education/ 301
+/berning-ai/lernwirksam/* /education/angebote/:splat 301
+/lernwirksam /education/ 301
+/lernwirksam/* /education/:splat 301

@@ -1,12 +1,12 @@
 # Homepage (berningai.com, früher michaelberning.com)
 
 ## Zweck
-Persönliche Website von Michael Berning: Profil, Lebenslauf, Lernwirksam, Berning AI (Workshops), Ratgeber, kleine Apps (Integrationskurs, RefKompass-Vorschau), Visitenkarte. Mehrsprachig: Deutsch (Wurzel), `en/`, `es/`.
+Persönliche Website von Michael Berning: Profil, Lebenslauf, Berning Education, Berning AI (Workshops), Ratgeber, kleine Apps (Integrationskurs, RefKompass-Vorschau), Visitenkarte. Mehrsprachig: Deutsch (Wurzel), `en/`, `es/`.
 
 ## Live-Adressen
 - **Eine Domain (seit Entwurf 14.12.2026):** https://berningai.com (auch www). Alle Seiten liegen dort, alle internen Links und canonical-Angaben zeigen auf berningai.com.
 - michaelberning.com (auch www) leitet dauerhaft (301) auf denselben Pfad unter berningai.com. Logik in `worker.js` (`hostRedirect`). Die Domain bleibt in `wrangler.jsonc` eingetragen, damit die Weiterleitung greift.
-- `ROOT_TO_BAI` in `worker.js` ist seit 14.12.2026 true: `berningai.com/` führt auf `/berning-ai/`. Das persönliche Profil (früher `index.html`) liegt unter `profil/index.html` (`/profil/`), die Übersetzungen bleiben unter `/en/` und `/es/` und werden aus `profil/index.html` erzeugt.
+- **Zwei Bereiche (seit 20.12.2026):** Berning AI (`/berning-ai/`) für KMU und Büroteams, Berning Education (`/education/`, früher „Lernwirksam“ unter `/lernwirksam/`) für Lehrkräfte, Schulen und Bildungsträger. `ROOT_TO_BAI` in `worker.js` ist false: `berningai.com/` zeigt `index.html`, eine Weiche mit zwei Türen. Bildungsangebote liegen unter `/education/angebote/` (früher `/berning-ai/lernwirksam/`). Alte Adressen leiten per 301 in `_redirects` weiter. Markenname: „Berning Education – KI & Didaktik“. „Lernwirksam“ bleibt nur als Name der Methode (Lernwirksam-Zyklus, Lernwirksam-Ansatz) und im Workshoptitel „Lernwirksam unterrichten mit KI“. Wortmarke: `education/assets/logo-berning-education-wortmarke.jpg`. Das Video `lernwirksam-promo.mp4` und ältere PDFs zeigen noch den alten Namen. Das persönliche Profil (früher `index.html`) liegt unter `profil/index.html` (`/profil/`), die Übersetzungen bleiben unter `/en/` und `/es/` und werden aus `profil/index.html` erzeugt.
 - Subdomains (app., lernbegleiter., refmanager., karrierekompass.michaelberning.com) und die E-Mail kontakt@michaelberning.com bleiben unverändert.
 - Sitemaps: `sitemap.xml` und `berning-ai/sitemap.xml`, beide mit berningai.com-Adressen
 

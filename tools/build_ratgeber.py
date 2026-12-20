@@ -2,7 +2,7 @@
 """Baut die frei zugängliche Online-Fassung des Ratgebers „Bio trifft Bot“.
 
 Aufruf:  python3 tools/build_ratgeber.py tools/ratgeber-bio-trifft-bot.md
-Schreibt lernwirksam/bio-trifft-bot/lesen/index.html.
+Schreibt education/bio-trifft-bot/lesen/index.html.
 """
 import sys
 from pathlib import Path
@@ -10,7 +10,7 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = ROOT / "lernwirksam" / "bio-trifft-bot"
+BASE = ROOT / "education" / "bio-trifft-bot"
 
 TITLE = "Bio trifft Bot"
 SUB = "Ein Einstieg in KI für Biologielehrkräfte"
@@ -49,8 +49,8 @@ input{width:100%;max-width:360px;min-height:46px;padding:0 14px;border-radius:12
 .toolbar{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
 @media print{.mb-header,.mb-footer,.toolbar,.noprint{display:none!important}body{background:#fff;color:#000;font-size:11pt}article strong{color:#000}article h2{border-color:#ccc}.tag{color:#b3360a}.sub,.meta{color:#333}}"""
 
-HEADER = """<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Ratgeber</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/lernwirksam/bio-trifft-bot/">← Zum Ratgeber</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>"""
-FOOTER = """<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/lernwirksam/">Lernwirksam</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>"""
+HEADER = """<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/" aria-label="Michael Berning – zur Startseite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Ratgeber</small></span></a><span class="mb-nav"></span><div class="mb-actions"><a class="mb-home" href="/education/bio-trifft-bot/">← Zum Ratgeber</a><a class="mb-btn" href="/#kontakt">Kontakt</a></div></div></header>"""
+FOOTER = """<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/">Startseite</a><a href="/education/">Berning Education</a><a href="/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>"""
 
 
 def head(title, desc, canonical, robots=None, extra=""):
@@ -85,13 +85,13 @@ def chapter_titles(text):
 
 def main():
     text = Path(sys.argv[1]).read_text(encoding="utf-8").replace("<!--CUT-->", "")
-    page = head(TITLE + " – online lesen", "Bio trifft Bot: Ein Einstieg in KI für Biologielehrkräfte. Der komplette Ratgeber kostenlos online: Grundlagen, Datenschutz, Prompts, Unterrichtsskizzen.", "/lernwirksam/bio-trifft-bot/lesen/") + f"""
+    page = head(TITLE + " – online lesen", "Bio trifft Bot: Ein Einstieg in KI für Biologielehrkräfte. Der komplette Ratgeber kostenlos online: Grundlagen, Datenschutz, Prompts, Unterrichtsskizzen.", "/education/bio-trifft-bot/lesen/") + f"""
 <section class="hero"><div class="wrap">
 <span class="tag">Ratgeber · frei zugänglich · alle 11 Kapitel</span>
 <h1>{TITLE}</h1>
 <p class="sub">{SUB}</p>
 <p class="meta">Michael Berning · Stand: Dezember 2026</p>
-<div class="toolbar noprint"><a class="btn" href="/lernwirksam/bio-trifft-bot/bio-trifft-bot-ratgeber.pdf?v=20261214" download>Gestaltete PDF herunterladen (7,5 MB)</a></div>
+<div class="toolbar noprint"><a class="btn" href="/education/bio-trifft-bot/bio-trifft-bot-ratgeber.pdf?v=20261214" download>Gestaltete PDF herunterladen (7,5 MB)</a></div>
 </div></section>
 <div class="wrap">
 <article>

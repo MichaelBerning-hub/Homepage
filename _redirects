@@ -10,3 +10,14 @@
 /berning-ai/lernwirksam/* /education/angebote/:splat 301
 /lernwirksam /education/ 301
 /lernwirksam/* /education/:splat 301
+
+# 20.12.2026: Bildungsmaterialien unter Berning Education
+/education/materialien/berning-ai-beobachtungsbogen-ki-kompetenz.pdf /education/materialien/berning-education-beobachtungsbogen-ki-kompetenz.pdf 301
+/education/materialien/berning-ai-bestandsaufnahme-ki-werkzeuge.pdf /education/materialien/berning-education-bestandsaufnahme-ki-werkzeuge.pdf 301
+/education/materialien/berning-ai-fahrplan-ki-bildungseinrichtung.pdf /education/materialien/berning-education-fahrplan-ki-bildungseinrichtung.pdf 301
+/education/materialien/berning-ai-fragen-an-ki-anbieter.pdf /education/materialien/berning-education-fragen-an-ki-anbieter.pdf 301
+/education/materialien/berning-ai-gespraechsleitfaden-ki-und-umwelt.pdf /education/materialien/berning-education-gespraechsleitfaden-ki-und-umwelt.pdf 301
+/education/materialien/berning-ai-kurzleitfaden-ki-detektoren.pdf /education/materialien/berning-education-kurzleitfaden-ki-detektoren.pdf 301
+/education/materialien/berning-ai-prompt-bibliothek-lehrende.pdf /education/materialien/berning-education-prompt-bibliothek-lehrende.pdf 301
+/education/materialien/berning-ai-selbstcheck-ki-lernende.pdf /education/materialien/berning-education-selbstcheck-ki-lernende.pdf 301
+/education/materialien/berning-ai-zehn-irrtuemer-ueber-ki.pdf /education/materialien/berning-education-zehn-irrtuemer-ueber-ki.pdf 301

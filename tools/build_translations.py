@@ -178,6 +178,12 @@ GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(und|der|die|das|für|mit|ich|nicht|auf
 
 def build(idx: int, folder: str) -> None:
     out = SRC
+    # Abschnitte „Was ich digital umsetze“ und „Sieben Dimensionen“: fertige
+    # Übersetzung aus tools/profil-methode.<sprache>.html einsetzen
+    lang = "es" if idx == 1 else "en"
+    a, b = out.index("<!-- METHODE -->"), out.index("<!-- /METHODE -->")
+    frag = (ROOT / "tools" / f"profil-methode.{lang}.html").read_text(encoding="utf-8")
+    out = out[:a] + frag + out[b + len("<!-- /METHODE -->"):]
     for row in RAW:
         if row[0] not in out:
             raise SystemExit(f"[{folder}] nicht gefunden: {row[0][:80]!r}")

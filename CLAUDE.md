@@ -10,7 +10,7 @@ Persönliche Website von Michael Berning: Profil, Lebenslauf, Berning Education,
 - Subdomains (app., lernbegleiter., refmanager., karrierekompass.michaelberning.com) und die E-Mail kontakt@michaelberning.com bleiben unverändert.
 - Sitemaps: `sitemap.xml` und `berning-ai/sitemap.xml`, beide mit berningai.com-Adressen
 
-- **Schwerpunkt-Videos (20.12.2026):** je 20 s, Musik „Inspiring Chill“ (danyvin, Pixabay-Lizenz). Berning AI: `berning-ai/assets/videos/schwerpunkt-*.mp4` unter „Alle Workshop-Formate“; Education: `education/assets/schwerpunkt-bildung.mp4` in `#formate-bildung`. Quellen (HTML-Animation + Render-Skript) liegen außerhalb des Repos im Projektordner.
+- **Videos (seit 23.12.2026):** pro Seite ein Video im Kopfbereich, gemeinsamer 3D-Stil (Würfel-Motiv, dunkel mit Orange). Startseite: `assets/video/imagevideo.mp4` (60 s). Berning AI: Intro-Schleife `berning-ai/assets/berning-ai-intro.mp4` (6 s, ohne Ton) und Firmenpilot-Video `berning-ai/assets/berning-ai-promo.mp4` (40 s, im Dialog `#video`). Die Schwerpunkt-Clips (je 20 s) sind entfernt. Jedes Video hat Vorschaubild, `preload="none"`, Textfassung und den Hinweis „Mit Musik, auch ohne Ton verständlich. Animation und Musik mit KI-Unterstützung erstellt.“ Keine Preise in Videos. Quellen und Render-Skripte liegen außerhalb des Repos.
 
 ## Hosting
 Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert den ganzen Repo-Ordner als statische Dateien aus (`assets.directory = "."`).

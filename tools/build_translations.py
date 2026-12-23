@@ -239,14 +239,16 @@ START = {
     'Imagevideo von Michael Berning, 60 Sekunden, mit Musik und ohne Sprache': ('Vídeo de presentación de Michael Berning, 60 segundos, con música y sin voz', 'Introductory video by Michael Berning, 60 seconds, with music and without speech'),
     'Mit Musik, auch ohne Ton verständlich. Animation und Musik mit KI-Unterstützung erstellt.': ('Con música, se entiende también sin sonido. Animación y música creadas con apoyo de IA.', 'With music, works without sound too. Animation and music created with AI support.'),
     'Inhalt als Text': ('Contenido en texto', 'Content as text'),
-    'KI liefert Antworten. Wer prüft sie? KI nutzen, ohne das Denken abzugeben.': ('La IA da respuestas. ¿Quién las revisa? Usar la IA sin delegar el pensamiento.', 'AI gives answers. Who checks them? Use AI without giving up thinking.'),
+    'KI nutzen viele. Wer nutzt sie richtig? KI als Werkzeug für Ihren Vorsprung.': ('Muchos usan la IA. ¿Quién la usa bien? La IA como herramienta para su ventaja.', 'Many use AI. Who uses it well? AI as a tool to give you the edge.'),
     'Berning AI, für Unternehmen: Aus Notizen wird eine Aufgabenliste. Ihr Team prüft jedes Ergebnis und sortiert einen falschen Eintrag aus. Ein Team, ein Ablauf, zwei Stunden: der Firmenpilot, online oder vor Ort.':
         ('Berning AI, para empresas: Las notas se convierten en tareas. Su equipo revisa cada resultado y descarta una tarea que no es correcta. Un equipo, un proceso, dos horas: el piloto para empresas, online o presencial.',
          'Berning AI, for businesses: Your notes become a task list. Your team checks every result and removes an item that is wrong. One team, one workflow, two hours: the company pilot, online or on site.'),
     'Berning Education, für Schulen und Bildung: Ein Würfel springt sechs Stufen hinauf: verstehen, ausprobieren, prüfen, reflektieren, anwenden, transferieren. Mit KI lernen. Selbst können.':
         ('Berning Education, para escuelas y educación: Un cubo sube seis escalones a saltos: comprender, probar, comprobar, reflexionar, aplicar, transferir. Aprender con IA. Saber hacerlo sin ella.',
          'Berning Education, for schools and education: A cube jumps up six steps: understand, try out, check, reflect, apply, transfer. Learn with AI. Do it without.'),
-    'KI nutzen. Ergebnis prüfen. Kompetent bleiben. Die Verantwortung bleibt beim Menschen.': ('Usar la IA. Revisar resultados. Seguir siendo capaz. La responsabilidad sigue siendo humana.', 'Use AI. Check results. Stay competent. Responsibility stays with people.'),
+    'Werkzeug nutzen. Ergebnis prüfen. Vorsprung gewinnen. Mehrere Würfel fahren ein Rennen, alle haben dasselbe Werkzeug. Der orange Würfel macht mehr daraus und zieht davon. Ich helfe Ihnen, KI richtig einzusetzen.':
+        ('Usar la herramienta. Revisar resultados. Ganar ventaja. Varios cubos compiten en una carrera y todos tienen la misma herramienta. El cubo naranja le saca más provecho y se adelanta. Le ayudo a usar bien la IA.',
+         'Use the tool. Check results. Gain the edge. Several cubes race, and all of them have the same tool. The orange cube makes more of it and pulls ahead. I help you use AI the right way.'),
     'In beiden Bereichen gilt:': ('En ambas áreas:', 'In both areas:'),
     'KI nutzen, das Ergebnis prüfen, selbst kompetent bleiben. Die Verantwortung für das Ergebnis bleibt beim Menschen.': ('usar la IA, revisar el resultado y seguir siendo capaz por uno mismo. La responsabilidad del resultado sigue siendo humana.', 'use AI, check the result, stay competent yourself. Responsibility for the result stays with people.'),
     'E-Mail:': ('Correo electrónico:', 'Email:'),

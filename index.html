@@ -35,6 +35,12 @@ main{max-width:1080px;margin:0 auto;padding:64px 22px 40px}
 #kontakt h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 12px}
 #kontakt p{margin:6px 0;line-height:1.6}
 #kontakt a{color:var(--mb-accent2)}
+.film{margin:44px 0 0}
+.film h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 14px}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#050505;border:1px solid var(--mb-line);border-radius:18px}
+.film p{margin:10px 0 0;font-size:.95rem;line-height:1.6;color:var(--mb-muted)}
+.film details{margin:8px 0 0;color:var(--mb-muted);line-height:1.6;max-width:760px}
+.film summary{cursor:pointer;color:var(--mb-accent2);font-weight:700;padding:6px 0}
 @media (max-width:760px){main{padding-top:40px}.doors{grid-template-columns:1fr}}
 </style>
 </head>
@@ -63,6 +69,18 @@ main{max-width:1080px;margin:0 auto;padding:64px 22px 40px}
 <span class="go">Zu Berning AI →</span>
 </a>
 </div>
+
+<section class="film" aria-labelledby="film-title">
+<h2 id="film-title">Der Film: 60 Sekunden</h2>
+<video controls playsinline preload="none" poster="/assets/video/imagevideo-poster.jpg?v=20261223" width="1920" height="1080" aria-label="Imagevideo von Michael Berning, 60 Sekunden, mit Musik und ohne Sprache"><source src="/assets/video/imagevideo.mp4?v=20261223" type="video/mp4"></video>
+<p>Mit Musik, auch ohne Ton verständlich. Animation und Musik mit KI-Unterstützung erstellt.</p>
+<details><summary>Inhalt als Text</summary>
+<p>KI liefert Antworten. Wer prüft sie? KI nutzen, ohne das Denken abzugeben.</p>
+<p>Berning AI, für Unternehmen: Aus Notizen wird eine Aufgabenliste. Ihr Team prüft jedes Ergebnis und sortiert einen falschen Eintrag aus. Ein Team, ein Ablauf, zwei Stunden: der Firmenpilot, online oder vor Ort.</p>
+<p>Berning Education, für Schulen und Bildung: Ein Würfel springt sechs Stufen hinauf: verstehen, ausprobieren, prüfen, reflektieren, anwenden, transferieren. Mit KI lernen. Selbst können.</p>
+<p>KI nutzen. Ergebnis prüfen. Kompetent bleiben. Die Verantwortung bleibt beim Menschen.</p>
+</details>
+</section>
 
 <div class="kern"><p><b>In beiden Bereichen gilt:</b> KI nutzen, das Ergebnis prüfen, selbst kompetent bleiben. Die Verantwortung für das Ergebnis bleibt beim Menschen.</p></div>
 

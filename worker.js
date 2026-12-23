@@ -271,6 +271,28 @@ const withFormGuards = (res, env) => {
   h.set('Cache-Control', 'no-store');
   return new Response(out.body, { status: out.status, statusText: out.statusText, headers: h });
 };
+// Sprachfassungen der Seite (/berning-ai/en/, /berning-ai/es/): Das versteckte Feld „sprache“ steuert die
+// Rückmeldungen an die anfragende Person. Die E-Mail an Michael bleibt deutsch und nennt die Sprache.
+const AF_SEITEN = ['/berning-ai/', '/berning-ai/index.html', '/berning-ai/en/', '/berning-ai/en/index.html', '/berning-ai/es/', '/berning-ai/es/index.html'];
+const AF_SPRACHE = { de: 'Deutsch', en: 'Englisch', es: 'Spanisch' };
+const AF_LABEL = {
+  en: { name: 'Your name', firma: 'Company', email: 'Email', telefon: 'Phone', team: 'Team or department', groesse: 'Number of people', aufgabe: 'Recurring task', zeitraum: 'Preferred period', format: 'Online or on site', nachricht: 'Anything else' },
+  es: { name: 'Su nombre', firma: 'Empresa', email: 'Correo electrónico', telefon: 'Teléfono', team: 'Equipo o departamento', groesse: 'Número de personas', aufgabe: 'Tarea recurrente', zeitraum: 'Periodo preferido', format: 'Online o presencial', nachricht: 'Otras indicaciones' },
+};
+const AF_TEXT = {
+  de: { titel: 'Anfrage', zurueck: 'Zurück zum Formular', lesen: 'Die Anfrage konnte nicht gelesen werden.', neu: 'Bitte laden Sie die Seite neu und senden Sie die Anfrage dann noch einmal.',
+    fehlt: f => `Bitte füllen Sie das Feld „${f}“ aus.`, lang: f => `Das Feld „${f}“ ist zu lang.`, email: 'Bitte prüfen Sie die E-Mail-Adresse.', zahl: 'Bitte geben Sie die ungefähre Anzahl Personen als Zahl an.',
+    format: 'Bitte wählen Sie online, vor Ort oder noch offen.', aufgabe: 'Bitte beschreiben Sie die Aufgabe in einem Satz.', ds: 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.', links: 'Bitte senden Sie Ihre Anfrage ohne Links.',
+    check: 'Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis das Häkchen erscheint, und senden Sie erneut.', aus: 'Das Formular ist gerade nicht erreichbar. Bitte schreiben Sie mir an kontakt@michaelberning.com.', fehler: 'Das hat leider nicht geklappt. Bitte schreiben Sie mir an kontakt@michaelberning.com.' },
+  en: { titel: 'Enquiry', zurueck: 'Back to the form', lesen: 'The enquiry could not be read.', neu: 'Please reload the page and then send the enquiry again.',
+    fehlt: f => `Please fill in the field “${f}”.`, lang: f => `The field “${f}” is too long.`, email: 'Please check the email address.', zahl: 'Please enter the approximate number of people as a number.',
+    format: 'Please choose online, on site or not decided yet.', aufgabe: 'Please describe the task in one sentence.', ds: 'Please agree to the processing of your details.', links: 'Please send your enquiry without links.',
+    check: 'The security check did not work. Please wait until the tick appears and send again.', aus: 'The form is currently unavailable. Please write to me at kontakt@michaelberning.com.', fehler: 'Unfortunately, that did not work. Please write to me at kontakt@michaelberning.com.' },
+  es: { titel: 'Solicitud', zurueck: 'Volver al formulario', lesen: 'No se ha podido leer la solicitud.', neu: 'Vuelva a cargar la página y envíe la solicitud de nuevo.',
+    fehlt: f => `Rellene el campo «${f}».`, lang: f => `El campo «${f}» es demasiado largo.`, email: 'Compruebe la dirección de correo electrónico.', zahl: 'Indique con un número la cantidad aproximada de personas.',
+    format: 'Elija online, presencial o aún por decidir.', aufgabe: 'Describa la tarea en una frase.', ds: 'Acepte el tratamiento de sus datos.', links: 'Envíe su solicitud sin enlaces.',
+    check: 'La comprobación de seguridad no ha funcionado. Espere a que aparezca la marca y envíe de nuevo.', aus: 'El formulario no está disponible en este momento. Escríbame a kontakt@michaelberning.com.', fehler: 'Lamentablemente no ha funcionado. Escríbame a kontakt@michaelberning.com.' },
+};
 const urlCount = s => (String(s).match(/https?:\/\/|www\./gi) || []).length;
 
 const b64 = s => { const b = new TextEncoder().encode(s); let t = ''; for (const c of b) t += String.fromCharCode(c); return btoa(t); };
@@ -278,40 +300,45 @@ const oneLine = s => String(s).replace(/[\r\n]+/g, ' ').trim();
 
 async function anfrage(request, env) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  let sp = 'de';
   const reply = (ok, fehler, status) => wantsJson
     ? new Response(JSON.stringify(ok ? { ok: true } : { ok: false, fehler }), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } })
-    : (ok ? Response.redirect(new URL('/berning-ai/?anfrage=ok#anfrage', request.url), 303)
-          : new Response(`<!doctype html><meta charset="utf-8"><title>Anfrage | Berning AI</title><p>${esc(fehler)}</p><p><a href="/berning-ai/#anfrage">Zurück zum Formular</a></p>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    : (ok ? Response.redirect(new URL(`/berning-ai/${sp === 'de' ? '' : sp + '/'}?anfrage=ok#anfrage`, request.url), 303)
+          : new Response(`<!doctype html><html lang="${sp}"><meta charset="utf-8"><title>${AF_TEXT[sp].titel} | Berning AI</title><p>${esc(fehler)}</p><p><a href="/berning-ai/${sp === 'de' ? '' : sp + '/'}#anfrage">${AF_TEXT[sp].zurueck}</a></p>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
   if (request.method !== 'POST') return new Response('Nur POST', { status: 405, headers: { Allow: 'POST' } });
   let form;
-  try { form = await request.formData(); } catch { return reply(false, 'Die Anfrage konnte nicht gelesen werden.', 400); }
+  try { form = await request.formData(); } catch { return reply(false, AF_TEXT.de.lesen, 400); }
+  const gewaehlt = (form.get('sprache') || '').toString();
+  if (Object.hasOwn(AF_SPRACHE, gewaehlt)) sp = gewaehlt;
+  const T = AF_TEXT[sp];
   if ((form.get('website') || '').toString().trim()) return reply(true, null, 200); // Honeypot: Bots bekommen „ok“, es wird nichts gesendet
   const t = Number((form.get('t') || '').toString());
-  if (!t) return reply(false, 'Bitte laden Sie die Seite neu und senden Sie die Anfrage dann noch einmal.', 400);
+  if (!t) return reply(false, T.neu, 400);
   if (Date.now() - t < AF_MIN_MS) return reply(true, null, 200); // zu schnell für einen Menschen: „ok“, es wird nichts gesendet
   const v = {};
   for (const [key, label, required, max] of AF_FIELDS) {
     const val = (form.get(key) || '').toString().trim();
-    if (required && !val) return reply(false, `Bitte füllen Sie das Feld „${label}“ aus.`, 400);
-    if (val.length > max) return reply(false, `Das Feld „${label}“ ist zu lang.`, 400);
+    const feld = AF_LABEL[sp]?.[key] || label;
+    if (required && !val) return reply(false, T.fehlt(feld), 400);
+    if (val.length > max) return reply(false, T.lang(feld), 400);
     v[key] = val;
   }
-  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v.email)) return reply(false, 'Bitte prüfen Sie die E-Mail-Adresse.', 400);
-  if (!/^\d{1,4}$/.test(v.groesse) || +v.groesse < 1) return reply(false, 'Bitte geben Sie die ungefähre Anzahl Personen als Zahl an.', 400);
-  if (!['Online', 'Vor Ort', 'Noch offen'].includes(v.format)) return reply(false, 'Bitte wählen Sie online, vor Ort oder noch offen.', 400);
-  if (v.aufgabe.length < 10) return reply(false, 'Bitte beschreiben Sie die Aufgabe in einem Satz.', 400);
-  if (form.get('datenschutz') !== 'ja') return reply(false, 'Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu.', 400);
-  if (urlCount(v.aufgabe) + urlCount(v.nachricht) > 2) return reply(false, 'Bitte senden Sie Ihre Anfrage ohne Links.', 400);
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v.email)) return reply(false, T.email, 400);
+  if (!/^\d{1,4}$/.test(v.groesse) || +v.groesse < 1) return reply(false, T.zahl, 400);
+  if (!['Online', 'Vor Ort', 'Noch offen'].includes(v.format)) return reply(false, T.format, 400);
+  if (v.aufgabe.length < 10) return reply(false, T.aufgabe, 400);
+  if (form.get('datenschutz') !== 'ja') return reply(false, T.ds, 400);
+  if (urlCount(v.aufgabe) + urlCount(v.nachricht) > 2) return reply(false, T.links, 400);
   if (env.TURNSTILE_SECRET && !(await turnstileOk((form.get('cf-turnstile-response') || '').toString(), request, env))) {
-    return reply(false, 'Die Sicherheitsprüfung hat nicht geklappt. Bitte warten Sie, bis das Häkchen erscheint, und senden Sie erneut.', 400);
+    return reply(false, T.check, 400);
   }
-  if (!env.KONTAKT || !env.ANFRAGE_TO) return reply(false, 'Das Formular ist gerade nicht erreichbar. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 503);
+  if (!env.KONTAKT || !env.ANFRAGE_TO) return reply(false, T.aus, 503);
 
   const from = 'formular@michaelberning.com';
   const subject = `Anfrage Firmenpilot: ${oneLine(v.firma)} (${oneLine(v.name)})`;
   const text = 'Neue Anfrage über das Formular auf berningai.com\n\n' +
     AF_FIELDS.map(([k, label]) => `${label}: ${v[k] || '–'}`).join('\n') +
-    `\n\nEingegangen: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}\nAntworten Sie direkt auf diese E-Mail, die Antwort geht an ${oneLine(v.email)}.\n`;
+    `\nSprache der Seite: ${AF_SPRACHE[sp]}\n\nEingegangen: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}\nAntworten Sie direkt auf diese E-Mail, die Antwort geht an ${oneLine(v.email)}.\n`;
   const raw = [
     `From: "Berning AI Formular" <${from}>`, `To: <${env.ANFRAGE_TO}>`, `Reply-To: ${oneLine(v.email)}`,
     `Subject: =?UTF-8?B?${b64(subject)}?=`, `Date: ${new Date().toUTCString()}`,
@@ -323,7 +350,7 @@ async function anfrage(request, env) {
     await env.KONTAKT.send(new EmailMessage(from, env.ANFRAGE_TO, raw));
   } catch (e) {
     console.error('Anfrage nicht gesendet', e && e.message);
-    return reply(false, 'Das hat leider nicht geklappt. Bitte schreiben Sie mir an kontakt@michaelberning.com.', 502);
+    return reply(false, T.fehler, 502);
   }
   return reply(true, null, 200);
 }
@@ -342,7 +369,7 @@ export default {
     }
     if (!PROTECTED.some(p => pathname.startsWith(p))) {
       const res = await env.ASSETS.fetch(request);
-      if ((pathname === '/berning-ai/' || pathname === '/berning-ai/index.html')
+      if (AF_SEITEN.includes(pathname)
           && (res.headers.get('Content-Type') || '').includes('text/html')) return withFormGuards(res, env);
       if (BAI_OFFLINE && (res.headers.get('Content-Type') || '').includes('text/html')) return hideBaiLinks(res, request.url);
       return res;

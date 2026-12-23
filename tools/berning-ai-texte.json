@@ -1,0 +1,882 @@
+{
+ "text": {
+  "<span><b>Michael Berning</b><small>Berning AI</small></span></a><span class=\"mb-nav\"></span>": [
+   "<span><b>Michael Berning</b><small>Berning AI</small></span></a><span class=\"mb-nav\"></span>",
+   "<span><b>Michael Berning</b><small>Berning AI</small></span></a><span class=\"mb-nav\"></span>"
+  ],
+  "<a class=\"mb-home\" href=\"/profil/\">Über mich</a><a class=\"mb-btn\" href=\"#kontakt\">Kontakt</a>": [
+   "<a class=\"mb-home\" href=\"/profil/\">Sobre mí</a><a class=\"mb-btn\" href=\"#kontakt\">Contacto</a>",
+   "<a class=\"mb-home\" href=\"/profil/\">About me</a><a class=\"mb-btn\" href=\"#kontakt\">Contact</a>"
+  ],
+  "Berning <span>AI</span>": [
+   "Berning <span>AI</span>",
+   "Berning <span>AI</span>"
+  ],
+  "KI für eine konkrete Aufgabe in Ihrem Team": [
+   "IA para una tarea concreta de su equipo",
+   "AI for one specific task in your team"
+  ],
+  "Ich helfe Büroteams in kleinen und mittleren Unternehmen, KI im Arbeitsalltag zu nutzen und die Ergebnisse selbst zu prüfen.": [
+   "Ayudo a equipos de oficina de pequeñas y medianas empresas a usar la IA en el trabajo diario y a revisar ellos mismos los resultados.",
+   "I help office teams in small and medium-sized companies use AI in their everyday work and check the results themselves."
+  ],
+  "In einem zweistündigen Pilotworkshop erprobt Ihr Team KI an einer wiederkehrenden Büroaufgabe. Es entwickelt eine Vorlage für den eigenen Arbeitsalltag und übt, wie es die KI-Ergebnisse prüft.": [
+   "En un taller piloto de dos horas, su equipo prueba la IA con una tarea de oficina recurrente. Desarrolla una plantilla para su propio día a día y practica cómo revisar los resultados de la IA.",
+   "In a two-hour pilot workshop, your team tries out AI on a recurring office task. It develops a template for its own everyday work and practises checking the AI results."
+  ],
+  "Vorher legen wir gemeinsam fest, woran Sie den Nutzen erkennen, zum Beispiel an der Bearbeitungszeit oder am Aufwand für Nacharbeit. Nach vier Wochen prüfen wir es im Nachgespräch.": [
+   "Antes acordamos juntos en qué notará usted la utilidad, por ejemplo en el tiempo de trabajo o en las correcciones necesarias. A las cuatro semanas lo comprobamos en la reunión de seguimiento.",
+   "Beforehand, we agree together how you will recognise the benefit, for example by processing time or the amount of rework. After four weeks, we check it in the follow-up talk."
+  ],
+  "<a class=\"cta\" href=\"#anfrage\">Pilotgespräch anfragen</a> <a class=\"link2\" href=\"#pilot\">Ablauf und Preis ansehen</a> <a class=\"link2\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Prompt-Guide (PDF, kostenlos)</a>": [
+   "<a class=\"cta\" href=\"#anfrage\">Solicitar una primera conversación</a> <a class=\"link2\" href=\"#pilot\">Ver desarrollo y precio</a> <a class=\"link2\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Guía de prompts (PDF en alemán, gratis)</a>",
+   "<a class=\"cta\" href=\"#anfrage\">Request a pilot talk</a> <a class=\"link2\" href=\"#pilot\">See process and price</a> <a class=\"link2\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Prompt guide (PDF in German, free)</a>"
+  ],
+  "</span><span class=\"hv-cap\">Der Firmenpilot in 40 Sekunden <small>Video mit Musik, auch ohne Ton verständlich</small></span>": [
+   "</span><span class=\"hv-cap\">El piloto para empresas en 40 segundos <small>Vídeo con música, se entiende también sin sonido</small></span>",
+   "</span><span class=\"hv-cap\">The company pilot in 40 seconds <small>Video with music, works without sound too</small></span>"
+  ],
+  "Zwei Angebote: erst testen, dann einführen": [
+   "Dos ofertas: primero probar, después introducir",
+   "Two offers: test first, then introduce"
+  ],
+  "Sie starten mit dem Firmenpilot für ein Team. Wenn er trägt, folgt die KI-Einführung im Team.": [
+   "Usted empieza con el piloto para un equipo. Si resulta útil, sigue la introducción de la IA en el equipo.",
+   "You start with the company pilot for one team. If it proves useful, the next step is introducing AI in the team."
+  ],
+  "<b>Für wen:</b> Büro-, Verwaltungs- und kaufmännische Teams in kleinen und mittleren Unternehmen, die ein KI-Werkzeug nutzen dürfen oder einführen wollen.<br><b>Nicht für:</b> die technische Einführung oder Programmierung von Software, Rechtsberatung und Schulungen ohne Bezug zu einer Aufgabe aus dem Arbeitsalltag.": [
+   "<b>Para quién:</b> equipos de oficina, administración y gestión comercial de pequeñas y medianas empresas que pueden usar una herramienta de IA o quieren introducirla.<br><b>No es para:</b> la implantación técnica o la programación de software, el asesoramiento jurídico ni formaciones sin relación con una tarea del trabajo diario.",
+   "<b>Who it is for:</b> office, administrative and commercial teams in small and medium-sized companies that are allowed to use an AI tool or want to introduce one.<br><b>Not for:</b> technical implementation or programming of software, legal advice, or training unrelated to a task from everyday work."
+  ],
+  "<b>Testen</b><span><a href=\"#pilot\">Firmenpilot</a> mit einem Team, 2 Stunden</span>": [
+   "<b>Probar</b><span><a href=\"#pilot\">Piloto para empresas</a> con un equipo, 2 horas</span>",
+   "<b>Test</b><span><a href=\"#pilot\">Company pilot</a> with one team, 2 hours</span>"
+  ],
+  "<b>Einführen</b><span><a href=\"#einstieg\">KI-Einführung im Team</a>, 4 bis 6 Wochen</span>": [
+   "<b>Introducir</b><span><a href=\"#einstieg\">Introducción de la IA en el equipo</a>, de 4 a 6 semanas</span>",
+   "<b>Introduce</b><span><a href=\"#einstieg\">Introducing AI in the team</a>, 4 to 6 weeks</span>"
+  ],
+  "Der Firmenpilot": [
+   "El piloto para empresas",
+   "The company pilot"
+  ],
+  "Pilotworkshop · 2 Stunden": [
+   "Taller piloto · 2 horas",
+   "Pilot workshop · 2 hours"
+  ],
+  "KI im Büroalltag – ein Team, ein Arbeitsablauf": [
+   "IA en la oficina: un equipo, un proceso",
+   "AI in the office – one team, one workflow"
+  ],
+  "Für Büro-, Verwaltungs- und kaufmännische Teams.": [
+   "Para equipos de oficina, administración y gestión comercial.",
+   "For office, administrative and commercial teams."
+  ],
+  "Zwei Stunden, online oder vor Ort. Im Umkreis von 30&nbsp;km um Lingen fallen keine Reisekosten an, für weitere Strecken vereinbaren wir die Fahrtkosten vorab.": [
+   "Dos horas, online o presencial. En un radio de 30&nbsp;km alrededor de Lingen no hay gastos de desplazamiento; para distancias mayores los acordamos de antemano.",
+   "Two hours, online or on site. There are no travel costs within 30&nbsp;km of Lingen; for longer distances we agree the travel costs in advance."
+  ],
+  "Vorab klären wir kurz die Aufgabe und das KI-Werkzeug, das Ihr Unternehmen freigegeben hat, zum Beispiel ChatGPT.": [
+   "Antes aclaramos brevemente la tarea y la herramienta de IA que su empresa ha autorizado, por ejemplo ChatGPT.",
+   "Beforehand, we briefly clarify the task and the AI tool your company has approved, for example ChatGPT."
+  ],
+  "Ihr Team bringt eine wiederkehrende Aufgabe mit, zum Beispiel Besprechungsnotizen in eine Aufgabenliste zu überführen.": [
+   "Su equipo aporta una tarea recurrente, por ejemplo convertir las notas de una reunión en una lista de tareas.",
+   "Your team brings along a recurring task, for example turning meeting notes into a task list."
+  ],
+  "Ergebnis ist eine im Workshop erprobte Vorlage mit konkreten Prüfhinweisen für Ihr Team.": [
+   "El resultado es una plantilla probada en el taller, con indicaciones de revisión concretas para su equipo.",
+   "The result is a template tried out in the workshop, with specific checking instructions for your team."
+  ],
+  "Nach vier Wochen folgt ein Nachgespräch von 45 Minuten, online: Nutzt das Team die Vorlage? Was hat sich am Ablauf verändert? Wo braucht es noch Unterstützung? Das Nachgespräch ist im Preis enthalten.": [
+   "A las cuatro semanas hay una reunión de seguimiento de 45 minutos, online: ¿Usa el equipo la plantilla? ¿Qué ha cambiado en el proceso? ¿Dónde hace falta todavía apoyo? La reunión de seguimiento está incluida en el precio.",
+   "After four weeks there is a 45-minute follow-up talk, online: Is the team using the template? What has changed in the workflow? Where is support still needed? The follow-up talk is included in the price."
+  ],
+  "Preis: <strong>750 € pro Team</strong>": [
+   "Precio: <strong>750 € por equipo</strong>",
+   "Price: <strong>€750 per team</strong>"
+  ],
+  "Die ersten drei Teams zahlen 450 €, wenn das Ergebnis als Fallstudie erscheinen darf. Die ersten Piloten finden ab Januar 2027 statt.": [
+   "Los tres primeros equipos pagan 450 € si el resultado puede publicarse como caso práctico. Los primeros pilotos se realizan a partir de enero de 2027.",
+   "The first three teams pay €450 if the result may be published as a case study. The first pilots take place from January 2027."
+  ],
+  "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.": [
+   "No se cobra IVA conforme al artículo 19 de la ley alemana del IVA (§ 19 UStG).",
+   "No VAT is charged in accordance with section 19 of the German VAT Act (§ 19 UStG)."
+  ],
+  "<a class=\"cta\" href=\"#anfrage\">Pilotgespräch anfragen</a>": [
+   "<a class=\"cta\" href=\"#anfrage\">Solicitar una primera conversación</a>",
+   "<a class=\"cta\" href=\"#anfrage\">Request a pilot talk</a>"
+  ],
+  "Symbolbild, mit KI erstellt": [
+   "Imagen ilustrativa, creada con IA",
+   "Illustrative image, created with AI"
+  ],
+  "So läuft der Pilot ab": [
+   "Así se desarrolla el piloto",
+   "How the pilot works"
+  ],
+  "<b>Vorabklärung</b><span>Ein kurzes Gespräch: Welches Team, welche Aufgabe, welches freigegebene KI-Werkzeug? Wir legen fest, welches Material verwendet werden darf.</span>": [
+   "<b>Aclaración previa</b><span>Una breve conversación: ¿qué equipo, qué tarea, qué herramienta de IA autorizada? Definimos qué material se puede utilizar.</span>",
+   "<b>Preliminary talk</b><span>A short conversation: which team, which task, which approved AI tool? We define which material may be used.</span>"
+  ],
+  "<b>Pilotworkshop, 2 Std.</b><span>Das Team erprobt KI an der mitgebrachten Aufgabe, baut daraus eine Vorlage und übt, die Ergebnisse zu prüfen.</span>": [
+   "<b>Taller piloto, 2 h</b><span>El equipo prueba la IA con la tarea que ha traído, crea a partir de ella una plantilla y practica cómo revisar los resultados.</span>",
+   "<b>Pilot workshop, 2 hrs</b><span>The team tries out AI on the task it has brought along, builds a template from it and practises checking the results.</span>"
+  ],
+  "<b>Nachgespräch nach vier Wochen</b><span>45 Minuten, online. Wir schauen gemeinsam, ob die Vorlage im Alltag genutzt wird, was sich am Ablauf verändert hat und wo es noch Unterstützung braucht.</span>": [
+   "<b>Reunión de seguimiento a las cuatro semanas</b><span>45 minutos, online. Vemos juntos si la plantilla se usa en el día a día, qué ha cambiado en el proceso y dónde hace falta todavía apoyo.</span>",
+   "<b>Follow-up talk after four weeks</b><span>45 minutes, online. We look together at whether the template is being used in everyday work, what has changed in the workflow and where support is still needed.</span>"
+  ],
+  "<span class=\"ex-label\">Beispielablauf:</span> Nach einer Teambesprechung liegen Stichpunkte vor. Die Vorlage leitet die KI an, daraus eine Aufgabenliste mit Zuständigkeit und Termin zu erstellen. Die Prüfhinweise legen fest, was ein Mensch vor dem Versenden kontrolliert, etwa ob jede Aufgabe aus den Notizen stammt und keine erfunden wurde. Das Beispiel dient der Veranschaulichung. Im Workshop arbeiten wir mit Beispielmaterial ohne Kunden- oder Personendaten.": [
+   "<span class=\"ex-label\">Ejemplo de proceso:</span> Después de una reunión de equipo hay notas en forma de puntos. La plantilla indica a la IA que elabore con ellas una lista de tareas con responsable y fecha. Las indicaciones de revisión definen qué comprueba una persona antes del envío, por ejemplo si cada tarea procede de las notas y ninguna es inventada. El ejemplo es ilustrativo. En el taller trabajamos con material de muestra sin datos personales ni de clientes.",
+   "<span class=\"ex-label\">Example workflow:</span> After a team meeting there are bullet-point notes. The template instructs the AI to turn them into a task list with responsibilities and deadlines. The checking instructions define what a person checks before it is sent, for example whether every task comes from the notes and none has been made up. The example is for illustration. In the workshop we work with sample material without customer or personal data."
+  ],
+  "Bewertung und Freigabe der KI-Ergebnisse bleiben bei Ihrem Team. Der Pilot ist ein Test im Kleinen, noch keine Freigabe für den Regelbetrieb.": [
+   "La valoración y la aprobación de los resultados de la IA siguen en manos de su equipo. El piloto es una prueba a pequeña escala, todavía no una autorización para el uso habitual.",
+   "Assessing and approving the AI results remains with your team. The pilot is a small-scale test, not yet an approval for regular operation."
+  ],
+  "Den Pilot leite ich selbst. Alle Nachweise: <a href=\"/berning-ai/referenzen/\">Referenzen</a>.": [
+   "Yo mismo dirijo el piloto. Todos los certificados: <a href=\"/berning-ai/referenzen/\">Referencias (en alemán)</a>.",
+   "I run the pilot myself. All credentials: <a href=\"/berning-ai/referenzen/\">References (in German)</a>."
+  ],
+  "Die Ergebnisse der Piloten erscheinen hier, sobald die Unternehmen sie freigegeben haben.": [
+   "Los resultados de los pilotos aparecerán aquí en cuanto las empresas los hayan autorizado.",
+   "The results of the pilots will appear here as soon as the companies have approved them."
+  ],
+  "Nach dem Pilot: KI-Einführung im Team": [
+   "Después del piloto: introducción de la IA en el equipo",
+   "After the pilot: introducing AI in the team"
+  ],
+  "Wenn die Vorlage im Alltag trägt und Ihr Team mehr will, besprechen wir im Nachgespräch die Einführung. Wer danach weiter begleitet werden möchte, kann ein <a href=\"#quartalspakete\">Quartalspaket</a> anschließen (ab 2.900 € pro Team, der Pilotpreis wird angerechnet).": [
+   "Si la plantilla funciona en el día a día y su equipo quiere más, hablamos de la introducción en la reunión de seguimiento. Quien desee más acompañamiento después puede añadir un <a href=\"#quartalspakete\">paquete trimestral</a> (desde 2.900 € por equipo, se descuenta el precio del piloto).",
+   "If the template proves itself in everyday work and your team wants more, we discuss the introduction in the follow-up talk. Teams that want further support after that can add a <a href=\"#quartalspakete\">quarterly package</a> (from €2,900 per team, the pilot price is credited)."
+  ],
+  "<span class=\"meta\">4–6 Wochen · Begleitung · ab 1.900 € pro Team</span>": [
+   "<span class=\"meta\">4–6 semanas · acompañamiento · desde 1.900 € por equipo</span>",
+   "<span class=\"meta\">4–6 weeks · support · from €1,900 per team</span>"
+  ],
+  "KI-Einführung im Team": [
+   "Introducción de la IA en el equipo",
+   "Introducing AI in the team"
+  ],
+  "Kurze Bedarfsklärung mit der Leitung, ein Trainingstag und zwei Online-Sprechstunden nach zwei und sechs Wochen. Vorher und nachher ein kurzer Kompetenzcheck. Bedenken wie „Ersetzt mich das?“, „Keine Zeit dafür“ oder „Das macht doch Fehler“ kommen offen auf den Tisch und bekommen eine konkrete Antwort.": [
+   "Un breve análisis de necesidades con la dirección, un día de formación y dos sesiones de consulta online a las dos y a las seis semanas. Antes y después, una breve comprobación de competencias. Dudas como «¿Me va a sustituir?», «No tengo tiempo para eso» o «Eso comete errores» se hablan abiertamente y reciben una respuesta concreta.",
+   "A short needs assessment with management, one training day and two online consultation sessions after two and six weeks. A short competence check before and after. Concerns such as “Will it replace me?”, “No time for that” or “It makes mistakes” are discussed openly and get a specific answer."
+  ],
+  "Ergebnis: eine Prompt-Sammlung des Teams, Teamregeln und ein Ergebnisbericht für die Leitung, der zeigt, was im Arbeitsalltag angekommen ist.": [
+   "Resultado: una colección de prompts del equipo, reglas de equipo y un informe para la dirección que muestra qué ha llegado al trabajo diario.",
+   "Result: the team’s own prompt collection, team rules and a report for management showing what has been taken up in everyday work."
+  ],
+  "Weitere Formate auf Anfrage": [
+   "Otros formatos bajo petición",
+   "Further formats on request"
+  ],
+  "Ausführliche Beschreibungen mit Ablauf, Ergebnis und Material: <a href=\"/berning-ai/workshop-formate-berning-ai.pdf?v=20261216\" target=\"_blank\" rel=\"noopener\">Workshop-Formate von Berning AI (PDF, 13 Seiten)</a> · Für Schulen, Lernende und die Erwachsenenbildung: <a href=\"/education/angebote/ki-kompetenz-workshops/\">KI-Kompetenz-Workshops im pädagogischen Umfeld</a>": [
+   "Descripciones detalladas con desarrollo, resultado y material: <a href=\"/berning-ai/workshop-formate-berning-ai.pdf?v=20261216\" target=\"_blank\" rel=\"noopener\">Formatos de taller de Berning AI (PDF en alemán, 13 páginas)</a> · Para escuelas, estudiantes y educación de adultos: <a href=\"/education/angebote/ki-kompetenz-workshops/\">Talleres de competencia en IA en el ámbito educativo (en alemán)</a>",
+   "Detailed descriptions with process, result and material: <a href=\"/berning-ai/workshop-formate-berning-ai.pdf?v=20261216\" target=\"_blank\" rel=\"noopener\">Berning AI workshop formats (PDF in German, 13 pages)</a> · For schools, learners and adult education: <a href=\"/education/angebote/ki-kompetenz-workshops/\">AI competence workshops in education (in German)</a>"
+  ],
+  "Jeder Workshop folgt einem lernwissenschaftlich begründeten Ablauf.": [
+   "Cada taller sigue un desarrollo basado en las ciencias del aprendizaje.",
+   "Every workshop follows a process grounded in the science of learning."
+  ],
+  "Weitere Formate, Impulsvortrag und Quartalspakete ansehen": [
+   "Ver otros formatos, charla introductoria y paquetes trimestrales",
+   "See further formats, keynote talk and quarterly packages"
+  ],
+  "<b>Für Netzwerke und Veranstaltungen:</b> Impulsvortrag „KI im Büro – was wirklich Zeit spart“ (60 Min.), zum Beispiel für IHK-Runden oder Unternehmerstammtische. Preis auf Anfrage per <a href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20Impulsvortrag%20KI%20im%20B%C3%BCro\">E-Mail</a>.": [
+   "<b>Para redes y eventos:</b> charla «IA en la oficina: qué ahorra tiempo de verdad» (60 min), por ejemplo para encuentros de cámaras de comercio o de empresarios. Precio bajo petición por <a href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20Impulsvortrag%20KI%20im%20B%C3%BCro\">correo electrónico</a>.",
+   "<b>For networks and events:</b> keynote talk “AI in the office – what really saves time” (60 min.), for example for chamber of commerce meetings or business networking groups. Price on request by <a href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20Impulsvortrag%20KI%20im%20B%C3%BCro\">email</a>."
+  ],
+  "Für Ausbildende in Ihrem Betrieb: <a href=\"/education/angebote/ki-kompetenz-workshops/#erwachsenenbildung\">KI in der Ausbildung (3 Std.)</a>. Arbeitsaufträge für Auszubildende so gestalten, dass sie mit KI selbst denken und lernen.": [
+   "Para quienes forman a aprendices en su empresa: <a href=\"/education/angebote/ki-kompetenz-workshops/#erwachsenenbildung\">IA en la formación profesional (3 h, en alemán)</a>. Diseñar tareas para que los aprendices piensen y aprendan por sí mismos con la IA.",
+   "For trainers of apprentices in your company: <a href=\"/education/angebote/ki-kompetenz-workshops/#erwachsenenbildung\">AI in vocational training (3 hrs, in German)</a>. Designing assignments so that apprentices think and learn for themselves with AI."
+  ],
+  "Verankern im Unternehmen": [
+   "Consolidar la IA en la empresa",
+   "Embedding AI in the company"
+  ],
+  "<span class=\"meta\">2 × ½ Tag, Befähigen · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">2 × ½ día, capacitar · precio bajo petición</span>",
+   "<span class=\"meta\">2 × ½ day, enabling · price on request</span>"
+  ],
+  "KI-Champions ausbilden": [
+   "Formar a AI champions",
+   "Training AI champions"
+  ],
+  "Für Teammitglieder, die KI im Team weitertragen sollen: vertiefte Anwendung in den eigenen Abläufen, Prompt-Standards pflegen, Fragen aus dem Team beantworten und kleine Lerneinheiten selbst anleiten.": [
+   "Para miembros del equipo que van a difundir la IA entre sus compañeros: uso avanzado en los propios procesos, mantener estándares de prompts, responder a preguntas del equipo y dirigir pequeñas unidades de aprendizaje.",
+   "For team members who are to pass on AI skills in the team: deeper use in their own workflows, maintaining prompt standards, answering questions from the team and leading short learning units themselves."
+  ],
+  "Ergebnis: Champions mit eigenem Methodenkoffer und einem Plan, wie sie ihr Team unterstützen.": [
+   "Resultado: champions con su propio repertorio de métodos y un plan de apoyo a su equipo.",
+   "Result: champions with their own set of methods and a plan for how they support their team."
+  ],
+  "<span class=\"meta\">3 Std., Verankern · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">3 h, consolidar · precio bajo petición</span>",
+   "<span class=\"meta\">3 hrs, embedding · price on request</span>"
+  ],
+  "KI-Regeln und Verantwortung": [
+   "Reglas de IA y responsabilidad",
+   "AI rules and responsibility"
+  ],
+  "Welche Pflichten gelten nach der EU-KI-Verordnung für Ihre Anwendungen, was verlangt der Datenschutz, wer gibt frei? Statt langer Richtlinien entstehen wenige klare Regeln: Wann gilt sie, wer ist zuständig, wie wird es nachgewiesen.": [
+   "¿Qué obligaciones del Reglamento europeo de IA se aplican a sus usos, qué exige la protección de datos, quién autoriza? En lugar de largas directrices se crean unas pocas reglas claras: cuándo se aplica cada una, quién es responsable y cómo se documenta.",
+   "Which obligations under the EU AI Act apply to your applications, what does data protection require, who gives approval? Instead of long policies, you get a few clear rules: when does a rule apply, who is responsible, how is compliance documented?"
+  ],
+  "Ergebnis: ein Regelblatt für den KI-Einsatz und eine Übersicht der eingesetzten Werkzeuge.": [
+   "Resultado: una hoja de reglas para el uso de la IA y un resumen de las herramientas utilizadas.",
+   "Result: a one-sheet set of rules for using AI and an overview of the tools in use."
+  ],
+  "Keine Rechtsberatung; bei Bedarf ziehen Sie Datenschutz oder Rechtsberatung hinzu.": [
+   "No es asesoramiento jurídico; si es necesario, consulte a sus asesores jurídicos o de protección de datos.",
+   "Not legal advice; if necessary, consult your data protection or legal advisers."
+  ],
+  "<span class=\"meta\">½ Tag, Strategie · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">½ día, estrategia · precio bajo petición</span>",
+   "<span class=\"meta\">½ day, strategy · price on request</span>"
+  ],
+  "KI-Strategie entwickeln": [
+   "Desarrollar una estrategia de IA",
+   "Developing an AI strategy"
+  ],
+  "Für Geschäftsführung und Führungskräfte: eine KI-Strategie aus der Unternehmensstrategie ableiten. Wo entsteht Wert, welche Risiken gibt es, an welchen Kennzahlen messen wir den Erfolg, und in welcher Reihenfolge gehen wir vor?": [
+   "Para la dirección y los mandos: derivar una estrategia de IA de la estrategia de la empresa. ¿Dónde se genera valor, qué riesgos hay, con qué indicadores medimos el éxito y en qué orden avanzamos?",
+   "For managing directors and managers: deriving an AI strategy from the company strategy. Where is value created, what are the risks, which metrics do we use to measure success, and in what order do we proceed?"
+  ],
+  "Ergebnis: ein Strategie-Entwurf auf einer Seite mit Roadmap für die nächsten Schritte.": [
+   "Resultado: un borrador de estrategia de una página con una hoja de ruta para los próximos pasos.",
+   "Result: a one-page draft strategy with a roadmap for the next steps."
+  ],
+  "Weitere Formate": [
+   "Otros formatos",
+   "Further formats"
+  ],
+  "<span class=\"meta\">½ Tag, Orientieren, Bewerten · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">½ día, orientar, valorar · precio bajo petición</span>",
+   "<span class=\"meta\">½ day, orientation, assessment · price on request</span>"
+  ],
+  "KI-Vorhaben finden und bewerten": [
+   "Encontrar y valorar proyectos de IA",
+   "Finding and assessing AI projects"
+  ],
+  "Für Leitung und Schlüsselpersonen: KI-Reifegrad einschätzen, Ideen sammeln (automatisieren, unterstützen, Neues schaffen) und nach Nutzen und Umsetzbarkeit ordnen. Dazu die Fragen, die oft vergessen werden: Sind die Daten da? Kaufen oder selbst bauen? Für das erste Vorhaben trennen wir Ausgangswert, Zielwert und tatsächlich gemessenen Effekt, legen Kosten und Annahmen offen und zählen die Zeit für menschliche Prüfung und Nacharbeit mit. Ein Ziel ist noch kein Erfolg.": [
+   "Para la dirección y personas clave: estimar el grado de madurez en IA, reunir ideas (automatizar, apoyar, crear algo nuevo) y ordenarlas según utilidad y viabilidad. Y las preguntas que a menudo se olvidan: ¿Están disponibles los datos? ¿Comprar o desarrollar? Para el primer proyecto separamos valor inicial, objetivo y efecto realmente medido, exponemos costes y supuestos y contamos también el tiempo de revisión humana y de correcciones. Un objetivo todavía no es un éxito.",
+   "For management and key people: assess AI maturity, collect ideas (automate, support, create something new) and rank them by benefit and feasibility. Plus the questions that are often forgotten: Is the data available? Buy or build? For the first project we separate baseline, target and actually measured effect, state costs and assumptions openly and include the time for human checking and rework. A target is not yet a success."
+  ],
+  "Ergebnis: eine priorisierte Liste mit Steckbriefen für die ersten zwei bis drei Vorhaben, ein Messplan für das erste und eine Entscheidungsvorlage für die Leitung.": [
+   "Resultado: una lista priorizada con fichas de los dos o tres primeros proyectos, un plan de medición para el primero y un documento de decisión para la dirección.",
+   "Result: a prioritised list with profiles of the first two to three projects, a measurement plan for the first one and a decision paper for management."
+  ],
+  "Ausgearbeitet als 180-Minuten-Workshop für Büro und Verwaltung: <a href=\"/berning-ai/use-case-werkstatt/\">Use-Case-Werkstatt</a>.": [
+   "Elaborado como taller de 180 minutos para oficina y administración: <a href=\"/berning-ai/use-case-werkstatt/\">Taller de casos de uso (en alemán)</a>.",
+   "Fully developed as a 180-minute workshop for office and administration: <a href=\"/berning-ai/use-case-werkstatt/\">Use case workshop (in German)</a>."
+  ],
+  "<span class=\"meta\">3–4 Std., Einstieg · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">3–4 h, iniciación · precio bajo petición</span>",
+   "<span class=\"meta\">3–4 hrs, getting started · price on request</span>"
+  ],
+  "KI im Arbeitsalltag": [
+   "La IA en el trabajo diario",
+   "AI in everyday work"
+  ],
+  "Was KI kann und was nicht, die wichtigsten Werkzeuge im Vergleich und erste Anwendungen mit Aufgaben aus dem eigenen Job.": [
+   "Qué puede y qué no puede hacer la IA, comparación de las herramientas más importantes y primeras aplicaciones con tareas del propio puesto.",
+   "What AI can and cannot do, a comparison of the most important tools and first applications using tasks from participants’ own jobs."
+  ],
+  "Ergebnis: Jede Person geht mit erprobten Anwendungsfällen aus dem eigenen Arbeitsalltag nach Hause.": [
+   "Resultado: cada persona se lleva casos de uso probados de su propio trabajo diario.",
+   "Result: everyone goes home with tried-and-tested use cases from their own everyday work."
+  ],
+  "Kürzer und auf einen einzigen Arbeitsablauf zugeschnitten: der <a href=\"#pilot\">Firmenpilot</a> (2 Std.).": [
+   "Más breve y centrado en un único proceso: el <a href=\"#pilot\">piloto para empresas</a> (2 h).",
+   "Shorter and tailored to a single workflow: the <a href=\"#pilot\">company pilot</a> (2 hrs)."
+  ],
+  "<span class=\"meta\">½ Tag, EU-KI-Verordnung · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">½ día, Reglamento europeo de IA · precio bajo petición</span>",
+   "<span class=\"meta\">½ day, EU AI Act · price on request</span>"
+  ],
+  "KI-Kompetenz für Mitarbeitende": [
+   "Alfabetización en IA para el personal",
+   "AI literacy for employees"
+  ],
+  "Die EU-KI-Verordnung verlangt, dass Unternehmen die KI-Kompetenz ihrer Mitarbeitenden fördern (Art. 4, geändert durch Verordnung (EU) 2026/1744). Der Workshop behandelt Grundlagen, Risiken und Praxis mit eigenen Aufgaben. Dieser Workshop ist keine Rechtsberatung.": [
+   "El Reglamento europeo de IA exige que las empresas fomenten la alfabetización en IA de su personal (art. 4, modificado por el Reglamento (UE) 2026/1744). El taller trata fundamentos, riesgos y práctica con tareas propias. Este taller no es asesoramiento jurídico.",
+   "The EU AI Act requires companies to promote the AI literacy of their employees (Art. 4, amended by Regulation (EU) 2026/1744). The workshop covers fundamentals, risks and practice with participants’ own tasks. This workshop is not legal advice."
+  ],
+  "Ergebnis: Teamregeln, eine kurze Praxisaufgabe als Kompetenznachweis und eine Teilnahmebestätigung. Teilnahme allein ist noch kein Nachweis.": [
+   "Resultado: reglas de equipo, una breve tarea práctica como prueba de competencia y una confirmación de asistencia. La asistencia por sí sola todavía no es una prueba.",
+   "Result: team rules, a short practical task as evidence of competence and a confirmation of attendance. Attendance alone is not yet evidence."
+  ],
+  "<span class=\"meta\">3 Std., Praxis · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">3 h, práctica · precio bajo petición</span>",
+   "<span class=\"meta\">3 hrs, practice · price on request</span>"
+  ],
+  "Prompt-Werkstatt": [
+   "Taller de prompts",
+   "Prompt workshop"
+  ],
+  "Gute Anweisungen nach einem festen Aufbau schreiben (Rolle, Aufgabe, Kontext, Format, Zielgruppe, Ton), Ergebnisse auf Fakten, Vollständigkeit und Verzerrungen prüfen und verbessern. Entwurf mit einer KI, Kritik mit einer zweiten, Entscheidung beim Menschen.": [
+   "Escribir buenas instrucciones con una estructura fija (rol, tarea, contexto, formato, destinatarios, tono), revisar los resultados en cuanto a hechos, integridad y sesgos, y mejorarlos. Borrador con una IA, crítica con otra, decisión humana.",
+   "Write good instructions using a fixed structure (role, task, context, format, audience, tone), check results for facts, completeness and bias, and improve them. Draft with one AI, critique with a second, decision by a person."
+  ],
+  "Ergebnis: eine Prompt-Bibliothek des Teams, jede Vorlage getestet und mit Zweck und Prüfhinweis versehen.": [
+   "Resultado: una biblioteca de prompts del equipo, con cada plantilla probada y acompañada de su finalidad e indicación de revisión.",
+   "Result: the team’s own prompt library, every template tested and labelled with its purpose and checking instructions."
+  ],
+  "<span class=\"meta\">2 Std., Auswählen · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">2 h, selección · precio bajo petición</span>",
+   "<span class=\"meta\">2 hrs, selection · price on request</span>"
+  ],
+  "Werkzeuge verantwortungsvoll auswählen": [
+   "Elegir herramientas con responsabilidad",
+   "Choosing tools responsibly"
+  ],
+  "Welche Daten braucht ein Vorhaben, reicht ein Standardprodukt oder braucht es eine Anpassung, und was bedeuten Datenschutz und Datensouveränität? Werkzeuge werden an denselben Kriterien geprüft, nicht an Werbeversprechen.": [
+   "¿Qué datos necesita un proyecto, basta un producto estándar o hace falta adaptarlo, y qué significan la protección y la soberanía de los datos? Las herramientas se examinan con los mismos criterios, no según promesas publicitarias.",
+   "What data does a project need, is a standard product enough or does it need adapting, and what do data protection and data sovereignty mean? Tools are checked against the same criteria, not against advertising promises."
+  ],
+  "Ergebnis: eine Kriterienliste und eine begründete Vorauswahl.": [
+   "Resultado: una lista de criterios y una preselección justificada.",
+   "Result: a list of criteria and a reasoned shortlist."
+  ],
+  "<span class=\"meta\">Workshop oder Beratung, Personalentwicklung · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">Taller o asesoramiento, desarrollo de personal · precio bajo petición</span>",
+   "<span class=\"meta\">Workshop or consulting, staff development · price on request</span>"
+  ],
+  "KI-Qualifizierung planen": [
+   "Planificar la capacitación en IA",
+   "Planning AI training"
+  ],
+  "Kompetenz statt Teilnahme: Lernziele je Rolle festlegen, Aufwand planen und beobachtbare Kompetenznachweise statt bloßer Teilnahmebescheinigungen einbauen. Dazu Auffrischung, wenn sich Werkzeuge und Regeln ändern.": [
+   "Competencia en lugar de asistencia: definir objetivos de aprendizaje por función, planificar el esfuerzo e incluir pruebas de competencia observables en vez de simples certificados de asistencia. Y actualizaciones cuando cambien las herramientas y las reglas.",
+   "Competence instead of attendance: define learning objectives for each role, plan the effort and include observable evidence of competence instead of mere certificates of attendance. Plus refreshers when tools and rules change."
+  ],
+  "Ergebnis: ein Qualifizierungsplan für das Unternehmen mit Nachweisen je Rolle.": [
+   "Resultado: un plan de capacitación para la empresa con pruebas por función.",
+   "Result: a training plan for the company with evidence for each role."
+  ],
+  "<span class=\"meta\">3 Termine, Begleitung · Preis auf Anfrage</span>": [
+   "<span class=\"meta\">3 sesiones, acompañamiento · precio bajo petición</span>",
+   "<span class=\"meta\">3 sessions, support · price on request</span>"
+  ],
+  "KI-Projektwerkstatt": [
+   "Taller de proyectos de IA",
+   "AI project workshop"
+  ],
+  "Für Teams mit einem konkreten Vorhaben: einen klar abgegrenzten Anwendungsfall von der Idee bis zur Entscheidung durchplanen, mit Nutzenannahmen, Kennzahlen, Daten, Regeln und Einführung. Dazu gehören Vorgehensmodell, Kapazität, Risiken und Abnahme. KI hilft bei Plänen, Protokollen und Statusberichten, entscheiden muss die Projektleitung.": [
+   "Para equipos con un proyecto concreto: planificar un caso de uso bien delimitado desde la idea hasta la decisión, con supuestos de utilidad, indicadores, datos, reglas e introducción. Incluye el modelo de trabajo, la capacidad, los riesgos y la aceptación. La IA ayuda con planes, actas e informes de estado; decidir le corresponde a la dirección del proyecto.",
+   "For teams with a specific project: plan a clearly defined use case from idea to decision, with assumed benefits, metrics, data, rules and introduction. This includes the approach, capacity, risks and acceptance. AI helps with plans, minutes and status reports; the project lead has to decide."
+  ],
+  "Ergebnis: ein entscheidungsreifer Projektvorschlag mit Meilensteinen, Risiken und Abnahmekriterien, vorgestellt vor der Leitung.": [
+   "Resultado: una propuesta de proyecto lista para decidir, con hitos, riesgos y criterios de aceptación, presentada ante la dirección.",
+   "Result: a project proposal ready for decision, with milestones, risks and acceptance criteria, presented to management."
+  ],
+  "KI-Quartalspakete: der Ablauf und die drei Pakete": [
+   "Paquetes trimestrales de IA: el desarrollo y los tres paquetes",
+   "AI quarterly packages: the process and the three packages"
+  ],
+  "12 Wochen KI-Training und Praxisbegleitung": [
+   "12 semanas de formación en IA y acompañamiento práctico",
+   "12 weeks of AI training and practical support"
+  ],
+  "KI im Arbeitsalltag verankern": [
+   "Consolidar la IA en el trabajo diario",
+   "Embedding AI in everyday work"
+  ],
+  "Wie kann Ihr Team KI bei Kundenanfragen, Besprechungsprotokollen oder internen Anleitungen sinnvoll einsetzen? Gemeinsam wählen wir typische Aufgaben aus Ihrem Betrieb aus. Ihre Mitarbeitenden üben mit einem KI-Werkzeug, das Ihr Unternehmen freigegeben hat, und mit Beispielmaterial ohne Kunden- oder Personendaten. Sie prüfen die Ergebnisse und entwickeln Vorlagen für wiederkehrende Aufgaben. Im Abschlussgespräch halten wir fest, welche Anwendungen sich im Alltag bewährt haben und wo das Team noch Unterstützung braucht.": [
+   "¿Cómo puede su equipo usar bien la IA en consultas de clientes, actas de reuniones o instrucciones internas? Juntos elegimos tareas típicas de su empresa. Su personal practica con una herramienta de IA autorizada por su empresa y con material de muestra sin datos personales ni de clientes. Revisa los resultados y desarrolla plantillas para tareas recurrentes. En la reunión final dejamos constancia de qué aplicaciones han funcionado en el día a día y dónde necesita todavía apoyo el equipo.",
+   "How can your team make good use of AI for customer enquiries, meeting minutes or internal instructions? Together we select typical tasks from your company. Your employees practise with an AI tool your company has approved and with sample material without customer or personal data. They check the results and develop templates for recurring tasks. In the closing talk we record which applications have proved useful in everyday work and where the team still needs support."
+  ],
+  "Für Geschäftsführung, Personalentwicklung und Teamleitung in kleinen und mittleren Unternehmen, besonders für Büro-, Verwaltungs- und kaufmännische Teams. Die Termine finden online statt, Zeiten nach Absprache.": [
+   "Para dirección, desarrollo de personal y responsables de equipo en pequeñas y medianas empresas, sobre todo para equipos de oficina, administración y gestión comercial. Las sesiones son online, con horarios a convenir.",
+   "For managing directors, HR development and team leads in small and medium-sized companies, especially for office, administrative and commercial teams. The sessions take place online, times by arrangement."
+  ],
+  "So laufen die zwölf Wochen ab": [
+   "Así se desarrollan las doce semanas",
+   "How the twelve weeks work"
+  ],
+  "<b>Vor dem Start</b><span>Im Vorgespräch klären wir Ziel, Team und das freigegebene KI-Werkzeug. Wir legen fest, welche Daten verwendet werden dürfen und woran Sie am Ende den Erfolg erkennen.</span>": [
+   "<b>Antes de empezar</b><span>En la conversación previa aclaramos el objetivo, el equipo y la herramienta de IA autorizada. Definimos qué datos se pueden usar y en qué reconocerá usted el éxito al final.</span>",
+   "<b>Before the start</b><span>In the preliminary talk we clarify the goal, the team and the approved AI tool. We define which data may be used and how you will recognise success at the end.</span>"
+  ],
+  "<b>Wochen 1–3</b><span>Aufgaben aus Ihrem Arbeitsalltag auswählen und die Grundlagen legen: Was kann das Werkzeug, was darf hinein, wie prüfen wir Ergebnisse?</span>": [
+   "<b>Semanas 1–3</b><span>Elegir tareas de su trabajo diario y sentar las bases: ¿Qué puede hacer la herramienta, qué se puede introducir, cómo revisamos los resultados?</span>",
+   "<b>Weeks 1–3</b><span>Select tasks from your everyday work and lay the foundations: What can the tool do, what may be entered, how do we check results?</span>"
+  ],
+  "<b>Wochen 4–8</b><span>An den ausgewählten Aufgaben üben und erproben. Fragen aus der echten Arbeit klären wir in den Begleitterminen.</span>": [
+   "<b>Semanas 4–8</b><span>Practicar y probar con las tareas elegidas. Las preguntas del trabajo real las aclaramos en las sesiones de acompañamiento.</span>",
+   "<b>Weeks 4–8</b><span>Practise and try things out on the selected tasks. We clarify questions from real work in the support sessions.</span>"
+  ],
+  "<b>Wochen 9–12</b><span>Auswerten: Was nutzt das Team weiter, was nicht, und wo braucht es noch Unterstützung?</span>": [
+   "<b>Semanas 9–12</b><span>Evaluar: ¿Qué sigue usando el equipo, qué no, y dónde hace falta todavía apoyo?</span>",
+   "<b>Weeks 9–12</b><span>Evaluate: What does the team continue to use, what not, and where is support still needed?</span>"
+  ],
+  "Drei Pakete": [
+   "Tres paquetes",
+   "Three packages"
+  ],
+  "<span class=\"meta\">Kernangebot, für Teams mit ersten KI-Erfahrungen</span>": [
+   "<span class=\"meta\">Oferta principal, para equipos con primeras experiencias en IA</span>",
+   "<span class=\"meta\">Core offer, for teams with some AI experience</span>"
+  ],
+  "KI-Assistent im Arbeitsalltag": [
+   "Asistente de IA en el trabajo diario",
+   "AI assistant in everyday work"
+  ],
+  "<strong>Für wen:</strong> ein Büro- oder Verwaltungsteam, das KI bereits ausprobiert hat und sie jetzt verlässlich bei wiederkehrenden Aufgaben nutzen möchte.": [
+   "<strong>Para quién:</strong> un equipo de oficina o administración que ya ha probado la IA y ahora quiere usarla de forma fiable en tareas recurrentes.",
+   "<strong>Who it is for:</strong> an office or administrative team that has already tried out AI and now wants to use it reliably for recurring tasks."
+  ],
+  "<strong>Umfang:</strong> zwei Workshops à drei Stunden, zwei Online-Sprechstunden, eine gemeinsame Auswertung.": [
+   "<strong>Alcance:</strong> dos talleres de tres horas, dos sesiones de consulta online y una evaluación conjunta.",
+   "<strong>Scope:</strong> two three-hour workshops, two online consultation sessions, one joint evaluation."
+  ],
+  "<strong>Ergebnis:</strong> bis zu drei wiederverwendbare Vorlagen für reale Arbeitsaufgaben, jede mit Zweck und Prüfhinweis. In der Auswertung prüft das Team, welche davon es im Alltag weiterverwendet.": [
+   "<strong>Resultado:</strong> hasta tres plantillas reutilizables para tareas reales, cada una con su finalidad e indicación de revisión. En la evaluación, el equipo comprueba cuáles seguirá usando en el día a día.",
+   "<strong>Result:</strong> up to three reusable templates for real work tasks, each with its purpose and checking instructions. In the evaluation, the team checks which of them it will continue to use in everyday work."
+  ],
+  "Preis: <strong>5.900 € pro Team</strong>": [
+   "Precio: <strong>5.900 € por equipo</strong>",
+   "Price: <strong>€5,900 per team</strong>"
+  ],
+  "<span class=\"meta\">Einstieg, für Teams mit wenig KI-Erfahrung</span>": [
+   "<span class=\"meta\">Iniciación, para equipos con poca experiencia en IA</span>",
+   "<span class=\"meta\">Getting started, for teams with little AI experience</span>"
+  ],
+  "KI-Start für Teams": [
+   "Inicio en IA para equipos",
+   "AI start for teams"
+  ],
+  "<strong>Für wen:</strong> ein Team, das KI sicher kennenlernen und erste eigene Aufgaben damit lösen möchte.": [
+   "<strong>Para quién:</strong> un equipo que quiere conocer la IA de forma segura y resolver con ella sus primeras tareas propias.",
+   "<strong>Who it is for:</strong> a team that wants to get to know AI safely and use it to solve its first own tasks."
+  ],
+  "<strong>Umfang:</strong> zwei Online-Workshops à 90 Minuten, eine betreute Praxisaufgabe je Person, ein Abschlusstermin.": [
+   "<strong>Alcance:</strong> dos talleres online de 90 minutos, una tarea práctica supervisada por persona y una sesión final.",
+   "<strong>Scope:</strong> two 90-minute online workshops, one supervised practical task per person, one closing session."
+  ],
+  "<strong>Ergebnis:</strong> Das Team hat zwei typische Aufgaben mit KI erprobt und erhält eine Checkliste, mit der es KI-Ergebnisse prüft. Die gelöste Praxisaufgabe zeigt, was jede Person kann. Inhalte, Umfang und Teilnehmende dokumentiere ich so, dass Sie die Unterlage für Ihre Nachweise zur KI-Kompetenz nach Art.&nbsp;4 EU-KI-Verordnung nutzen können.": [
+   "<strong>Resultado:</strong> El equipo ha probado dos tareas típicas con IA y recibe una lista de comprobación para revisar los resultados. La tarea práctica resuelta muestra lo que sabe hacer cada persona. Documento contenidos, alcance y participantes de modo que usted pueda usar el documento para acreditar la alfabetización en IA según el art.&nbsp;4 del Reglamento europeo de IA.",
+   "<strong>Result:</strong> The team has tried out two typical tasks with AI and receives a checklist for checking AI results. The completed practical task shows what each person can do. I document content, scope and participants so that you can use the document for your records on AI literacy under Art.&nbsp;4 of the EU AI Act."
+  ],
+  "Preis: <strong>2.900 € pro Team</strong>": [
+   "Precio: <strong>2.900 € por equipo</strong>",
+   "Price: <strong>€2,900 per team</strong>"
+  ],
+  "Beispiel aus dem Workshopmaterial": [
+   "Ejemplo del material del taller (en alemán)",
+   "Example from the workshop material (in German)"
+  ],
+  "<span class=\"meta\">Anwendungsfall finden und erproben</span>": [
+   "<span class=\"meta\">Encontrar y probar un caso de uso</span>",
+   "<span class=\"meta\">Find and try out a use case</span>"
+  ],
+  "KI-Potenziale und Agenten im Unternehmen": [
+   "Potencial de la IA y agentes en la empresa",
+   "AI potential and agents in the company"
+  ],
+  "<strong>Für wen:</strong> eine Abteilung, die einen konkreten KI-Anwendungsfall finden, bewerten und erproben möchte.": [
+   "<strong>Para quién:</strong> un departamento que quiere encontrar, valorar y probar un caso de uso concreto de la IA.",
+   "<strong>Who it is for:</strong> a department that wants to find, assess and try out a specific AI use case."
+  ],
+  "<strong>Umfang:</strong> eine Potenzialwerkstatt, ein Praxistraining, zwei Begleittermine.": [
+   "<strong>Alcance:</strong> un taller para detectar potencial, una formación práctica y dos sesiones de acompañamiento.",
+   "<strong>Scope:</strong> one workshop to identify potential, one practical training session, two support sessions."
+  ],
+  "<strong>Ergebnis:</strong> eine priorisierte Liste von KI-Anwendungsfällen, ein erprobter Ablauf für einen ausgewählten Fall mit Vorher-nachher-Vergleich und eine kurze Entscheidungsgrundlage für die weitere Nutzung.": [
+   "<strong>Resultado:</strong> una lista priorizada de casos de uso de la IA, un proceso probado para un caso elegido con comparación antes-después y una breve base para decidir sobre su uso posterior.",
+   "<strong>Result:</strong> a prioritised list of AI use cases, a tried-out workflow for one selected case with a before-and-after comparison and a short basis for deciding on further use."
+  ],
+  "Preis: <strong>8.500 € pro Team</strong>": [
+   "Precio: <strong>8.500 € por equipo</strong>",
+   "Price: <strong>€8,500 per team</strong>"
+  ],
+  "KI-Potenziale und Agenten: der Ablauf im Detail": [
+   "Potencial de la IA y agentes: el desarrollo en detalle",
+   "AI potential and agents: the process in detail"
+  ],
+  "Beispiel: Pilotsteckbrief aus dem Workshopmaterial, mit erfundener Musterfirma": [
+   "Ejemplo: ficha de piloto del material del taller (en alemán), con una empresa ficticia",
+   "Example: pilot profile from the workshop material (in German), with a fictitious sample company"
+  ],
+  "<b>Wochen 1–3: auswählen</b><span>Bis zu drei Arbeitsabläufe aufnehmen, nach Nutzen, Aufwand und Risiken bewerten und einen Anwendungsfall für den Pilot auswählen. Für diesen Ablauf halten wir den Ausgangswert fest, etwa die heutige Bearbeitungszeit.</span>": [
+   "<b>Semanas 1–3: elegir</b><span>Registrar hasta tres procesos, valorarlos según utilidad, esfuerzo y riesgos y elegir un caso de uso para el piloto. Para ese proceso anotamos el valor inicial, por ejemplo el tiempo de trabajo actual.</span>",
+   "<b>Weeks 1–3: select</b><span>Record up to three workflows, assess them by benefit, effort and risks and select one use case for the pilot. For this workflow we record the baseline, such as today’s processing time.</span>"
+  ],
+  "<b>Wochen 4–8: erproben</b><span>Den ausgewählten Ablauf mit Beispielmaterial in einem freigegebenen KI-Werkzeug erproben und begründen, ob eine Vorlage, ein Assistent oder ein mehrstufiger Agent passt.</span>": [
+   "<b>Semanas 4–8: probar</b><span>Probar el proceso elegido con material de muestra en una herramienta de IA autorizada y justificar si conviene una plantilla, un asistente o un agente de varios pasos.</span>",
+   "<b>Weeks 4–8: try out</b><span>Try out the selected workflow with sample material in an approved AI tool and give reasons whether a template, an assistant or a multi-step agent is suitable.</span>"
+  ],
+  "<b>Wochen 9–12: auswerten</b><span>Den Pilot an einem vorher vereinbarten Erfolgskriterium messen und mit dem Ausgangswert vergleichen, etwa bei Bearbeitungszeit, Vollständigkeit oder Nachbearbeitungsaufwand.</span>": [
+   "<b>Semanas 9–12: evaluar</b><span>Medir el piloto con un criterio de éxito acordado de antemano y compararlo con el valor inicial, por ejemplo en tiempo de trabajo, integridad o correcciones necesarias.</span>",
+   "<b>Weeks 9–12: evaluate</b><span>Measure the pilot against a success criterion agreed beforehand and compare it with the baseline, for example in processing time, completeness or rework.</span>"
+  ],
+  "<strong>Vorlage:</strong> eine geprüfte Anweisung für eine wiederkehrende Aufgabe, die Mitarbeitende selbst starten.": [
+   "<strong>Plantilla:</strong> una instrucción revisada para una tarea recurrente que el propio personal pone en marcha.",
+   "<strong>Template:</strong> a checked instruction for a recurring task that employees start themselves."
+  ],
+  "<strong>Assistent:</strong> ein KI-Assistent mit festen Anweisungen und freigegebenen Unterlagen, der im Gespräch unterstützt.": [
+   "<strong>Asistente:</strong> un asistente de IA con instrucciones fijas y documentos autorizados que ayuda mediante el diálogo.",
+   "<strong>Assistant:</strong> an AI assistant with fixed instructions and approved documents that provides support in conversation."
+  ],
+  "<strong>Agent:</strong> arbeitet mehrere Schritte nacheinander ab. Vorher legen wir fest, welche Informationen er verwenden darf, welche Schritte er übernimmt und an welcher Stelle Ihr Team prüft und freigibt.": [
+   "<strong>Agente:</strong> realiza varios pasos uno tras otro. Antes definimos qué información puede usar, qué pasos asume y en qué punto su equipo revisa y aprueba.",
+   "<strong>Agent:</strong> works through several steps one after another. Beforehand we define which information it may use, which steps it takes over and at which point your team checks and approves."
+  ],
+  "Im Pilot entsteht in der Regel eine Vorlage oder ein Assistent. Einen mehrstufigen Agenten erproben wir, wenn Ihr freigegebenes Werkzeug das ohne Anbindung an Ihre Systeme erlaubt. Sonst halten wir in einer Agenten-Skizze fest, welche Informationen er nutzen, welche Schritte er übernehmen und wo Ihr Team prüfen würde. Die Skizze ist Teil der Entscheidungsgrundlage.": [
+   "En el piloto surge por lo general una plantilla o un asistente. Probamos un agente de varios pasos si su herramienta autorizada lo permite sin conexión con sus sistemas. Si no, describimos en un esquema qué información usaría, qué pasos asumiría y dónde revisaría su equipo. El esquema forma parte de la base para decidir.",
+   "The pilot usually produces a template or an assistant. We try out a multi-step agent if your approved tool allows this without a connection to your systems. Otherwise we record in an agent outline which information it would use, which steps it would take over and where your team would check. The outline is part of the basis for decision."
+  ],
+  "<strong>Beispielablauf: Angebotsunterlagen prüfen.</strong> Ein Agent erfasst die Anforderungen aus einer Ausschreibung, gleicht sie mit freigegebenen Nachweisen Ihres Unternehmens ab und markiert offene Punkte. Diese Punkte prüft ein Mensch, und Ihr Team entscheidet, was in das Angebot geht. Das Beispiel dient der Veranschaulichung.": [
+   "<strong>Ejemplo de proceso: revisar la documentación de una oferta.</strong> Un agente recoge los requisitos de una licitación, los compara con los documentos acreditativos autorizados de su empresa y marca los puntos abiertos. Una persona revisa esos puntos y su equipo decide qué se incluye en la oferta. El ejemplo es ilustrativo.",
+   "<strong>Example workflow: checking tender documents.</strong> An agent records the requirements from a call for tenders, compares them with approved evidence from your company and marks open points. A person checks these points, and your team decides what goes into the bid. The example is for illustration."
+  ],
+  "<strong>Pilot, nicht Betrieb:</strong> Das Paket endet mit einem erprobten Ablauf und einer Entscheidungsgrundlage. Der Pilot läuft mit Beispielmaterial in einem bereits freigegebenen KI-Werkzeug. Anbindungen an Ihre Systeme, technischer Betrieb und die weitere Umsetzung gehören nicht dazu und werden bei Bedarf separat angeboten. Ein gelungener Pilot ist noch keine Freigabe für den Regelbetrieb.": [
+   "<strong>Piloto, no explotación:</strong> El paquete termina con un proceso probado y una base para decidir. El piloto se realiza con material de muestra en una herramienta de IA ya autorizada. Las conexiones con sus sistemas, la explotación técnica y la implantación posterior no están incluidas y, si hacen falta, se ofrecen por separado. Un piloto logrado todavía no es una autorización para el uso habitual.",
+   "<strong>Pilot, not operation:</strong> The package ends with a tried-out workflow and a basis for decision. The pilot runs with sample material in an AI tool that has already been approved. Connections to your systems, technical operation and further implementation are not included and are offered separately if needed. A successful pilot is not yet an approval for regular operation."
+  ],
+  "Preis und Einstieg": [
+   "Precio y primer paso",
+   "Price and getting started"
+  ],
+  "Sie möchten erst einmal ausprobieren? Der zweistündige <a href=\"#pilot\">Firmenpilot</a> ist der kleinste Einstieg: ein Team, ein Arbeitsablauf. Für Grundlagen mit dem ganzen Team eignet sich der Einzelworkshop <a href=\"#formate\">KI im Arbeitsalltag</a> (3–4 Std.). An beides kann ein Quartalspaket anschließen.": [
+   "¿Quiere probar primero? El <a href=\"#pilot\">piloto para empresas</a> de dos horas es la forma más sencilla de empezar: un equipo, un proceso. Para los fundamentos con todo el equipo es adecuado el taller individual <a href=\"#formate\">La IA en el trabajo diario</a> (3–4 h). Después de ambos puede seguir un paquete trimestral.",
+   "Would you like to try it out first? The two-hour <a href=\"#pilot\">company pilot</a> is the smallest starting point: one team, one workflow. For fundamentals with the whole team, the individual workshop <a href=\"#formate\">AI in everyday work</a> (3–4 hrs) is suitable. A quarterly package can follow either of them."
+  ],
+  "Alle Preise pro Team, gemäß § 19 UStG ohne Umsatzsteuer. Nach einem Firmenpilot rechne ich den Pilotpreis auf ein Quartalspaket an. Für die einzelnen Workshop-Formate nenne ich den Preis auf Anfrage, weil Dauer und Vorbereitung von Ihrem Team und Ihren Aufgaben abhängen.": [
+   "Todos los precios son por equipo, sin IVA conforme al artículo 19 de la ley alemana del IVA (§ 19 UStG). Después de un piloto para empresas, descuento su precio de un paquete trimestral. Para los formatos de taller individuales indico el precio bajo petición, porque la duración y la preparación dependen de su equipo y de sus tareas.",
+   "All prices are per team, without VAT in accordance with section 19 of the German VAT Act (§ 19 UStG). After a company pilot, I credit the pilot price towards a quarterly package. For the individual workshop formats I quote the price on request, because duration and preparation depend on your team and your tasks."
+  ],
+  "<a class=\"cta\" href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20KI-Quartalspaket%20oder%20Workshop%20Berning%20AI\">Paket oder Workshop anfragen</a>": [
+   "<a class=\"cta\" href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20KI-Quartalspaket%20oder%20Workshop%20Berning%20AI\">Solicitar un paquete o un taller</a>",
+   "<a class=\"cta\" href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20KI-Quartalspaket%20oder%20Workshop%20Berning%20AI\">Request a package or workshop</a>"
+  ],
+  "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">Sie arbeiten in der Bildung? Zu den Formaten für Schulen, Lernende und die Erwachsenenbildung.</a>": [
+   "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">¿Trabaja en educación? Ir a las ofertas para escuelas, estudiantes y educación de adultos.</a>",
+   "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">Do you work in education? Go to the offers for schools, learners and adult education.</a>"
+  ],
+  "Kontakt und Anfrage": [
+   "Contacto y solicitud",
+   "Contact and enquiry"
+  ],
+  "Ich lebe in Lingen (Ems) und arbeite mit Unternehmen und Organisationen im Emsland, in der Grafschaft Bentheim, im Raum Osnabrück und bundesweit online.": [
+   "Vivo en Lingen (Ems) y trabajo con empresas y organizaciones en Emsland, Grafschaft Bentheim y la zona de Osnabrück, y online en toda Alemania.",
+   "I live in Lingen (Ems) and work with companies and organisations in Emsland, in Grafschaft Bentheim, in the Osnabrück area and online across Germany."
+  ],
+  "Firmenpilot anfragen": [
+   "Solicitar el piloto para empresas",
+   "Request the company pilot"
+  ],
+  "Füllen Sie das Formular kurz aus. Ich melde mich innerhalb von zwei Werktagen, dann vereinbaren wir einen Termin für die kurze Vorabklärung. Felder mit * sind Pflichtfelder.": [
+   "Rellene brevemente el formulario. Le respondo en un plazo de dos días laborables y después acordamos una fecha para la breve conversación previa. Los campos con * son obligatorios.",
+   "Please fill in the short form. I will get back to you within two working days, then we arrange a time for the short preliminary talk. Fields marked * are required."
+  ],
+  "Ihr Name *": [
+   "Su nombre *",
+   "Your name *"
+  ],
+  "Unternehmen *": [
+   "Empresa *",
+   "Company *"
+  ],
+  "E-Mail *": [
+   "Correo electrónico *",
+   "Email *"
+  ],
+  "Telefon <span class=\"opt\">(freiwillig)</span>": [
+   "Teléfono <span class=\"opt\">(opcional)</span>",
+   "Phone <span class=\"opt\">(optional)</span>"
+  ],
+  "Team oder Bereich *": [
+   "Equipo o departamento *",
+   "Team or department *"
+  ],
+  "Ungefähre Anzahl Personen *": [
+   "Número aproximado de personas *",
+   "Number of people (approx.) *"
+  ],
+  "Welche wiederkehrende Aufgabe möchte das Team mit KI erproben? *": [
+   "¿Qué tarea recurrente quiere probar el equipo con IA? *",
+   "Which recurring task would the team like to try out with AI? *"
+  ],
+  "Bevorzugter Zeitraum *": [
+   "Periodo preferido *",
+   "Preferred period *"
+  ],
+  "Online oder vor Ort? *": [
+   "¿Online o presencial? *",
+   "Online or on site? *"
+  ],
+  "Online": [
+   "Online",
+   "Online"
+  ],
+  "Vor Ort": [
+   "Presencial",
+   "On site"
+  ],
+  "Noch offen": [
+   "Aún por decidir",
+   "Not decided yet"
+  ],
+  "Was sollte ich sonst noch wissen? <span class=\"opt\">(freiwillig)</span>": [
+   "¿Hay algo más que deba saber? <span class=\"opt\">(opcional)</span>",
+   "Is there anything else I should know? <span class=\"opt\">(optional)</span>"
+  ],
+  "Bitte leer lassen": [
+   "Por favor, déjelo vacío",
+   "Please leave empty"
+  ],
+  "<span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden. Mehr in der <a href=\"/datenschutz.html#kontakt\">Datenschutzerklärung</a>. *</span>": [
+   "<span>Acepto que mis datos se traten para gestionar la solicitud. Más información en la <a href=\"/datenschutz.html#kontakt\">política de privacidad (en alemán)</a>. *</span>",
+   "<span>I agree to my details being processed to handle the enquiry. More in the <a href=\"/datenschutz.html#kontakt\">privacy policy (in German)</a>. *</span>"
+  ],
+  "Anfrage senden": [
+   "Enviar solicitud",
+   "Send enquiry"
+  ],
+  "Fragen zu Berning AI? Rufen Sie mich an: <a href=\"tel:+4915253335603\">0152 53335603</a>. Oder schreiben Sie mir bei <a href=\"https://www.linkedin.com/in/michael-berning-01328186/\">LinkedIn</a>.": [
+   "¿Preguntas sobre Berning AI? Llámeme: <a href=\"tel:+4915253335603\">+49 152 53335603</a>. O escríbame en <a href=\"https://www.linkedin.com/in/michael-berning-01328186/\">LinkedIn</a>.",
+   "Questions about Berning AI? Call me: <a href=\"tel:+4915253335603\">+49 152 53335603</a>. Or write to me on <a href=\"https://www.linkedin.com/in/michael-berning-01328186/\">LinkedIn</a>."
+  ],
+  "E-Mail: <a href=\"mailto:kontakt@michaelberning.com?subject=Frage%20zu%20Berning%20AI\">kontakt@michaelberning.com</a>.": [
+   "Correo electrónico: <a href=\"mailto:kontakt@michaelberning.com?subject=Frage%20zu%20Berning%20AI\">kontakt@michaelberning.com</a>.",
+   "Email: <a href=\"mailto:kontakt@michaelberning.com?subject=Frage%20zu%20Berning%20AI\">kontakt@michaelberning.com</a>."
+  ],
+  "Folien und Arbeitsblätter für Teilnehmende und Auftraggeber meiner Workshops finden Sie im <a href=\"/berning-ai/material/\">internen Bereich</a>.": [
+   "Las diapositivas y hojas de trabajo para participantes y clientes de mis talleres están en el <a href=\"/berning-ai/material/\">área interna (en alemán)</a>.",
+   "Slides and worksheets for participants and clients of my workshops can be found in the <a href=\"/berning-ai/material/\">internal area (in German)</a>."
+  ],
+  "Über mich": [
+   "Sobre mí",
+   "About me"
+  ],
+  "Ich bin Michael Berning, Master of Education und seit 2016 in der Bildung tätig: an Schulen, in der Erwachsenenbildung und als BAMF-Dozent für Deutsch als Fremd- und Zweitsprache. Im November 2026 habe ich den IHK-Zertifikatslehrgang KI-Manager besucht, der Abschluss ist für Januar 2027 geplant. Dort ging es um KI-Strategie, Use Cases, Daten, Recht, Projektmanagement und Change, also darum, wie KI in Unternehmen wirklich eingeführt wird.": [
+   "Soy Michael Berning. Tengo un Master of Education y trabajo en educación desde 2016: en escuelas, en la educación de adultos y como profesor de alemán como lengua extranjera y segunda lengua acreditado por la BAMF. En noviembre de 2026 asistí al curso de certificación AI Manager (KI-Manager) de la Cámara de Industria y Comercio alemana (IHK); la finalización está prevista para enero de 2027. Trató sobre estrategia de IA, casos de uso, datos, derecho, gestión de proyectos y gestión del cambio, es decir, sobre cómo se introduce realmente la IA en las empresas.",
+   "I am Michael Berning. I hold a Master of Education and have worked in education since 2016: in schools, in adult education and as a BAMF-approved teacher of German as a foreign and second language. In November 2026 I attended the AI Manager certificate course of the German Chamber of Commerce and Industry (IHK); completion is planned for January 2027. It covered AI strategy, use cases, data, law, project management and change, in other words how AI is actually introduced in companies."
+  ],
+  "KI nutze ich jeden Tag selbst: Mit ChatGPT, Claude und Claude Code entwickle ich Lernmaterial und eigene Lern-Apps. Dabei habe ich gelernt, wo KI Zeit spart und wo man genau hinschauen muss. Genau diese Erfahrung möchte ich in meinen Workshops weitergeben.": [
+   "Yo mismo uso la IA cada día: con ChatGPT, Claude y Claude Code desarrollo material didáctico y mis propias aplicaciones de aprendizaje. Así he aprendido dónde ahorra tiempo la IA y dónde hay que mirar con atención. Esa es la experiencia que quiero transmitir en mis talleres.",
+   "I use AI myself every day: with ChatGPT, Claude and Claude Code I develop learning material and my own learning apps. In doing so I have learned where AI saves time and where you have to look closely. That is the experience I want to pass on in my workshops."
+  ],
+  "Ratgeber, Werkzeuge und Arbeitsproben": [
+   "Guías, herramientas y muestras de trabajo",
+   "Guides, tools and work samples"
+  ],
+  "Was es schon gibt, kostenlos zum Ansehen. Bei jedem Eintrag steht, wie weit er ist.": [
+   "Lo que ya existe, de consulta gratuita. En cada entrada se indica en qué fase está. Los materiales están en alemán.",
+   "What already exists, free to view. Each entry says how far along it is. The materials are in German."
+  ],
+  "<a href=\"/berning-ai/checkliste-ki-ergebnisse-pruefen.pdf\">Checkliste: KI-Ergebnisse prüfen, bevor sie rausgehen (PDF, 1 Seite, kostenlos)</a>": [
+   "<a href=\"/berning-ai/checkliste-ki-ergebnisse-pruefen.pdf\">Lista de comprobación: revisar los resultados de la IA antes de enviarlos (PDF en alemán, 1 página, gratis)</a>",
+   "<a href=\"/berning-ai/checkliste-ki-ergebnisse-pruefen.pdf\">Checklist: check AI results before they go out (PDF in German, 1 page, free)</a>"
+  ],
+  "<span class=\"meta\">Ratgeber · kostenlos · Dezember 2026</span>": [
+   "<span class=\"meta\">Guía · gratis · diciembre de 2026</span>",
+   "<span class=\"meta\">Guide · free · December 2026</span>"
+  ],
+  "Gut prompten in 10 Schritten": [
+   "Buenos prompts en 10 pasos",
+   "Good prompting in 10 steps"
+  ],
+  "Zehn Schritte zu Prompts mit verlässlichen Ergebnissen, jeder mit Beispiel und Praxisaufgabe. Dazu Vorlagen für Büro und Verwaltung. Werkzeugneutral, 22 Seiten, A5.": [
+   "Diez pasos hacia prompts con resultados fiables, cada uno con ejemplo y tarea práctica. Además, plantillas para oficina y administración. Independiente de la herramienta, 22 páginas, A5.",
+   "Ten steps to prompts with reliable results, each with an example and a practical task. Plus templates for office and administration. Tool-neutral, 22 pages, A5."
+  ],
+  "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Prompt-Guide herunterladen (PDF, 0,8 MB)</a>": [
+   "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Descargar la guía de prompts (PDF en alemán, 0,8 MB)</a>",
+   "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Download the prompt guide (PDF in German, 0.8 MB)</a>"
+  ],
+  "<span class=\"meta\">Werkzeug online · im Browser getestet, noch nicht im Workshop erprobt</span>": [
+   "<span class=\"meta\">Herramienta online · probada en el navegador, todavía no en un taller</span>",
+   "<span class=\"meta\">Online tool · tested in the browser, not yet tried out in a workshop</span>"
+  ],
+  "Check ohne KI": [
+   "Comprobación sin IA",
+   "Check without AI"
+  ],
+  "Der Abschluss jedes Workshops: allein beantworten, Lösung ansehen, selbst auswerten. In die anonyme Umfrage geht nur, ob der Richtwert erreicht ist (1 oder 0).": [
+   "El cierre de cada taller: responder a solas, ver la solución, evaluarse a uno mismo. En la encuesta anónima solo se registra si se ha alcanzado el valor de referencia (1 o 0).",
+   "The end of every workshop: answer alone, view the solution, evaluate yourself. The anonymous survey only records whether the target value has been reached (1 or 0)."
+  ],
+  "<a href=\"https://berningai.com/education/check/\">Checks ansehen</a>": [
+   "<a href=\"https://berningai.com/education/check/\">Ver las comprobaciones (en alemán)</a>",
+   "<a href=\"https://berningai.com/education/check/\">View the checks (in German)</a>"
+  ],
+  "<span class=\"meta\">Entscheidungsszenario · ca. 5 Min. · noch nicht mit Lernenden erprobt</span>": [
+   "<span class=\"meta\">Escenario de decisión · aprox. 5 min · todavía no probado con estudiantes</span>",
+   "<span class=\"meta\">Decision scenario · approx. 5 min. · not yet tried out with learners</span>"
+  ],
+  "„Wir brauchen eine KI-Schulung! Oder?“": [
+   "«¡Necesitamos una formación en IA! ¿O no?»",
+   "“We need AI training! Or do we?”"
+  ],
+  "So arbeite ich: Bevor ich einen Workshop plane, kläre ich, was er im Arbeitsalltag ändern soll. Im Szenario will eine Geschäftsführerin sofort eine Schulung für alle. In vier Gesprächen und drei Entscheidungen finden Sie heraus, was das Team braucht.": [
+   "Así trabajo: antes de planificar un taller, aclaro qué debe cambiar en el trabajo diario. En el escenario, una directora quiere de inmediato una formación para todos. En cuatro conversaciones y tres decisiones usted averigua qué necesita el equipo.",
+   "This is how I work: before I plan a workshop, I clarify what it should change in everyday work. In the scenario, a managing director wants immediate training for everyone. In four conversations and three decisions you find out what the team needs."
+  ],
+  "<a href=\"https://berningai.com/education/ki-schulung-szenario/\">Szenario ausprobieren</a>": [
+   "<a href=\"https://berningai.com/education/ki-schulung-szenario/\">Probar el escenario (en alemán)</a>",
+   "<a href=\"https://berningai.com/education/ki-schulung-szenario/\">Try the scenario (in German)</a>"
+  ],
+  "Ratgeber, Werkzeuge, Lern-Apps und Unterrichtsmaterial für die Bildung finden Sie bei <a href=\"https://berningai.com/education/#arbeitsproben\">Berning Education</a>.": [
+   "Las guías, herramientas, aplicaciones de aprendizaje y materiales didácticos para la educación están en <a href=\"https://berningai.com/education/#arbeitsproben\">Berning Education</a>.",
+   "Guides, tools, learning apps and teaching material for education can be found at <a href=\"https://berningai.com/education/#arbeitsproben\">Berning Education</a>."
+  ],
+  "Hintergrund und Methode": [
+   "Fundamentos y método",
+   "Background and method"
+  ],
+  "Wie ich arbeite, was Studien zur KI-Nutzung zeigen, wie wir Erfolg messen und welcher rechtliche Rahmen gilt.": [
+   "Cómo trabajo, qué muestran los estudios sobre el uso de la IA, cómo medimos el éxito y qué marco legal se aplica.",
+   "How I work, what studies on AI use show, how we measure success and which legal framework applies."
+  ],
+  "<a class=\"cta\" href=\"/berning-ai/methode/\">Hintergrund und Methode lesen</a>": [
+   "<a class=\"cta\" href=\"/berning-ai/methode/\">Leer fundamentos y método (en alemán)</a>",
+   "<a class=\"cta\" href=\"/berning-ai/methode/\">Read background and method (in German)</a>"
+  ],
+  "Zum Weitergeben: <a href=\"/assets/projekte/berning-ai-praesentation.pdf?v=20261214\" target=\"_blank\" rel=\"noopener\">Kurzpräsentation (PDF, 10 Folien)</a> · <a href=\"/assets/projekte/berning-ai-konzept.pdf?v=20261214\" target=\"_blank\" rel=\"noopener\">Konzept (PDF, 9 Seiten)</a>": [
+   "Para compartir: <a href=\"/assets/projekte/berning-ai-praesentation.pdf?v=20261214\" target=\"_blank\" rel=\"noopener\">Presentación breve (PDF en alemán, 10 diapositivas)</a> · <a href=\"/assets/projekte/berning-ai-konzept.pdf?v=20261214\" target=\"_blank\" rel=\"noopener\">Concepto (PDF en alemán, 9 páginas)</a>",
+   "To pass on: <a href=\"/assets/projekte/berning-ai-praesentation.pdf?v=20261214\" target=\"_blank\" rel=\"noopener\">Short presentation (PDF in German, 10 slides)</a> · <a href=\"/assets/projekte/berning-ai-konzept.pdf?v=20261214\" target=\"_blank\" rel=\"noopener\">Concept (PDF in German, 9 pages)</a>"
+  ],
+  "<span>© 2026 Michael Berning · Lingen (Ems)</span>": [
+   "<span>© 2026 Michael Berning · Lingen (Ems)</span>",
+   "<span>© 2026 Michael Berning · Lingen (Ems)</span>"
+  ],
+  "<a href=\"/berning-ai/\">Berning AI</a><a href=\"/profil/\">Über mich</a><a href=\"/education/\">Berning Education</a><a href=\"/berning-ai/referenzen/\">Referenzen</a><a href=\"/quellen/\">Links &amp; Quellen</a><a href=\"/berning-ai/material/\">Interner Bereich</a><a href=\"/impressum\">Impressum</a><a href=\"/datenschutz\">Datenschutz</a>": [
+   "<a href=\"/berning-ai/\">Berning AI</a><a href=\"/profil/\">Sobre mí</a><a href=\"/education/\">Berning Education</a><a href=\"/berning-ai/referenzen/\">Referencias (en alemán)</a><a href=\"/quellen/\">Enlaces y fuentes</a><a href=\"/berning-ai/material/\">Área interna (en alemán)</a><a href=\"/impressum\">Aviso legal (en alemán)</a><a href=\"/datenschutz\">Privacidad (en alemán)</a>",
+   "<a href=\"/berning-ai/\">Berning AI</a><a href=\"/profil/\">About me</a><a href=\"/education/\">Berning Education</a><a href=\"/berning-ai/referenzen/\">References (in German)</a><a href=\"/quellen/\">Links &amp; sources</a><a href=\"/berning-ai/material/\">Internal area (in German)</a><a href=\"/impressum\">Legal notice (in German)</a><a href=\"/datenschutz\">Privacy (in German)</a>"
+  ],
+  "Der Firmenpilot in 40 Sekunden": [
+   "El piloto para empresas en 40 segundos",
+   "The company pilot in 40 seconds"
+  ],
+  "Schließen": [
+   "Cerrar",
+   "Close"
+  ],
+  "Mit Musik, auch ohne Ton verständlich. Animation und Musik mit KI-Unterstützung erstellt.": [
+   "Con música, se entiende también sin sonido. Animación y música creadas con apoyo de IA.",
+   "With music, works without sound too. Animation and music created with AI support."
+  ],
+  "Inhalt als Text": [
+   "Contenido en texto",
+   "Content as text"
+  ],
+  "Die Besprechung ist vorbei, übrig bleibt ein Stapel Notizen. Die KI macht daraus eine Aufgabenliste. Ihr Team prüft jedes Ergebnis: Fünf Einträge stimmen, der Eintrag „Messestand buchen“ steht nicht in den Notizen. Die KI hat ihn erfunden, das Team sortiert ihn aus. Der Denkschritt bleibt beim Menschen.": [
+   "La reunión ha terminado y queda un montón de notas. La IA las convierte en una lista de tareas. Su equipo revisa cada resultado: cinco entradas son correctas, la entrada «Reservar un stand» no figura en las notas. La IA la ha inventado y el equipo la descarta. La reflexión sigue siendo humana.",
+   "The meeting is over, what remains is a pile of notes. AI turns them into a task list. Your team checks every result: five entries are correct, the entry “Book trade fair stand” is not in the notes. The AI made it up, the team removes it. The thinking step stays with people."
+  ],
+  "Der Firmenpilot für Büroteams: zwei Stunden, ein Team, ein Arbeitsablauf, online oder vor Ort. Nach vier Wochen folgt ein Nachgespräch, 45 Minuten online: Nutzt Ihr Team die Vorlage?": [
+   "El piloto para equipos de oficina: dos horas, un equipo, un proceso, online o presencial. A las cuatro semanas hay una reunión de seguimiento, 45 minutos online: ¿Usa su equipo la plantilla?",
+   "The company pilot for office teams: two hours, one team, one workflow, online or on site. After four weeks there is a follow-up talk, 45 minutes online: Is your team using the template?"
+  ],
+  "Berning AI, Lingen (Ems), berningai.com/berning-ai. Das Beispiel dient der Veranschaulichung.": [
+   "Berning AI, Lingen (Ems), berningai.com/berning-ai/es. El ejemplo es ilustrativo.",
+   "Berning AI, Lingen (Ems), berningai.com/berning-ai/en. The example is for illustration."
+  ]
+ },
+ "attribute": {
+  "Michael Berning – zur Startseite": [
+   "Michael Berning – inicio",
+   "Michael Berning – home"
+  ],
+  "Video abspielen: Der Firmenpilot in 40 Sekunden, mit Musik": [
+   "Reproducir vídeo: el piloto para empresas en 40 segundos, con música",
+   "Play video: The company pilot in 40 seconds, with music"
+  ],
+  "Animation anhalten": [
+   "Pausar la animación",
+   "Pause animation"
+  ],
+  "Ein Team sitzt am Besprechungstisch mit Laptops, vorne erklärt der Trainer am Flipchart, auf der Leinwand steht „Pilotworkshop: Wiederkehrende Büroaufgaben entlasten“.": [
+   "Un equipo sentado a una mesa de reuniones con portátiles mientras el formador explica en un rotafolio; en la pantalla hay un título en alemán sobre aligerar tareas de oficina recurrentes.",
+   "A team sits at a meeting table with laptops while the trainer explains at a flipchart; the screen shows a German title about easing recurring office tasks."
+  ],
+  "Materialset „KI-Kompetenz in der Praxis“: Workbook mit Berning-AI-Logo, Arbeitskarten, Notizbuch und Tablet auf einem Holztisch.": [
+   "Material «Competencia en IA en la práctica»: cuaderno de trabajo con el logotipo de Berning AI, tarjetas, libreta y tableta sobre una mesa de madera.",
+   "“AI competence in practice” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table."
+  ],
+  "Eine Mitarbeiterin zeigt zwei Teammitgliedern etwas an ihrem Laptop, die beiden schauen mit und machen Notizen.": [
+   "Una empleada muestra algo en su portátil a dos miembros del equipo, que observan y toman notas.",
+   "An employee shows two team members something on her laptop; both watch and take notes."
+  ],
+  "Flipchart mit drei gezeichneten Symbolen, Ampel, Person und Haken, eine Hand ergänzt mit einem Marker den Haken.": [
+   "Rotafolio con tres símbolos dibujados, semáforo, persona y marca de verificación; una mano añade la marca con un rotulador.",
+   "Flipchart with three drawn symbols, traffic light, person and tick; a hand adds the tick with a marker."
+  ],
+  "Materialset „KI-Strategie entwickeln“: Workbook mit Berning-AI-Logo, Arbeitskarten, Notizbuch und Tablet auf einem Holztisch.": [
+   "Material «Desarrollar una estrategia de IA»: cuaderno de trabajo con el logotipo de Berning AI, tarjetas, libreta y tableta sobre una mesa de madera.",
+   "“Developing an AI strategy” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table."
+  ],
+  "Vier Personen ordnen Haftnotizen an einer Wand mit den Spalten Vision, EU-KI-Verordnung, Use Cases, Pilotierung und Qualifizierung.": [
+   "Cuatro personas ordenan notas adhesivas en una pared con las columnas visión, Reglamento europeo de IA, casos de uso, pilotaje y capacitación.",
+   "Four people arrange sticky notes on a wall with the columns vision, EU AI Act, use cases, piloting and training."
+  ],
+  "Hände mit Arbeitskarten zu Prompt-Formel, Kontext und Rolle neben Notizbuch und Tablet.": [
+   "Manos con tarjetas sobre fórmula de prompt, contexto y rol junto a una libreta y una tableta.",
+   "Hands with work cards on prompt formula, context and role next to a notebook and tablet."
+  ],
+  "Materialset „KI-Kompetenz für Mitarbeitende“: Workbook mit Berning-AI-Logo, Arbeitskarten, Notizbuch und Tablet auf einem Holztisch.": [
+   "Material «Alfabetización en IA para el personal»: cuaderno de trabajo con el logotipo de Berning AI, tarjetas, libreta y tableta sobre una mesa de madera.",
+   "“AI literacy for employees” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table."
+  ],
+  "Materialset „Prompt-Werkstatt“: Workbook mit Berning-AI-Logo, Arbeitskarten, Notizbuch und Tablet auf einem Holztisch.": [
+   "Material «Taller de prompts»: cuaderno de trabajo con el logotipo de Berning AI, tarjetas, libreta y tableta sobre una mesa de madera.",
+   "“Prompt workshop” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table."
+  ],
+  "Materialset „Werkzeuge verantwortungsvoll auswählen“: Workbook mit Berning-AI-Logo, Arbeitskarten, Notizbuch und Tablet auf einem Holztisch.": [
+   "Material «Elegir herramientas con responsabilidad»: cuaderno de trabajo con el logotipo de Berning AI, tarjetas, libreta y tableta sobre una mesa de madera.",
+   "“Choosing tools responsibly” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table."
+  ],
+  "Materialset „KI-Qualifizierung planen“: Workbook mit Berning-AI-Logo, Arbeitskarten, Notizbuch und Tablet auf einem Holztisch.": [
+   "Material «Planificar la capacitación en IA»: cuaderno de trabajo con el logotipo de Berning AI, tarjetas, libreta y tableta sobre una mesa de madera.",
+   "“Planning AI training” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table."
+  ],
+  "Materialset „KI-Projektwerkstatt“: Workbook mit Berning-AI-Logo, Arbeitskarten, Notizbuch und Tablet auf einem Holztisch.": [
+   "Material «Taller de proyectos de IA»: cuaderno de trabajo con el logotipo de Berning AI, tarjetas, libreta y tableta sobre una mesa de madera.",
+   "“AI project workshop” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table."
+  ],
+  "Drei Mitarbeitende arbeiten am Tisch mit Laptop, Tablet, Arbeitskarten und Notizzetteln an einer gemeinsamen Aufgabe.": [
+   "Tres personas trabajan en una tarea común en una mesa con portátil, tableta, tarjetas y notas.",
+   "Three employees work on a shared task at a table with laptop, tablet, work cards and notes."
+  ],
+  "Eine Mitarbeiterin arbeitet am Laptop und hakt auf einer ausgedruckten Checkliste einen Punkt ab.": [
+   "Una empleada trabaja con el portátil y marca un punto en una lista de comprobación impresa.",
+   "An employee works at a laptop and ticks off an item on a printed checklist."
+  ],
+  "Eine Frau nimmt lächelnd am Laptop an einem Online-Workshop teil, auf dem Bildschirm sind mehrere Teilnehmende zu sehen.": [
+   "Una mujer sonriente participa en un taller online con su portátil; en la pantalla se ven varios participantes.",
+   "A smiling woman takes part in an online workshop on her laptop; several participants can be seen on the screen."
+  ],
+  "Arbeitsblatt mit Bewertung nach Nutzen und Aufwand und einer Matrix mit den Feldern Quick Win, Strategischer Fall, Nebenher und Lassen.": [
+   "Hoja de trabajo con valoración según utilidad y esfuerzo y una matriz con los campos quick win, caso estratégico, secundario y descartar.",
+   "Worksheet with an assessment by benefit and effort and a matrix with the fields quick win, strategic case, on the side and leave it."
+  ],
+  "Ausgefüllter Pilotsteckbrief „Rechnungen auslesen“ mit Ausgangspunkt, Lösungsidee, Bewertung in der Matrix, Proof of Concept und Ready-Check.": [
+   "Ficha de piloto rellenada «Extraer datos de facturas» con punto de partida, idea de solución, valoración en la matriz, prueba de concepto y ready check.",
+   "Completed pilot profile “Extracting invoice data” with starting point, solution idea, assessment in the matrix, proof of concept and ready check."
+  ],
+  "z. B. Vertriebsinnendienst": [
+   "p. ej., ventas internas",
+   "e.g. inside sales"
+  ],
+  "z. B. Besprechungsnotizen in eine Aufgabenliste überführen": [
+   "p. ej., convertir las notas de una reunión en una lista de tareas",
+   "e.g. turning meeting notes into a task list"
+  ],
+  "z. B. Februar 2027, vormittags": [
+   "p. ej., febrero de 2027, por las mañanas",
+   "e.g. February 2027, mornings"
+  ],
+  "Porträt von Michael Berning": [
+   "Retrato de Michael Berning",
+   "Portrait of Michael Berning"
+  ],
+  "Startbildschirm des Entscheidungsszenarios „Wir brauchen eine KI-Schulung! Oder?“": [
+   "Pantalla inicial del escenario de decisión «¡Necesitamos una formación en IA! ¿O no?» (en alemán)",
+   "Start screen of the decision scenario “We need AI training! Or do we?” (in German)"
+  ]
+ }
+}

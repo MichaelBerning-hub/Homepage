@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI pilot workshop for teams in small and medium-sized companies | Berning AI</title>
+<meta name="description" content="Company pilot by Berning AI: in two hours, your office, administrative or commercial team tries out AI on a recurring task, develops a template with checking instructions and takes stock after four weeks. On request, online or in and around Lingen (Ems), Germany.">
+<link rel="canonical" href="https://berningai.com/berning-ai/en/">
+<link rel="alternate" hreflang="de" href="https://berningai.com/berning-ai/">
+<link rel="alternate" hreflang="en" href="https://berningai.com/berning-ai/en/">
+<link rel="alternate" hreflang="es" href="https://berningai.com/berning-ai/es/">
+<link rel="alternate" hreflang="x-default" href="https://berningai.com/berning-ai/">
+<link rel="stylesheet" href="/fonts.css">
+<style>button.cta{font:inherit;border:0;cursor:pointer}.cta.play{display:inline-flex;align-items:center;gap:10px}.cta.play svg{width:16px;height:16px}.hero-docs{margin:12px 0 0;font-size:.95rem;color:#a1a1aa}.hero-docs a{color:#ff8a3d;font-weight:700;white-space:nowrap}dialog.vid{border:0;padding:0;background:transparent;width:min(1000px,94vw);max-width:none}dialog.vid::backdrop{background:rgba(16,16,18,.82)}.vid-inner{background:#131315;border-radius:18px;padding:16px;color:#fff}.vid-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px 12px}.vid-head h2{margin:0;font-size:1.25rem;color:#fff;border:0;padding:0}.vid-head button{font:inherit;font-weight:700;background:#1c1c1f;color:#ff8a3d;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#0b0b0d}.vid-note{color:#a1a1aa;font-size:.88rem;margin:10px 4px 0}.vid-note a{color:#ff8a3d}.vid-text{margin:6px 4px 0;color:#d4d4d8;font-size:.92rem;line-height:1.6}.vid-text summary{cursor:pointer;color:#ff8a3d;font-weight:700;padding:6px 0}.vid-text p{margin:0 0 8px}
+ul.cards.fp li.fp-main{border-color:#ff6a13}
+details.more{margin:14px 0;border:1px solid #2a2a2f;border-radius:14px;background:#141416;padding:0 18px}details.more>summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:700;color:#ff6a13}details.more>summary::-webkit-details-marker{display:none}details.more>summary::after{content:" +"}details.more[open]>summary::after{content:" −"}details.more[open]{padding-bottom:16px}details.more.bg>summary{color:#f4f4f5;font-size:1.08rem}details.more.bg[open]>summary{color:#ff6a13}details.more{scroll-margin-top:90px}
+
+:root{--paper:#161618;--surface:#1b1b1d;--ink:#ff8a3d;--muted:#a5a5ad;--line:#2c2c30;--leaf:#e85a0c;--pollen:#b87912;--leaf-soft:#111113}
+@media (min-width:0px){:root{--paper:#121214;--surface:#151517;--ink:#e7eee8;--muted:#9daea4;--line:#303036;--leaf:#ff6a13;--pollen:#e2a748;--leaf-soft:#131315}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;line-height:1.65}
+a{color:var(--leaf)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 22px}
+header{padding-top:28px}
+.back{font-size:.95rem}
+.hero{display:flex;gap:20px;align-items:center;margin:26px 0 8px}
+.hero img{width:140px;height:140px;border-radius:20px;flex:none}
+h1,h2{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(1.7rem,4vw,2.3rem);margin:0}
+.status{display:inline-block;margin-top:8px;color:var(--pollen);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:1.35rem;margin:38px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+.lead{font-size:1.12rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0;padding:0;list-style:none}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.facts b{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.facts strong{display:block;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.6rem;color:var(--pollen);line-height:1.2;margin:4px 0 2px}
+blockquote{margin:0;background:var(--surface);border-left:4px solid var(--leaf);border-radius:0 12px 12px 0;padding:14px 18px}
+.note{color:var(--muted);font-size:.92rem}
+.modules{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.modules li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:12px;padding:12px 16px}
+.modules h3{margin:2px 0 4px;font-size:1.05rem}
+.modules p{margin:0}
+.num{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+@media (max-width:520px){.hero{flex-direction:column;align-items:flex-start}}
+.dl{display:inline-block;background:var(--leaf);color:#0a0a0a;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+@media (min-width:0px){.dl{color:#e5e5e7}}
+.banner{background:linear-gradient(135deg,var(--leaf-soft),var(--surface));border:1px solid var(--line);border-radius:18px;padding:26px 22px;margin:20px 0 8px}
+.banner .brand{margin:0 0 10px}
+.claim{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.35rem;font-weight:700;margin:0 0 4px}
+.sub{color:var(--muted);margin:0}
+ol.path{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:p}
+ol.path li{counter-increment:p;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ol.path b{display:block;font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:1.05rem;margin-bottom:4px}
+ol.path b::before{content:counter(p) ". ";color:var(--pollen)}
+ol.path span{font-size:.95rem}
+.themes li{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--leaf-soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.95rem}
+.brand{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:clamp(2.2rem,7vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin:28px 0 4px;line-height:1}
+.brand span{color:var(--pollen)}
+.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cards li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--leaf);border-radius:12px;padding:14px 16px}
+.cards li.wide{grid-column:1/-1;border-top-color:var(--pollen)}
+.cards li.wide .kit{max-width:440px}.kit.shot img{aspect-ratio:16/10;object-fit:cover;object-position:top}.kit.doc img{aspect-ratio:4/3;object-fit:cover;object-position:top}.bai-fig.doc img{aspect-ratio:auto;max-width:620px}.portrait{float:right;width:132px;height:132px;border-radius:50%;object-fit:cover;margin:4px 0 12px 20px;border:1px solid var(--line)}.portrait.sm{width:96px;height:96px}@media(max-width:560px){.portrait{width:96px;height:96px}.portrait.sm{width:72px;height:72px}}.clear{clear:both}.bai-fig{margin:18px 0}.bai-fig img{aspect-ratio:16/9;object-fit:cover}.bai-fig img,.kit img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}.bai-fig figcaption,.kit figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}.kit{margin:2px 0 10px}
+.cards h3{margin:4px 0 6px;font-size:1.08rem}
+.cards p{margin:0 0 6px}
+.meta{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.res{color:var(--muted);font-size:.95rem}
+ol.steps{padding-left:1.2em}ol.steps li{margin:6px 0}
+.cta{display:inline-block;background:var(--leaf);color:#0a0a0a;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;margin-top:6px}
+@media (min-width:0px){.cta{color:#e5e5e7}}
+.learn-card{background:linear-gradient(135deg,#1d130c,var(--surface));border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:8px 0 16px}
+.learn-kicker{color:var(--pollen);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.learn-claim{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:clamp(1.4rem,4vw,2rem);font-weight:800;line-height:1.15;margin:0 0 6px}
+ol.path.learn{grid-template-columns:1fr}
+.berg{margin:16px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.berg>div{padding:16px 18px 18px}
+.berg .above{background:linear-gradient(180deg,#1e1e22,#232328)}
+.berg .below{background:linear-gradient(180deg,#10202c,#0b141c);border-top:2px dashed #5aa9d6}
+.berg h3{margin:0 0 8px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.berg .below h3{color:#8cc8ea}
+.berg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.berg li{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.berg .below li{border-color:#1f3a4d}
+.berg .below li i{display:block;color:#9fb8c8;font-size:.9rem}
+footer{padding:40px 22px 50px;color:var(--muted);font-size:.9rem}
+ol.layers{list-style:none;padding:0;margin:16px 0 8px;display:flex;flex-direction:column-reverse;gap:8px}
+ol.layers li{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 16px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.01))}
+ol.layers .lv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+ol.layers .no{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-weight:700;color:var(--c);font-size:1.1rem}
+ol.layers b{font-size:1.05rem}
+ol.layers .verb{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+ol.layers p{margin:4px 0 0}
+ol.layers .ex{color:var(--muted);font-size:.92rem}
+.flow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:4px 0 12px;font-size:.88rem;color:var(--muted)}
+.flow span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#e7eee8}
+.dlnote{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
+.dlnote a{color:var(--leaf);font-weight:700}
+.qp-intro{background:linear-gradient(135deg,#1d130c,var(--surface));border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:8px 0 16px}
+.qp-intro p:last-child{margin-bottom:0}
+.cards.qp{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cards.qp li.qp-main{border-top-color:var(--pollen);background:linear-gradient(135deg,#1d130c,var(--surface))}
+.cards.qp li.qp-main h3{font-size:1.25rem}
+.qp-limit{border:1px dashed var(--pollen);border-radius:12px;padding:12px 16px;margin:14px 0}
+/* Feinschliff */.banner{display:grid;gap:20px}@media(min-width:760px){.banner{grid-template-columns:minmax(0,1fr) 300px;align-items:center}}.hero-video{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b0b0d;cursor:pointer;font:inherit;color:inherit;text-align:left}.hero-video img,.hero-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .35s ease}.hero-video:hover img,.hero-video:hover video{transform:scale(1.03)}.hero-video:hover .hv-play{background:var(--pollen)}.hero-video:focus-visible{outline:3px solid var(--pollen);outline-offset:3px}.hv-play{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;background:var(--leaf);color:#0a0a0a;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.45)}.hv-play svg{width:20px;height:20px;margin-left:3px}.hv-wrap{position:relative}.hv-pause{position:absolute;left:14px;top:14px;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(5,5,5,.72);color:#fff;display:grid;place-items:center;cursor:pointer}.hv-pause[hidden]{display:none}.hv-pause svg{width:15px;height:15px}.hv-pause .p2,.hv-pause.aus .p1{display:none}.hv-pause.aus .p2{display:block}.hv-pause:focus-visible{outline:3px solid var(--pollen);outline-offset:3px}.hv-cap{display:block;padding:10px 14px;font-weight:700;font-size:.95rem;background:#141416}.hv-cap small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}@media(prefers-reduced-motion:reduce){.hero-video img{transition:none}}.principles{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 24px}.principles li{border-left:3px solid var(--pollen);padding:2px 0 2px 16px}.principles h3{margin:0 0 4px;font-size:1.1rem}.principles p{margin:0;color:var(--muted)}.meta,.status,.num,.learn-kicker,.facts b{text-transform:none;letter-spacing:0}.cards li{border-top-width:1px;border-top-color:var(--line)}.cards li.wide,.cards.qp li.qp-main{border-top:4px solid var(--pollen)}
+.cards.bereiche{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.bereiche .bl{margin:.6em 0 0;padding-left:1.1em}.cards.bereiche .bl li{border:0;background:none;padding:0;margin:.25em 0}@media(max-width:760px){.cards.bereiche{grid-template-columns:1fr}}h3.fgroup{margin:2.2em 0 .4em}
+</style>
+<style>.qp-price{font-size:1.05rem;margin:10px 0 0}.qp-price strong{color:var(--pollen)}</style>
+<style>.pilot-card .themes{margin:8px 0 14px;padding-left:1.2em}.pilot-price{font-size:1.15rem;margin:10px 0 4px}.pilot-price strong{color:var(--pollen)}.cta-row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:16px 0 0}.cta-row .cta{margin-top:0}.link2{font-weight:700}.hero-text h1{margin:6px 0 12px;font-size:clamp(1.65rem,4.6vw,2.5rem);line-height:1.12;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal}.hero-text .brand{font-size:1.1rem;margin:0 0 4px}.ex-label{color:var(--pollen);font-weight:700}.hero-text .sub+.sub{margin-top:10px}.kernsatz{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--pollen);font-size:1.12rem;font-weight:700;line-height:1.4}</style>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"/>
+<style>.anfrage{max-width:760px;margin:12px 0 24px}.anfrage .af-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 18px}.anfrage p{margin:0 0 14px}.anfrage label,.anfrage legend{display:block;font-weight:700;margin:0 0 6px}.anfrage .opt{font-weight:400;color:var(--mb-muted)}.anfrage input[type=text],.anfrage input[type=email],.anfrage input[type=tel],.anfrage input[type=number],.anfrage textarea{width:100%;box-sizing:border-box;font:inherit;color:var(--mb-text);background:var(--mb-card);border:1px solid var(--mb-line);border-radius:10px;padding:10px 12px}.anfrage input:focus,.anfrage textarea:focus{outline:2px solid var(--mb-accent);outline-offset:1px}.anfrage input[aria-invalid=true],.anfrage textarea[aria-invalid=true]{border-color:#f87171}.anfrage fieldset{border:0;padding:0;margin:0 0 14px}.anfrage .af-radio{display:inline-flex;gap:6px;align-items:center;font-weight:400;margin:4px 18px 0 0}.anfrage .af-check label{font-weight:400;display:flex;gap:10px;align-items:flex-start}.anfrage .af-check input{margin-top:5px}.anfrage .af-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.anfrage button[disabled]{opacity:.6;cursor:wait}.anfrage .cf-turnstile{margin:0 0 14px}.af-status{font-weight:700;min-height:1.4em}.af-status.ok{color:#4ade80}.af-status.err{color:#f87171}</style>
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI for one specific task in your team | Berning AI">
+<meta property="og:description" content="Company pilot by Berning AI: in two hours, your office, administrative or commercial team tries out AI on a recurring task, develops a template with checking instructions and takes stock after four weeks. On request, online or in and around Lingen (Ems), Germany.">
+<meta property="og:url" content="https://berningai.com/berning-ai/en/">
+<meta property="og:image" content="https://berningai.com/berning-ai/assets/berning-ai-og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/js/posthog.min.js" defer></script><script src="/assets/js/statistik.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Berning AI","url":"https://berningai.com/berning-ai/en/","description":"AI pilot workshops and support for teams in small and medium-sized companies.","founder":{"@type":"Person","name":"Michael Berning","url":"https://berningai.com/en/profile/"},"email":"kontakt@michaelberning.com","telephone":"+49 152 53335603","address":{"@type":"PostalAddress","streetAddress":"Gymnasialstraße 5","postalCode":"49808","addressLocality":"Lingen (Ems)","addressCountry":"DE"},"areaServed":["Emsland","Grafschaft Bentheim","Osnabrück","Germany"]}
+</script>
+</head>
+<body>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/en/" aria-label="Michael Berning – home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Berning AI</small></span></a><span class="mb-nav"></span><div class="mb-actions"><div class="mb-langs" role="group" aria-label="Language"><a href="/berning-ai/" lang="de" hreflang="de">DE</a><a href="/berning-ai/en/" lang="en" hreflang="en" aria-current="page">EN</a><a href="/berning-ai/es/" lang="es" hreflang="es">ES</a></div><a class="mb-home" href="/en/profile/">About me</a><a class="mb-btn" href="#kontakt">Contact</a></div></div></header>
+<main>
+<div class="banner"><div class="hero-text">
+<p class="brand">Berning <span>AI</span></p>
+<h1>AI for one specific task in your team</h1>
+<p class="kernsatz">I help office teams in small and medium-sized companies use AI in their everyday work and check the results themselves.</p>
+<p class="sub">In a two-hour pilot workshop, your team tries out AI on a recurring office task. It develops a template for its own everyday work and practises checking the AI results.</p>
+<p class="sub">Beforehand, we agree together how you will recognise the benefit, for example by processing time or the amount of rework. After four weeks, we check it in the follow-up talk.</p>
+<p class="cta-row"><a class="cta" href="#anfrage">Request a pilot talk</a> <a class="link2" href="#pilot">See process and price</a> <a class="link2" href="/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219" target="_blank" rel="noopener">Prompt guide (PDF in German, free)</a></p>
+</div>
+<div class="hv-wrap"><button type="button" class="hero-video" data-open-video aria-label="Play video: The company pilot in 40 seconds, with music"><video class="hv-intro" muted loop playsinline preload="none" poster="/berning-ai/assets/berning-ai-intro-poster.jpg?v=20261223" width="1280" height="720" aria-hidden="true"><source src="/berning-ai/assets/berning-ai-intro.mp4?v=20261223" type="video/mp4"></video><span class="hv-play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></span><span class="hv-cap">The company pilot in 40 seconds <small>Video with music, works without sound too</small></span></button><button type="button" class="hv-pause" aria-label="Pause animation" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="p1" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="p2" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button></div>
+</div>
+
+<h2 id="stufen">Two offers: test first, then introduce</h2>
+<p>You start with the company pilot for one team. If it proves useful, the next step is introducing AI in the team.</p>
+<p><b>Who it is for:</b> office, administrative and commercial teams in small and medium-sized companies that are allowed to use an AI tool or want to introduce one.<br><b>Not for:</b> technical implementation or programming of software, legal advice, or training unrelated to a task from everyday work.</p>
+<ol class="path">
+<li><b>Test</b><span><a href="#pilot">Company pilot</a> with one team, 2 hours</span></li>
+<li><b>Introduce</b><span><a href="#einstieg">Introducing AI in the team</a>, 4 to 6 weeks</span></li>
+</ol>
+
+<h2 id="pilot">The company pilot</h2>
+<div class="qp-intro pilot-card">
+<p class="learn-kicker">Pilot workshop · 2 hours</p>
+<h3 class="learn-claim">AI in the office – one team, one workflow</h3>
+<ul class="themes">
+<li>For office, administrative and commercial teams.</li>
+<li>Two hours, online or on site. There are no travel costs within 30&nbsp;km of Lingen; for longer distances we agree the travel costs in advance.</li>
+<li>Beforehand, we briefly clarify the task and the AI tool your company has approved, for example ChatGPT.</li>
+<li>Your team brings along a recurring task, for example turning meeting notes into a task list.</li>
+<li>The result is a template tried out in the workshop, with specific checking instructions for your team.</li>
+<li>After four weeks there is a 45-minute follow-up talk, online: Is the team using the template? What has changed in the workflow? Where is support still needed? The follow-up talk is included in the price.</li>
+</ul>
+<p class="pilot-price">Price: <strong>€750 per team</strong></p>
+
+<p class="note pilot-ref">The first three teams pay €450 if the result may be published as a case study. The first pilots take place from January 2027.</p>
+
+<p class="note">No VAT is charged in accordance with section 19 of the German VAT Act (§ 19 UStG).</p>
+<p class="cta-row"><a class="cta" href="#anfrage">Request a pilot talk</a></p>
+</div>
+
+<figure class="bai-fig"><img src="/berning-ai/assets/workshops/pilotworkshop.webp" width="1152" height="864" alt="A team sits at a meeting table with laptops while the trainer explains at a flipchart; the screen shows a German title about easing recurring office tasks." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure>
+<h3>How the pilot works</h3>
+<ol class="path">
+<li><b>Preliminary talk</b><span>A short conversation: which team, which task, which approved AI tool? We define which material may be used.</span></li>
+<li><b>Pilot workshop, 2 hrs</b><span>The team tries out AI on the task it has brought along, builds a template from it and practises checking the results.</span></li>
+<li><b>Follow-up talk after four weeks</b><span>45 minutes, online. We look together at whether the template is being used in everyday work, what has changed in the workflow and where support is still needed.</span></li>
+</ol>
+<blockquote><span class="ex-label">Example workflow:</span> After a team meeting there are bullet-point notes. The template instructs the AI to turn them into a task list with responsibilities and deadlines. The checking instructions define what a person checks before it is sent, for example whether every task comes from the notes and none has been made up. The example is for illustration. In the workshop we work with sample material without customer or personal data.</blockquote>
+<p class="note">Assessing and approving the AI results remains with your team. The pilot is a small-scale test, not yet an approval for regular operation.</p>
+
+<p class="note">I run the pilot myself. All credentials: <a href="/berning-ai/referenzen/">References (in German)</a>.</p>
+
+
+<p class="note" id="ergebnisse">The results of the pilots will appear here as soon as the companies have approved them.</p>
+
+
+<h2 id="einstieg">After the pilot: introducing AI in the team</h2>
+<p>If the template proves itself in everyday work and your team wants more, we discuss the introduction in the follow-up talk. Teams that want further support after that can add a <a href="#quartalspakete">quarterly package</a> (from €2,900 per team, the pilot price is credited).</p>
+<ul class="cards fp">
+<li class="fp-main"><span class="meta">4–6 weeks · support · from €1,900 per team</span><h3>Introducing AI in the team</h3>
+<p>A short needs assessment with management, one training day and two online consultation sessions after two and six weeks. A short competence check before and after. Concerns such as “Will it replace me?”, “No time for that” or “It makes mistakes” are discussed openly and get a specific answer.</p>
+<p class="res">Result: the team’s own prompt collection, team rules and a report for management showing what has been taken up in everyday work.</p></li>
+</ul>
+
+<h2 id="formate">Further formats on request</h2>
+<p class="dlnote" style="margin-bottom:18px">Detailed descriptions with process, result and material: <a href="/berning-ai/workshop-formate-berning-ai.pdf?v=20261216" target="_blank" rel="noopener">Berning AI workshop formats (PDF in German, 13 pages)</a> · For schools, learners and adult education: <a href="/education/angebote/ki-kompetenz-workshops/">AI competence workshops in education (in German)</a></p>
+<p>Every workshop follows a process grounded in the science of learning.</p>
+<details class="more" id="alle-formate"><summary>See further formats, keynote talk and quarterly packages</summary>
+<p class="note"><b>For networks and events:</b> keynote talk “AI in the office – what really saves time” (60 min.), for example for chamber of commerce meetings or business networking groups. Price on request by <a href="mailto:kontakt@michaelberning.com?subject=Enquiry%3A%20keynote%20talk%20AI%20in%20the%20office">email</a>.</p>
+<p class="bai-bildung">For trainers of apprentices in your company: <a href="/education/angebote/ki-kompetenz-workshops/#erwachsenenbildung">AI in vocational training (3 hrs, in German)</a>. Designing assignments so that apprentices think and learn for themselves with AI.</p>
+<figure class="bai-fig"><img src="/berning-ai/assets/workshops/set-allgemein.webp" width="1152" height="864" alt="“AI competence in practice” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure>
+<h3 id="verankern">Embedding AI in the company</h3>
+<ul class="cards">
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/ki-champions.webp" width="1152" height="868" alt="An employee shows two team members something on her laptop; both watch and take notes." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">2 × ½ day, enabling · price on request</span><h3>Training AI champions</h3><p>For team members who are to pass on AI skills in the team: deeper use in their own workflows, maintaining prompt standards, answering questions from the team and leading short learning units themselves.</p><p class="res">Result: champions with their own set of methods and a plan for how they support their team.</p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/ki-regeln.webp" width="1152" height="868" alt="Flipchart with three drawn symbols, traffic light, person and tick; a hand adds the tick with a marker." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">3 hrs, embedding · price on request</span><h3>AI rules and responsibility</h3><p>Which obligations under the EU AI Act apply to your applications, what does data protection require, who gives approval? Instead of long policies, you get a few clear rules: when does a rule apply, who is responsible, how is compliance documented?</p><p class="res">Result: a one-sheet set of rules for using AI and an overview of the tools in use.</p><p class="note">Not legal advice; if necessary, consult your data protection or legal advisers.</p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/set-strategie.webp" width="800" height="600" alt="“Developing an AI strategy” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">½ day, strategy · price on request</span><h3>Developing an AI strategy</h3><p>For managing directors and managers: deriving an AI strategy from the company strategy. Where is value created, what are the risks, which metrics do we use to measure success, and in what order do we proceed?</p><p class="res">Result: a one-page draft strategy with a roadmap for the next steps.</p></li>
+</ul>
+<h3>Further formats</h3>
+<ul class="cards">
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/strategie-roadmap-wand.webp" width="800" height="600" alt="Four people arrange sticky notes on a wall with the columns vision, EU AI Act, use cases, piloting and training." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">½ day, orientation, assessment · price on request</span><h3>Finding and assessing AI projects</h3><p>For management and key people: assess AI maturity, collect ideas (automate, support, create something new) and rank them by benefit and feasibility. Plus the questions that are often forgotten: Is the data available? Buy or build? For the first project we separate baseline, target and actually measured effect, state costs and assumptions openly and include the time for human checking and rework. A target is not yet a success.</p><p class="res">Result: a prioritised list with profiles of the first two to three projects, a measurement plan for the first one and a decision paper for management.</p><p class="note">Fully developed as a 180-minute workshop for office and administration: <a href="/berning-ai/use-case-werkstatt/">Use case workshop (in German)</a>.</p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/prompt-karten.webp" width="800" height="600" alt="Hands with work cards on prompt formula, context and role next to a notebook and tablet." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">3–4 hrs, getting started · price on request</span><h3>AI in everyday work</h3><p>What AI can and cannot do, a comparison of the most important tools and first applications using tasks from participants’ own jobs.</p><p class="res">Result: everyone goes home with tried-and-tested use cases from their own everyday work.</p><p class="note">Shorter and tailored to a single workflow: the <a href="#pilot">company pilot</a> (2 hrs).</p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/set-ki-kompetenz.webp" width="800" height="600" alt="“AI literacy for employees” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">½ day, EU AI Act · price on request</span><h3>AI literacy for employees</h3><p>The EU AI Act requires companies to promote the AI literacy of their employees (Art. 4, amended by Regulation (EU) 2026/1744). The workshop covers fundamentals, risks and practice with participants’ own tasks. This workshop is not legal advice.</p><p class="res">Result: team rules, a short practical task as evidence of competence and a confirmation of attendance. Attendance alone is not yet evidence.</p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/set-prompt-werkstatt.webp" width="800" height="600" alt="“Prompt workshop” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">3 hrs, practice · price on request</span><h3>Prompt workshop</h3><p>Write good instructions using a fixed structure (role, task, context, format, audience, tone), check results for facts, completeness and bias, and improve them. Draft with one AI, critique with a second, decision by a person.</p><p class="res">Result: the team’s own prompt library, every template tested and labelled with its purpose and checking instructions.</p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/set-werkzeuge.webp" width="800" height="600" alt="“Choosing tools responsibly” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">2 hrs, selection · price on request</span><h3>Choosing tools responsibly</h3><p>What data does a project need, is a standard product enough or does it need adapting, and what do data protection and data sovereignty mean? Tools are checked against the same criteria, not against advertising promises.</p><p class="res">Result: a list of criteria and a reasoned shortlist.</p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/set-qualifizierung.webp" width="800" height="600" alt="“Planning AI training” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">Workshop or consulting, staff development · price on request</span><h3>Planning AI training</h3><p>Competence instead of attendance: define learning objectives for each role, plan the effort and include observable evidence of competence instead of mere certificates of attendance. Plus refreshers when tools and rules change.</p><p class="res">Result: a training plan for the company with evidence for each role.</p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/set-projektwerkstatt.webp" width="800" height="600" alt="“AI project workshop” material set: workbook with Berning AI logo, work cards, notebook and tablet on a wooden table." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">3 sessions, support · price on request</span><h3>AI project workshop</h3><p>For teams with a specific project: plan a clearly defined use case from idea to decision, with assumed benefits, metrics, data, rules and introduction. This includes the approach, capacity, risks and acceptance. AI helps with plans, minutes and status reports; the project lead has to decide.</p><p class="res">Result: a project proposal ready for decision, with milestones, risks and acceptance criteria, presented to management.</p></li>
+</ul>
+<div id="quartalspakete">
+<h3>AI quarterly packages: the process and the three packages</h3>
+<div class="qp-intro">
+<p class="learn-kicker">12 weeks of AI training and practical support</p>
+<p class="learn-claim">Embedding AI in everyday work</p>
+<p>How can your team make good use of AI for customer enquiries, meeting minutes or internal instructions? Together we select typical tasks from your company. Your employees practise with an AI tool your company has approved and with sample material without customer or personal data. They check the results and develop templates for recurring tasks. In the closing talk we record which applications have proved useful in everyday work and where the team still needs support.</p>
+<p class="sub">For managing directors, HR development and team leads in small and medium-sized companies, especially for office, administrative and commercial teams. The sessions take place online, times by arrangement.</p>
+</div>
+
+<figure class="bai-fig"><img src="/berning-ai/assets/workshops/team-einfuehrung.webp" width="1152" height="864" alt="Three employees work on a shared task at a table with laptop, tablet, work cards and notes." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure>
+<h3>How the twelve weeks work</h3>
+<ol class="path">
+<li><b>Before the start</b><span>In the preliminary talk we clarify the goal, the team and the approved AI tool. We define which data may be used and how you will recognise success at the end.</span></li>
+<li><b>Weeks 1–3</b><span>Select tasks from your everyday work and lay the foundations: What can the tool do, what may be entered, how do we check results?</span></li>
+<li><b>Weeks 4–8</b><span>Practise and try things out on the selected tasks. We clarify questions from real work in the support sessions.</span></li>
+<li><b>Weeks 9–12</b><span>Evaluate: What does the team continue to use, what not, and where is support still needed?</span></li>
+</ol>
+
+<h3>Three packages</h3>
+<ul class="cards qp">
+<li class="wide qp-main"><figure class="kit"><img src="/berning-ai/assets/workshops/paket-ki-assistent.webp" width="1152" height="868" alt="An employee works at a laptop and ticks off an item on a printed checklist." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">Core offer, for teams with some AI experience</span><h3>AI assistant in everyday work</h3>
+<p><strong>Who it is for:</strong> an office or administrative team that has already tried out AI and now wants to use it reliably for recurring tasks.</p>
+<p><strong>Scope:</strong> two three-hour workshops, two online consultation sessions, one joint evaluation.</p>
+<p class="res"><strong>Result:</strong> up to three reusable templates for real work tasks, each with its purpose and checking instructions. In the evaluation, the team checks which of them it will continue to use in everyday work.</p>
+
+<p class="qp-price">Price: <strong>€5,900 per team</strong></p></li>
+<li><figure class="kit"><img src="/berning-ai/assets/workshops/paket-ki-start.webp" width="1152" height="868" alt="A smiling woman takes part in an online workshop on her laptop; several participants can be seen on the screen." loading="lazy" decoding="async"><figcaption>Illustrative image, created with AI</figcaption></figure><span class="meta">Getting started, for teams with little AI experience</span><h3>AI start for teams</h3>
+<p><strong>Who it is for:</strong> a team that wants to get to know AI safely and use it to solve its first own tasks.</p>
+<p><strong>Scope:</strong> two 90-minute online workshops, one supervised practical task per person, one closing session.</p>
+<p class="res"><strong>Result:</strong> The team has tried out two typical tasks with AI and receives a checklist for checking AI results. The completed practical task shows what each person can do. I document content, scope and participants so that you can use the document for your records on AI literacy under Art.&nbsp;4 of the EU AI Act.</p>
+
+<p class="qp-price">Price: <strong>€2,900 per team</strong></p></li>
+<li><figure class="kit doc"><img src="/berning-ai/assets/bilder/use-case-matrix.webp" width="900" height="948" alt="Worksheet with an assessment by benefit and effort and a matrix with the fields quick win, strategic case, on the side and leave it." loading="lazy" decoding="async"><figcaption>Example from the workshop material (in German)</figcaption></figure><span class="meta">Find and try out a use case</span><h3>AI potential and agents in the company</h3>
+<p><strong>Who it is for:</strong> a department that wants to find, assess and try out a specific AI use case.</p>
+<p><strong>Scope:</strong> one workshop to identify potential, one practical training session, two support sessions.</p>
+<p class="res"><strong>Result:</strong> a prioritised list of AI use cases, a tried-out workflow for one selected case with a before-and-after comparison and a short basis for deciding on further use.</p>
+
+<p class="qp-price">Price: <strong>€8,500 per team</strong></p></li>
+</ul>
+
+<details class="more"><summary>AI potential and agents: the process in detail</summary>
+<figure class="bai-fig doc"><img src="/education/angebote/ki-kompetenz-workshops/bilder/ergebnis-46.webp" width="1000" height="1036" alt="Completed pilot profile “Extracting invoice data” with starting point, solution idea, assessment in the matrix, proof of concept and ready check." loading="lazy" decoding="async"><figcaption>Example: pilot profile from the workshop material (in German), with a fictitious sample company</figcaption></figure>
+
+<ol class="path">
+<li><b>Weeks 1–3: select</b><span>Record up to three workflows, assess them by benefit, effort and risks and select one use case for the pilot. For this workflow we record the baseline, such as today’s processing time.</span></li>
+<li><b>Weeks 4–8: try out</b><span>Try out the selected workflow with sample material in an approved AI tool and give reasons whether a template, an assistant or a multi-step agent is suitable.</span></li>
+<li><b>Weeks 9–12: evaluate</b><span>Measure the pilot against a success criterion agreed beforehand and compare it with the baseline, for example in processing time, completeness or rework.</span></li>
+</ol>
+<ul class="themes">
+<li><strong>Template:</strong> a checked instruction for a recurring task that employees start themselves.</li>
+<li><strong>Assistant:</strong> an AI assistant with fixed instructions and approved documents that provides support in conversation.</li>
+<li><strong>Agent:</strong> works through several steps one after another. Beforehand we define which information it may use, which steps it takes over and at which point your team checks and approves.</li>
+</ul>
+<p>The pilot usually produces a template or an assistant. We try out a multi-step agent if your approved tool allows this without a connection to your systems. Otherwise we record in an agent outline which information it would use, which steps it would take over and where your team would check. The outline is part of the basis for decision.</p>
+<blockquote><strong>Example workflow: checking tender documents.</strong> An agent records the requirements from a call for tenders, compares them with approved evidence from your company and marks open points. A person checks these points, and your team decides what goes into the bid. The example is for illustration.</blockquote>
+<p class="qp-limit"><strong>Pilot, not operation:</strong> The package ends with a tried-out workflow and a basis for decision. The pilot runs with sample material in an AI tool that has already been approved. Connections to your systems, technical operation and further implementation are not included and are offered separately if needed. A successful pilot is not yet an approval for regular operation.</p>
+</details>
+
+<h3>Price and getting started</h3>
+<p>Would you like to try it out first? The two-hour <a href="#pilot">company pilot</a> is the smallest starting point: one team, one workflow. For fundamentals with the whole team, the individual workshop <a href="#formate">AI in everyday work</a> (3–4 hrs) is suitable. A quarterly package can follow either of them.</p>
+<p class="note">All prices are per team, without VAT in accordance with section 19 of the German VAT Act (§ 19 UStG). After a company pilot, I credit the pilot price towards a quarterly package. For the individual workshop formats I quote the price on request, because duration and preparation depend on your team and your tasks.</p>
+<p><a class="cta" href="mailto:kontakt@michaelberning.com?subject=Enquiry%3A%20quarterly%20package%20or%20workshop%20Berning%20AI">Request a package or workshop</a></p>
+</div>
+</details>
+
+<p class="bai-bildung" id="bildung"><span id="bereiche"></span><a href="https://berningai.com/education/en/#angebote">Do you work in education? Go to the offers for schools, learners and adult education.</a></p>
+
+<h2 id="kontakt">Contact and enquiry</h2>
+<p>I live in Lingen (Ems) and work with companies and organisations in Emsland, in Grafschaft Bentheim, in the Osnabrück area and online across Germany.</p>
+<h3 id="anfrage">Request the company pilot</h3>
+<p>Please fill in the short form. I will get back to you within two working days, then we arrange a time for the short preliminary talk. Fields marked * are required.</p>
+<form class="anfrage" id="anfrage-form" method="post" action="/berning-ai/anfrage" novalidate>
+<div class="af-grid">
+<p><label for="af-name">Your name *</label><input id="af-name" name="name" type="text" required maxlength="120" autocomplete="name"></p>
+<p><label for="af-firma">Company *</label><input id="af-firma" name="firma" type="text" required maxlength="160" autocomplete="organization"></p>
+<p><label for="af-email">Email *</label><input id="af-email" name="email" type="email" required maxlength="200" autocomplete="email"></p>
+<p><label for="af-tel">Phone <span class="opt">(optional)</span></label><input id="af-tel" name="telefon" type="tel" maxlength="60" autocomplete="tel"></p>
+<p><label for="af-team">Team or department *</label><input id="af-team" name="team" type="text" required maxlength="160" placeholder="e.g. inside sales"></p>
+<p><label for="af-groesse">Number of people (approx.) *</label><input id="af-groesse" name="groesse" type="number" required min="1" max="500" inputmode="numeric"></p>
+</div>
+<p><label for="af-aufgabe">Which recurring task would the team like to try out with AI? *</label><textarea id="af-aufgabe" name="aufgabe" required minlength="10" maxlength="2000" rows="4" placeholder="e.g. turning meeting notes into a task list"></textarea></p>
+<div class="af-grid">
+<p><label for="af-zeitraum">Preferred period *</label><input id="af-zeitraum" name="zeitraum" type="text" required maxlength="160" placeholder="e.g. February 2027, mornings"></p>
+<fieldset><legend>Online or on site? *</legend>
+<label class="af-radio"><input type="radio" name="format" value="Online" required> Online</label>
+<label class="af-radio"><input type="radio" name="format" value="Vor Ort"> On site</label>
+<label class="af-radio"><input type="radio" name="format" value="Noch offen"> Not decided yet</label></fieldset>
+</div>
+<p><label for="af-nachricht">Is there anything else I should know? <span class="opt">(optional)</span></label><textarea id="af-nachricht" name="nachricht" maxlength="2000" rows="3"></textarea></p>
+<p class="af-hp" aria-hidden="true"><label for="af-website">Please leave empty</label><input id="af-website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+<input type="hidden" id="af-t" name="t" value="">
+<input type="hidden" name="sprache" value="en">
+<div id="af-turnstile" data-language="en" data-size="flexible" data-theme="auto"></div>
+<p class="af-check"><label><input type="checkbox" name="datenschutz" value="ja" required><span>I agree to my details being processed to handle the enquiry. More in the <a href="/datenschutz.html#kontakt">privacy policy (in German)</a>. *</span></label></p>
+<p><button class="cta" type="submit">Send enquiry</button></p>
+<p class="af-status" id="af-status" role="status" aria-live="polite"></p>
+</form>
+<p>Questions about Berning AI? Call me: <a href="tel:+4915253335603">+49 152 53335603</a>. Or write to me on <a href="https://www.linkedin.com/in/michael-berning-01328186/">LinkedIn</a>.</p>
+<p class="note">Email: <a href="mailto:kontakt@michaelberning.com?subject=Question%20about%20Berning%20AI">kontakt@michaelberning.com</a>.</p>
+<p class="note">Slides and worksheets for participants and clients of my workshops can be found in the <a href="/berning-ai/material/">internal area (in German)</a>.</p>
+
+<h2>About me</h2>
+<img class="portrait" src="/assets/img/michael-berning-linkedin.jpg" width="400" height="400" alt="Portrait of Michael Berning" loading="lazy" decoding="async">
+<p class="lead">I am Michael Berning. I hold a Master of Education and have worked in education since 2016: in schools, in adult education and as a BAMF-approved teacher of German as a foreign and second language. In November 2026 I attended the AI Manager certificate course of the German Chamber of Commerce and Industry (IHK); completion is planned for January 2027. It covered AI strategy, use cases, data, law, project management and change, in other words how AI is actually introduced in companies.</p>
+<p>I use AI myself every day: with ChatGPT, Claude and Claude Code I develop learning material and my own learning apps. In doing so I have learned where AI saves time and where you have to look closely. That is the experience I want to pass on in my workshops.</p>
+
+<div class="clear"></div>
+<h2 id="arbeitsproben">Guides, tools and work samples</h2>
+<p>What already exists, free to view. Each entry says how far along it is. The materials are in German.</p>
+<p><a href="/berning-ai/checkliste-ki-ergebnisse-pruefen.pdf">Checklist: check AI results before they go out (PDF in German, 1 page, free)</a></p>
+<ul class="cards">
+<li class="wide"><span class="meta">Guide · free · December 2026</span><h3>Good prompting in 10 steps</h3>
+<p>Ten steps to prompts with reliable results, each with an example and a practical task. Plus templates for office and administration. Tool-neutral, 22 pages, A5.</p>
+<p><a class="cta" href="/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219" target="_blank" rel="noopener">Download the prompt guide (PDF in German, 0.8 MB)</a></p></li>
+<li><span class="meta">Online tool · tested in the browser, not yet tried out in a workshop</span><h3>Check without AI</h3>
+<p>The end of every workshop: answer alone, view the solution, evaluate yourself. The anonymous survey only records whether the target value has been reached (1 or 0).</p>
+<p><a href="https://berningai.com/education/check/">View the checks (in German)</a></p></li>
+<li><figure class="kit shot"><img src="/education/assets/shots/work-ki-schulung-szenario.jpg" width="880" height="550" alt="Start screen of the decision scenario “We need AI training! Or do we?” (in German)" loading="lazy" decoding="async"></figure><span class="meta">Decision scenario · approx. 5 min. · not yet tried out with learners</span><h3>“We need AI training! Or do we?”</h3>
+<p>This is how I work: before I plan a workshop, I clarify what it should change in everyday work. In the scenario, a managing director wants immediate training for everyone. In four conversations and three decisions you find out what the team needs.</p>
+<p><a href="https://berningai.com/education/ki-schulung-szenario/">Try the scenario (in German)</a></p></li>
+</ul>
+<p class="note">Guides, tools, learning apps and teaching material for education can be found at <a href="https://berningai.com/education/en/#arbeitsproben">Berning Education</a>.</p>
+
+<h2 id="hintergrund">Background and method</h2>
+<p>How I work, what studies on AI use show, how we measure success and which legal framework applies.</p>
+<p><a class="cta" href="/berning-ai/methode/">Read background and method (in German)</a></p>
+<p class="note">To pass on: <a href="/assets/projekte/berning-ai-praesentation.pdf?v=20261214" target="_blank" rel="noopener">Short presentation (PDF in German, 10 slides)</a> · <a href="/assets/projekte/berning-ai-konzept.pdf?v=20261214" target="_blank" rel="noopener">Concept (PDF in German, 9 pages)</a></p>
+
+</main>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/berning-ai/en/">Berning AI</a><a href="/en/profile/">About me</a><a href="/education/en/">Berning Education</a><a href="/berning-ai/referenzen/">References (in German)</a><a href="/quellen/en/">Links &amp; sources</a><a href="/berning-ai/material/">Internal area (in German)</a><a href="/impressum">Legal notice (in German)</a><a href="/datenschutz">Privacy (in German)</a></nav></div></footer>
+<script>(function(){function o(){var h=location.hash;if(!h)return;var t;try{t=document.querySelector(h)}catch(e){return}if(!t)return;var d=t.matches("details")?t:t.closest("details"),c=false;while(d){if(!d.open){d.open=true;c=true}d=d.parentElement&&d.parentElement.closest("details")}if(c)t.scrollIntoView()}addEventListener("hashchange",o);o()})();</script>
+<script>(function(){var v=document.querySelector(".hv-intro");if(!v||!window.matchMedia||matchMedia("(prefers-reduced-motion: reduce)").matches)return;v.preload="auto";function start(){var p=v.play();if(p&&p.catch)p.catch(function(){})}start();var b=document.querySelector(".hv-pause"),aus=false;if(b){b.hidden=false;b.addEventListener("click",function(){aus=!aus;aus?v.pause():start();b.classList.toggle("aus",aus);b.setAttribute("aria-label",aus?"Play animation":"Pause animation")})}addEventListener("DOMContentLoaded",function(){var d=document.getElementById("video");if(d&&window.MutationObserver)new MutationObserver(function(){d.open?v.pause():aus||start()}).observe(d,{attributes:true,attributeFilter:["open"]})})})();</script>
+<dialog id="video" class="vid" aria-labelledby="vid-title"><div class="vid-inner"><div class="vid-head"><h2 id="vid-title">The company pilot in 40 seconds</h2><button type="button" data-close>Close</button></div><video controls playsinline preload="none" poster="/berning-ai/assets/berning-ai-promo-en-poster.jpg?v=20261223" width="1920" height="1080"><source src="/berning-ai/assets/berning-ai-promo-en.mp4?v=20261223" type="video/mp4"></video><p class="vid-note">With music, works without sound too. Animation and music created with AI support.</p><details class="vid-text"><summary>Content as text</summary><p>The meeting is over, what remains is a pile of notes. AI turns them into a task list. Your team checks every result: five entries are correct, the entry “Book trade fair stand” is not in the notes. The AI made it up, the team removes it. The thinking step stays with people.</p><p>The company pilot for office teams: two hours, one team, one workflow, online or on site. After four weeks there is a follow-up talk, 45 minutes online: Is your team using the template?</p><p>Berning AI, Lingen (Ems), berningai.com/berning-ai/en. The example is for illustration.</p></details></div></dialog>
+<script>(function(){[].slice.call(document.querySelectorAll("[data-open-video]")).forEach(function(b){var dlg=document.getElementById(b.getAttribute("data-open-video")||"video"),v=dlg&&dlg.querySelector("video");if(!dlg)return;b.addEventListener("click",function(e){e.preventDefault();if(dlg.showModal){dlg.showModal();v.play().catch(function(){})}else{location.href=v.querySelector("source").src}})});[].slice.call(document.querySelectorAll("dialog.vid")).forEach(function(dlg){var v=dlg.querySelector("video");dlg.addEventListener("close",function(){v.pause()});dlg.querySelector("[data-close]").addEventListener("click",function(){dlg.close()});dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()})})})();</script>
+<script>(function(){var h=location.hash;if(h==="#formate-bildung"||h==="#bereiche"){location.replace("https://berningai.com/education/en/#angebote")}})();</script>
+<script>(function(){var f=document.getElementById("anfrage-form");if(!f||!window.fetch)return;var st=document.getElementById("af-status"),btn=f.querySelector("button[type=submit]");if(/[?&]anfrage=ok/.test(location.search)){st.textContent="Thank you, your enquiry has arrived. I will get back to you within two working days.";st.className="af-status ok"}f.addEventListener("submit",function(e){e.preventDefault();var bad=null;[].slice.call(f.elements).forEach(function(el){if(!el.name||el.name==="website")return;var ok=el.checkValidity();if(el.type!=="radio"&&el.type!=="checkbox")el.setAttribute("aria-invalid",ok?"false":"true");if(!ok&&!bad)bad=el});if(bad){st.textContent="Please fill in all required fields and check the email address.";st.className="af-status err";bad.focus();return}btn.disabled=true;st.textContent="Sending …";st.className="af-status";fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(x){if(x.ok){f.reset();st.textContent="Thank you, your enquiry has arrived. I will get back to you within two working days.";st.className="af-status ok"}else{st.textContent=(x.d&&x.d.fehler)||"Unfortunately, that did not work. Please write to me at kontakt@michaelberning.com.";st.className="af-status err"}}).catch(function(){st.textContent="Unfortunately, that did not work. Please write to me at kontakt@michaelberning.com.";st.className="af-status err"}).then(function(){btn.disabled=false;if(window.turnstile&&f.querySelector(".cf-turnstile"))try{turnstile.reset(f.querySelector(".cf-turnstile"))}catch(e){}})})})();</script>
+</body>
+</html>

@@ -176,6 +176,34 @@ TEXT = {
 GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(und|der|die|das|für|mit|ich|nicht|auf|eine?|zur|bei)\b')
 
 
+# Imagevideo mit übersetzter Schrift: steht nur auf /es/ und /en/, die deutsche Fassung liegt auf der Startseite
+FILM_CSS = """<style>.film .film-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#050505;border:1px solid var(--line);border-radius:18px}.film .film-n{margin:12px 0 0;font-size:.95rem;color:#a1a1aa}.film details{margin:8px 0 0;max-width:760px;color:#a1a1aa}.film summary{cursor:pointer;color:#ff8a3d;font-weight:700;padding:6px 0}.film details p{margin:8px 0 0}</style>"""
+FILM = {
+    "es": dict(eyebrow="Vídeo", title="En 60 segundos", label="Vídeo de presentación de Michael Berning, 60 segundos, con música y sin voz",
+        note="Con música, se entiende también sin sonido. Animación y música creadas con apoyo de IA.", sum="Contenido en texto",
+        text=["La IA da respuestas. ¿Quién las revisa? Usar la IA sin delegar el pensamiento.",
+              "Berning AI, para empresas: Las notas se convierten en tareas. Su equipo revisa cada resultado y descarta una tarea que no es correcta. Un equipo, un proceso, dos horas: el piloto para empresas, online o presencial.",
+              "Berning Education, para escuelas y educación: Un cubo sube seis escalones a saltos: comprender, probar, comprobar, reflexionar, aplicar, transferir. Aprender con IA. Saber hacerlo sin ella.",
+              "Usar la IA. Revisar resultados. Seguir siendo capaz. La responsabilidad sigue siendo humana."]),
+    "en": dict(eyebrow="Video", title="In 60 seconds", label="Introductory video by Michael Berning, 60 seconds, with music and without speech",
+        note="With music, works without sound too. Animation and music created with AI support.", sum="Content as text",
+        text=["AI gives answers. Who checks them? Use AI without giving up thinking.",
+              "Berning AI, for businesses: Your notes become a task list. Your team checks every result and removes an item that is wrong. One team, one workflow, two hours: the company pilot, online or on site.",
+              "Berning Education, for schools and education: A cube jumps up six steps: understand, try out, check, reflect, apply, transfer. Learn with AI. Do it without.",
+              "Use AI. Check results. Stay competent. Responsibility stays with people."]),
+}
+
+
+def film(folder):
+    f = FILM[folder]
+    v = "20261223"
+    text = "".join(f"<p>{t}</p>" for t in f["text"])
+    return (f'<!-- FILM -->\n<section id="film" class="film" aria-labelledby="film-title">{FILM_CSS}\n  <div class="wrap">\n'
+            f'    <div class="sec-head" style="margin-bottom:28px"><p class="eyebrow">{f["eyebrow"]}</p><h2 id="film-title" class="h-display">{f["title"]}</h2></div>\n'
+            f'    <video class="film-v" controls playsinline preload="none" poster="/assets/video/imagevideo-{folder}-poster.jpg?v={v}" width="1920" height="1080" aria-label="{f["label"]}"><source src="/assets/video/imagevideo-{folder}.mp4?v={v}" type="video/mp4"></video>\n'
+            f'    <p class="film-n">{f["note"]}</p>\n    <details><summary>{f["sum"]}</summary>{text}</details>\n  </div>\n</section>\n\n')
+
+
 def build(idx: int, folder: str) -> None:
     out = SRC
     # Abschnitte „Was ich digital umsetze“ und „Sieben Dimensionen“: fertige
@@ -213,6 +241,10 @@ def build(idx: int, folder: str) -> None:
                 "Master of Education (2015) and Bachelor of Arts (2013) in Biology and Spanish, Osnabrück University")]
     if left:
         raise SystemExit(f"[{folder}] noch deutsch: {left}")
+    mark = "<!-- FUER RECRUITER -->"
+    if body.count(mark) != 1:
+        raise SystemExit(f"[{folder}] Einfügestelle für das Video fehlt: {mark}")
+    body = body.replace(mark, film(folder) + mark)
     path = ROOT / folder / "index.html"
     path.write_text(head + "<body" + body, encoding="utf-8")
     print("geschrieben:", path.relative_to(ROOT))

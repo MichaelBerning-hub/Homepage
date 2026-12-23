@@ -1,615 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Michael Berning – Formador en IA y learning designer para la educación y la formación continua</title>
-<meta name="description" content="Michael Berning: formador en IA y learning designer para la educación y la formación continua. Ofertas de aprendizaje digitales, talleres de IA y proyectos educativos. Lingen (Ems), remoto e híbrido.">
-<meta property="og:title" content="Michael Berning – Formador en IA y learning designer para la educación y la formación continua">
-<meta property="og:description" content="Diseñar ofertas de aprendizaje digitales y con IA, coordinar proyectos educativos, impartir talleres de IA.">
-<meta property="og:image" content="https://berningai.com/assets/og/michael-berning-og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://berningai.com/es/">
-<meta property="og:locale" content="es_ES">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michael Berning · IA para empresas y educación | Berning AI y Berning Education</title>
+<meta name="description" content="Michael Berning, de Lingen (Ems), Alemania: talleres piloto de IA para equipos de oficina en pequeñas y medianas empresas (Berning AI) y formación en IA para docentes, escuelas y entidades de formación (Berning Education).">
 <link rel="canonical" href="https://berningai.com/es/">
-<link rel="alternate" hreflang="de" href="https://berningai.com/profil/">
-<link rel="alternate" hreflang="es" href="https://berningai.com/es/">
+<link rel="alternate" hreflang="de" href="https://berningai.com/">
 <link rel="alternate" hreflang="en" href="https://berningai.com/en/">
+<link rel="alternate" hreflang="es" href="https://berningai.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://berningai.com/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://berningai.com/es/">
+<meta property="og:title" content="Michael Berning · Berning AI y Berning Education">
+<meta property="og:description" content="Talleres piloto de IA para equipos de oficina en pymes y formación en IA para docentes, escuelas y entidades de formación.">
+<meta property="og:image" content="https://berningai.com/assets/og/michael-berning-og.jpg">
 <link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 <style>
-:root{
-  --bg:#050505; --bg2:#0e0e10; --card:#18181b; --card2:#202024; --line:#2a2a2f;
-  --text:#f4f4f5; --muted:#a1a1aa; --accent:#ff6a13; --accent2:#ff8a3d;
-  --radius:18px; --max:1200px;
-  --display: "Bricolage Grotesque","Arial Black","Helvetica Neue",Arial,sans-serif;
-  --sans: "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:8px 12px;z-index:99;border-radius:8px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-
-/* Display type */
-.h-display{font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;line-height:1.02;font-weight:700}
-.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);font-weight:700}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;gap:.5em;padding:.8em 1.5em;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .15s,background .15s,border-color .15s;border:1.5px solid transparent;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn-accent{background:var(--accent);color:#0a0a0a}.btn-accent:hover{background:var(--accent2)}
-.btn-ghost{border-color:#fff;color:#fff}.btn-ghost:hover{background:#fff;color:#000}
-.more{font-size:.82rem;font-weight:700;display:inline-flex;gap:.35em;align-items:center}
-.more::after{content:"→";transition:transform .15s}
-a:hover .more::after,.more:hover::after{transform:translateX(4px)}
-
-/* Top bar */
-.topbar{background:#111;font-size:.78rem;color:var(--muted)}
-.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:34px;gap:16px}
-.topbar .status{display:flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
-.lang a{margin-left:12px}.lang a[aria-current]{color:#fff;font-weight:700}
-
-/* Header */
-header.site{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.86);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
-header.site.scrolled{border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
-.logo{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:1.05rem;line-height:1}
-.logo-text span{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.22em;color:var(--muted);margin-top:4px;font-weight:600}
-.menu{display:flex;gap:24px;font-weight:600;font-size:.95rem;white-space:nowrap}
-.menu a{position:relative;padding:6px 0}
-.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .2s}
-.menu a:hover::after{width:100%}
-.nav-cta{display:flex;gap:10px}
-.burger{display:none;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;width:44px;height:44px;font-size:1.2rem;cursor:pointer}
-
-/* Hero */
-.hero{position:relative;min-height:calc(100vh - 110px);display:flex;align-items:flex-end;overflow:hidden;padding:80px 0 72px}
-.hero-bg{position:absolute;inset:0;background:
-  radial-gradient(60% 70% at 78% 35%,rgba(255,106,19,.30),transparent 70%),
-  radial-gradient(40% 50% at 15% 80%,rgba(99,102,241,.22),transparent 70%),
-  linear-gradient(180deg,#0b0b0d,#050505)}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end;width:100%}
-.hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem)}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lead{font-size:1.15rem;color:#d4d4d8;max-width:38em;margin:24px 0 32px}
-.hero .lead strong{color:#fff}
-.hero .kernsatz{margin:24px 0 0;max-width:34em;padding-left:14px;border-left:3px solid var(--accent,#ff6a13);font-size:1.2rem;font-weight:700;color:#fff;line-height:1.4}.hero .kernsatz+.lead{margin-top:14px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-/* Logo-Marke: offener Würfel */
-.logo{display:flex;align-items:center;gap:12px}
-.logo-mark{width:38px;height:38px;flex:none;overflow:visible}
-.logo-mark .lid{transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
-.logo:hover .logo-mark .lid{transform:translateY(-5px)}
-.logo-text{display:block;white-space:nowrap}
-
-/* dezentes Porträt */
-.me{display:inline-flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:.9rem;color:#d4d4d8;margin-bottom:22px}
-.me img{width:40px;height:40px;border-radius:50%;object-fit:cover;filter:grayscale(.2)}
-.me b{color:#fff}
-
-/* 3D-Würfel, der sich öffnet */
-@property --open{syntax:'<length>';inherits:true;initial-value:0px}
-.cube-stage{position:relative;justify-self:end;align-self:center;width:min(100%,460px);aspect-ratio:1/1;display:grid;place-items:center;perspective:1100px}
-.cube-tilt{position:relative;width:220px;height:220px;transform-style:preserve-3d;transition:transform .25s ease-out;animation:breathe 9s ease-in-out infinite}
-.cube{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 26s linear infinite}
-.face{--d:calc(110px + var(--open));position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 10px 18px;
-  background:linear-gradient(150deg,rgba(255,106,19,.30),rgba(255,106,19,.05) 55%,rgba(255,255,255,.04));
-  border:1.5px solid rgba(255,138,61,.65);box-shadow:inset 0 0 50px rgba(255,106,19,.18),0 0 30px rgba(255,106,19,.08);
-  font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1.02rem;color:#fff;text-align:center;line-height:1.1;backface-visibility:hidden}
-.face svg{width:40px;height:40px;stroke:var(--accent2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.f1{transform:translateZ(var(--d))}
-.f2{transform:rotateY(90deg) translateZ(var(--d))}
-.f3{transform:rotateY(180deg) translateZ(var(--d))}
-.f4{transform:rotateY(-90deg) translateZ(var(--d))}
-.f5{transform:rotateX(90deg) translateZ(var(--d))}
-.f6{transform:rotateX(-90deg) translateZ(var(--d))}
-.core{position:absolute;inset:62px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:2rem;color:#1a0b03;letter-spacing:.04em;
-  background:radial-gradient(circle at 35% 30%,#ffd9bd,#ff8a3d 30%,#ff6a13 55%,#7c2d12);
-  box-shadow:0 0 calc(30px + var(--open)) calc(6px + var(--open)/3) rgba(255,106,19,.55);transform:scale(calc(.5 + var(--open)/110px))}
-.orbit{position:absolute;width:150%;height:150%;left:-25%;top:-25%;border-radius:50%;border:1px dashed rgba(255,255,255,.14);transform:rotateX(74deg);animation:orbit 14s linear infinite}
-.orbit::before,.orbit::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);top:-6px;left:calc(50% - 6px)}
-.orbit::after{top:auto;bottom:-6px;background:#818cf8;box-shadow:0 0 14px #818cf8}
-.floor{position:absolute;bottom:4%;left:50%;width:60%;height:12%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,106,19,.35),transparent);filter:blur(6px)}
-@keyframes spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
-@keyframes breathe{0%,18%{--open:0px}42%,68%{--open:58px}92%,100%{--open:0px}}
-.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent);animation:float 7s ease-in-out infinite}
-.s1{left:12%;top:22%}.s2{right:10%;top:38%;background:#818cf8;box-shadow:0 0 14px #818cf8;animation-delay:-2s}.s3{left:22%;bottom:18%;width:5px;height:5px;animation-delay:-4s}
-@keyframes float{50%{transform:translateY(-22px)}}
-.scroll-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);font-size:.7rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-
-/* Ticker */
-
-/* Sections */
-section{padding:110px 0}
-.about{max-width:820px;margin:0 auto}.about p{color:#d4d4d8;margin:0 0 16px;line-height:1.7}
-.sec-head{text-align:center;max-width:820px;margin:0 auto 56px}
-.sec-head h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:10px 0 18px}
-.sec-head p{color:#d4d4d8}
-.sec-head p strong{color:#fff}
-
-/* Cards (Schwerpunkte) */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{background:var(--card);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,background .2s;border:1px solid #232327}
-.card:hover{transform:translateY(-6px);background:var(--card2)}
-.card .media{aspect-ratio:1/1;margin:10px 10px 0;border-radius:12px;overflow:hidden;display:grid;place-items:center;position:relative}
-.card .media img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.card:hover .media img{transform:scale(1.05)}
-.card .body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
-.card h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:1rem;line-height:1.25;margin-bottom:10px}
-.card p{color:var(--muted);font-size:.92rem;flex:1}
-.card .more{margin-top:16px}
-.tag{display:inline-block;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent);margin-bottom:8px}
-
-/* Focus icons inside media */
-.icon-media{background:linear-gradient(135deg,#26262b,#121214)}
-.icon-media svg{width:42%;height:42%;stroke:var(--accent);fill:none;stroke-width:1.5}
-.icon-media.alt{background:linear-gradient(135deg,#ff6a13,#b3360a)}
-.icon-media.alt svg{stroke:#fff}
-
-/* Projects grid */
-.projects .card .media{aspect-ratio:16/11;background:#f4f1ea}
-.projects .card .media img{object-fit:contain;padding:18px}
-.projects .card .media.icon-media{background:linear-gradient(135deg,#26262b,#121214)}
-.cards.five{grid-template-columns:repeat(5,1fr)}
-.cards.three{grid-template-columns:repeat(3,1fr)}
-.grp{font-size:1.35rem;margin:46px 0 18px;padding-bottom:10px;border-bottom:1px solid #2c2c30}#projekte .sec-head{margin-bottom:10px}
-.more-proj{grid-column:1/-1;margin-top:6px}
-.more-proj>summary{cursor:pointer;display:inline-block;padding:12px 22px;border:1px solid #3a3a40;border-radius:999px;font-weight:700;list-style:none}
-.more-proj>summary::-webkit-details-marker{display:none}
-.more-proj[open]>summary{margin-bottom:18px}
-.more-proj .reveal{opacity:1!important;transform:none!important}
-.card.wide{grid-column:1/-1;flex-direction:row}
-.card.wide .media{aspect-ratio:auto;width:min(32%,300px);flex:none;margin:10px}
-.card.wide .body{padding:28px}
-.projects .role{font-size:.8rem;color:#d4d4d8;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
-.projects .role b{color:#fff}
-.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
-
-/* Stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}
-.stat{border-top:2px solid var(--accent);padding-top:16px}
-.stat b{font-family:var(--display);font-size:1.6rem;text-transform:uppercase;display:block;letter-spacing:.03em}
-.stat span{color:var(--muted);font-size:.9rem}
-
-/* CTA band (3 columns) */
-.band{background:var(--bg2);border-block:1px solid var(--line)}
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:10px}
-.why h3{display:flex;align-items:center;gap:12px;font-size:1.05rem;margin-bottom:10px}
-.why .ic{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-.why .ic svg{width:18px;height:18px;stroke:#000;fill:none;stroke-width:2}
-.why p{color:#d4d4d8;font-size:.95rem}
-.center{text-align:center;margin-top:48px}
-
-/* Stationen tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:var(--radius);overflow:hidden}
-.tile{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;isolation:isolate;overflow:hidden}
-.tile::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--g)}
-.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.45);transition:background .3s}
-.tile:hover::after{background:rgba(0,0,0,.15)}
-.tile .yr{font-size:.78rem;letter-spacing:.16em;color:#fff;opacity:.85;font-weight:700}
-.tile h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1.35rem;margin:6px 0 8px}
-.tile p{font-size:.88rem;color:#e4e4e7;max-width:26ch;opacity:0;transform:translateY(8px);transition:.3s}
-.tile:hover p,.tile:focus-within p{opacity:1;transform:none}
-.tile .place{position:absolute;left:18px;bottom:14px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.75}
-
-/* Timeline list */
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:72px}
-.cols h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:1.2rem;margin-bottom:20px}
-.tl{list-style:none;border-left:1px solid var(--line)}
-.tl li{position:relative;padding:0 0 22px 24px}
-.tl li::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.tl .when{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.06em}
-.tl b{display:block}
-.tl span{color:var(--muted);font-size:.9rem}
-
-/* Berning AI */
-.ai-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
-.ai-intro h2{font-size:clamp(2rem,4vw,3rem);margin:10px 0 18px}
-.ai-intro p{color:#d4d4d8;margin-bottom:18px}
-.pill{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;font-size:.72rem;padding:3px 10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.principles{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
-.principles span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.85rem}
-.formats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fmt{background:var(--card);border:1px solid #232327;border-radius:14px;padding:18px 18px 16px;transition:border-color .2s}
-.fmt:hover{border-color:var(--accent)}
-.fmt small{color:var(--accent);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
-.fmt b{display:block;margin-top:4px;font-size:.98rem}
-.phases{display:flex;gap:6px;margin-top:28px;counter-reset:p}
-.phases div{flex:1;background:linear-gradient(180deg,#1d1d21,#141416);border-radius:10px;padding:12px 10px;font-size:.78rem;font-weight:700;text-align:center;counter-increment:p}
-.phases div::before{content:counter(p);display:block;font-family:var(--display);color:var(--accent);font-size:1.2rem}
-
-/* Skills */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.skill{background:var(--card);border-radius:var(--radius);padding:24px;border:1px solid #232327}
-.skill h3{font-family:var(--display);text-transform:uppercase;font-size:.95rem;letter-spacing:.06em;margin-bottom:14px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:.8rem;background:#0c0c0e;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#d4d4d8}
-
-/* Statement */
-.statement{position:relative;padding:170px 0;text-align:center;overflow:hidden}
-.statement::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 60% at 50% 55%,rgba(255,106,19,.22),transparent 70%)}
-.statement h2{position:relative;font-size:clamp(2.2rem,6vw,4.8rem)}
-.statement p{position:relative;color:var(--muted);margin-top:22px;max-width:40em;margin-inline:auto}
-.float{position:absolute;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);animation:fl 9s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-18px) rotate(8deg)}}
-
-/* Contact */
-.contact{background:var(--bg2);border-top:1px solid var(--line)}
-.contact-box{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;background:linear-gradient(120deg,#1b1b1f,#111113);border:1px solid var(--line);border-radius:24px;padding:40px}
-.contact-box img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}
-.contact-box h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:10px}
-.contact-box p{color:#d4d4d8}
-.contact-actions{display:flex;flex-direction:column;gap:10px}
-
-/* Footer */
-footer{padding:64px 0 28px;font-size:.9rem;color:var(--muted)}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-.foot h4{color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
-.foot ul{list-style:none}.foot li{margin-bottom:8px}.foot a:hover{color:#fff}
-.social{display:flex;gap:10px;margin-top:18px}
-.social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff}
-.social a:hover{background:var(--accent);border-color:var(--accent);color:#0a0a0a}
-.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;font-size:.82rem}
-.legal nav a{margin-left:18px}
-.totop{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s;z-index:40}
-.totop.show{opacity:1;pointer-events:auto}
-
-/* Reveal */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-
-/* Responsive */
-@media (min-width:1025px) and (max-width:1180px){
-  .menu{display:none}
-  .burger{display:block}
-  .menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:#0b0b0d;border-bottom:1px solid var(--line);padding:8px 24px 20px}
-  .menu.open a{padding:14px 0;border-bottom:1px solid var(--line)}
-}
-@media (min-width:1025px) and (max-width:1460px){
-  .menu{gap:16px;font-size:.9rem}
-  .nav-cta .btn-ghost{display:none}
-}
-@media (max-width:1024px){
-  .cube-stage{justify-self:center;width:min(100%,360px)}
-  .cube-tilt{width:150px;height:150px}
-  .face{--d:calc(75px + var(--open));font-size:.8rem}.face svg{width:34px;height:34px}
-  .core{inset:38px;font-size:1.4rem}
-  .menu{display:none}
-  .burger{display:block}
-  .menu.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:#0b0b0d;border-bottom:1px solid var(--line);padding:8px 24px 20px}
-  .menu.open a{padding:14px 0;border-bottom:1px solid var(--line)}
-  .nav-cta .btn-ghost{display:none}
-  .hero .wrap,.ai-grid{grid-template-columns:1fr}
-  .skills{grid-template-columns:1fr 1fr}
-  .cards.five,.cards.three{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-  .stats{grid-template-columns:1fr 1fr}
-  .foot{grid-template-columns:1fr 1fr}
-}
-@media (max-width:720px){
-  .logo-text>span{display:none}
-  .sec-head h2,.ai-intro h2,.contact-box h2{font-size:clamp(1.5rem,8.2vw,2.2rem)}
-  .h-display{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
-  .tile .place{left:10px;right:10px;letter-spacing:.04em;font-size:.62rem;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
-  .nav{gap:12px}
-  section{padding:80px 0}
-  .why,.cols,.formats{grid-template-columns:1fr}
-  .tiles{grid-template-columns:1fr 1fr}
-  .card.wide{flex-direction:column}.card.wide .media{width:auto;aspect-ratio:16/9}
-  .tile p{opacity:1;transform:none;font-size:.78rem}
-  .skills{grid-template-columns:1fr}
-  .contact-box{grid-template-columns:1fr;text-align:left;padding:28px}
-  .topbar .status span.long{display:none}
-  .phases{flex-wrap:wrap}.phases div{flex:1 1 30%}
-  .nav-cta .btn-accent{display:none}
-  .foot{grid-template-columns:1fr}
-  .legal nav a{margin:0 18px 0 0}
-}
-.foot a{overflow-wrap:anywhere}
-.foot.foot-simple{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
-.foot-links{display:flex;flex-wrap:wrap;gap:10px 22px}.foot-links a:hover{color:#fff}
-body{overflow-x:clip}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
-}
-.rc{padding:28px 0 8px}.rc-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
-.rc-box h2,.rc-box h3{font-family:var(--display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin:0 0 16px;color:var(--accent)}
-.rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin:0}
-.rc-grid dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}.rc-grid dd{margin:0;line-height:1.45}
-.rc-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-@media(max-width:860px){.rc-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.rc-grid{grid-template-columns:1fr}.rc-box{padding:22px 20px}}
-#hero-title{hyphens:manual;-webkit-hyphens:manual}
-@media(max-width:600px){.hero{min-height:auto;padding:36px 0 48px}#hero-title{font-size:clamp(2rem,9.2vw,2.6rem)}.hero .lead{margin-top:14px}.me{margin-bottom:14px}}
-
-/* Erster Bildschirm am Desktop: Rolle, Text und Buttons ohne Scrollen sichtbar */
-@media (min-width:601px){.hero{min-height:auto;align-items:center;padding:36px 0 48px}.hero h1{font-size:clamp(2.2rem,3.9vw,3.6rem)}.hero .lead{margin:16px 0 22px}}
-/* Vereinfachte Startseite */
-#profil .card .media,#projekte .card .media{aspect-ratio:auto;height:96px}
-#profil .card .media svg,#projekte .card .media svg{width:40px;height:40px}
-#projekte .more-proj{margin-top:18px}
-#projekte .center{margin-top:24px}
-/* Stationen: Beschreibung immer sichtbar, keine Überlappung */
-.tile{aspect-ratio:auto;min-height:240px;padding:30px 24px 48px}
-.tile p{opacity:1;transform:none;max-width:30ch}
-.tile .place{left:24px;right:24px}
-@media (max-width:720px){.tiles{grid-template-columns:1fr}.tile{min-height:0;padding:26px 20px 46px}.tile p{font-size:.88rem}.tile .place{left:20px;right:20px;font-size:.68rem;letter-spacing:.12em}}
-#projekte .card .media.slide-media{height:auto;aspect-ratio:16/9;background:#0b0b0d}#projekte .card .media.slide-media img{object-fit:cover;padding:0}
-</style>
-<script src="/assets/js/posthog.min.js" defer></script><script src="/assets/js/statistik.js" defer></script>
-<link rel="stylesheet" href="/education/assets/foerderkreislauf.css">
-<style>
-.pf-methode{padding:80px 0 20px}
-.pf-methode .pf-skills{list-style:none;margin:30px auto 0;padding:0;border-top:1px solid var(--line);max-width:980px}
-.pf-methode .pf-skills li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding:22px 0;border-bottom:1px solid var(--line)}
-.pf-methode .pf-skills h3{margin:0;font-size:1.22rem;line-height:1.3}
-.pf-methode .pf-skills p{margin:0;color:#b0b0b7;max-width:62ch}
-.pf-methode .pf-skills .proof{margin-top:8px;font-size:.95rem}
-.pf-methode .pf-skills .proof a,.pf-methode .sdl-proof a{color:#ff8a3d;font-weight:700}
-.pf-methode .lw-more{margin:18px auto 0;max-width:980px}
-.pf-methode .lw-more>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #3a3a40;border-radius:999px;color:#ff8a3d;font-weight:700;cursor:pointer;list-style:none}
-.pf-methode .lw-more>summary::-webkit-details-marker{display:none}
-.pf-methode .lw-more>summary::after{content:" +";margin-left:6px}
-.pf-methode .lw-more[open]>summary::after{content:" −"}
-.pf-methode .caption{font-size:.86rem;margin-top:26px}
-.pf-methode .cycle-credit{color:#b2b2b9!important}
-#selbststeuerung .sec-head{margin-bottom:10px}#selbststeuerung{text-align:left}
-@media (max-width:800px){.pf-methode .pf-skills li{grid-template-columns:1fr}}
+main{max-width:1080px;margin:0 auto;padding:64px 22px 40px}
+.intro{max-width:760px}
+.intro .eyebrow{color:var(--mb-accent2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;margin:0 0 12px}
+.intro h1{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;word-break:normal}
+.intro p.lead{font-size:1.15rem;color:var(--mb-muted);line-height:1.6;margin:18px 0 0}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:44px 0 0}
+.door{display:flex;flex-direction:column;gap:12px;padding:30px 28px;border:1px solid var(--mb-line);border-radius:18px;background:var(--mb-card);text-decoration:none;color:var(--mb-text);transition:border-color .2s,transform .2s}
+.door:hover{border-color:var(--mb-accent);transform:translateY(-2px)}
+.door .for{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mb-muted);margin:0}
+.door h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:0;color:var(--mb-text)}
+.door h2 span{color:var(--mb-accent)}
+.door p{margin:0;line-height:1.6;color:#d4d4d8}
+.door ul{margin:4px 0 0;padding-left:1.1em;color:var(--mb-muted);line-height:1.6}
+.door .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--mb-accent2)}
+.kern{margin:40px 0 0;padding:20px 24px;border-left:4px solid var(--mb-accent);background:var(--mb-bg2);border-radius:0 12px 12px 0;max-width:760px}
+.kern p{margin:0;line-height:1.6}
+#kontakt{margin:56px 0 0}
+#kontakt h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 12px}
+#kontakt p{margin:6px 0;line-height:1.6}
+#kontakt a{color:var(--mb-accent2)}
+.film{margin:44px 0 0}
+.film h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 14px}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#050505;border:1px solid var(--mb-line);border-radius:18px}
+.film p{margin:10px 0 0;font-size:.95rem;line-height:1.6;color:var(--mb-muted)}
+.film details{margin:8px 0 0;color:var(--mb-muted);line-height:1.6;max-width:760px}
+.film summary{cursor:pointer;color:var(--mb-accent2);font-weight:700;padding:6px 0}
+@media (max-width:760px){main{padding-top:40px}.doors{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Ir al contenido</a>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="/es/" aria-label="Michael Berning – inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>IA para empresas y educación</small></span></a><span class="mb-nav"></span><div class="mb-actions"><div class="mb-langs" role="group" aria-label="Idioma"><a href="/" lang="de" hreflang="de">DE</a><a href="/en/" lang="en" hreflang="en">EN</a><a href="/es/" lang="es" hreflang="es" aria-current="page">ES</a></div><a class="mb-home" href="/es/perfil/">Sobre mí</a><a class="mb-btn" href="#kontakt">Contacto</a></div></div></header>
+<main>
+<section class="intro">
+<p class="eyebrow">Michael Berning · Lingen (Ems)</p>
+<h1>Usar la IA sin delegar el pensamiento</h1>
+<p class="lead">Tengo un Master of Education y trabajo en educación desde 2016: en escuelas, en la educación de adultos y como profesor de alemán acreditado por la BAMF. Hoy me centro en la IA en el trabajo diario y en el aprendizaje. Elija su área:</p>
+</section>
 
-<div class="topbar">
-  <div class="wrap">
-    <div class="status"><i class="dot" aria-hidden="true"></i> Disponible para un puesto fijo de inmediato <span class="long">· Lingen (Ems), remoto e híbrido</span></div>
-    <div class="lang" aria-label="Idioma"><a href="https://berningai.com/profil/" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="../en/" lang="en" hreflang="en">EN</a></div>
-  </div>
+<div class="doors">
+<a class="door" id="education" href="/education/es/">
+<p class="for">Para escuelas y educación</p>
+<h2>Berning Educ<span>a</span>t<span>i</span>on</h2>
+<p>Usar la IA de forma que se aprenda más, no menos. Para docentes, escuelas y entidades de formación.</p>
+<ul><li>Formación para el claustro</li><li>Formación para docentes de cursos</li><li>Acompañamiento en IA para escuelas y entidades (piloto)</li><li>Materiales para fomentar la competencia en IA en la enseñanza y el aprendizaje</li></ul>
+<span class="go">Ir a Berning Education →</span>
+</a>
+<a class="door" id="berning-ai" href="/berning-ai/">
+<p class="for">Para empresas</p>
+<h2>Berning <span>AI</span></h2>
+<p>IA para una tarea concreta de su equipo. Para equipos de oficina, administración y gestión comercial en pequeñas y medianas empresas.</p>
+<ul><li>Piloto para empresas: un equipo, un proceso</li><li>Introducción de la IA en el equipo</li></ul>
+<span class="go">Ir a Berning AI (en alemán) →</span>
+</a>
 </div>
 
-<header class="site" id="top">
-  <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="Michael Berning – a la página de inicio"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span class="logo-text">Michael Berning<span>Aprendizaje digital · IA · Educación</span></span></a>
-    <nav class="menu" id="menu" aria-label="Menú principal">
-      <a href="#top">Inicio</a>
-      <a href="#ueber-mich">Sobre mí</a>
-      <a href="#profil">Áreas</a>
-      <a href="#projekte">Proyectos</a>
-      <a href="#referenzen">Referencias</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-ghost" href="/curriculum_michael_berning_es.pdf?v=20261216">CV</a>
-      <a class="btn btn-accent" href="#kontakt">Contacto</a>
-      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-<!-- HERO -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-bg"></div><div class="hero-grid"></div>
-  <div class="wrap">
-    <div>
-      <p class="me"><img src="/assets/img/michael-berning-linkedin.jpg" alt="" width="40" height="40"><span><b>Michael Berning</b> · Lingen (Ems)</span></p>
-      <p class="eyebrow">Formador en IA y learning designer para la educación y la formación continua</p>
-      <h1 id="hero-title" class="h-display" style="margin-top:16px">Diseñar el aprendizaje.<br>Con <em>IA</em>.<br>Para personas.</h1>
-      <p class="kernsatz">Ayudo a equipos y docentes a usar la IA de forma que aprendan más, no menos.</p>
-      <p class="lead">Desarrollo <strong>ofertas de aprendizaje digitales</strong>, coordino <strong>proyectos educativos</strong> y diseño <strong>talleres de IA</strong> – con experiencia en la escuela, la universidad y la educación de adultos.</p>
-      <div class="ctas">
-        <a class="btn btn-accent" href="/curriculum_michael_berning_es.pdf?v=20261216">CV (PDF)</a>
-        <a class="btn btn-ghost" href="/education/ki-sicher-nutzen/">Probar el módulo de IA (en alemán)</a>
-      </div>
-    </div>
-    <div class="cube-stage" id="cube-stage" aria-hidden="true">
-      <div class="floor"></div><span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
-      <div class="cube-tilt" id="cube-tilt">
-        <div class="core">MB</div>
-        <div class="cube">
-          <div class="face f1"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>IA</div>
-          <div class="face f2"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10 8l4 2-4 2z"/></svg>E-Learning<br>y apps de aprendizaje</div>
-          <div class="face f3"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg>ALE · ASL</div>
-          <div class="face f4"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-8 4 5 3-3 3 6"/><circle cx="10" cy="5" r="1.5"/></svg>Instructional<br>Design</div>
-          <div class="face f5"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 5.5-.8 8 1v14c-2.5-1.8-5-2-8-1z"/><path d="M20 5c-3-1-5.5-.8-8 1v14c2.5-1.8 5-2 8-1z"/><path d="M15 9h2.5M15 12h2.5"/></svg>Redacción<br>material escolar</div>
-          <div class="face f6"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg>Talleres</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="film" aria-labelledby="film-title">
+<h2 id="film-title">El vídeo: 60 segundos</h2>
+<video controls playsinline preload="none" poster="/assets/video/imagevideo-es-poster.jpg?v=20261223" width="1920" height="1080" aria-label="Vídeo de presentación de Michael Berning, 60 segundos, con música y sin voz"><source src="/assets/video/imagevideo-es.mp4?v=20261223" type="video/mp4"></video>
+<p>Con música, se entiende también sin sonido. Animación y música creadas con apoyo de IA.</p>
+<details><summary>Contenido en texto</summary>
+<p>La IA da respuestas. ¿Quién las revisa? Usar la IA sin delegar el pensamiento.</p>
+<p>Berning AI, para empresas: Las notas se convierten en tareas. Su equipo revisa cada resultado y descarta una tarea que no es correcta. Un equipo, un proceso, dos horas: el piloto para empresas, online o presencial.</p>
+<p>Berning Education, para escuelas y educación: Un cubo sube seis escalones a saltos: comprender, probar, comprobar, reflexionar, aplicar, transferir. Aprender con IA. Saber hacerlo sin ella.</p>
+<p>Usar la IA. Revisar resultados. Seguir siendo capaz. La responsabilidad sigue siendo humana.</p>
+</details>
 </section>
 
+<div class="kern"><p><b>En ambas áreas:</b> usar la IA, revisar el resultado y seguir siendo capaz por uno mismo. La responsabilidad del resultado sigue siendo humana.</p></div>
 
-<!-- FILM -->
-<section id="film" class="film" aria-labelledby="film-title"><style>.film .film-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#050505;border:1px solid var(--line);border-radius:18px}.film .film-n{margin:12px 0 0;font-size:.95rem;color:#a1a1aa}.film details{margin:8px 0 0;max-width:760px;color:#a1a1aa}.film summary{cursor:pointer;color:#ff8a3d;font-weight:700;padding:6px 0}.film details p{margin:8px 0 0}</style>
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:28px"><p class="eyebrow">Vídeo</p><h2 id="film-title" class="h-display">En 60 segundos</h2></div>
-    <video class="film-v" controls playsinline preload="none" poster="/assets/video/imagevideo-es-poster.jpg?v=20261223" width="1920" height="1080" aria-label="Vídeo de presentación de Michael Berning, 60 segundos, con música y sin voz"><source src="/assets/video/imagevideo-es.mp4?v=20261223" type="video/mp4"></video>
-    <p class="film-n">Con música, se entiende también sin sonido. Animación y música creadas con apoyo de IA.</p>
-    <details><summary>Contenido en texto</summary><p>La IA da respuestas. ¿Quién las revisa? Usar la IA sin delegar el pensamiento.</p><p>Berning AI, para empresas: Las notas se convierten en tareas. Su equipo revisa cada resultado y descarta una tarea que no es correcta. Un equipo, un proceso, dos horas: el piloto para empresas, online o presencial.</p><p>Berning Education, para escuelas y educación: Un cubo sube seis escalones a saltos: comprender, probar, comprobar, reflexionar, aplicar, transferir. Aprender con IA. Saber hacerlo sin ella.</p><p>Usar la IA. Revisar resultados. Seguir siendo capaz. La responsabilidad sigue siendo humana.</p></details>
-  </div>
-</section>
-
-<!-- FUER RECRUITER -->
-<!-- UEBER MICH -->
-<section id="ueber-mich" aria-labelledby="um-title">
-  <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:28px">
-      <p class="eyebrow">Sobre mí</p>
-      <h2 id="um-title" class="h-display">Michael Berning</h2>
-    </div>
-    <div class="about reveal">
-      <p>Tengo un Master of Education en Biología y Español y trabajo en educación desde 2016: en escuelas, en didáctica de la biología en las universidades de Halle y Bremen y en la educación de adultos. En noviembre de 2026 asistí al curso IHK de AI Manager en la IHK-Akademie Koblenz; la finalización está prevista para enero de 2027.</p>
-      <p>Uso la IA a diario. Con ChatGPT, Claude y Claude Code desarrollo material didáctico y mis propias apps de aprendizaje.</p>
-    </div>
-    <div class="rc-box reveal" style="margin-top:36px">
-      <h3 class="rc-title">De un vistazo</h3>
-      <dl class="rc-grid">
-        <div><dt>Puestos objetivo</dt><dd><b>Enfoque:</b> formación en IA y learning design para la educación y la formación continua · <b>también:</b> gestión educativa digital, coordinación de proyectos educativos</dd></div>
-        <div><dt>Disponibilidad</dt><dd>Puesto fijo, de inmediato</dd></div>
-        <div><dt>Lugar de trabajo</dt><dd>Lingen (Ems) y alrededores, remoto en toda Alemania, híbrido en grandes ciudades previo acuerdo</dd></div>
-        <div><dt>Titulaciones</dt><dd>M.Ed. Biología y Español · Profesor de alemán acreditado por la BAMF · Curso IHK de AI Manager (finalización prevista para enero de 2027)</dd></div>
-        <div><dt>Idiomas</dt><dd>Alemán (lengua materna), español C1, inglés B2/C1</dd></div>
-      </dl>
-      <div class="rc-cta"><a class="btn btn-accent" href="/curriculum_michael_berning_es.pdf?v=20261216">CV (PDF)</a><a class="btn btn-ghost" href="#kontakt">Contactar</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- SCHWERPUNKTE -->
-<section id="profil" aria-labelledby="sp-title">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Áreas</p>
-      <h2 id="sp-title" class="h-display">Educación e IA</h2>
-      <p><strong>La IA es una herramienta, no un sustituto.</strong> Todo contenido generado con IA se revisa en lo técnico y lo didáctico antes de que lo vean los alumnos.</p>
-    </div>
-    <div class="cards three">
-      <article class="card reveal" id="berning-ai">
-        <div class="media icon-media alt"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></div>
-        <div class="body"><h3>Formación y talleres de IA</h3><p>Competencia en IA para equipos de empresas e instituciones educativas: primero asegurar, después aplicar; competencia en lugar de mera asistencia. Como actividad secundaria bajo el nombre Berning AI (en construcción), compatible con un puesto fijo.</p>
-          <div class="links"><a class="more" href="https://berningai.com/berning-ai/">Berning AI</a><a class="more" href="/ki-kompetenz/">Competencia en IA</a></div></div>
-      </article>
-      <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 10l2 2 4-4"/></svg></div>
-        <div class="body"><h3>Learning design y aprendizaje digital</h3><p>Módulos, apps de aprendizaje y material didáctico: pensados desde el problema de aprendizaje, creados con apoyo de IA y revisados.</p>
-          <div class="links"><a class="more" href="/education/es/">Berning Education</a><a class="more" href="/learnings/">Mis aprendizajes</a></div></div>
-      </article>
-      <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div>
-        <div class="body"><h3>Gestión educativa y alemán como lengua extranjera</h3><p>He coordinado cursos de idiomas y de cualificación según las normas de la BAMF y he dado clase como profesor acreditado por la BAMF, también en línea en directo.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="kompetenzen" class="pf-methode" aria-labelledby="ko-title"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Competencias</p><h2 id="ko-title" class="h-display">Lo que desarrollo en digital</h2><p>Cada competencia con una prueba que puede abrir usted mismo.</p></div><ul class="pf-skills"><li><h3>Diseñar módulos de aprendizaje</h3><div><p>Objetivos, imagen interactiva, caso práctico y test con feedback inmediato, además de una guía para llevarlo a Moodle.</p><p class="proof">Prueba: <a href="/education/es/#probe-praxisempfang">Discreción en la recepción de la consulta</a></p></div></li><li><h3>Crear apps de aprendizaje con herramientas de programación con IA</h3><div><p>Apps web con vistas propias para alumnado y profesorado: progreso, enlaces de invitación, preparación de examen. Revisé cada cambio personalmente.</p><p class="proof">Prueba: <a href="/education/es/#probe-apps">Apps para cursos del BAMF</a></p></div></li><li><h3>Integrar la IA cuidando los datos</h3><div><p>El acompañante usa un modelo de IA a través de Cloudflare Workers AI: sin cuenta, sin cookies, sin guardar conversaciones y con avisos claros antes de empezar.</p><p class="proof">Prueba: <a href="/education/es/#probe-lernbegleiter">Acompañante socrático con IA</a></p></div></li><li><h3>Enseñar a escribir prompts</h3><div><p>El principio ACTION+, el meta-prompting y la combinación de ChatGPT y Claude, preparados para docentes.</p><p class="proof">Prueba: <a href="/education/es/#probe-werkstatt">Taller de prompts y guía</a></p></div></li><li><h3>Concebir vídeos didácticos</h3><div><p>Vídeos cortos que se entienden sin sonido. El vídeo de Berning Education se hizo con apoyo de IA.</p><p class="proof">Prueba: <a href="/education/es/#video">Ver el vídeo</a></p></div></li><li><h3>Publicar en varios idiomas</h3><div><p>La página de Berning Education existe en alemán, inglés y español, con una tipografía muy legible y manejable con el teclado. Control de versiones con GitHub.</p><p class="proof">Prueba: <a href="/education/es/">Versión en alemán</a></p></div></li></ul></div></section><section id="selbststeuerung" class="pf-methode" aria-labelledby="selbststeuerung-title"><div class="wrap"><div class="sec-head reveal"><p class="eyebrow">Aprendizaje autodirigido</p><h2 id="selbststeuerung-title" class="h-display">Siete dimensiones – y dónde ayuda la IA</h2><p>Aprendizaje autodirigido significa que las personas que aprenden toman ellas mismas el mayor número posible de decisiones sobre su proceso de aprendizaje. Para cada una de las siete dimensiones muestro dónde la IA puede apoyar esa autonomía y dónde la decisión queda conscientemente en manos de las personas.</p></div><details class="lw-more"><summary>Leer más</summary><ol class="sdl" role="list"><li><div class="sdl-dim"><span class="sdl-no">01</span><h3>Objetivo de aprendizaje</h3></div><div class="sdl-ki"><span class="sdl-label">La IA apoya</span><p>Un chat de IA (p.&nbsp;ej. ChatGPT o Claude) plantea preguntas guía y ayuda a dividir un objetivo general en metas parciales comprobables.</p></div><div class="sdl-human"><span class="sdl-label">Queda en manos de las personas</span><p>Lo que alguien quiere lograr lo decide esa persona. El profesorado comprueba con ella si el objetivo es realista.</p></div></li><li><div class="sdl-dim"><span class="sdl-no">02</span><h3>Tareas y pasos de aprendizaje</h3></div><div class="sdl-ki"><span class="sdl-label">La IA apoya</span><p>La IA propone tareas de distintos niveles. Quienes aprenden eligen y deciden el orden.</p></div><div class="sdl-human"><span class="sdl-label">Queda en manos de las personas</span><p>El profesorado comprueba que las tareas sean correctas y encajen con el objetivo del curso.</p></div></li><li><div class="sdl-dim"><span class="sdl-no">03</span><h3>Reglas para realizar las tareas</h3></div><div class="sdl-ki"><span class="sdl-label">La IA apoya</span><p>Quienes aprenden prueban sus propios prompts, revisan las respuestas y deducen sus propias reglas de trabajo.</p><p class="sdl-proof">Ejemplo: <a href="/education/es/#probe-lernbegleiter">Acompañante socrático de IA</a></p></div><div class="sdl-human"><span class="sdl-label">Queda en manos de las personas</span><p>Las reglas sobre protección de datos, fuentes y evaluación justa las fija la institución.</p></div></li><li><div class="sdl-dim"><span class="sdl-no">04</span><h3>Materiales, medios, métodos y herramientas</h3></div><div class="sdl-ki"><span class="sdl-label">La IA apoya</span><p>La IA explica el mismo contenido de varias formas: más sencillo, con un ejemplo, como ejercicio o con ayuda en la lengua materna.</p><p class="sdl-proof">Ejemplo: <a href="/education/es/#probe-apps">Apps de aprendizaje con ayuda en ocho lenguas maternas</a></p></div><div class="sdl-human"><span class="sdl-label">Queda en manos de las personas</span><p>El profesorado revisa la corrección del contenido y elige herramientas que respeten la protección de datos.</p></div></li><li><div class="sdl-dim"><span class="sdl-no">05</span><h3>Tiempo de trabajo y repaso</h3></div><div class="sdl-ki"><span class="sdl-label">La IA apoya</span><p>Los ejercicios están disponibles en todo momento. Una app muestra el progreso, para que cada persona decida qué repasar.</p><p class="sdl-proof">Ejemplo: <a href="/education/es/#probe-apps">App para cursos de idioma profesional</a></p></div><div class="sdl-human"><span class="sdl-label">Queda en manos de las personas</span><p>Las fechas del curso y del examen están fijadas. El profesorado vigila que nadie se quede atrás.</p></div></li><li><div class="sdl-dim"><span class="sdl-no">06</span><h3>Tipo de retroalimentación y ayuda experta</h3></div><div class="sdl-ki"><span class="sdl-label">La IA apoya</span><p>La IA da retroalimentación formativa inmediata, con preguntas en lugar de soluciones hechas.</p><p class="sdl-proof">Ejemplo: <a href="/education/es/#ki-feedback">Ejemplo de retroalimentación con IA</a></p></div><div class="sdl-human"><span class="sdl-label">Queda en manos de las personas</span><p>La evaluación y las notas siguen en manos del profesorado, que revisa con regularidad la retroalimentación de la IA.</p></div></li><li><div class="sdl-dim"><span class="sdl-no">07</span><h3>Apoyo social de compañeros de aprendizaje</h3></div><div class="sdl-ki"><span class="sdl-label">La IA apoya</span><p>La IA sirve como compañera de práctica, por ejemplo en un juego de rol de una entrevista de trabajo.</p><p class="sdl-proof">Ejemplo: <a href="/education/es/#probe-apps">Juegos de rol con IA en la app de idioma</a></p></div><div class="sdl-human"><span class="sdl-label">Queda en manos de las personas</span><p>La IA no sustituye a los compañeros, los tándems ni el intercambio en grupo.</p></div></li></ol><div class="sdl-takeaway"><strong>Mi valoración</strong><p>La IA puede facilitar la autonomía sobre todo en materiales, ritmo y retroalimentación, donde el acompañamiento individual antes era demasiado costoso. Fijar objetivos y aprender juntos siguen siendo tareas humanas.</p></div><p class="caption cycle-credit">Las siete dimensiones (de autodeterminado a determinado por otros) siguen una síntesis sobre el aprendizaje autodirigido de Prof. Dr. Holger Stein. La asignación del apoyo de la IA es mi propia valoración.</p></details></div></section>
-
-<!-- PROJEKTE -->
-<section id="projekte" class="projects" aria-labelledby="pr-title" style="padding-top:20px">
-  <div class="wrap">
-    <span id="portfolio"></span><span id="lernangebote"></span>
-    <div class="sec-head reveal">
-      <h2 id="pr-title" class="h-display">Proyectos</h2>
-      <p>Una selección. En cada entrada se indica <strong>mi papel</strong> en el proyecto.</p>
-    </div>
-    <div class="cards three">
-      <article class="card reveal" id="projekt-berning-ai">
-        <a class="media slide-media" href="/assets/projekte/berning-ai-praesentation.pdf?v=20261214" target="_blank" rel="noopener"><img src="/assets/projekte/berning-ai-folie-01.webp?v=20261214" width="720" height="405" loading="lazy" alt="Diapositiva de portada de la presentación breve de Berning AI"></a>
-        <div class="body"><span class="tag">Oferta propia · en construcción · 2026</span><h3>Berning AI</h3>
-          <p>Talleres de IA para empresas, centros de formación y organizaciones, desde la iniciación hasta la competencia en IA según el art. 4 del Reglamento europeo de IA. Se trabaja con tareas del propio día a día laboral.</p>
-          <p class="role"><b>Mi papel:</b> concepto, formatos de taller, diapositivas y fichas</p>
-          <div class="links"><a class="more" href="https://berningai.com/berning-ai/">Ir a la página</a><a class="more" href="https://berningai.com/berning-ai/workshop-formate-berning-ai.pdf?v=20261216">Formatos de taller</a><a class="more" href="/assets/projekte/berning-ai-konzept.pdf?v=20261214">Concepto</a><a class="more" href="/assets/projekte/berning-ai-praesentation.pdf?v=20261214">Presentación breve (DE)</a></div></div>
-      </article>
-      <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M9.5 7h5.5v4h-3.2L9.5 12.8z"/></svg></div>
-        <div class="body"><span class="tag">Apps propias · en línea y prototipo</span><h3>Apps de aprendizaje para cursos de idiomas de la BAMF</h3>
-          <p>App para cursos de alemán profesional con vocabulario técnico, expresiones útiles, preparación del examen DTB y juegos de rol con IA; app para cursos de integración (A1–B1, DTZ, «Vivir en Alemania»). El profesorado ve el progreso.</p>
-          <p class="role"><b>Mi papel:</b> idea, concepto, desarrollo con herramientas de programación con IA</p>
-          <div class="links"><a class="more" href="https://app.michaelberning.com/demo">Demo</a><a class="more" href="/apps/integrationskurs/">Curso de integración</a><a class="more" href="/assets/projekte/berufssprachkurs-app-praesentation.pdf">Presentación</a></div></div>
-      </article>
-      <article class="card reveal" id="ki-fit">
-        <div class="media icon-media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4v-4h4v-4h4V7h4"/><path d="M17 4h3v3"/></svg></div>
-        <div class="body"><span class="tag">Guía · gratuita · 2026</span><h3>KI-fit in 10 Schritten (en alemán)</h3>
-          <p>Itinerario para docentes y formadores sin conocimientos previos: de los fundamentos a los prompts, la verificación y la protección de datos, hasta el uso en clase. Cada paso con ejemplo y tarea práctica.</p>
-          <p class="role"><b>Mi papel:</b> concepto y texto</p>
-          <div class="links"><a class="more" href="/education/ki-fit/ki-fit-in-10-schritten.pdf?v=20261214">Abrir PDF (4 MB)</a></div></div>
-      </article>
-    </div>
-    <div class="center" style="margin-top:36px"><a class="btn btn-ghost" href="/education/es/#arbeitsproben">Todos los proyectos y ofertas</a></div>
-  </div>
-</section>
-
-
-<!-- REFERENZEN -->
-<section id="referenzen" aria-labelledby="ref-title">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow">Referencias</p>
-      <h2 id="ref-title" class="h-display">Certificados y titulaciones</h2>
-      <p>La formación continua y las titulaciones que respaldan mi trabajo.</p>
-    </div>
-    <div class="cards three">
-      <article class="card reveal">
-        <div class="media icon-media alt"><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div>
-        <div class="body"><h3>IA y educación digital</h3><p>Curso certificado IHK de AI Manager (IHK-Akademie Koblenz), finalización prevista para enero de 2027 · AI Foundations, OpenAI Academy</p></div>
-      </article>
-      <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg></div>
-        <div class="body"><h3>Educación de adultos y pedagogía</h3><p>Profesor acreditado para cursos de integración (BAMF) · Formación como mediador (2014)</p></div>
-      </article>
-      <article class="card reveal">
-        <div class="media icon-media"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></div>
-        <div class="body"><h3>Estudios</h3><p>Master of Education (2015) y Bachelor of Arts (2013) en Biología y Español, Universidad de Osnabrück</p></div>
-      </article>
-    </div>
-    <div class="center" style="margin-top:36px"><a class="btn btn-ghost" href="https://berningai.com/berning-ai/referenzen/">Todas las referencias</a></div>
-  </div>
-</section>
-
-
-<!-- KONTAKT -->
-<section id="kontakt" class="contact" aria-labelledby="ct-title">
-  <div class="wrap">
-    <div class="contact-box reveal">
-      <img src="/assets/img/michael-berning-linkedin.jpg" alt="" width="120" height="120" loading="lazy">
-      <div>
-        <p class="eyebrow">La IA como herramienta. No como sustituto.</p>
-        <h2 id="ct-title" class="h-display">Hablemos.</h2>
-        <p>Abierto a puestos en Lingen (Ems) y alrededores, puestos remotos en toda Alemania y, previo acuerdo, puestos híbridos en grandes ciudades. También a conversaciones sobre aprendizaje digital e IA en la educación.</p>
-      </div>
-      <div class="contact-actions">
-        <a class="btn btn-accent" href="mailto:kontakt@michaelberning.com">Escribir un correo</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/michael-berning-01328186/" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://www.xing.com/profile/Michael_Berning3" rel="noopener">Xing</a>
-      </div>
-    </div>
-  </div>
+<section id="kontakt" aria-labelledby="kontakt-title">
+<h2 id="kontakt-title">Contacto</h2>
+<p>Correo electrónico: <a href="mailto:kontakt@michaelberning.com">kontakt@michaelberning.com</a></p>
+<p>Teléfono: <a href="tel:+4915253335603">+49 152 53335603</a></p>
+<p>En Emsland, Grafschaft Bentheim y la zona de Osnabrück, y online en toda Alemania.</p>
 </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div class="foot foot-simple">
-      <a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span class="logo-text">Michael Berning<span>Aprendizaje digital · IA · Educación</span></span></a>
-      <nav class="foot-links" aria-label="Más páginas"><a href="/education/es/">Berning Education</a><a href="https://berningai.com/berning-ai/">Berning AI</a><a href="/learnings/">Mis aprendizajes</a><a href="/quellen/">Enlaces y fuentes</a><a href="https://berningai.com/berning-ai/material/">Área interna</a></nav>
-    </div>
-    <div class="legal">
-      <span>© 2026 Michael Berning · Lingen (Ems)</span>
-      <nav aria-label="Información legal"><a href="/impressum">Aviso legal</a><a href="/datenschutz">Privacidad</a></nav>
-    </div>
-  </div>
-</footer>
-
-<a class="totop" id="totop" href="#top" aria-label="Volver arriba">↑</a>
-
-<script>
-(()=>{
-  const hs=location.hash.slice(1);
-  if(/^(es|en)(-|$)/.test(hs)&&!/\/(es|en)\/$/.test(location.pathname)){location.replace("/"+hs.slice(0,2)+"/");return}
-  const h=document.querySelector('header.site'),t=document.getElementById('totop');
-  addEventListener('scroll',()=>{const y=scrollY>40;h.classList.toggle('scrolled',y);t.classList.toggle('show',scrollY>700)},{passive:true});
-  const b=document.getElementById('burger'),m=document.getElementById('menu');
-  b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰'});
-  m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded',false);b.textContent='☰'}));
-  const st=document.getElementById('cube-stage'),ct=document.getElementById('cube-tilt');
-  if(st&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
-      ct.style.transform=`rotateY(${x*28}deg) rotateX(${-y*22}deg)`},{passive:true});
-  }
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-})();
-</script>
-<script>(function(){function o(){var t=location.hash&&document.querySelector(location.hash);if(t){var d=t.closest('details');if(d&&!d.open){d.open=true;t.scrollIntoView();}}}addEventListener('hashchange',o);o();})();</script>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="/berning-ai/">Berning AI</a><a href="/education/es/">Berning Education</a><a href="/es/perfil/">Sobre mí</a><a href="/berning-ai/referenzen/">Referencias (en alemán)</a><a href="/quellen/es/">Enlaces y fuentes</a><a href="/impressum">Aviso legal</a><a href="/datenschutz">Privacidad</a></nav></div></footer>
 </body>
 </html>

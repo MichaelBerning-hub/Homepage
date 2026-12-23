@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Erzeugt es/index.html und en/index.html aus der deutschen profil/index.html.
+"""Erzeugt die Startseiten en/, es/ aus index.html und die Profile en/profile/, es/perfil/ aus profil/index.html.
 
-Die deutsche Seite ist die Quelle. Nach jeder Änderung an profil/index.html:
+Die deutschen Seiten sind die Quelle. Nach jeder Änderung an index.html oder profil/index.html:
     python3 tools/build_translations.py
 Übersetzt werden ganze Textknoten (Text zwischen zwei Tags) und Attribute.
 Bleibt danach ein deutscher Textknoten übrig, bricht das Skript ab und nennt
@@ -17,12 +17,14 @@ BASE = "https://berningai.com"
 # Feste Ersetzungen im Quelltext: (Deutsch, Spanisch, Englisch)
 RAW = [
     ('<html lang="de">', '<html lang="es">', '<html lang="en">'),
-    ('<div class="lang" aria-label="Sprache"><a href="./" aria-current="true">DE</a><a href="/es/" lang="es" hreflang="es">ES</a><a href="/en/" lang="en" hreflang="en">EN</a></div>',
-     '<div class="lang" aria-label="Idioma"><a href="https://berningai.com/profil/" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="../en/" lang="en" hreflang="en">EN</a></div>',
-     '<div class="lang" aria-label="Language"><a href="https://berningai.com/profil/" lang="de" hreflang="de">DE</a><a href="../es/" lang="es" hreflang="es">ES</a><a href="./" aria-current="true">EN</a></div>'),
-    (f'<link rel="canonical" href="{BASE}/profil/">', f'<link rel="canonical" href="{BASE}/es/">', f'<link rel="canonical" href="{BASE}/en/">'),
-    (f'<meta property="og:url" content="{BASE}/profil/">', f'<meta property="og:url" content="{BASE}/es/">', f'<meta property="og:url" content="{BASE}/en/">'),
+    ('<div class="lang" aria-label="Sprache"><a href="./" aria-current="true">DE</a><a href="/es/perfil/" lang="es" hreflang="es">ES</a><a href="/en/profile/" lang="en" hreflang="en">EN</a></div>',
+     '<div class="lang" aria-label="Idioma"><a href="https://berningai.com/profil/" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="/en/profile/" lang="en" hreflang="en">EN</a></div>',
+     '<div class="lang" aria-label="Language"><a href="https://berningai.com/profil/" lang="de" hreflang="de">DE</a><a href="/es/perfil/" lang="es" hreflang="es">ES</a><a href="./" aria-current="true">EN</a></div>'),
+    (f'<link rel="canonical" href="{BASE}/profil/">', f'<link rel="canonical" href="{BASE}/es/perfil/">', f'<link rel="canonical" href="{BASE}/en/profile/">'),
+    (f'<meta property="og:url" content="{BASE}/profil/">', f'<meta property="og:url" content="{BASE}/es/perfil/">', f'<meta property="og:url" content="{BASE}/en/profile/">'),
     ('<meta property="og:locale" content="de_DE">', '<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_GB">'),
+    ('href="/"', 'href="/es/"', 'href="/en/"'),
+    ('href="/quellen/"', 'href="/quellen/es/"', 'href="/quellen/en/"'),
     ('href="/education/"', 'href="/education/es/"', 'href="/education/en/"'),
     ('href="/education/#arbeitsproben"', 'href="/education/es/#arbeitsproben"', 'href="/education/en/#arbeitsproben"'),
     ('/lebenslauf_michael_berning.pdf?v=20261216', '/curriculum_michael_berning_es.pdf?v=20261216', '/cv_michael_berning_en.pdf?v=20261216'),
@@ -176,32 +178,118 @@ TEXT = {
 GERMAN = re.compile(r'[äöüßÄÖÜ]|\b(und|der|die|das|für|mit|ich|nicht|auf|eine?|zur|bei)\b')
 
 
-# Imagevideo mit übersetzter Schrift: steht nur auf /es/ und /en/, die deutsche Fassung liegt auf der Startseite
-FILM_CSS = """<style>.film .film-v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#050505;border:1px solid var(--line);border-radius:18px}.film .film-n{margin:12px 0 0;font-size:.95rem;color:#a1a1aa}.film details{margin:8px 0 0;max-width:760px;color:#a1a1aa}.film summary{cursor:pointer;color:#ff8a3d;font-weight:700;padding:6px 0}.film details p{margin:8px 0 0}</style>"""
-FILM = {
-    "es": dict(eyebrow="Vídeo", title="En 60 segundos", label="Vídeo de presentación de Michael Berning, 60 segundos, con música y sin voz",
-        note="Con música, se entiende también sin sonido. Animación y música creadas con apoyo de IA.", sum="Contenido en texto",
-        text=["La IA da respuestas. ¿Quién las revisa? Usar la IA sin delegar el pensamiento.",
-              "Berning AI, para empresas: Las notas se convierten en tareas. Su equipo revisa cada resultado y descarta una tarea que no es correcta. Un equipo, un proceso, dos horas: el piloto para empresas, online o presencial.",
-              "Berning Education, para escuelas y educación: Un cubo sube seis escalones a saltos: comprender, probar, comprobar, reflexionar, aplicar, transferir. Aprender con IA. Saber hacerlo sin ella.",
-              "Usar la IA. Revisar resultados. Seguir siendo capaz. La responsabilidad sigue siendo humana."]),
-    "en": dict(eyebrow="Video", title="In 60 seconds", label="Introductory video by Michael Berning, 60 seconds, with music and without speech",
-        note="With music, works without sound too. Animation and music created with AI support.", sum="Content as text",
-        text=["AI gives answers. Who checks them? Use AI without giving up thinking.",
-              "Berning AI, for businesses: Your notes become a task list. Your team checks every result and removes an item that is wrong. One team, one workflow, two hours: the company pilot, online or on site.",
-              "Berning Education, for schools and education: A cube jumps up six steps: understand, try out, check, reflect, apply, transfer. Learn with AI. Do it without.",
-              "Use AI. Check results. Stay competent. Responsibility stays with people."]),
+# ---------- Startseiten /en/ und /es/ (Quelle: index.html) ----------
+OUT = {"es": "es/perfil", "en": "en/profile"}  # Ablage der übersetzten Profile
+
+# Feste Ersetzungen im Quelltext der Startseite: (Deutsch, Spanisch, Englisch)
+START_RAW = [
+    ('<html lang="de">', '<html lang="es">', '<html lang="en">'),
+    (f'<link rel="canonical" href="{BASE}/">', f'<link rel="canonical" href="{BASE}/es/">', f'<link rel="canonical" href="{BASE}/en/">'),
+    (f'<meta property="og:url" content="{BASE}/">', f'<meta property="og:url" content="{BASE}/es/">', f'<meta property="og:url" content="{BASE}/en/">'),
+    ('content="de_DE"', 'content="es_ES"', 'content="en_GB"'),
+    ('<title>Michael Berning · KI für Unternehmen und Bildung | Berning AI und Berning Education</title>',
+     '<title>Michael Berning · IA para empresas y educación | Berning AI y Berning Education</title>',
+     '<title>Michael Berning · AI for Business and Education | Berning AI and Berning Education</title>'),
+    ('Michael Berning aus Lingen (Ems): KI-Pilotworkshops für Büroteams in kleinen und mittleren Unternehmen (Berning AI) und KI-Fortbildungen für Lehrkräfte, Schulen und Bildungsträger (Berning Education).',
+     'Michael Berning, de Lingen (Ems), Alemania: talleres piloto de IA para equipos de oficina en pequeñas y medianas empresas (Berning AI) y formación en IA para docentes, escuelas y entidades de formación (Berning Education).',
+     'Michael Berning from Lingen (Ems), Germany: AI pilot workshops for office teams in small and medium-sized companies (Berning AI) and AI training for teachers, schools and education providers (Berning Education).'),
+    ('content="Michael Berning · Berning AI und Berning Education"', 'content="Michael Berning · Berning AI y Berning Education"', 'content="Michael Berning · Berning AI and Berning Education"'),
+    ('content="KI-Pilotworkshops für Büroteams in KMU und KI-Fortbildungen für Lehrkräfte, Schulen und Bildungsträger."',
+     'content="Talleres piloto de IA para equipos de oficina en pymes y formación en IA para docentes, escuelas y entidades de formación."',
+     'content="AI pilot workshops for office teams in SMEs and AI training for teachers, schools and education providers."'),
+    ('<a href="/" lang="de" hreflang="de" aria-current="page">DE</a><a href="/en/" lang="en" hreflang="en">EN</a><a href="/es/" lang="es" hreflang="es">ES</a>',
+     '<a href="/" lang="de" hreflang="de">DE</a><a href="/en/" lang="en" hreflang="en">EN</a><a href="/es/" lang="es" hreflang="es" aria-current="page">ES</a>',
+     '<a href="/" lang="de" hreflang="de">DE</a><a href="/en/" lang="en" hreflang="en" aria-current="page">EN</a><a href="/es/" lang="es" hreflang="es">ES</a>'),
+    ('<a class="mb-logo" href="/"', '<a class="mb-logo" href="/es/"', '<a class="mb-logo" href="/en/"'),
+    ('href="/profil/"', 'href="/es/perfil/"', 'href="/en/profile/"'),
+    ('href="/education/"', 'href="/education/es/"', 'href="/education/en/"'),
+    ('href="/quellen/"', 'href="/quellen/es/"', 'href="/quellen/en/"'),
+    ('/assets/video/imagevideo-poster.jpg', '/assets/video/imagevideo-es-poster.jpg', '/assets/video/imagevideo-en-poster.jpg'),
+    ('/assets/video/imagevideo.mp4', '/assets/video/imagevideo-es.mp4', '/assets/video/imagevideo-en.mp4'),
+]
+
+# Textknoten und Attribute der Startseite: Deutsch -> (Spanisch, Englisch)
+START = {
+    'KI für Unternehmen und Bildung': ('IA para empresas y educación', 'AI for business and education'),
+    'Michael Berning – zur Startseite': ('Michael Berning – inicio', 'Michael Berning – home'),
+    'Sprache': ('Idioma', 'Language'),
+    'Über mich': ('Sobre mí', 'About me'),
+    'Kontakt': ('Contacto', 'Contact'),
+    'KI nutzen, ohne das Denken abzugeben': ('Usar la IA sin delegar el pensamiento', 'Use AI without giving up thinking'),
+    'Ich bin Master of Education und arbeite seit 2016 in der Bildung: an Schulen, in der Erwachsenenbildung und als BAMF-Dozent. Mein Schwerpunkt ist heute KI im Arbeitsalltag und im Lernen. Wählen Sie Ihren Bereich:':
+        ('Tengo un Master of Education y trabajo en educación desde 2016: en escuelas, en la educación de adultos y como profesor de alemán acreditado por la BAMF. Hoy me centro en la IA en el trabajo diario y en el aprendizaje. Elija su área:',
+         'I hold a Master of Education and have worked in education since 2016: in schools, in adult education and as a BAMF-approved teacher of German as a second language. My focus today is AI in everyday work and in learning. Choose your area:'),
+    'Für Schulen und Bildung': ('Para escuelas y educación', 'For schools and education'),
+    'KI so einsetzen, dass Lernende mehr lernen statt weniger. Für Lehrkräfte, Schulen und Bildungsträger.':
+        ('Usar la IA de forma que se aprenda más, no menos. Para docentes, escuelas y entidades de formación.', 'Using AI so that learners learn more, not less. For teachers, schools and education providers.'),
+    'Fortbildung fürs Kollegium': ('Formación para el claustro', 'Training for teaching staff'),
+    'Materialien zur Förderung der KI-Kompetenz in Lehre und Lernen': ('Materiales para fomentar la competencia en IA en la enseñanza y el aprendizaje', 'Materials for developing AI competence in teaching and learning'),
+    'Fortbildung für Kursleitende': ('Formación para docentes de cursos', 'Training for course instructors'),
+    'KI-Begleitung für Schulen und Träger (Pilot)': ('Acompañamiento en IA para escuelas y entidades (piloto)', 'AI support for schools and providers (pilot)'),
+    'Zu Berning Education →': ('Ir a Berning Education →', 'Go to Berning Education →'),
+    'Für Unternehmen': ('Para empresas', 'For businesses'),
+    'KI für eine konkrete Aufgabe in Ihrem Team. Für Büro-, Verwaltungs- und kaufmännische Teams in kleinen und mittleren Unternehmen.':
+        ('IA para una tarea concreta de su equipo. Para equipos de oficina, administración y gestión comercial en pequeñas y medianas empresas.', 'AI for one specific task in your team. For office, administrative and commercial teams in small and medium-sized companies.'),
+    'Firmenpilot: ein Team, ein Arbeitsablauf': ('Piloto para empresas: un equipo, un proceso', 'Company pilot: one team, one workflow'),
+    'KI-Einführung im Team': ('Introducción de la IA en el equipo', 'Introducing AI in the team'),
+    'Zu Berning AI →': ('Ir a Berning AI (en alemán) →', 'Go to Berning AI (in German) →'),
+    'Der Film: 60 Sekunden': ('El vídeo: 60 segundos', 'The film: 60 seconds'),
+    'Imagevideo von Michael Berning, 60 Sekunden, mit Musik und ohne Sprache': ('Vídeo de presentación de Michael Berning, 60 segundos, con música y sin voz', 'Introductory video by Michael Berning, 60 seconds, with music and without speech'),
+    'Mit Musik, auch ohne Ton verständlich. Animation und Musik mit KI-Unterstützung erstellt.': ('Con música, se entiende también sin sonido. Animación y música creadas con apoyo de IA.', 'With music, works without sound too. Animation and music created with AI support.'),
+    'Inhalt als Text': ('Contenido en texto', 'Content as text'),
+    'KI liefert Antworten. Wer prüft sie? KI nutzen, ohne das Denken abzugeben.': ('La IA da respuestas. ¿Quién las revisa? Usar la IA sin delegar el pensamiento.', 'AI gives answers. Who checks them? Use AI without giving up thinking.'),
+    'Berning AI, für Unternehmen: Aus Notizen wird eine Aufgabenliste. Ihr Team prüft jedes Ergebnis und sortiert einen falschen Eintrag aus. Ein Team, ein Ablauf, zwei Stunden: der Firmenpilot, online oder vor Ort.':
+        ('Berning AI, para empresas: Las notas se convierten en tareas. Su equipo revisa cada resultado y descarta una tarea que no es correcta. Un equipo, un proceso, dos horas: el piloto para empresas, online o presencial.',
+         'Berning AI, for businesses: Your notes become a task list. Your team checks every result and removes an item that is wrong. One team, one workflow, two hours: the company pilot, online or on site.'),
+    'Berning Education, für Schulen und Bildung: Ein Würfel springt sechs Stufen hinauf: verstehen, ausprobieren, prüfen, reflektieren, anwenden, transferieren. Mit KI lernen. Selbst können.':
+        ('Berning Education, para escuelas y educación: Un cubo sube seis escalones a saltos: comprender, probar, comprobar, reflexionar, aplicar, transferir. Aprender con IA. Saber hacerlo sin ella.',
+         'Berning Education, for schools and education: A cube jumps up six steps: understand, try out, check, reflect, apply, transfer. Learn with AI. Do it without.'),
+    'KI nutzen. Ergebnis prüfen. Kompetent bleiben. Die Verantwortung bleibt beim Menschen.': ('Usar la IA. Revisar resultados. Seguir siendo capaz. La responsabilidad sigue siendo humana.', 'Use AI. Check results. Stay competent. Responsibility stays with people.'),
+    'In beiden Bereichen gilt:': ('En ambas áreas:', 'In both areas:'),
+    'KI nutzen, das Ergebnis prüfen, selbst kompetent bleiben. Die Verantwortung für das Ergebnis bleibt beim Menschen.': ('usar la IA, revisar el resultado y seguir siendo capaz por uno mismo. La responsabilidad del resultado sigue siendo humana.', 'use AI, check the result, stay competent yourself. Responsibility for the result stays with people.'),
+    'E-Mail:': ('Correo electrónico:', 'Email:'),
+    'Telefon:': ('Teléfono:', 'Phone:'),
+    '0152 53335603': ('+49 152 53335603', '+49 152 53335603'),
+    'Im Emsland, in der Grafschaft Bentheim, im Raum Osnabrück und bundesweit online.': ('En Emsland, Grafschaft Bentheim y la zona de Osnabrück, y online en toda Alemania.', 'In Emsland, Grafschaft Bentheim and the Osnabrück area, and online across Germany.'),
+    'Referenzen': ('Referencias (en alemán)', 'References (in German)'),
+    'Links &amp; Quellen': ('Enlaces y fuentes', 'Links &amp; sources'),
+    'Impressum': ('Aviso legal', 'Legal notice'),
+    'Datenschutz': ('Privacidad', 'Privacy'),
 }
 
 
-def film(folder):
-    f = FILM[folder]
-    v = "20261223"
-    text = "".join(f"<p>{t}</p>" for t in f["text"])
-    return (f'<!-- FILM -->\n<section id="film" class="film" aria-labelledby="film-title">{FILM_CSS}\n  <div class="wrap">\n'
-            f'    <div class="sec-head" style="margin-bottom:28px"><p class="eyebrow">{f["eyebrow"]}</p><h2 id="film-title" class="h-display">{f["title"]}</h2></div>\n'
-            f'    <video class="film-v" controls playsinline preload="none" poster="/assets/video/imagevideo-{folder}-poster.jpg?v={v}" width="1920" height="1080" aria-label="{f["label"]}"><source src="/assets/video/imagevideo-{folder}.mp4?v={v}" type="video/mp4"></video>\n'
-            f'    <p class="film-n">{f["note"]}</p>\n    <details><summary>{f["sum"]}</summary>{text}</details>\n  </div>\n</section>\n\n')
+def build_start(idx: int, folder: str) -> None:
+    out = (ROOT / "index.html").read_text(encoding="utf-8")
+    for row in START_RAW:
+        if row[0] not in out:
+            raise SystemExit(f"[{folder}/ Startseite] nicht gefunden: {row[0][:80]!r}")
+        out = out.replace(row[0], row[idx])
+    head, body = out.split("<body", 1)
+    used = set()
+
+    def node(m):
+        key = m.group(1).strip()
+        if key in START:
+            used.add(key)
+            return ">" + m.group(1).replace(key, START[key][idx - 1]) + "<"
+        return m.group(0)
+
+    def attr(m):
+        if m.group(2) in START:
+            used.add(m.group(2))
+            return f'{m.group(1)}="{START[m.group(2)][idx - 1]}"'
+        return m.group(0)
+
+    body = re.sub(r">([^<>]+)<", node, body)
+    body = re.sub(r'\b(aria-label|alt|title)="([^"]+)"', attr, body)
+    done = {v[idx - 1] for v in START.values()}
+    left = [t.strip() for t in re.findall(r">([^<>]+)<", body) if t.strip() and GERMAN.search(t) and t.strip() not in done]
+    missing = sorted(set(START) - used)
+    if left or missing:
+        raise SystemExit(f"[{folder}/ Startseite] noch deutsch: {left} · nicht verwendet: {missing}")
+    path = ROOT / folder / "index.html"
+    path.write_text(head + "<body" + body, encoding="utf-8")
+    print("geschrieben:", path.relative_to(ROOT))
 
 
 def build(idx: int, folder: str) -> None:
@@ -241,15 +329,13 @@ def build(idx: int, folder: str) -> None:
                 "Master of Education (2015) and Bachelor of Arts (2013) in Biology and Spanish, Osnabrück University")]
     if left:
         raise SystemExit(f"[{folder}] noch deutsch: {left}")
-    mark = "<!-- FUER RECRUITER -->"
-    if body.count(mark) != 1:
-        raise SystemExit(f"[{folder}] Einfügestelle für das Video fehlt: {mark}")
-    body = body.replace(mark, film(folder) + mark)
-    path = ROOT / folder / "index.html"
+    path = ROOT / OUT[folder] / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(head + "<body" + body, encoding="utf-8")
     print("geschrieben:", path.relative_to(ROOT))
 
 
 if __name__ == "__main__":
-    build(1, "es")
-    build(2, "en")
+    for i, f in ((1, "es"), (2, "en")):
+        build(i, f)
+        build_start(i, f)

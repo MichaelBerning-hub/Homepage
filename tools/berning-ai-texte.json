@@ -76,6 +76,10 @@
    "Dos horas, online o presencial. En un radio de 30&nbsp;km alrededor de Lingen no hay gastos de desplazamiento; para distancias mayores los acordamos de antemano.",
    "Two hours, online or on site. There are no travel costs within 30&nbsp;km of Lingen; for longer distances we agree the travel costs in advance."
   ],
+  "Der Workshop ist auf Deutsch, Englisch oder Spanisch möglich.": [
+   "El taller puede realizarse en español, inglés o alemán.",
+   "The workshop is available in English, German or Spanish."
+  ],
   "Vorab klären wir kurz die Aufgabe und das KI-Werkzeug, das Ihr Unternehmen freigegeben hat, zum Beispiel ChatGPT.": [
    "Antes aclaramos brevemente la tarea y la herramienta de IA que su empresa ha autorizado, por ejemplo ChatGPT.",
    "Beforehand, we briefly clarify the task and the AI tool your company has approved, for example ChatGPT."
@@ -560,9 +564,9 @@
    "Contacto y solicitud",
    "Contact and enquiry"
   ],
-  "Ich lebe in Lingen (Ems) und arbeite mit Unternehmen und Organisationen im Emsland, in der Grafschaft Bentheim, im Raum Osnabrück und bundesweit online.": [
-   "Vivo en Lingen (Ems) y trabajo con empresas y organizaciones en Emsland, Grafschaft Bentheim y la zona de Osnabrück, y online en toda Alemania.",
-   "I live in Lingen (Ems) and work with companies and organisations in Emsland, in Grafschaft Bentheim, in the Osnabrück area and online across Germany."
+  "Ich lebe in Lingen (Ems) und arbeite mit Unternehmen und Organisationen im Emsland, in der Grafschaft Bentheim, im Raum Osnabrück und bundesweit online. Workshops gebe ich auf Deutsch, Englisch und Spanisch.": [
+   "Vivo en Lingen (Ems) y trabajo con empresas y organizaciones en Emsland, Grafschaft Bentheim y la zona de Osnabrück, y online en toda Alemania. Imparto los talleres en alemán, inglés y español.",
+   "I live in Lingen (Ems) and work with companies and organisations in Emsland, in Grafschaft Bentheim, in the Osnabrück area and online across Germany. I run workshops in German, English and Spanish."
   ],
   "Firmenpilot anfragen": [
    "Solicitar el piloto para empresas",
@@ -764,17 +768,17 @@
    "Contenido en texto",
    "Content as text"
   ],
-  "Die Besprechung ist vorbei, übrig bleibt ein Stapel Notizen. Die KI macht daraus eine Aufgabenliste. Ihr Team prüft jedes Ergebnis: Fünf Einträge stimmen, der Eintrag „Messestand buchen“ steht nicht in den Notizen. Die KI hat ihn erfunden, das Team sortiert ihn aus. Der Denkschritt bleibt beim Menschen.": [
-   "La reunión ha terminado y queda un montón de notas. La IA las convierte en una lista de tareas. Su equipo revisa cada resultado: cinco entradas son correctas, la entrada «Reservar un stand» no figura en las notas. La IA la ha inventado y el equipo la descarta. La reflexión sigue siendo humana.",
-   "The meeting is over, what remains is a pile of notes. AI turns them into a task list. Your team checks every result: five entries are correct, the entry “Book trade fair stand” is not in the notes. The AI made it up, the team removes it. The thinking step stays with people."
+  "In vielen Arbeitsabläufen stapelt sich die Arbeit, das kostet Zeit. Ein Würfel mit Zahnrad setzt sich als KI-Werkzeug auf die Anlage: Die Stapel lösen sich auf, der Ablauf kommt in Fluss. Mit KI Arbeitsabläufe optimieren. Ihr Team prüft jedes Ergebnis und sortiert ein falsches aus. Am Ende zieht Ihr Ablauf an den anderen vorbei: Ihr Vorsprung im Arbeitsalltag.": [
+   "En muchos procesos el trabajo se acumula y eso cuesta tiempo. Un cubo con una rueda dentada se coloca sobre la línea como herramienta de IA: los montones desaparecen y el proceso empieza a fluir. Optimizar sus procesos con IA. Su equipo revisa cada resultado y descarta uno incorrecto. Al final, su proceso adelanta a los demás: su ventaja en el día a día.",
+   "In many workflows, work piles up and that costs time. A cube with a gear wheel settles on the line as an AI tool: the piles clear and the workflow starts to flow. Use AI to optimise your workflows. Your team checks every result and removes an incorrect one. In the end, your workflow pulls ahead of the others: your edge in everyday work."
   ],
   "Der Firmenpilot für Büroteams: zwei Stunden, ein Team, ein Arbeitsablauf, online oder vor Ort. Nach vier Wochen folgt ein Nachgespräch, 45 Minuten online: Nutzt Ihr Team die Vorlage?": [
    "El piloto para equipos de oficina: dos horas, un equipo, un proceso, online o presencial. A las cuatro semanas hay una reunión de seguimiento, 45 minutos online: ¿Usa su equipo la plantilla?",
    "The company pilot for office teams: two hours, one team, one workflow, online or on site. After four weeks there is a follow-up talk, 45 minutes online: Is your team using the template?"
   ],
-  "Berning AI, Lingen (Ems), berningai.com/berning-ai. Das Beispiel dient der Veranschaulichung.": [
-   "Berning AI, Lingen (Ems), berningai.com/berning-ai/es. El ejemplo es ilustrativo.",
-   "Berning AI, Lingen (Ems), berningai.com/berning-ai/en. The example is for illustration."
+  "Berning AI, Lingen (Ems), berningai.com/berning-ai. KI als Werkzeug für Ihren Vorsprung. Das Beispiel dient der Veranschaulichung.": [
+   "Berning AI, Lingen (Ems), berningai.com/berning-ai/es. La IA como herramienta para su ventaja. El ejemplo es ilustrativo.",
+   "Berning AI, Lingen (Ems), berningai.com/berning-ai/en. AI as a tool to give you the edge. The example is for illustration."
   ]
  },
  "attribute": {

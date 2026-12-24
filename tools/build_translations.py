@@ -188,9 +188,9 @@ START_RAW = [
     (f'<link rel="canonical" href="{BASE}/">', f'<link rel="canonical" href="{BASE}/es/">', f'<link rel="canonical" href="{BASE}/en/">'),
     (f'<meta property="og:url" content="{BASE}/">', f'<meta property="og:url" content="{BASE}/es/">', f'<meta property="og:url" content="{BASE}/en/">'),
     ('content="de_DE"', 'content="es_ES"', 'content="en_GB"'),
-    ('<title>Michael Berning · KI-Transformation für Bildung und Unternehmen | Berning AI und Berning Education</title>',
-     '<title>Michael Berning · Transformación con IA para educación y empresas | Berning AI y Berning Education</title>',
-     '<title>Michael Berning · AI Transformation for Education and Business | Berning AI and Berning Education</title>'),
+    ('<title>Michael Berning · KI richtig einsetzen in Bildung und Unternehmen | Berning AI und Berning Education</title>',
+     '<title>Michael Berning · Usar bien la IA en educación y empresas | Berning AI y Berning Education</title>',
+     '<title>Michael Berning · Using AI Well in Education and Business | Berning AI and Berning Education</title>'),
     ('Michael Berning aus Lingen (Ems): KI-Pilotworkshops für Büroteams in kleinen und mittleren Unternehmen (Berning AI) und KI-Fortbildungen für Lehrkräfte, Schulen und Bildungsträger (Berning Education).',
      'Michael Berning, de Lingen (Ems), Alemania: talleres piloto de IA para equipos de oficina en pequeñas y medianas empresas (Berning AI) y formación en IA para docentes, escuelas y entidades de formación (Berning Education).',
      'Michael Berning from Lingen (Ems), Germany: AI pilot workshops for office teams in small and medium-sized companies (Berning AI) and AI training for teachers, schools and education providers (Berning Education).'),
@@ -212,7 +212,7 @@ START_RAW = [
 
 # Textknoten und Attribute der Startseite: Deutsch -> (Spanisch, Englisch)
 START = {
-    'KI-Transformation für Bildung und Unternehmen': ('Transformación con IA para educación y empresas', 'AI transformation for education and business'),
+    'KI richtig einsetzen in Bildung und Unternehmen': ('Usar bien la IA en educación y empresas', 'Using AI well in education and business'),
     'Michael Berning – zur Startseite': ('Michael Berning – inicio', 'Michael Berning – home'),
     'Sprache': ('Idioma', 'Language'),
     'Über mich': ('Sobre mí', 'About me'),

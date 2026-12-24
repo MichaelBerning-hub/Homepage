@@ -234,6 +234,7 @@ START = {
         ('IA para una tarea concreta de su equipo. Para equipos de oficina, administración y gestión comercial en pequeñas y medianas empresas.', 'AI for one specific task in your team. For office, administrative and commercial teams in small and medium-sized companies.'),
     'Firmenpilot: ein Team, ein Arbeitsablauf': ('Piloto para empresas: un equipo, un proceso', 'Company pilot: one team, one workflow'),
     'KI-Einführung im Team': ('Introducción de la IA en el equipo', 'Introducing AI in the team'),
+    'Im Aufbau, noch nicht buchbar': ('En preparación, todavía no reservable', 'In development, not bookable yet'),
     'Zu Berning AI →': ('Ir a Berning AI →', 'Go to Berning AI →'),
     'Der Film: 60 Sekunden': ('El vídeo: 60 segundos', 'The film: 60 seconds'),
     'Imagevideo von Michael Berning, 60 Sekunden, mit Musik und ohne Sprache': ('Vídeo de presentación de Michael Berning, 60 segundos, con música y sin voz', 'Introductory video by Michael Berning, 60 seconds, with music and without speech'),

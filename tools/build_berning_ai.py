@@ -18,7 +18,7 @@ URL = "https://berningai.com/berning-ai/"
 TAGS = "header|main|div|p|h[1-6]|ul|ol|li|figure|figcaption|blockquote|details|summary|form|fieldset|legend|dialog|footer|nav|section|video|source|img|button|input|textarea|label|body|html"
 SPLIT = re.compile(rf"(<!--.*?-->|<script.*?</script>|<svg.*?</svg>|</?(?:{TAGS})\b[^>]*>)", re.S)
 
-DESC = "Firmenpilot von Berning AI: In zwei Stunden erprobt Ihr Büro-, Verwaltungs- oder kaufmännisches Team KI an einer wiederkehrenden Aufgabe, entwickelt eine Vorlage mit Prüfhinweisen und zieht nach vier Wochen Bilanz. Auf Anfrage, online oder in Lingen (Ems) und Umgebung."
+DESC = "Firmenpilot von Berning AI: In zwei Stunden erprobt Ihr Büro-, Verwaltungs- oder kaufmännisches Team KI an einer wiederkehrenden Aufgabe, entwickelt eine Vorlage mit Prüfhinweisen und zieht nach vier Wochen Bilanz. Im Aufbau, noch nicht buchbar."
 
 # Feste Ersetzungen: (Deutsch, Spanisch, Englisch). {l} = Sprachkürzel
 RAW = [
@@ -30,8 +30,8 @@ RAW = [
      '<title>Taller piloto de IA para equipos de pequeñas y medianas empresas | Berning AI</title>',
      '<title>AI pilot workshop for teams in small and medium-sized companies | Berning AI</title>'),
     (DESC,
-     'Piloto para empresas de Berning AI: en dos horas, su equipo de oficina, administración o gestión comercial prueba la IA con una tarea recurrente, desarrolla una plantilla con indicaciones de revisión y hace balance a las cuatro semanas. Bajo petición, online o en Lingen (Ems) y alrededores.',
-     'Company pilot by Berning AI: in two hours, your office, administrative or commercial team tries out AI on a recurring task, develops a template with checking instructions and takes stock after four weeks. On request, online or in and around Lingen (Ems), Germany.'),
+     'Piloto para empresas de Berning AI: en dos horas, su equipo de oficina, administración o gestión comercial prueba la IA con una tarea recurrente, desarrolla una plantilla con indicaciones de revisión y hace balance a las cuatro semanas. En preparación, todavía no reservable.',
+     'Company pilot by Berning AI: in two hours, your office, administrative or commercial team tries out AI on a recurring task, develops a template with checking instructions and takes stock after four weeks. In development, not bookable yet.'),
     ('content="KI für eine konkrete Aufgabe in Ihrem Team | Berning AI"', 'content="IA para una tarea concreta de su equipo | Berning AI"', 'content="AI for one specific task in your team | Berning AI"'),
     ('/assets/berning-ai-og.jpg', '/assets/berning-ai-og-{l}.jpg'),
     (f'"url":"{URL}"', f'"url":"{URL}{{l}}/"'),
@@ -50,8 +50,6 @@ RAW = [
     ('href="/quellen/"', 'href="/quellen/{l}/"'),
     ('https://berningai.com/education/#arbeitsproben', 'https://berningai.com/education/{l}/#arbeitsproben'),
     ('https://berningai.com/education/#formate-bildung', 'https://berningai.com/education/{l}/#angebote'),
-    ('subject=Anfrage%20Impulsvortrag%20KI%20im%20B%C3%BCro', 'subject=Solicitud%3A%20charla%20IA%20en%20la%20oficina', 'subject=Enquiry%3A%20keynote%20talk%20AI%20in%20the%20office'),
-    ('subject=Anfrage%20KI-Quartalspaket%20oder%20Workshop%20Berning%20AI', 'subject=Solicitud%3A%20paquete%20trimestral%20o%20taller%20Berning%20AI', 'subject=Enquiry%3A%20quarterly%20package%20or%20workshop%20Berning%20AI'),
     ('subject=Frage%20zu%20Berning%20AI', 'subject=Pregunta%20sobre%20Berning%20AI', 'subject=Question%20about%20Berning%20AI'),
     ('/assets/berning-ai-promo-poster.jpg', '/assets/berning-ai-promo-{l}-poster.jpg'),
     ('/assets/berning-ai-promo.mp4', '/assets/berning-ai-promo-{l}.mp4'),

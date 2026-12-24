@@ -28,21 +28,25 @@
    "Antes acordamos juntos en qué notará usted la utilidad, por ejemplo en el tiempo de trabajo o en las correcciones necesarias. A las cuatro semanas lo comprobamos en la reunión de seguimiento.",
    "Beforehand, we agree together how you will recognise the benefit, for example by processing time or the amount of rework. After four weeks, we check it in the follow-up talk."
   ],
-  "<a class=\"cta\" href=\"#anfrage\">Pilotgespräch anfragen</a> <a class=\"link2\" href=\"#pilot\">Ablauf und Preis ansehen</a> <a class=\"link2\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Prompt-Guide (PDF, kostenlos)</a>": [
-   "<a class=\"cta\" href=\"#anfrage\">Solicitar una primera conversación</a> <a class=\"link2\" href=\"#pilot\">Ver desarrollo y precio</a> <a class=\"link2\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Guía de prompts (PDF en alemán, gratis)</a>",
-   "<a class=\"cta\" href=\"#anfrage\">Request a pilot talk</a> <a class=\"link2\" href=\"#pilot\">See process and price</a> <a class=\"link2\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Prompt guide (PDF in German, free)</a>"
+  "<b>Im Aufbau:</b> Die Angebote von Berning AI sind noch nicht buchbar. Hier sehen Sie, was gerade entsteht.": [
+   "<b>En preparación:</b> las ofertas de Berning AI todavía no se pueden reservar. Aquí puede ver lo que se está creando.",
+   "<b>In development:</b> Berning AI’s offers cannot be booked yet. Here you can see what is taking shape."
+  ],
+  "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Prompt-Guide herunterladen (PDF, kostenlos)</a> <a class=\"link2\" href=\"#pilot\">Geplanten Ablauf ansehen</a>": [
+   "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Descargar la guía de prompts (PDF en alemán, gratis)</a> <a class=\"link2\" href=\"#pilot\">Ver el desarrollo previsto</a>",
+   "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Download the prompt guide (PDF in German, free)</a> <a class=\"link2\" href=\"#pilot\">See the planned process</a>"
   ],
   "</span><span class=\"hv-cap\">Der Firmenpilot in 40 Sekunden <small>Video mit Musik, auch ohne Ton verständlich</small></span>": [
    "</span><span class=\"hv-cap\">El piloto para empresas en 40 segundos <small>Vídeo con música, se entiende también sin sonido</small></span>",
    "</span><span class=\"hv-cap\">The company pilot in 40 seconds <small>Video with music, works without sound too</small></span>"
   ],
-  "Zwei Angebote: erst testen, dann einführen": [
-   "Dos ofertas: primero probar, después introducir",
-   "Two offers: test first, then introduce"
+  "Zwei Angebote im Aufbau: erst testen, dann einführen": [
+   "Dos ofertas en preparación: primero probar, después introducir",
+   "Two offers in development: test first, then introduce"
   ],
-  "Sie starten mit dem Firmenpilot für ein Team. Wenn er trägt, folgt die KI-Einführung im Team.": [
-   "Usted empieza con el piloto para un equipo. Si resulta útil, sigue la introducción de la IA en el equipo.",
-   "You start with the company pilot for one team. If it proves useful, the next step is introducing AI in the team."
+  "Geplant ist: Sie starten mit dem Firmenpilot für ein Team. Wenn er trägt, folgt die KI-Einführung im Team. Beides ist noch nicht buchbar.": [
+   "Está previsto así: usted empieza con el piloto para un equipo. Si resulta útil, sigue la introducción de la IA en el equipo. Ninguna de las dos ofertas se puede reservar todavía.",
+   "The plan: you start with the company pilot for one team. If it proves useful, the next step is introducing AI in the team. Neither can be booked yet."
   ],
   "<b>Für wen:</b> Büro-, Verwaltungs- und kaufmännische Teams in kleinen und mittleren Unternehmen, die ein KI-Werkzeug nutzen dürfen oder einführen wollen.<br><b>Nicht für:</b> die technische Einführung oder Programmierung von Software, Rechtsberatung und Schulungen ohne Bezug zu einer Aufgabe aus dem Arbeitsalltag.": [
    "<b>Para quién:</b> equipos de oficina, administración y gestión comercial de pequeñas y medianas empresas que pueden usar una herramienta de IA o quieren introducirla.<br><b>No es para:</b> la implantación técnica o la programación de software, el asesoramiento jurídico ni formaciones sin relación con una tarea del trabajo diario.",
@@ -60,9 +64,9 @@
    "El piloto para empresas",
    "The company pilot"
   ],
-  "Pilotworkshop · 2 Stunden": [
-   "Taller piloto · 2 horas",
-   "Pilot workshop · 2 hours"
+  "Pilotworkshop · 2 Stunden · noch nicht buchbar": [
+   "Taller piloto · 2 horas · todavía no reservable",
+   "Pilot workshop · 2 hours · not bookable yet"
   ],
   "KI im Büroalltag – ein Team, ein Arbeitsablauf": [
    "IA en la oficina: un equipo, un proceso",
@@ -96,21 +100,21 @@
    "A las cuatro semanas hay una reunión de seguimiento de 45 minutos, online: ¿Usa el equipo la plantilla? ¿Qué ha cambiado en el proceso? ¿Dónde hace falta todavía apoyo? La reunión de seguimiento está incluida en el precio.",
    "After four weeks there is a 45-minute follow-up talk, online: Is the team using the template? What has changed in the workflow? Where is support still needed? The follow-up talk is included in the price."
   ],
-  "Preis: <strong>750 € pro Team</strong>": [
-   "Precio: <strong>750 € por equipo</strong>",
-   "Price: <strong>€750 per team</strong>"
+  "Geplanter Preis: <strong>750 € pro Team</strong>": [
+   "Precio previsto: <strong>750 € por equipo</strong>",
+   "Planned price: <strong>€750 per team</strong>"
   ],
-  "Die ersten drei Teams zahlen 450 €, wenn das Ergebnis als Fallstudie erscheinen darf. Die ersten Piloten finden ab Januar 2027 statt.": [
-   "Los tres primeros equipos pagan 450 € si el resultado puede publicarse como caso práctico. Los primeros pilotos se realizan a partir de enero de 2027.",
-   "The first three teams pay €450 if the result may be published as a case study. The first pilots take place from January 2027."
+  "Geplant ist: Die ersten drei Teams zahlen 450 €, wenn das Ergebnis als Fallstudie erscheinen darf.": [
+   "Está previsto que los tres primeros equipos paguen 450 € si el resultado puede publicarse como caso práctico.",
+   "The plan: the first three teams pay €450 if the result may be published as a case study."
   ],
   "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.": [
    "No se cobra IVA conforme al artículo 19 de la ley alemana del IVA (§ 19 UStG).",
    "No VAT is charged in accordance with section 19 of the German VAT Act (§ 19 UStG)."
   ],
-  "<a class=\"cta\" href=\"#anfrage\">Pilotgespräch anfragen</a>": [
-   "<a class=\"cta\" href=\"#anfrage\">Solicitar una primera conversación</a>",
-   "<a class=\"cta\" href=\"#anfrage\">Request a pilot talk</a>"
+  "<b>Noch nicht buchbar.</b> Der Firmenpilot ist im Aufbau. Sobald er startet, steht es hier.": [
+   "<b>Todavía no reservable.</b> El piloto para empresas está en preparación. En cuanto empiece, lo indicaré aquí.",
+   "<b>Not bookable yet.</b> The company pilot is in development. As soon as it starts, you will read it here."
   ],
   "Symbolbild, mit KI erstellt": [
    "Imagen ilustrativa, creada con IA",
@@ -152,13 +156,13 @@
    "Después del piloto: introducción de la IA en el equipo",
    "After the pilot: introducing AI in the team"
   ],
-  "Wenn die Vorlage im Alltag trägt und Ihr Team mehr will, besprechen wir im Nachgespräch die Einführung. Wer danach weiter begleitet werden möchte, kann ein <a href=\"#quartalspakete\">Quartalspaket</a> anschließen (ab 2.900 € pro Team, der Pilotpreis wird angerechnet).": [
-   "Si la plantilla funciona en el día a día y su equipo quiere más, hablamos de la introducción en la reunión de seguimiento. Quien desee más acompañamiento después puede añadir un <a href=\"#quartalspakete\">paquete trimestral</a> (desde 2.900 € por equipo, se descuenta el precio del piloto).",
-   "If the template proves itself in everyday work and your team wants more, we discuss the introduction in the follow-up talk. Teams that want further support after that can add a <a href=\"#quartalspakete\">quarterly package</a> (from €2,900 per team, the pilot price is credited)."
+  "Wenn die Vorlage im Alltag trägt und Ihr Team mehr will, besprechen wir im Nachgespräch die Einführung. Wer danach weiter begleitet werden möchte, kann ein <a href=\"#quartalspakete\">Quartalspaket</a> anschließen (geplant ab 2.900 € pro Team, der Pilotpreis wird angerechnet).": [
+   "Si la plantilla funciona en el día a día y su equipo quiere más, hablamos de la introducción en la reunión de seguimiento. Quien desee más acompañamiento después puede añadir un <a href=\"#quartalspakete\">paquete trimestral</a> (previsto desde 2.900 € por equipo, se descuenta el precio del piloto).",
+   "If the template proves itself in everyday work and your team wants more, we discuss the introduction in the follow-up talk. Teams that want further support after that can add a <a href=\"#quartalspakete\">quarterly package</a> (planned from €2,900 per team, the pilot price is credited)."
   ],
-  "<span class=\"meta\">4–6 Wochen · Begleitung · ab 1.900 € pro Team</span>": [
-   "<span class=\"meta\">4–6 semanas · acompañamiento · desde 1.900 € por equipo</span>",
-   "<span class=\"meta\">4–6 weeks · support · from €1,900 per team</span>"
+  "<span class=\"meta\">4–6 Wochen · Begleitung · geplant ab 1.900 € pro Team · noch nicht buchbar</span>": [
+   "<span class=\"meta\">4–6 semanas · acompañamiento · previsto desde 1.900 € por equipo · todavía no reservable</span>",
+   "<span class=\"meta\">4–6 weeks · support · planned from €1,900 per team · not bookable yet</span>"
   ],
   "KI-Einführung im Team": [
    "Introducción de la IA en el equipo",
@@ -172,9 +176,9 @@
    "Resultado: una colección de prompts del equipo, reglas de equipo y un informe para la dirección que muestra qué ha llegado al trabajo diario.",
    "Result: the team’s own prompt collection, team rules and a report for management showing what has been taken up in everyday work."
   ],
-  "Weitere Formate auf Anfrage": [
-   "Otros formatos bajo petición",
-   "Further formats on request"
+  "Weitere Formate im Aufbau": [
+   "Otros formatos en preparación",
+   "Further formats in development"
   ],
   "Ausführliche Beschreibungen mit Ablauf, Ergebnis und Material: <a href=\"/berning-ai/workshop-formate-berning-ai.pdf?v=20261216\" target=\"_blank\" rel=\"noopener\">Workshop-Formate von Berning AI (PDF, 13 Seiten)</a> · Für Schulen, Lernende und die Erwachsenenbildung: <a href=\"/education/angebote/ki-kompetenz-workshops/\">KI-Kompetenz-Workshops im pädagogischen Umfeld</a>": [
    "Descripciones detalladas con desarrollo, resultado y material: <a href=\"/berning-ai/workshop-formate-berning-ai.pdf?v=20261216\" target=\"_blank\" rel=\"noopener\">Formatos de taller de Berning AI (PDF en alemán, 13 páginas)</a> · Para escuelas, estudiantes y educación de adultos: <a href=\"/education/angebote/ki-kompetenz-workshops/\">Talleres de competencia en IA en el ámbito educativo (en alemán)</a>",
@@ -184,13 +188,17 @@
    "Cada taller sigue un desarrollo basado en las ciencias del aprendizaje.",
    "Every workshop follows a process grounded in the science of learning."
   ],
+  "<b>Noch nicht buchbar.</b> Alle hier beschriebenen Formate, der Impulsvortrag und die Quartalspakete sind im Aufbau. Das gilt auch für die Beschreibungen im PDF.": [
+   "<b>Todavía no reservable.</b> Todos los formatos descritos aquí, la charla y los paquetes trimestrales están en preparación. Lo mismo vale para las descripciones del PDF.",
+   "<b>Not bookable yet.</b> All formats described here, the keynote talk and the quarterly packages are in development. The same applies to the descriptions in the PDF."
+  ],
   "Weitere Formate, Impulsvortrag und Quartalspakete ansehen": [
    "Ver otros formatos, charla introductoria y paquetes trimestrales",
    "See further formats, keynote talk and quarterly packages"
   ],
-  "<b>Für Netzwerke und Veranstaltungen:</b> Impulsvortrag „KI im Büro – was wirklich Zeit spart“ (60 Min.), zum Beispiel für IHK-Runden oder Unternehmerstammtische. Preis auf Anfrage per <a href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20Impulsvortrag%20KI%20im%20B%C3%BCro\">E-Mail</a>.": [
-   "<b>Para redes y eventos:</b> charla «IA en la oficina: qué ahorra tiempo de verdad» (60 min), por ejemplo para encuentros de cámaras de comercio o de empresarios. Precio bajo petición por <a href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20Impulsvortrag%20KI%20im%20B%C3%BCro\">correo electrónico</a>.",
-   "<b>For networks and events:</b> keynote talk “AI in the office – what really saves time” (60 min.), for example for chamber of commerce meetings or business networking groups. Price on request by <a href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20Impulsvortrag%20KI%20im%20B%C3%BCro\">email</a>."
+  "<b>Für Netzwerke und Veranstaltungen:</b> Impulsvortrag „KI im Büro – was wirklich Zeit spart“ (60 Min.), zum Beispiel für IHK-Runden oder Unternehmerstammtische. Ebenfalls im Aufbau, noch nicht buchbar.": [
+   "<b>Para redes y eventos:</b> charla «IA en la oficina: qué ahorra tiempo de verdad» (60 min), por ejemplo para encuentros de cámaras de comercio o de empresarios. También en preparación, todavía no reservable.",
+   "<b>For networks and events:</b> keynote talk “AI in the office – what really saves time” (60 min.), for example for chamber of commerce meetings or business networking groups. Also in development, not bookable yet."
   ],
   "Für Ausbildende in Ihrem Betrieb: <a href=\"/education/angebote/ki-kompetenz-workshops/#erwachsenenbildung\">KI in der Ausbildung (3 Std.)</a>. Arbeitsaufträge für Auszubildende so gestalten, dass sie mit KI selbst denken und lernen.": [
    "Para quienes forman a aprendices en su empresa: <a href=\"/education/angebote/ki-kompetenz-workshops/#erwachsenenbildung\">IA en la formación profesional (3 h, en alemán)</a>. Diseñar tareas para que los aprendices piensen y aprendan por sí mismos con la IA.",
@@ -200,9 +208,9 @@
    "Consolidar la IA en la empresa",
    "Embedding AI in the company"
   ],
-  "<span class=\"meta\">2 × ½ Tag, Befähigen · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">2 × ½ día, capacitar · precio bajo petición</span>",
-   "<span class=\"meta\">2 × ½ day, enabling · price on request</span>"
+  "<span class=\"meta\">2 × ½ Tag, Befähigen · noch nicht buchbar</span>": [
+   "<span class=\"meta\">2 × ½ día, capacitar · todavía no reservable</span>",
+   "<span class=\"meta\">2 × ½ day, enabling · not bookable yet</span>"
   ],
   "KI-Champions ausbilden": [
    "Formar a AI champions",
@@ -216,9 +224,9 @@
    "Resultado: champions con su propio repertorio de métodos y un plan de apoyo a su equipo.",
    "Result: champions with their own set of methods and a plan for how they support their team."
   ],
-  "<span class=\"meta\">3 Std., Verankern · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">3 h, consolidar · precio bajo petición</span>",
-   "<span class=\"meta\">3 hrs, embedding · price on request</span>"
+  "<span class=\"meta\">3 Std., Verankern · noch nicht buchbar</span>": [
+   "<span class=\"meta\">3 h, consolidar · todavía no reservable</span>",
+   "<span class=\"meta\">3 hrs, embedding · not bookable yet</span>"
   ],
   "KI-Regeln und Verantwortung": [
    "Reglas de IA y responsabilidad",
@@ -236,9 +244,9 @@
    "No es asesoramiento jurídico; si es necesario, consulte a sus asesores jurídicos o de protección de datos.",
    "Not legal advice; if necessary, consult your data protection or legal advisers."
   ],
-  "<span class=\"meta\">½ Tag, Strategie · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">½ día, estrategia · precio bajo petición</span>",
-   "<span class=\"meta\">½ day, strategy · price on request</span>"
+  "<span class=\"meta\">½ Tag, Strategie · noch nicht buchbar</span>": [
+   "<span class=\"meta\">½ día, estrategia · todavía no reservable</span>",
+   "<span class=\"meta\">½ day, strategy · not bookable yet</span>"
   ],
   "KI-Strategie entwickeln": [
    "Desarrollar una estrategia de IA",
@@ -256,9 +264,9 @@
    "Otros formatos",
    "Further formats"
   ],
-  "<span class=\"meta\">½ Tag, Orientieren, Bewerten · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">½ día, orientar, valorar · precio bajo petición</span>",
-   "<span class=\"meta\">½ day, orientation, assessment · price on request</span>"
+  "<span class=\"meta\">½ Tag, Orientieren, Bewerten · noch nicht buchbar</span>": [
+   "<span class=\"meta\">½ día, orientar, valorar · todavía no reservable</span>",
+   "<span class=\"meta\">½ day, orientation, assessment · not bookable yet</span>"
   ],
   "KI-Vorhaben finden und bewerten": [
    "Encontrar y valorar proyectos de IA",
@@ -276,9 +284,9 @@
    "Elaborado como taller de 180 minutos para oficina y administración: <a href=\"/berning-ai/use-case-werkstatt/\">Taller de casos de uso (en alemán)</a>.",
    "Fully developed as a 180-minute workshop for office and administration: <a href=\"/berning-ai/use-case-werkstatt/\">Use case workshop (in German)</a>."
   ],
-  "<span class=\"meta\">3–4 Std., Einstieg · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">3–4 h, iniciación · precio bajo petición</span>",
-   "<span class=\"meta\">3–4 hrs, getting started · price on request</span>"
+  "<span class=\"meta\">3–4 Std., Einstieg · noch nicht buchbar</span>": [
+   "<span class=\"meta\">3–4 h, iniciación · todavía no reservable</span>",
+   "<span class=\"meta\">3–4 hrs, getting started · not bookable yet</span>"
   ],
   "KI im Arbeitsalltag": [
    "La IA en el trabajo diario",
@@ -296,9 +304,9 @@
    "Más breve y centrado en un único proceso: el <a href=\"#pilot\">piloto para empresas</a> (2 h).",
    "Shorter and tailored to a single workflow: the <a href=\"#pilot\">company pilot</a> (2 hrs)."
   ],
-  "<span class=\"meta\">½ Tag, EU-KI-Verordnung · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">½ día, Reglamento europeo de IA · precio bajo petición</span>",
-   "<span class=\"meta\">½ day, EU AI Act · price on request</span>"
+  "<span class=\"meta\">½ Tag, EU-KI-Verordnung · noch nicht buchbar</span>": [
+   "<span class=\"meta\">½ día, Reglamento europeo de IA · todavía no reservable</span>",
+   "<span class=\"meta\">½ day, EU AI Act · not bookable yet</span>"
   ],
   "KI-Kompetenz für Mitarbeitende": [
    "Alfabetización en IA para el personal",
@@ -312,9 +320,9 @@
    "Resultado: reglas de equipo, una breve tarea práctica como prueba de competencia y una confirmación de asistencia. La asistencia por sí sola todavía no es una prueba.",
    "Result: team rules, a short practical task as evidence of competence and a confirmation of attendance. Attendance alone is not yet evidence."
   ],
-  "<span class=\"meta\">3 Std., Praxis · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">3 h, práctica · precio bajo petición</span>",
-   "<span class=\"meta\">3 hrs, practice · price on request</span>"
+  "<span class=\"meta\">3 Std., Praxis · noch nicht buchbar</span>": [
+   "<span class=\"meta\">3 h, práctica · todavía no reservable</span>",
+   "<span class=\"meta\">3 hrs, practice · not bookable yet</span>"
   ],
   "Prompt-Werkstatt": [
    "Taller de prompts",
@@ -328,9 +336,9 @@
    "Resultado: una biblioteca de prompts del equipo, con cada plantilla probada y acompañada de su finalidad e indicación de revisión.",
    "Result: the team’s own prompt library, every template tested and labelled with its purpose and checking instructions."
   ],
-  "<span class=\"meta\">2 Std., Auswählen · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">2 h, selección · precio bajo petición</span>",
-   "<span class=\"meta\">2 hrs, selection · price on request</span>"
+  "<span class=\"meta\">2 Std., Auswählen · noch nicht buchbar</span>": [
+   "<span class=\"meta\">2 h, selección · todavía no reservable</span>",
+   "<span class=\"meta\">2 hrs, selection · not bookable yet</span>"
   ],
   "Werkzeuge verantwortungsvoll auswählen": [
    "Elegir herramientas con responsabilidad",
@@ -344,9 +352,9 @@
    "Resultado: una lista de criterios y una preselección justificada.",
    "Result: a list of criteria and a reasoned shortlist."
   ],
-  "<span class=\"meta\">Workshop oder Beratung, Personalentwicklung · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">Taller o asesoramiento, desarrollo de personal · precio bajo petición</span>",
-   "<span class=\"meta\">Workshop or consulting, staff development · price on request</span>"
+  "<span class=\"meta\">Workshop oder Beratung, Personalentwicklung · noch nicht buchbar</span>": [
+   "<span class=\"meta\">Taller o asesoramiento, desarrollo de personal · todavía no reservable</span>",
+   "<span class=\"meta\">Workshop or consulting, staff development · not bookable yet</span>"
   ],
   "KI-Qualifizierung planen": [
    "Planificar la capacitación en IA",
@@ -360,9 +368,9 @@
    "Resultado: un plan de capacitación para la empresa con pruebas por función.",
    "Result: a training plan for the company with evidence for each role."
   ],
-  "<span class=\"meta\">3 Termine, Begleitung · Preis auf Anfrage</span>": [
-   "<span class=\"meta\">3 sesiones, acompañamiento · precio bajo petición</span>",
-   "<span class=\"meta\">3 sessions, support · price on request</span>"
+  "<span class=\"meta\">3 Termine, Begleitung · noch nicht buchbar</span>": [
+   "<span class=\"meta\">3 sesiones, acompañamiento · todavía no reservable</span>",
+   "<span class=\"meta\">3 sessions, support · not bookable yet</span>"
   ],
   "KI-Projektwerkstatt": [
    "Taller de proyectos de IA",
@@ -440,9 +448,9 @@
    "<strong>Resultado:</strong> hasta tres plantillas reutilizables para tareas reales, cada una con su finalidad e indicación de revisión. En la evaluación, el equipo comprueba cuáles seguirá usando en el día a día.",
    "<strong>Result:</strong> up to three reusable templates for real work tasks, each with its purpose and checking instructions. In the evaluation, the team checks which of them it will continue to use in everyday work."
   ],
-  "Preis: <strong>5.900 € pro Team</strong>": [
-   "Precio: <strong>5.900 € por equipo</strong>",
-   "Price: <strong>€5,900 per team</strong>"
+  "Geplanter Preis: <strong>5.900 € pro Team</strong>": [
+   "Precio previsto: <strong>5.900 € por equipo</strong>",
+   "Planned price: <strong>€5,900 per team</strong>"
   ],
   "<span class=\"meta\">Einstieg, für Teams mit wenig KI-Erfahrung</span>": [
    "<span class=\"meta\">Iniciación, para equipos con poca experiencia en IA</span>",
@@ -464,9 +472,9 @@
    "<strong>Resultado:</strong> El equipo ha probado dos tareas típicas con IA y recibe una lista de comprobación para revisar los resultados. La tarea práctica resuelta muestra lo que sabe hacer cada persona. Documento contenidos, alcance y participantes de modo que usted pueda usar el documento para acreditar la alfabetización en IA según el art.&nbsp;4 del Reglamento europeo de IA.",
    "<strong>Result:</strong> The team has tried out two typical tasks with AI and receives a checklist for checking AI results. The completed practical task shows what each person can do. I document content, scope and participants so that you can use the document for your records on AI literacy under Art.&nbsp;4 of the EU AI Act."
   ],
-  "Preis: <strong>2.900 € pro Team</strong>": [
-   "Precio: <strong>2.900 € por equipo</strong>",
-   "Price: <strong>€2,900 per team</strong>"
+  "Geplanter Preis: <strong>2.900 € pro Team</strong>": [
+   "Precio previsto: <strong>2.900 € por equipo</strong>",
+   "Planned price: <strong>€2,900 per team</strong>"
   ],
   "Beispiel aus dem Workshopmaterial": [
    "Ejemplo del material del taller (en alemán)",
@@ -492,9 +500,9 @@
    "<strong>Resultado:</strong> una lista priorizada de casos de uso de la IA, un proceso probado para un caso elegido con comparación antes-después y una breve base para decidir sobre su uso posterior.",
    "<strong>Result:</strong> a prioritised list of AI use cases, a tried-out workflow for one selected case with a before-and-after comparison and a short basis for deciding on further use."
   ],
-  "Preis: <strong>8.500 € pro Team</strong>": [
-   "Precio: <strong>8.500 € por equipo</strong>",
-   "Price: <strong>€8,500 per team</strong>"
+  "Geplanter Preis: <strong>8.500 € pro Team</strong>": [
+   "Precio previsto: <strong>8.500 € por equipo</strong>",
+   "Planned price: <strong>€8,500 per team</strong>"
   ],
   "KI-Potenziale und Agenten: der Ablauf im Detail": [
    "Potencial de la IA y agentes: el desarrollo en detalle",
@@ -548,25 +556,29 @@
    "¿Quiere probar primero? El <a href=\"#pilot\">piloto para empresas</a> de dos horas es la forma más sencilla de empezar: un equipo, un proceso. Para los fundamentos con todo el equipo es adecuado el taller individual <a href=\"#formate\">La IA en el trabajo diario</a> (3–4 h). Después de ambos puede seguir un paquete trimestral.",
    "Would you like to try it out first? The two-hour <a href=\"#pilot\">company pilot</a> is the smallest starting point: one team, one workflow. For fundamentals with the whole team, the individual workshop <a href=\"#formate\">AI in everyday work</a> (3–4 hrs) is suitable. A quarterly package can follow either of them."
   ],
-  "Alle Preise pro Team, gemäß § 19 UStG ohne Umsatzsteuer. Nach einem Firmenpilot rechne ich den Pilotpreis auf ein Quartalspaket an. Für die einzelnen Workshop-Formate nenne ich den Preis auf Anfrage, weil Dauer und Vorbereitung von Ihrem Team und Ihren Aufgaben abhängen.": [
-   "Todos los precios son por equipo, sin IVA conforme al artículo 19 de la ley alemana del IVA (§ 19 UStG). Después de un piloto para empresas, descuento su precio de un paquete trimestral. Para los formatos de taller individuales indico el precio bajo petición, porque la duración y la preparación dependen de su equipo y de sus tareas.",
-   "All prices are per team, without VAT in accordance with section 19 of the German VAT Act (§ 19 UStG). After a company pilot, I credit the pilot price towards a quarterly package. For the individual workshop formats I quote the price on request, because duration and preparation depend on your team and your tasks."
+  "Alle Preise sind geplant und gelten pro Team, gemäß § 19 UStG ohne Umsatzsteuer. Nach einem Firmenpilot rechne ich den Pilotpreis auf ein Quartalspaket an. Für die einzelnen Workshop-Formate nenne ich noch keinen Preis, weil Dauer und Vorbereitung von Ihrem Team und Ihren Aufgaben abhängen.": [
+   "Todos los precios son previstos y por equipo, sin IVA conforme al artículo 19 de la ley alemana del IVA (§ 19 UStG). Después de un piloto para empresas, descuento su precio de un paquete trimestral. Para los formatos de taller individuales todavía no indico precio, porque la duración y la preparación dependen de su equipo y de sus tareas.",
+   "All prices are planned prices per team, without VAT in accordance with section 19 of the German VAT Act (§ 19 UStG). After a company pilot, I credit the pilot price towards a quarterly package. For the individual workshop formats I do not quote a price yet, because duration and preparation depend on your team and your tasks."
   ],
-  "<a class=\"cta\" href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20KI-Quartalspaket%20oder%20Workshop%20Berning%20AI\">Paket oder Workshop anfragen</a>": [
-   "<a class=\"cta\" href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20KI-Quartalspaket%20oder%20Workshop%20Berning%20AI\">Solicitar un paquete o un taller</a>",
-   "<a class=\"cta\" href=\"mailto:kontakt@michaelberning.com?subject=Anfrage%20KI-Quartalspaket%20oder%20Workshop%20Berning%20AI\">Request a package or workshop</a>"
+  "<b>Noch nicht buchbar.</b> Die KI-Quartalspakete sind im Aufbau.": [
+   "<b>Todavía no reservable.</b> Los paquetes trimestrales de IA están en preparación.",
+   "<b>Not bookable yet.</b> The quarterly AI packages are in development."
   ],
   "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">Sie arbeiten in der Bildung? Zu den Formaten für Schulen, Lernende und die Erwachsenenbildung.</a>": [
    "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">¿Trabaja en educación? Ir a las ofertas para escuelas, estudiantes y educación de adultos.</a>",
    "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">Do you work in education? Go to the offers for schools, learners and adult education.</a>"
   ],
-  "Kontakt und Anfrage": [
-   "Contacto y solicitud",
-   "Contact and enquiry"
+  "Kontakt": [
+   "Contacto",
+   "Contact"
   ],
   "Ich lebe in Lingen (Ems) und arbeite mit Unternehmen und Organisationen im Emsland, in der Grafschaft Bentheim, im Raum Osnabrück und bundesweit online. Workshops gebe ich auf Deutsch, Englisch und Spanisch.": [
    "Vivo en Lingen (Ems) y trabajo con empresas y organizaciones en Emsland, Grafschaft Bentheim y la zona de Osnabrück, y online en toda Alemania. Imparto los talleres en alemán, inglés y español.",
    "I live in Lingen (Ems) and work with companies and organisations in Emsland, in Grafschaft Bentheim, in the Osnabrück area and online across Germany. I run workshops in German, English and Spanish."
+  ],
+  "<b>Im Aufbau:</b> Die Angebote von Berning AI sind noch nicht buchbar. Das Anfrageformular schalte ich frei, sobald es losgeht.": [
+   "<b>En preparación:</b> las ofertas de Berning AI todavía no se pueden reservar. Activaré el formulario de solicitud en cuanto empiece.",
+   "<b>In development:</b> Berning AI’s offers cannot be booked yet. I will open the enquiry form as soon as things start."
   ],
   "Firmenpilot anfragen": [
    "Solicitar el piloto para empresas",

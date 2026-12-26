@@ -29,7 +29,7 @@ RAW = [
     ('href="/education/ki-sicher-nutzen/"', 'href="/education/ki-sicher-nutzen/"', 'href="/education/ki-sicher-nutzen/en/"'),
     ('href="/education/"', 'href="/education/es/"', 'href="/education/en/"'),
     ('href="/education/#arbeitsproben"', 'href="/education/es/#arbeitsproben"', 'href="/education/en/#arbeitsproben"'),
-    ('/lebenslauf_michael_berning.pdf?v=20261226', '/curriculum_michael_berning_es.pdf?v=20261226', '/cv_michael_berning_en.pdf?v=20261226b'),
+    ('/lebenslauf_michael_berning.pdf?v=20261226b', '/curriculum_michael_berning_es.pdf?v=20261226b', '/cv_michael_berning_en.pdf?v=20261226b'),
     ('Michael Berning: KI-Trainer und Learning Designer für Bildung und Weiterbildung. Digitale Lernangebote, KI-Workshops und Bildungsprojekte. Lingen (Ems), remote und hybrid.',
      'Michael Berning: formador en IA y learning designer para la educación y la formación continua. Ofertas de aprendizaje digitales, talleres de IA y proyectos educativos. Lingen (Ems), remoto e híbrido.',
      'Michael Berning: AI trainer and learning designer for education and further training. Digital learning, AI workshops and education projects. Lingen (Ems), remote and hybrid.'),

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“We need AI training! Or do we?” – decision scenario | Michael Berning</title>
+<meta name="description" content="Interactive needs-analysis scenario: a managing director wants AI training for everyone, right now. Find out what the team really needs. Work sample by Michael Berning.">
+<link rel="canonical" href="https://berningai.com/education/ki-schulung-szenario/en/">
+<link rel="alternate" hreflang="de" href="https://berningai.com/education/ki-schulung-szenario/">
+<link rel="alternate" hreflang="en" href="https://berningai.com/education/ki-schulung-szenario/en/">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="“We need AI training! Or do we?” – decision scenario">
+<meta property="og:description" content="Interactive scenario on needs analysis before AI training. Work sample by Michael Berning.">
+<meta property="og:url" content="https://berningai.com/education/ki-schulung-szenario/en/">
+<meta property="og:image" content="https://berningai.com/assets/og/michael-berning-og.jpg">
+<style>
+:root{color-scheme:dark;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--g:#22c55e;--y:#eab308;--r:#ef4444;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:var(--display);margin:0}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+.hero{padding:clamp(34px,6vw,64px) 0 10px}
+.tag{display:inline-block;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(2rem,5vw,3.2rem);text-wrap:balance}
+.lead{color:#d4d4d8;font-size:1.1rem;max-width:62ch;margin:12px 0}
+.meta{color:var(--muted);font-size:.95rem}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);margin:22px 0}
+.progress{display:flex;gap:6px;margin-bottom:16px}
+.progress span{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.progress span.on{background:var(--accent)}
+.step-label{color:var(--accent2);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.stage h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:6px 0 12px}
+.stage p{max-width:66ch}
+.quote{background:var(--card2);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.quote b{display:block;color:var(--muted);font-size:.85rem}
+.choices{display:grid;gap:10px;margin:18px 0 6px;padding:0;list-style:none}
+.choices button,.people button{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:48px}
+.choices button:hover,.people button:hover{border-color:var(--accent)}
+.choices button:focus-visible,.people button:focus-visible,.btn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.choices button[disabled]{cursor:default;opacity:.55}
+.choices button.picked{opacity:1;border-color:var(--accent);background:#2a1a10}
+.fb{border-radius:12px;padding:14px 16px;margin:14px 0;border:1px solid var(--line)}
+.fb.good{border-color:var(--g);background:rgba(34,197,94,.08)}
+.fb.mid{border-color:var(--y);background:rgba(234,179,8,.08)}
+.fb.bad{border-color:var(--r);background:rgba(239,68,68,.08)}
+.fb strong{display:block;margin-bottom:4px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+.people button b{display:block}
+.people button span{color:var(--muted);font-size:.9rem}
+.people button[aria-expanded=true]{border-color:var(--accent)}
+.note-card{background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--accent);color:#0a0a0a;font:700 1rem "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;text-decoration:none;margin-top:10px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn[hidden]{display:none}
+.summary{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.summary li{background:var(--card2);border-radius:10px;padding:10px 14px;border-left:4px solid var(--line)}
+.summary li.good{border-left-color:var(--g)}.summary li.mid{border-left-color:var(--y)}.summary li.bad{border-left-color:var(--r)}
+.concept{padding:20px 0 50px}
+.concept h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:30px 0 10px}
+.concept ul{padding-left:1.2em}.concept li{margin:6px 0}
+.small{color:var(--muted);font-size:.9rem}
+#screen:focus,#screen:focus-visible{outline:none!important}
+</style>
+<script src="/assets/js/posthog.min.js" defer></script><script src="/assets/js/statistik.js" defer></script>
+</head>
+<body>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="https://berningai.com/en/" aria-label="Michael Berning – home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Decision scenario</small></span></a><span class="mb-nav"></span><div class="mb-actions"><div class="mb-langs" aria-label="Language"><a href="/education/ki-schulung-szenario/" lang="de" hreflang="de">DE</a><a href="/education/ki-schulung-szenario/en/" lang="en" hreflang="en" aria-current="page">EN</a></div><a class="mb-home" href="/education/en/#arbeitsproben">← Work samples</a><a class="mb-btn" href="/en/#kontakt">Contact</a></div></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<span class="tag">Work sample · decision scenario · approx. 5 min</span>
+<h1>“We need AI training! Or do we?”</h1>
+<p class="lead">An urgent request, conflicting clues and three decisions. Find out what the team really needs.</p>
+<p class="meta">Fictional case · no sign-up · nothing is stored</p>
+</div></section>
+
+<div class="wrap">
+<section class="stage" aria-labelledby="st-title">
+<div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div id="screen" tabindex="-1"></div>
+<div aria-live="polite" id="live" class="fb-wrap"></div>
+<button type="button" class="btn" id="next" hidden>Next</button>
+</section>
+</div>
+
+<section class="concept" id="konzept"><div class="wrap">
+<h2>How the scenario is designed</h2>
+<ul>
+<li><strong>Audience:</strong> HR and L&amp;D managers, team leads and trainers who are asked to set up training.</li>
+<li><strong>Learning objective:</strong> Clarify which problem needs solving before any training is planned, and recognise when training alone is not enough.</li>
+<li><strong>Real decisions instead of fact recall:</strong> There are no knowledge questions. Every decision has plausible consequences, and the feedback explains them.</li>
+<li><strong>Conflicting clues:</strong> As in real life, everyone says something different. The problem only becomes clear when all conversations are taken together.</li>
+<li><strong>Practical relevance:</strong> Under Art. 4 of the EU AI Act (amended by Regulation (EU) 2026/1744), companies that use AI must support the AI literacy of their staff and of others who work with AI on their behalf. The article does not prescribe a fixed format or deadline for training.</li>
+</ul>
+<p class="small">Fictional case; people and company are invented. Not legal advice. Prototype, not yet tested with learners. Concept and build: Michael Berning, built with AI support and reviewed by me.</p>
+<p><a class="btn ghost" href="/education/en/#arbeitsproben">More work samples →</a></p>
+</div></section>
+</main>
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="https://berningai.com/en/">Home</a><a href="/education/en/">Berning Education</a><a href="https://berningai.com/berning-ai/en/">Berning AI</a><a href="/quellen/en/">Links &amp; sources</a><a href="/impressum">Legal notice (German)</a><a href="/datenschutz">Privacy (German)</a></nav></div></footer>
+<script>
+(function(){
+var screen=document.getElementById('screen'),live=document.getElementById('live'),next=document.getElementById('next'),bars=document.querySelectorAll('.progress span');
+var picks=[],step=0;
+var people=[
+ {n:'Sales team lead',r:'Jonas Weber',t:'“Training? My people have been using ChatGPT for ages, on their own phones. Quotes take half the time now.”'},
+ {n:'Head of IT',r:'Sven Kruse',t:'“We haven’t approved a single AI tool so far. Nobody knows what is happening to customer data right now.”'},
+ {n:'Works council',r:'Petra Ahlers',t:'“This is the first I’ve heard of it. If AI is used to monitor or change people’s work, we want a say.”'},
+ {n:'Purchasing clerk',r:'Nadine Hoff',t:'“To be honest, I’m afraid my job will disappear. I don’t dare to ask.”'}
+];
+var steps=[
+ {label:'Starting point',title:'The request',html:'<p>You are responsible for training in a company with 40 employees. The managing director walks into your office:</p><div class="quote"><b>Claudia Brandt, Managing Director</b>“Because of the AI Act, everyone needs AI training by the end of the month. Please book something, we have the budget.”</div><p>What do you do first?</p>',
+  q:[
+   {t:'I book a full-day workshop for everyone right away. Time is short.',c:'bad',f:'Quickly done, but a shot in the dark. You don’t know yet who uses AI, how they use it and what is missing. Besides, the AI Act sets no deadline “by the end of the month”: since February 2025, Art. 4 has required companies to support AI literacy, but not any particular training.'},
+   {t:'I ask for a week to have short conversations with the people involved.',c:'good',f:'Good. A few conversations take little time and keep you from booking the wrong thing. You also explain to the managing director that Art. 4 sets no end-of-month deadline.'},
+   {t:'I send everyone a free online course on AI basics.',c:'mid',f:'Better than nothing and quick to share. But you don’t know whether the basics are the problem, and a link alone doesn’t show whether anyone has learned anything.'}
+  ]},
+ {label:'Needs analysis',title:'Four conversations',people:true,html:'<p>You talk to four people. Open all the conversations before you move on.</p>'},
+ {label:'Decision 2',title:'What is the real problem?',html:'<p>You lay your notes side by side. What is at the heart of it?</p>',
+  q:[
+   {t:'People are not good at prompting. It’s a knowledge gap.',c:'mid',f:'Sales already uses AI quite successfully. Some knowledge may be missing, but your conversations mainly show something else: there are no rules, there is no approved tool, and there are open worries.'},
+   {t:'Rules and an approved tool are missing. On top of that, there are worries nobody talks about.',c:'good',f:'Exactly. Unofficial use, possibly with customer data, a works council that was never asked, and fear of losing jobs. Training alone solves only part of this.'},
+   {t:'The staff are not motivated to learn anything new.',c:'bad',f:'Your conversations don’t support that. Sales is in fact very active. The purchasing clerk is not unmotivated but worried. Reading worry as a lack of motivation tends to make it worse.'}
+  ]},
+ {label:'Decision 3',title:'What do you recommend to the managing director?',html:'<p>You have ten minutes at the next management meeting.</p>',
+  q:[
+   {t:'Full-day training for everyone, as requested. The worries will sort themselves out.',c:'bad',f:'The training takes place, but afterwards everyone goes on using private tools without rules. The works council and data protection are left out, and so are the worries.'},
+   {t:'A package: agree rules and a tool with IT and the works council, give everyone a short introduction, then support one pilot team.',c:'good',f:'Strong. The managing director gets her training, but in the right order: first make it safe, then build skills, then scale up. The introduction supports AI literacy under Art. 4, and the pilot shows you what actually works.'},
+   {t:'No training. We ban AI until there is a policy.',c:'mid',f:'Cautious, but people will probably carry on in secret. The duty under Art. 4 to support AI literacy also remains. A policy is right, just not as a substitute for building skills.'}
+  ]}
+];
+var opened={};
+function setBars(i){bars.forEach(function(b,k){b.classList.toggle('on',k<=i)});}
+function render(){
+ live.innerHTML='';next.hidden=true;setBars(step);
+ if(step>=steps.length){return finish();}
+ var s=steps[step],h='<span class="step-label">'+s.label+'</span><h2 id="st-title">'+s.title+'</h2>'+s.html;
+ if(s.people){h+='<ul class="people">'+people.map(function(p,i){return '<li><button type="button" aria-expanded="'+(opened[i]?'true':'false')+'" data-p="'+i+'"><b>'+p.n+'</b><span>'+p.r+'</span></button><div class="note-card" id="pn'+i+'"'+(opened[i]?'':' hidden')+'>'+p.t+'</div></li>';}).join('')+'</ul>';}
+ if(s.q){h+='<ul class="choices">'+s.q.map(function(o,i){return '<li><button type="button" data-o="'+i+'">'+o.t+'</button></li>';}).join('')+'</ul>';}
+ screen.innerHTML=h;screen.focus();
+ screen.querySelectorAll('[data-o]').forEach(function(b){b.addEventListener('click',function(){choose(+b.dataset.o,b)});});
+ screen.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.p;opened[i]=true;b.setAttribute('aria-expanded','true');document.getElementById('pn'+i).hidden=false;if(Object.keys(opened).length===people.length){next.hidden=false;next.textContent='Review the conversations';}});});
+ if(s.people&&Object.keys(opened).length===people.length){next.hidden=false;}
+}
+function choose(i,btn){
+ var o=steps[step].q[i],word={good:'Good decision.',mid:'Partly.',bad:'Risky.'}[o.c];
+ screen.querySelectorAll('[data-o]').forEach(function(b){b.disabled=true});btn.classList.add('picked');
+ picks.push({s:steps[step].title,t:o.t,c:o.c});
+ live.innerHTML='<div class="fb '+o.c+'"><strong>'+word+'</strong>'+o.f+'</div>';
+ next.hidden=false;next.textContent=step===steps.length-1?'See your result':'Next';next.focus();
+}
+function finish(){
+ setBars(4);var good=picks.filter(function(p){return p.c==='good'}).length;
+ screen.innerHTML='<span class="step-label">Result</span><h2 id="st-title">'+good+' of 3 decisions on track</h2><ul class="summary">'+picks.map(function(p){return '<li class="'+p.c+'"><b>'+p.s+':</b> '+p.t+'</li>';}).join('')+'</ul><div class="quote"><b>What you can take away</b>“We need training” is often a solution offered before the problem is clear. First ask what should be different at work afterwards and what stands in the way. Training is then part of the answer, rarely all of it.</div>';
+ screen.focus();live.innerHTML='';next.hidden=false;next.textContent='Play again';
+}
+next.addEventListener('click',function(){if(step>=steps.length){step=0;picks=[];opened={};}else{step++;}render();});
+render();
+})();
+</script>
+</body>
+</html>

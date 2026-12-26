@@ -1,0 +1,138 @@
+„Wir brauchen eine KI-Schulung! Oder?“ – Entscheidungsszenario
+=> “We need AI training! Or do we?” – decision scenario
+Klickbares Entscheidungsszenario zur Bedarfsklärung: Eine Geschäftsführerin will sofort eine KI-Schulung für alle. Finden Sie heraus, was das Team wirklich braucht. Arbeitsprobe von Michael Berning.
+=> Interactive needs-analysis scenario: a managing director wants AI training for everyone, right now. Find out what the team really needs. Work sample by Michael Berning.
+Klickbares Szenario zur Bedarfsklärung vor einer KI-Schulung. Arbeitsprobe von Michael Berning.
+=> Interactive scenario on needs analysis before AI training. Work sample by Michael Berning.
+<small>Entscheidungsszenario</small>
+=> <small>Decision scenario</small>
+<a class="mb-home" href="/education/#arbeitsproben">← Arbeitsproben</a><a class="mb-btn" href="/berning-ai/#kontakt">Kontakt</a>
+=> <a class="mb-home" href="/education/en/#arbeitsproben">← Work samples</a><a class="mb-btn" href="/en/#kontakt">Contact</a>
+Arbeitsprobe · Entscheidungsszenario · ca. 5 Min.
+=> Work sample · decision scenario · approx. 5 min
+<h1>„Wir brauchen eine KI-Schulung! Oder?“</h1>
+=> <h1>“We need AI training! Or do we?”</h1>
+Ein dringender Auftrag, widersprüchliche Hinweise und drei Entscheidungen. Finden Sie heraus, was das Team wirklich braucht.
+=> An urgent request, conflicting clues and three decisions. Find out what the team really needs.
+Fiktiver Fall · keine Anmeldung · nichts wird gespeichert
+=> Fictional case · no sign-up · nothing is stored
+id="next" hidden>Weiter</button>
+=> id="next" hidden>Next</button>
+Wie das Szenario aufgebaut ist
+=> How the scenario is designed
+<strong>Zielgruppe:</strong> Personal- und Weiterbildungsverantwortliche, Teamleitungen und Trainerinnen und Trainer, die einen Schulungsauftrag bekommen.
+=> <strong>Audience:</strong> HR and L&amp;D managers, team leads and trainers who are asked to set up training.
+<strong>Lernziel:</strong> Vor einer Schulung klären, welches Problem gelöst werden soll, und erkennen, wann Schulung allein nicht reicht.
+=> <strong>Learning objective:</strong> Clarify which problem needs solving before any training is planned, and recognise when training alone is not enough.
+<strong>Echte Entscheidungen statt Faktenabfrage:</strong> Es gibt keine Wissensfragen. Jede Entscheidung hat nachvollziehbare Folgen, die Rückmeldung erklärt sie.
+=> <strong>Real decisions instead of fact recall:</strong> There are no knowledge questions. Every decision has plausible consequences, and the feedback explains them.
+<strong>Widersprüchliche Hinweise:</strong> Wie im Alltag sagt jede Person etwas anderes. Das Problem entsteht erst aus allen Gesprächen zusammen.
+=> <strong>Conflicting clues:</strong> As in real life, everyone says something different. The problem only becomes clear when all conversations are taken together.
+<strong>Bezug zur Praxis:</strong> Nach Art. 4 der EU-KI-Verordnung (geändert durch Verordnung (EU) 2026/1744) müssen Unternehmen, die KI einsetzen, die KI-Kompetenz ihres Personals und weiterer Personen, die in ihrem Auftrag mit KI arbeiten, fördern. Eine feste Form oder Frist für eine Schulung schreibt der Artikel nicht vor.
+=> <strong>Practical relevance:</strong> Under Art. 4 of the EU AI Act (amended by Regulation (EU) 2026/1744), companies that use AI must support the AI literacy of their staff and of others who work with AI on their behalf. The article does not prescribe a fixed format or deadline for training.
+Fiktiver Fall, Personen und Firma sind erfunden. Keine Rechtsberatung. Konzept und Umsetzung: Michael Berning, umgesetzt mit KI-Unterstützung und selbst geprüft.
+=> Fictional case; people and company are invented. Not legal advice. Prototype, not yet tested with learners. Concept and build: Michael Berning, built with AI support and reviewed by me.
+<a class="btn ghost" href="https://berningai.com/berning-ai/">Zu meinen KI-Workshops (Berning AI) →</a>
+=> <a class="btn ghost" href="/education/en/#arbeitsproben">More work samples →</a>
+Teamleitung Vertrieb
+=> Sales team lead
+„Schulung? Meine Leute nutzen ChatGPT längst, privat auf dem Handy. Angebote gehen damit doppelt so schnell.“
+=> “Training? My people have been using ChatGPT for ages, on their own phones. Quotes take half the time now.”
+IT-Leitung
+=> Head of IT
+„Wir haben bisher kein einziges KI-Tool freigegeben. Was da gerade mit Kundendaten passiert, weiß niemand.“
+=> “We haven’t approved a single AI tool so far. Nobody knows what is happening to customer data right now.”
+n:'Betriebsrat'
+=> n:'Works council'
+„Davon höre ich zum ersten Mal. Wenn Arbeit mit KI kontrolliert oder verändert wird, wollen wir mitreden.“
+=> “This is the first I’ve heard of it. If AI is used to monitor or change people’s work, we want a say.”
+Sachbearbeiterin Einkauf
+=> Purchasing clerk
+„Ehrlich gesagt habe ich Angst, dass mein Job dann wegfällt. Ich traue mich nicht, das zu fragen.“
+=> “To be honest, I’m afraid my job will disappear. I don’t dare to ask.”
+Ausgangslage
+=> Starting point
+Der Auftrag
+=> The request
+Sie sind für Weiterbildung in einem mittelständischen Betrieb mit 40 Beschäftigten zuständig. Die Geschäftsführerin kommt in Ihr Büro:
+=> You are responsible for training in a company with 40 employees. The managing director walks into your office:
+Geschäftsführerin Claudia Brandt
+=> Claudia Brandt, Managing Director
+„Wegen der KI-Verordnung brauchen alle bis Monatsende eine KI-Schulung. Buchen Sie bitte etwas, Budget ist da.“
+=> “Because of the AI Act, everyone needs AI training by the end of the month. Please book something, we have the budget.”
+Was tun Sie als Erstes?
+=> What do you do first?
+Ich buche sofort einen Ganztags-Workshop für alle. Der Termin drängt.
+=> I book a full-day workshop for everyone right away. Time is short.
+Schnell erledigt, aber ins Blaue geschult. Sie wissen noch nicht, wer KI wie nutzt und was fehlt. Außerdem nennt die KI-Verordnung keine Frist „bis Monatsende“: Art. 4 verlangt seit Februar 2025, dass KI-Kompetenz gefördert wird, aber keine bestimmte Schulung.
+=> Quickly done, but a shot in the dark. You don’t know yet who uses AI, how they use it and what is missing. Besides, the AI Act sets no deadline “by the end of the month”: since February 2025, Art. 4 has required companies to support AI literacy, but not any particular training.
+Ich bitte um eine Woche für kurze Gespräche mit den Beteiligten.
+=> I ask for a week to have short conversations with the people involved.
+Gut. Ein paar Gespräche kosten wenig Zeit und verhindern, dass die falsche Maßnahme gebucht wird. Sie erklären der Geschäftsführerin auch, dass Art. 4 keine Frist bis Monatsende setzt.
+=> Good. A few conversations take little time and keep you from booking the wrong thing. You also explain to the managing director that Art. 4 sets no end-of-month deadline.
+Ich schicke allen einen kostenlosen Online-Kurs zu KI-Grundlagen.
+=> I send everyone a free online course on AI basics.
+Besser als nichts und schnell verteilt. Aber Sie wissen nicht, ob Grundlagen das Problem sind, und ein Link allein zeigt nicht, ob jemand etwas gelernt hat.
+=> Better than nothing and quick to share. But you don’t know whether the basics are the problem, and a link alone doesn’t show whether anyone has learned anything.
+Bedarf klären
+=> Needs analysis
+Vier Gespräche
+=> Four conversations
+Sie sprechen mit vier Personen. Öffnen Sie alle Gespräche, bevor Sie weitergehen.
+=> You talk to four people. Open all the conversations before you move on.
+Entscheidung 2
+=> Decision 2
+Was ist das eigentliche Problem?
+=> What is the real problem?
+Sie legen Ihre Notizen nebeneinander. Was ist der Kern?
+=> You lay your notes side by side. What is at the heart of it?
+Die Leute können nicht gut prompten. Das ist eine Wissenslücke.
+=> People are not good at prompting. It’s a knowledge gap.
+Teilweise. Der Vertrieb nutzt KI schon recht erfolgreich. Wissen fehlt vielleicht, aber Ihre Gespräche zeigen vor allem etwas anderes: Es gibt keine Regeln, kein freigegebenes Werkzeug und offene Sorgen.
+=> Sales already uses AI quite successfully. Some knowledge may be missing, but your conversations mainly show something else: there are no rules, there is no approved tool, and there are open worries.
+Es fehlen Regeln und ein freigegebenes Werkzeug. Dazu kommen Sorgen, über die niemand spricht.
+=> Rules and an approved tool are missing. On top of that, there are worries nobody talks about.
+Genau. Heimliche Nutzung mit möglichen Kundendaten, ein Betriebsrat, der nicht gefragt wurde, und Angst um den Arbeitsplatz. Eine Schulung allein löst davon nur einen Teil.
+=> Exactly. Unofficial use, possibly with customer data, a works council that was never asked, and fear of losing jobs. Training alone solves only part of this.
+Die Belegschaft ist nicht motiviert, Neues zu lernen.
+=> The staff are not motivated to learn anything new.
+Das geben Ihre Gespräche nicht her. Der Vertrieb ist sogar sehr aktiv. Die Sachbearbeiterin ist nicht unmotiviert, sondern verunsichert. Wer Sorgen als fehlende Motivation deutet, verstärkt sie eher.
+=> Your conversations don’t support that. Sales is in fact very active. The purchasing clerk is not unmotivated but worried. Reading worry as a lack of motivation tends to make it worse.
+Entscheidung 3
+=> Decision 3
+Was empfehlen Sie der Geschäftsführerin?
+=> What do you recommend to the managing director?
+Sie haben zehn Minuten im nächsten Leitungstreffen.
+=> You have ten minutes at the next management meeting.
+Ganztagsschulung für alle, so wie gewünscht. Die Sorgen klären sich dann von selbst.
+=> Full-day training for everyone, as requested. The worries will sort themselves out.
+Die Schulung findet statt, aber danach nutzen alle weiter private Werkzeuge ohne Regeln. Betriebsrat und Datenschutz bleiben außen vor, die Sorgen auch.
+=> The training takes place, but afterwards everyone goes on using private tools without rules. The works council and data protection are left out, and so are the worries.
+Ein Paket: Regeln und Werkzeug mit IT und Betriebsrat klären, kurze Grundlagen für alle, dann ein begleitetes Pilotteam.
+=> A package: agree rules and a tool with IT and the works council, give everyone a short introduction, then support one pilot team.
+Stark. So bekommt die Geschäftsführerin ihre Schulung, aber in der richtigen Reihenfolge: erst absichern, dann befähigen, dann ausweiten. Die Grundlagen-Einheit dient der KI-Kompetenz nach Art. 4, und im Pilot sehen Sie, was wirklich ankommt.
+=> Strong. The managing director gets her training, but in the right order: first make it safe, then build skills, then scale up. The introduction supports AI literacy under Art. 4, and the pilot shows you what actually works.
+Keine Schulung. Wir verbieten KI, bis es eine Richtlinie gibt.
+=> No training. We ban AI until there is a policy.
+Vorsichtig, aber die Nutzung geht dann eher im Verborgenen weiter. Außerdem bleibt die Pflicht aus Art. 4, KI-Kompetenz zu fördern. Eine Richtlinie ist richtig, nur nicht als Ersatz für Befähigung.
+=> Cautious, but people will probably carry on in secret. The duty under Art. 4 to support AI literacy also remains. A policy is right, just not as a substitute for building skills.
+Zur Auswertung der Gespräche
+=> Review the conversations
+Gute Entscheidung.
+=> Good decision.
+mid:'Teilweise.'
+=> mid:'Partly.'
+Riskant.
+=> Risky.
+'Zur Auswertung':'Weiter'
+=> 'See your result':'Next'
+<span class="step-label">Auswertung</span>
+=> <span class="step-label">Result</span>
+ von 3 Entscheidungen auf Kurs
+=>  of 3 decisions on track
+Was Sie mitnehmen können
+=> What you can take away
+„Wir brauchen eine Schulung“ ist oft schon eine Lösung, bevor das Problem klar ist. Fragen Sie zuerst, was sich nach der Maßnahme bei der Arbeit ändern soll und was dem im Weg steht. Schulung ist dann ein Teil der Antwort, selten die ganze.
+=> “We need training” is often a solution offered before the problem is clear. First ask what should be different at work afterwards and what stands in the way. Training is then part of the answer, rarely all of it.
+Noch einmal spielen
+=> Play again

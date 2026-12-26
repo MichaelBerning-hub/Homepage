@@ -1,0 +1,314 @@
+Die Öko-Ambulanz starten – Selbstlernmodul für Schule und außerschulische Bildung | Michael Berning
+=> Starting the Eco-Ambulance – self-study module for schools and non-formal education | Michael Berning
+Interaktives Selbstlernmodul (ca. 15 Min.) für Lehrkräfte und Fachkräfte der außerschulischen Bildung: Idee, Ambulanz-Logik, Buen Vivir, Durchführungsvarianten, Fotos und Austausch, Startplan. Prototyp auf Grundlage der Handreichung Öko-Ambulanz 2.0.
+=> Interactive self-study module (approx. 15 min) for teachers and non-formal educators: idea, ambulance logic, Buen Vivir, delivery options, photos and exchange, start plan. Prototype based on the Öko-Ambulanz teaching guide 2.0.
+<small>Öko-Ambulanz</small>
+=> <small>Eco-Ambulance</small>
+E-Learning · Prototyp
+=> E-learning · prototype
+<h1>Die Öko-Ambulanz starten</h1>
+=> <h1>Starting the Eco-Ambulance</h1>
+Selbstlernmodul für Lehrkräfte und Fachkräfte der außerschulischen Bildung · Zielgruppe Jugendliche der Klassen 7–10 · ca. 15 Minuten · Grundlage: Handreichung 2.0 (2026) · Konzept und Umsetzung: Michael Berning
+=> Self-study module for teachers and non-formal educators · for work with young people in Years 7–10 (German school system) · approx. 15 minutes · based on the teaching guide 2.0 (2026, in German) · concept and build: Michael Berning
+Prototyp, noch nicht in der Praxis erprobt. Alle Inhalte stammen aus der <a href="/oekoambulanz/#handreichung">Handreichung 2.0</a>; dort stehen Details, Kopiervorlagen und Quellen, auch als Schnellstart und in einzelnen Teilen. Die Handreichung ist für die Schule geschrieben; Hinweise zur außerschulischen Bildung sind meine Übertragung und noch nicht erprobt. Vorgaben Ihres Landes, Ihrer Schule oder Ihres Trägers gehen vor. Der Lernfortschritt wird nur in Ihrem Browser gespeichert.
+=> Prototype, not yet tested in practice. All content comes from the <a href="/oekoambulanz/#handreichung">teaching guide 2.0 (in German)</a>, which contains details, worksheets and sources, also as a quick start and in separate parts. The guide is written for schools; notes on non-formal education are my own adaptation and have not been tested yet. The rules of your state, school or organisation take precedence. Your progress is stored only in your browser.
+Lehrkräfte und Fachkräfte der außerschulischen Bildung verstehen in 15 Minuten die Idee der Öko-Ambulanz, wählen die passende Durchführungsvariante und gehen mit einem Startplan aus dem Modul, statt zuerst 79 Seiten Handreichung zu lesen.
+=> In 15 minutes, teachers and non-formal educators understand the idea of the Eco-Ambulance, choose the right delivery option and leave the module with a start plan, instead of reading a 79-page guide first.
+<h2>Ausgangslage</h2>
+=> <h2>Background</h2>
+Die Handreichung 2.1 ist vollständig, aber umfangreich: Sachinformation, Lehrplananschluss für alle Länder, fünf Module mit Kopiervorlagen, Organisation und Bewertung. Für die Entscheidung „Machen wir das bei uns?“ braucht man davon zunächst nur einen Teil. Das Modul nimmt diesen Teil heraus und verweist für alles Weitere auf die Handreichung.
+=> The guide 2.1 is complete but long: background information, curriculum links for all German states, five modules with worksheets, organisation and assessment. To decide “Shall we do this here?”, you only need part of it at first. The module picks out this part and refers to the guide for everything else.
+Die Teilnehmenden …
+=> Participants …
+ordnen Unterrichtsbausteine den vier Schritten der Ambulanz-Logik zu,</li>
+=> match teaching units to the four steps of the ambulance logic,</li>
+erklären, wozu Buen Vivir im Projekt dient und warum es nicht idealisiert werden soll,
+=> explain what Buen Vivir is for in the project and why it should not be idealised,
+wählen für ihre Schule oder Einrichtung eine der drei Durchführungsvarianten und begründen die Wahl,
+=> choose one of the three delivery options for their school or organisation and give reasons,
+entscheiden in typischen Situationen zu Fotos und Austausch so, wie es die Handreichung vorsieht,
+=> make decisions about photos and exchange in typical situations in line with the guide,
+erstellen einen Startplan mit den ersten Vorbereitungsschritten.
+=> create a start plan with the first preparation steps.
+<th>Warum</th>
+=> <th>Why</th>
+<td>Die Idee</td><td>Zuordnungsübung mit Rückmeldung</td><td>Die Ambulanz-Logik ist der rote Faden. Wer sie zuordnen kann, versteht den Aufbau.</td>
+=> <td>The idea</td><td>Matching task with feedback</td><td>The ambulance logic is the common thread. If you can match the steps, you understand the structure.</td>
+<td>Buen Vivir</td><td>Aufklappkarten</td><td>Sachinformation in kleinen Portionen, mit dem didaktischen Hinweis aus der Handreichung.</td>
+=> <td>Buen Vivir</td><td>Fold-out cards</td><td>Background information in small portions, with the teaching note from the guide.</td>
+<td>Variante wählen</td><td>Szenarien</td><td>Lehrkräfte entscheiden an Situationen, die ihrer eigenen ähneln.</td>
+=> <td>Choosing an option</td><td>Scenarios</td><td>Teachers decide in situations similar to their own.</td>
+<td>Vorbereitung</td><td>Entscheidungsfall</td><td>Fotos und Austausch sind die Stellen, an denen in der Praxis Fragen entstehen.</td>
+=> <td>Preparation</td><td>Decision case</td><td>Photos and exchange are the points where questions are likely to come up in practice.</td>
+<td>Wissenscheck</td><td>vier Fragen mit Erklärung</td><td>Rückmeldung statt Note; jede Antwort wird erklärt.</td>
+=> <td>Knowledge check</td><td>four questions with explanations</td><td>Feedback instead of a grade; every answer is explained.</td>
+<td>Startplan</td><td>Checkliste und eigene Notiz</td><td>Transfer: Das Modul endet mit dem ersten konkreten Schritt an der eigenen Schule.</td>
+=> <td>Start plan</td><td>Checklist and personal note</td><td>Transfer: the module ends with the first specific step at the participant’s own school.</td>
+Für eine Erprobung schlage ich vor: je drei Lehrkräfte und Fachkräfte aus außerschulischen Lernorten bearbeiten das Modul, danach kurzes Gespräch (Was war unklar? Was fehlt für den Start?). Wirkung zeigt sich erst später: Wird das Projekt tatsächlich begonnen, und wird die Handreichung gezielter genutzt?
+=> For a first test I suggest that three teachers and three non-formal educators work through the module, followed by a short conversation (What was unclear? What is missing to get started?). Any effect will only show later: is the project actually started, and is the guide used in a more targeted way?
+<h2>Umsetzung</h2>
+=> <h2>Implementation</h2>
+<b>Technik:</b> Web-Prototyp. Für den Betrieb wäre eine Umsetzung im Autorentool und ein SCORM-Paket für die Lernplattform der Schule, des Landesinstituts oder eines Trägers möglich.
+=> <b>Technology:</b> Web prototype. For live use, it could be rebuilt in an authoring tool and provided as a SCORM package for the learning platform of a school, state institute or organisation.
+<b>Barrierearm:</b> Tastaturbedienung, Rückmeldungen immer als Text, keine reinen Farbinformationen.
+=> <b>Accessibility:</b> Keyboard operation, feedback always as text, no information by colour alone.
+<b>Außerschulische Bildung:</b> Die Handreichung ist für die Schule geschrieben. Die Hinweise für Umweltbildungszentren, BNE-Lernorte und Jugendgruppen sind meine Übertragung. Sie sollten mit Fachkräften dieser Einrichtungen erprobt werden.
+=> <b>Non-formal education:</b> The guide is written for schools. The notes for environmental education centres, sustainability learning sites and youth groups are my own adaptation and should be tested with professionals there.
+<b>Pflege:</b> Schnell veränderliche Angaben (z. B. Stand zum Yasuní-Nationalpark) stehen in der Handreichung mit Stand und Fundstelle; das Modul verweist darauf.
+=> <b>Maintenance:</b> Information that changes quickly (e.g. the situation in Yasuní National Park) is given in the guide with date and source; the module refers to it.
+<b>Ausbau:</b> weitere Kurzmodule zu Modul 2 (Gesundheitscheck und Patientenakten) und zur Bewertung mit der Öko-Sanitäter-Mappe.
+=> <b>Next steps:</b> further short modules on Module 2 (health check and patient files) and on assessment with the eco-paramedic portfolio.
+{n:"Start"},{n:"Idee"},{n:"Buen Vivir"},{n:"Variante"},{n:"Vorbereitung"},{n:"Check"},{n:"Startplan"}
+=> {n:"Start"},{n:"Idea"},{n:"Buen Vivir"},{n:"Option"},{n:"Preparation"},{n:"Check"},{n:"Start plan"}
+["Anamnese","#7cc243"],d:["Diagnose","#4f9fe8"],t:["Therapie","var(--accent)"],n:["Nachsorge","#9b7cff"]
+=> ["History","#7cc243"],d:["Diagnosis","#4f9fe8"],t:["Treatment","var(--accent)"],n:["Follow-up","#9b7cff"]
+Die Lernenden gestalten Bäume des guten Lebens.
+=> Learners create trees of the good life.
+Richtig: Anamnese (Modul 1). Zuerst wird sichtbar, was die Lernenden selbst unter einem guten Leben verstehen.
+=> Correct: history (Module 1). First, learners make visible what they themselves understand by a good life.
+Gesundheitscheck des Schulgeländes mit Patientenakten
+=> Health check of the school grounds with patient files
+Richtig: Diagnose (Modul 2, UE 2). Wie geht es der Natur an unserer Schule?
+=> Correct: diagnosis (Module 2, Unit 2). How is nature doing at our school?
+"Naturstützpunkte auf dem Schulgelände anlegen"
+=> "Creating small habitats on the school grounds"
+Richtig: Therapie (Modul 2, UE 5). Hier wird das Handeln sichtbar und später überprüfbar.
+=> Correct: treatment (Module 2, Unit 5). Here action becomes visible and can be checked later.
+Stationen zu Buen Vivir, Pacha Mama und dem Yasuní-Nationalpark
+=> Learning stations on Buen Vivir, Pacha Mama and Yasuní National Park
+Richtig: Anamnese (Modul 1, UE 4). Die Perspektive aus Ecuador kommt erst, wenn die eigenen Vorstellungen sichtbar sind.
+=> Correct: history (Module 1, Unit 4). The perspective from Ecuador only comes in once learners’ own ideas are visible.
+Exkursion: Pflanzen bestimmen und dokumentieren
+=> Field trip: identifying and documenting plants
+Richtig: Diagnose (Modul 2, UE 3). Artenkenntnis ist die Grundlage für die Patientenakten.
+=> Correct: diagnosis (Module 2, Unit 3). Knowing the species is the basis for the patient files.
+Zukunftswerkstatt mit Umsetzungsplan
+=> Future workshop with an action plan
+Richtig: Therapie (Modul 3). Die Klasse plant, was sie allein und gemeinsam tut.
+=> Correct: treatment (Module 3). The class plans what to do individually and together.
+Die Flächen aus den Patientenakten nach drei Monaten erneut untersuchen
+=> Examining the areas from the patient files again after three months
+Richtig: Nachsorge. Hat es gewirkt?
+=> Correct: follow-up. Did it work?
+Was ist Buen Vivir?
+=> What is Buen Vivir?
+Buen Vivir, auf Kichwa Sumak Kawsay, stammt aus den Andenländern und versteht Menschen als Teil der Natur. In der Öko-Ambulanz dient es als Perspektive, aus der die Lernenden ihre eigenen Vorstellungen vom guten Leben neu befragen.
+=> Buen Vivir, or Sumak Kawsay in Kichwa, comes from the Andean countries and sees people as part of nature. In the Eco-Ambulance it offers a perspective from which learners question their own ideas of a good life.
+Die Rechte der Natur
+=> The rights of nature
+Ecuador hat 2008 als erster Staat der Natur eigene Rechte in der Verfassung zugesprochen. Daran lässt sich mit den Lernenden diskutieren, wer eigentlich für die Natur sprechen kann.
+=> In 2008, Ecuador became the first country to grant nature its own rights in the constitution. This is a good starting point for discussing with learners who can actually speak for nature.
+Nicht idealisieren
+=> Do not idealise
+Buen Vivir wird nicht als Vorbild übernommen, sondern genutzt, um eigene Selbstverständlichkeiten zu hinterfragen. Die Station zum Yasuní-Nationalpark zeigt, dass auch in Ecuador um den Schutz der Natur gerungen wird. Den aktuellen Stand zum Yasuní sollten Sie vor dem Einsatz kurz prüfen; die Fundstellen stehen in der Handreichung.
+=> Buen Vivir is not adopted as a model but used to question what we take for granted. The station on Yasuní National Park shows that protecting nature is a struggle in Ecuador too. Check the current situation in Yasuní briefly before you teach; the sources are in the guide.
+["A Fachunterricht","6–8 Wochen mit 2 Doppelstunden pro Woche, Exkursion als Unterrichtsgang"]
+=> ["A Subject lessons","6–8 weeks with two 90-minute lessons per week, field trip as part of lessons"]
+["B Projektwoche","5 Tage: Modul 1, Modul 2 mit Exkursion, Modul 3 und Präsentation"]
+=> ["B Project week","5 days: Module 1, Module 2 with field trip, Module 3 and presentation"]
+["C Gemischt","Fachunterricht für Modul 1 und 3, ein Projekttag für Exkursion und Naturstützpunkte"]
+=> ["C Mixed","Subject lessons for Modules 1 and 3, one project day for the field trip and small habitats"]
+Sie unterrichten Biologie in Klasse 8 mit zwei Doppelstunden pro Woche und möchten das Projekt im regulären Unterricht durchführen.
+=> You teach Biology in Year 8 with two 90-minute lessons per week and want to run the project in regular lessons.
+Passt: Variante A verteilt das Kernpaket auf 6–8 Wochen Fachunterricht. Anteile aus Politik, Erdkunde, Ethik oder Philosophie lassen sich einbinden.
+=> Good fit: option A spreads the core package over 6–8 weeks of subject lessons. Elements of politics, geography, ethics or philosophy can be included.
+Im Juni gibt es eine Projektwoche, für die Sie ein Angebot mit einer Profilklasse planen.
+=> There is a project week in June, and you are planning something for a specialist class.
+Passt: In Variante B durchläuft die Gruppe alle drei Pflichtmodule in fünf Tagen, inklusive Exkursion und Präsentation.
+=> Good fit: in option B the group completes all three core modules in five days, including the field trip and presentation.
+Ihre Schule hat feste Projekttage, sonst läuft der Unterricht im Fach.
+=> Your school has fixed project days; otherwise, teaching takes place in subject lessons.
+Passt: Variante C nutzt den Fachunterricht für Modul 1 und 3 und einen Projekttag für Exkursion und Naturstützpunkte.
+=> Good fit: option C uses subject lessons for Modules 1 and 3 and one project day for the field trip and small habitats.
+Sie arbeiten in einem Umweltbildungszentrum. Eine 8. Klasse kommt für einen Projekttag zu Ihnen; Modul 1 und 3 übernimmt die Lehrkraft im Unterricht.
+=> You work at an environmental education centre. A Year 8 class visits you for a project day; the teacher covers Modules 1 and 3 in class.
+Passt: Das ist Variante C als Kooperation. Exkursion und Naturstützpunkte finden bei Ihnen statt, Modul 1 und 3 in der Schule. Sprechen Sie vorher ab, wer die Nachsorge übernimmt.
+=> Good fit: this is option C as a partnership. The field trip and small habitats take place at your centre, Modules 1 and 3 at school. Agree beforehand who will do the follow-up.
+Für die Fotoaufgabe in Modul 1 liegt für einen Schüler keine Einwilligung der Eltern vor. Er möchte trotzdem mitmachen. Was tun Sie?
+=> For the photo task in Module 1, one pupil has no parental consent. He would still like to take part. What do you do?
+Er wird fotografiert, die Fotos werden aber nicht ausgestellt.
+=> He is photographed, but the photos are not displayed.
+Nicht vorgesehen. Ohne schriftliche Einwilligung wird niemand erkennbar fotografiert, auch nicht nur für den Unterricht.
+=> Not in line with the guide. Without written consent, nobody is photographed in a recognisable way, not even just for lessons.
+Er wird nicht erkennbar fotografiert, zum Beispiel nur seine Hände, ein Gegenstand oder von hinten.
+=> He is photographed so that he cannot be recognised, for example only his hands, an object or from behind.
+Genau so sieht es die Handreichung vor. Er macht mit, ohne erkennbar zu sein.
+=> This is exactly what the guide suggests. He takes part without being recognisable.
+Er setzt die Fotoaufgabe aus.
+=> He sits out the photo task.
+Möglich, aber unnötig. Die Handreichung zeigt einen Weg, wie er trotzdem teilnehmen kann.
+=> Possible, but unnecessary. The guide shows a way for him to take part anyway.
+Die Partnerklasse in Ecuador schlägt vor, den Austausch über eine Messenger-Gruppe zu organisieren, weil das einfacher ist. Wie entscheiden Sie?
+=> The partner class in Ecuador suggests organising the exchange through a messenger group because it is easier. What do you decide?
+Einverstanden, wenn ich als Lehrkraft in der Gruppe bin.
+=> Agreed, as long as I am in the group as the teacher.
+Nicht vorgesehen. Private Messenger bedeuten, dass Telefonnummern weitergegeben werden.
+=> Not in line with the guide. Private messengers mean that phone numbers are shared.
+Der Austausch läuft über die von der Schule oder dem Träger freigegebene Plattform, ohne Telefonnummern oder Adressen.
+=> The exchange runs on the platform approved by the school or organisation, without phone numbers or addresses.
+Richtig. Das schützt beide Klassen und ist mit der Schule abgestimmt.
+=> Correct. This protects both classes and is agreed with the school.
+Dann verzichten wir auf den Austausch.
+=> Then we do without the exchange.
+Schade, denn es gibt eine Lösung: Text- oder Videobotschaften über die freigegebene Plattform gehen auch ohne Live-Treffen.
+=> That would be a pity, because there is a solution: text or video messages on the approved platform work without a live meeting.
+Wie viel Zeit braucht das Kernpaket aus den Modulen 1 bis 3?
+=> How much time does the core package of Modules 1 to 3 need?
+"13 Doppelstunden plus eine Nachsorge-Stunde von 45 Minuten","5 Doppelstunden","Ein einzelner Projekttag"
+=> "13 lessons of 90 minutes plus one 45-minute follow-up lesson","5 lessons of 90 minutes","A single project day"
+Das Kernpaket umfasst 13 Einheiten à 90 Minuten (Modul 1: 4, Modul 2: 7, Modul 3: 2) und eine Nachsorge-Stunde.
+=> The core package consists of 13 units of 90 minutes (Module 1: 4, Module 2: 7, Module 3: 2) and one follow-up lesson.
+Eignet sich die Öko-Ambulanz für die Klassen 5 und 6?
+=> Is the Eco-Ambulance suitable for Years 5 and 6?
+Ja, das ganze Konzept
+=> Yes, the whole concept
+Nur einzelne Bausteine aus Modul 2, etwa Bestimmen, Gesundheitscheck und Naturstützpunkte
+=> Only parts of Module 2, such as identifying species, the health check and small habitats
+Nein, überhaupt nicht
+=> No, not at all
+Die Module 1–3 sind für die Klassen 7 bis 10 gedacht. Für die Klassen 5 und 6 eignen sich einzelne Bausteine aus Modul 2.
+=> Modules 1–3 are intended for Years 7 to 10. Parts of Module 2 are suitable for Years 5 and 6.
+Wann ist ein Live-Austausch mit Ecuador realistisch?
+=> When is a live exchange with Ecuador realistic?
+Am deutschen Vormittag
+=> In the morning, German time
+Am deutschen Nachmittag; sonst Text- oder Videobotschaften
+=> In the afternoon, German time; otherwise text or video messages
+Jederzeit, es gibt kaum Zeitverschiebung
+=> At any time, there is hardly any time difference
+Das Festland Ecuadors liegt 6 Stunden (Winterzeit) bzw. 7 Stunden (Sommerzeit) hinter Deutschland. Live passt nur am deutschen Nachmittag.
+=> Mainland Ecuador is 6 hours (winter time) or 7 hours (summer time) behind Germany. Live meetings only work in the afternoon, German time.
+Wer erhält das Öko-Sanitäter-Diplom?
+=> Who receives the eco-paramedic diploma?
+Alle, die teilgenommen haben
+=> Everyone who took part
+Wer in Erkennen, Bewerten und Handeln jeweils mindestens Stufe 1 erreicht
+=> Anyone who reaches at least level 1 in each of recognising, evaluating and acting
+Nur, wer überall Stufe 3 erreicht
+=> Only those who reach level 3 in everything
+So bescheinigt das Diplom nur, was tatsächlich gezeigt wurde.
+=> This way the diploma only certifies what learners have actually shown.
+"Schulleitung bzw. Leitung Ihrer Einrichtung informieren"
+=> "Inform the head of your school or organisation"
+"Variante A, B oder C festlegen"
+=> "Choose option A, B or C"
+Elternbrief schreiben; Einwilligungen für Fotos und Austausch vor Beginn einholen
+=> Write a letter to parents; obtain consent for photos and exchange before the start
+Lernort für die Exkursion auswählen und buchen (Freilandprogramme meist April bis Oktober)
+=> Choose and book a site for the field trip (outdoor programmes usually run from April to October)
+Fläche für Naturstützpunkte mit Schulleitung und Hausmeisterei bzw. der Einrichtung abstimmen; Pflege in den Ferien klären
+=> Agree on an area for small habitats with the school management and caretaker or your organisation; clarify who looks after it during the holidays
+Partnerschule in Ecuador früh anfragen; Termin, Sprache und Plattform vereinbaren
+=> Contact a partner school in Ecuador early; agree on date, language and platform
+Geräte (Tablets, Kamera) reservieren
+=> Reserve equipment (tablets, camera)
+"oeko-wbt"
+=> "oeko-wbt-en"
+Weiter geht es, wenn alles bearbeitet ist.
+=> You can continue once everything is completed.
+Ein grünes Erste-Hilfe-Kreuz aus Blättern auf einer Wiese
+=> A green first-aid cross made of leaves on a meadow
+<div class="kicker">Willkommen</div><h2>Jugendliche werden Öko-Sanitäter</h2>
+=> <div class="kicker">Welcome</div><h2>Young people become eco-paramedics</h2>
+Wie Sanitäter Erste Hilfe leisten, kümmern sich die Öko-Sanitäter um die biologische Vielfalt an ihrer Schule oder ihrem Lernort. Das Konzept ist für die Schule entwickelt und lässt sich mit außerschulischen Partnern umsetzen. Dieses Modul zeigt Ihnen in 15 Minuten, wie das Projekt aufgebaut ist und wie Sie starten.
+=> Just as paramedics give first aid, eco-paramedics look after biodiversity at their school or learning site. The concept was developed for schools and can be run with partners outside school. In 15 minutes, this module shows you how the project is structured and how to get started.
+Am Ende können Sie …
+=> By the end you can …
+Unterrichtsbausteine den vier Schritten der Ambulanz zuordnen,
+=> match teaching units to the four steps of the ambulance,
+<li>erklären, wozu Buen Vivir im Projekt dient,</li>
+=> <li>explain what Buen Vivir is for in the project,</li>
+die passende Durchführungsvariante für Ihre Schule oder Einrichtung wählen,
+=> choose the right delivery option for your school or organisation,
+typische Fragen zu Fotos und Austausch sicher entscheiden,
+=> decide typical questions about photos and exchange with confidence,
+Ihren Startplan festhalten.
+=> write down your start plan.
+Kapitel 2 · Die Ambulanz-Logik · ca. 3 Min.
+=> Chapter 2 · The ambulance logic · approx. 3 min
+Anamnese, Diagnose, Therapie, Nachsorge
+=> History, diagnosis, treatment, follow-up
+Wie in einer Ambulanz folgen die Module vier Schritten. So sehen die Lernenden jederzeit, wozu eine Einheit dient.
+=> As in an outpatient clinic, the modules follow four steps, starting with the patient’s history. Learners can see at any time what a unit is for.
+Modul 1: Was brauchen wir für ein gutes Leben?
+=> Module 1: What do we need for a good life?
+Modul 2, UE 1–4: Wie geht es der Natur an unserer Schule?
+=> Module 2, Units 1–4: How is nature doing at our school?
+Modul 2, UE 5–7 und Modul 3: Was tun wir, allein und gemeinsam?
+=> Module 2, Units 5–7 and Module 3: What will we do, individually and together?
+nach 3 und 6 Monaten: Hat es gewirkt?
+=> after 3 and 6 months: Did it work?
+Zugeordnet: ${n} von ${ZU.length}
+=> Matched: ${n} of ${ZU.length}
+Noch nicht. Überlegen Sie: Geht es ums Verstehen, ums Untersuchen, ums Handeln oder ums Überprüfen?
+=> Not yet. Think about it: is this about understanding, examining, acting or checking?
+Kapitel 3 · Buen Vivir · ca. 2 Min.
+=> Chapter 3 · Buen Vivir · approx. 2 min
+Ein Blick aus Ecuador
+=> A view from Ecuador
+Die Öko-Ambulanz verbindet die Frage nach dem guten Leben, die eigene Erfahrung mit Natur vor Ort und den Perspektivwechsel mit Ecuador.
+=> The Eco-Ambulance combines the question of a good life, first-hand experience of local nature and a change of perspective with Ecuador.
+Öffnen Sie alle drei Karten.
+=> Open all three cards.
+Geöffnet: ${st.open.length} von ${BV.length}
+=> Opened: ${st.open.length} of ${BV.length}
+Kapitel 4 · Durchführung · ca. 3 Min.
+=> Chapter 4 · Delivery · approx. 3 min
+Welche Variante passt zu Ihnen?
+=> Which option suits you?
+Planungseinheit ist die Doppelstunde. Das Kernpaket umfasst 13 Einheiten und eine Nachsorge-Stunde. Es lässt sich auf drei Arten durchführen.
+=> Planning is based on 90-minute lessons. The core package has 13 units and one follow-up lesson. It can be delivered in three ways.
+Außerhalb der Schule: was sich ändert
+=> Outside school: what changes
+<b>Fläche:</b> Naturstützpunkte entstehen auf dem Gelände Ihrer Einrichtung oder an der Schule der Gruppe. Klären Sie, wer sie pflegt.
+=> <b>Site:</b> Small habitats are created on your organisation’s grounds or at the group’s school. Clarify who looks after them.
+<b>Nachsorge:</b> Sie braucht eine Gruppe, die nach drei Monaten wiederkommt. Das gelingt mit einer festen Gruppe oder in Kooperation mit einer Schule.
+=> <b>Follow-up:</b> This needs a group that comes back after three months. It works with a regular group or in partnership with a school.
+<b>Einwilligungen und Plattform:</b> über Ihren Träger oder die kooperierende Schule.
+=> <b>Consent and platform:</b> through your organisation or the partner school.
+<b>Öko-Sanitäter-Mappe und Diplom:</b> funktionieren auch ohne Schulnoten, denn das Diplom bescheinigt, was gezeigt wurde.
+=> <b>Eco-paramedic portfolio and diploma:</b> work without school grades too, because the diploma certifies what has been shown.
+Meine Übertragung, die Handreichung ist für die Schule geschrieben.
+=> My own adaptation; the guide is written for schools.
+>Variante ${k}</button>
+=> >Option ${k}</button>
+Möglich wäre das auch, aber eine andere Variante passt besser zu dieser Situation. Schauen Sie noch einmal auf die Beschreibungen.
+=> That would be possible, but another option fits this situation better. Have another look at the descriptions.
+Kapitel 5 · Vorbereitung · ca. 3 Min.
+=> Chapter 5 · Preparation · approx. 3 min
+Fotos und Austausch: zwei typische Fragen
+=> Photos and exchange: two typical questions
+Die Lernenden fotografieren ihre Glücksorte und tauschen sich mit Jugendlichen in Ecuador aus. Hier entstehen in der Praxis die meisten Fragen.
+=> Learners photograph the places that make them happy and exchange ideas with young people in Ecuador. This is where questions are likely to come up.
+Grundlage ist Kapitel 5 der Handreichung. Es gelten die Vorgaben Ihres Landes, Ihrer Schule oder Ihres Trägers.
+=> Based on Chapter 5 of the guide. The rules of your state, school or organisation apply.
+Kapitel 6 · Wissenscheck · ca. 2 Min.
+=> Chapter 6 · Knowledge check · approx. 2 min
+Jede Antwort wird sofort erklärt. Sie können sie ändern.
+=> Every answer is explained straight away. You can change it.
+"Richtig. ":"Nicht ganz. "
+=> "Correct. ":"Not quite. "
+"Zum Startplan"
+=> "Go to start plan"
+Kapitel 7 · Ihr Startplan
+=> Chapter 7 · Your start plan
+Fragen im Wissenscheck richtig · Ambulanz-Logik: ${zu} von ${ZU.length} richtig zugeordnet
+=> questions correct in the knowledge check · Ambulance logic: ${zu} of ${ZU.length} matched correctly
+Haken Sie ab, was Sie schon erledigt haben. Den Rest nehmen Sie als Startplan mit.
+=> Tick what you have already done. Take the rest with you as your start plan.
+Erledigt: ${n} von ${CL.length}
+=> Done: ${n} of ${CL.length}
+Zum Weiterlesen: <a href="/oekoambulanz/#handreichung" target="_blank" rel="noopener">Schnellstart, Leitfaden und Kopiervorlagen je Modul</a>
+=> Further reading: <a href="/oekoambulanz/#handreichung" target="_blank" rel="noopener">quick start, guide and worksheets for each module (in German)</a>
+Mein erster Schritt (mit Datum):
+=> My first step (with date):
+Zum Beispiel: Bis Freitag spreche ich mit der Schulleitung über eine Projektwoche im Juni.
+=> For example: by Friday I will talk to the head teacher about a project week in June.
+Neu starten
+=> Restart
+Startplan kopieren
+=> Copy start plan
+Startplan Öko-Ambulanz\n\nMein erster Schritt: 
+=> Eco-Ambulance start plan\n\nMy first step: 
+Noch offen:
+=> Still to do:

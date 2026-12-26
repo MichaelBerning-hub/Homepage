@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using AI safely at work – learning module | Michael Berning</title>
+<meta name="description" content="Interactive learning module (approx. 12 min) on using AI safely at work: data traffic light, case study, prompt workshop, knowledge check. Includes the learning design. Work sample by Michael Berning.">
+<link rel="canonical" href="https://berningai.com/education/ki-sicher-nutzen/en/">
+<link rel="alternate" hreflang="de" href="https://berningai.com/education/ki-sicher-nutzen/">
+<link rel="alternate" hreflang="en" href="https://berningai.com/education/ki-sicher-nutzen/en/">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css"><!-- mb-theme -->
+<style>
+/* Stil wie michaelberning.com: dunkel, Orange, Bricolage Grotesque + Atkinson Hyperlegible (über /assets/css/site.css) */
+:root{color-scheme:dark;--bg:#050505;--ink:#f4f4f5;--muted:#a1a1aa;--card:#18181b;--card2:#202024;--line:#2a2a2f;--accent:#ff6a13;--accent2:#ff8a3d;--g:#22c55e;--y:#eab308;--r:#ef4444;--display:"Bricolage Grotesque","Arial Black",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0}
+main h1{font-size:clamp(2rem,5vw,3.4rem);text-wrap:balance}
+main h2{font-size:clamp(1.5rem,3vw,2.1rem);text-wrap:balance;margin-bottom:14px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hero-band{padding:clamp(36px,6vw,72px) 0 8px}
+.tag{display:inline-block;color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.top{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between}
+.meta{color:var(--muted);margin-top:12px;font-size:1.02rem}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:#d4d4d8;text-decoration:none;font-weight:700;font-size:.9rem;transition:border-color .15s,transform .15s}
+.tabs a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tabs a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#0a0a0a!important}
+.tabs a:not([aria-current=page]){color:#d4d4d8!important}
+main h1{hyphens:manual;-webkit-hyphens:manual}
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:30px 0 0;list-style:none;padding:0}
+.rail button{width:100%;min-height:44px;border:0;border-top:4px solid var(--line);background:none;color:var(--muted);font:700 .82rem/1.25 "Atkinson Hyperlegible",sans-serif;letter-spacing:.04em;text-align:left;padding:10px 2px 0;cursor:pointer}
+.rail button.done{border-top-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:#d4d4d8}
+.rail button[aria-current=step]{border-top-color:var(--accent);color:#fff}
+.rail button:disabled{cursor:default;opacity:.5}
+.content{padding:clamp(28px,4vw,48px) 0 clamp(40px,6vw,80px)}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lead{font-size:1.1rem;color:#e4e4e7}
+.kicker{color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.6vw,28px)}
+button,.btn{font:700 .95rem "Atkinson Hyperlegible",sans-serif;min-height:44px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:0 24px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#0a0a0a;transition:transform .15s,background .15s}
+.btn:hover:not(:disabled){background:var(--accent2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:var(--line);color:#d4d4d8}
+.btn.ghost:hover:not(:disabled){border-color:#fff;color:#fff;background:transparent}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:32px;padding-top:20px}
+.goals{padding-left:20px;margin:0 0 18px}.goals li{margin-bottom:6px}.goals li::marker{color:var(--accent)}
+.hero svg{width:100%;height:auto;display:block}
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .15s}
+.card>button{width:100%;text-align:left;background:none;border:0;color:inherit;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--display);font-size:1.08rem}
+.card>button span:last-child{font-size:24px;line-height:1;color:var(--accent)}
+.card .body{padding:0 20px 18px;display:none;color:#d4d4d8}
+.card:hover{border-color:#3f3f46}.card.open{border-color:var(--accent)}.card.open .body{display:block}
+.count{font-size:.92rem;color:var(--muted);margin-top:12px}
+.item{border-bottom:1px solid var(--line);padding:16px 0}
+.item:first-child{padding-top:0}.item:last-child{border-bottom:0;padding-bottom:0}
+.item p{margin-bottom:10px;font-weight:700}
+.lights{display:flex;gap:8px;flex-wrap:wrap}
+.lights button{flex:1 1 90px;border:1px solid var(--line);border-radius:999px;background:var(--card2);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.lights button:hover{border-color:#52525b}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.lights button.picked{border-color:#fff;background:#2a2a2f}
+.fb{font-size:.95rem;margin-top:10px;padding:10px 14px;border-radius:12px;border-left:4px solid var(--line);background:var(--card2);color:#e4e4e7}
+.fb.ok{border-left-color:var(--g)}.fb.no{border-left-color:var(--r)}.fb.mid{border-left-color:var(--y)}
+.legend{display:grid;gap:8px;margin:16px 0;font-size:.97rem}
+.legend div{display:flex;gap:10px;align-items:flex-start}.legend .dot{margin-top:6px}
+.choice{display:grid;gap:10px;margin-top:14px}
+.choice button{text-align:left;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-weight:400;line-height:1.45;transition:border-color .15s}
+.choice button:hover:not(:disabled){border-color:#71717a}
+.choice button.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mail{font-size:.97rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:14px 18px;margin:14px 0;color:#d4d4d8}
+.mail b{display:block;margin-bottom:4px;color:#fff}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.blocks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-weight:700;font-size:.92rem;background:var(--card2)}
+.blocks input{width:18px;height:18px;accent-color:var(--accent)}
+.blocks label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--card2))}
+.prompt{font:.9rem/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0e0e10;border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:120px;color:#e4e4e7}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:18px 0 8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .35s}
+.mrow{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;color:#d4d4d8}
+.score{font-family:var(--display);font-size:clamp(64px,10vw,104px);line-height:1;font-weight:700;color:var(--accent);margin:6px 0 10px}
+textarea{width:100%;font:16px/1.5 "Atkinson Hyperlegible",sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0e0e10;color:var(--ink);min-height:110px}
+textarea:focus{border-color:var(--accent);outline:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:20px 0}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.rules b{font-family:var(--display);color:var(--accent);font-size:1.05rem}
+.small{font-size:.88rem;color:var(--muted)}
+.qn{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:8px}
+.doc{max-width:900px}
+.doc h2{margin-top:40px}
+.doc section:first-child h2{margin-top:0}
+.doc p,.doc li{color:#d4d4d8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0 6px;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-weight:700;color:var(--accent);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:#d4d4d8}
+.kp b{display:block;font-family:var(--display);color:#fff;font-size:1.1rem;margin-bottom:4px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:0 18px}.rail button{font-size:0;padding:8px 0 0}.rail button::after{content:attr(data-n);font-size:13px}table{font-size:.85rem}th,td{padding:8px 10px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700;color:var(--accent)}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+<script src="/assets/js/posthog.min.js" defer></script><script src="/assets/js/statistik.js" defer></script>
+</head>
+<body>
+<header class="mb-header"><div class="mb-wrap"><a class="mb-logo" href="https://berningai.com/en/" aria-label="Michael Berning – home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 15 20 24V39L4 30Z" fill="#ff6a13"/><path d="M36 15 20 24V39L36 30Z" fill="#b3360a"/><path class="lid" d="M20 2 36 11 20 20 4 11Z" fill="#ffb37a"/></svg><span><b>Michael Berning</b><small>Using AI safely</small></span></a><span class="mb-nav"></span><div class="mb-actions"><div class="mb-langs" aria-label="Language"><a href="/education/ki-sicher-nutzen/" lang="de" hreflang="de">DE</a><a href="/education/ki-sicher-nutzen/en/" lang="en" hreflang="en" aria-current="page">EN</a></div><a class="mb-home" href="https://berningai.com/en/">← Home</a><a class="mb-btn" href="/education/en/#kontakt">Contact</a></div></div></header>
+
+<main>
+<section class="hero-band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="tag">E-learning · work sample</span>
+        <h1>Using AI safely at work</h1>
+        <div class="meta">Learning module for all employees · approx. 12 minutes · concept and build: Michael Berning</div>
+      </div>
+      <nav class="tabs" aria-label="View">
+        <a href="#modul" id="t-modul">Module</a>
+        <a href="#konzept" id="t-konzept">Learning design</a>
+      </nav>
+    </div>
+    <ol class="rail" id="rail" aria-label="Chapters"></ol>
+  </div>
+</section>
+<section class="content"><div class="wrap" id="view"></div></section>
+<section class="wrap"><p class="small" style="padding-bottom:40px">Sample module for a fictional company, “Example Ltd”. Prototype, not yet tested with learners. The content is general; your own company’s AI policy always takes precedence. Your progress is stored only in your browser.</p></section>
+</main>
+
+<footer class="mb-footer"><div class="mb-wrap"><span>© 2026 Michael Berning · Lingen (Ems)</span><nav><a href="https://berningai.com/en/">Home</a><a href="/education/en/">Berning Education</a><a href="https://berningai.com/berning-ai/en/">Berning AI</a><a href="/quellen/en/">Links &amp; sources</a><a href="/impressum">Legal notice (German)</a><a href="/datenschutz">Privacy (German)</a></nav></div></footer>
+
+<template id="konzept">
+<div class="doc">
+<section>
+  <h2>The concept in one sentence</h2>
+  <p class="lead">A 12-minute, scenario-based micro-learning module designed to help all employees use generative AI at work productively and within the rules. It is the first step in a training package that helps companies support the AI literacy of their staff, as set out in Art. 4 of the EU AI Act (amended by Regulation (EU) 2026/1744), and document the training.</p>
+  <div class="kp">
+    <div><b>Audience</b>All employees, no prior knowledge</div>
+    <div><b>Duration</b>approx. 12 min, can be done in stages</div>
+    <div><b>Format</b>Web-based, responsive prototype</div>
+    <div><b>Method</b>Scenarios, instant feedback, transfer</div>
+  </div>
+</section>
+<section>
+  <h2>Background and needs</h2>
+  <p>Many employees already use AI tools, often without clear rules. Typical risks are unchecked misinformation and personal or confidential data in public services. At the same time, companies that use AI are expected to support the AI literacy of their staff (Art. 4 EU AI Act, amended by Regulation (EU) 2026/1744).</p>
+  <p class="small">Assumption for this work sample: the company has an approved AI tool and an AI policy. In a real project I would first clarify needs with a short survey and conversations with departments, data protection and the works council.</p>
+</section>
+<section>
+  <h2>Learning objectives</h2>
+  <p>After the module, participants can …</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Objective</th><th>Level</th><th>Practised in</th></tr></thead>
+    <tbody>
+      <tr><td>name three typical weaknesses of generative AI</td><td>Remember</td><td>Chapter 2</td></tr>
+      <tr><td>classify data using the traffic light before it goes into an AI tool</td><td>Apply</td><td>Chapter 3</td></tr>
+      <tr><td>check and label AI results before passing them on</td><td>Evaluate</td><td>Chapter 4</td></tr>
+      <tr><td>write a structured prompt for a task of their own</td><td>Create</td><td>Chapters 5 and 7</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Learning design</h2>
+  <p>The module follows the principle “act first, then get feedback”: every unit ends with a decision that is explained straight away. Mistakes are explicitly allowed and used as an opportunity to learn. There is only as much theory as the next decision requires.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Chapter</th><th>Method</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr><td>1 Start</td><td>Objectives, time needed</td><td>Orientation, making relevance clear</td></tr>
+      <tr><td>2 Limits</td><td>Fold-out cards with everyday examples</td><td>Active exploration instead of a wall of text</td></tr>
+      <tr><td>3 Data traffic light</td><td>Sorting task, 6 cases</td><td>A simple rule of thumb that is easy to remember</td></tr>
+      <tr><td>4 Scenario</td><td>Two linked decisions</td><td>Realistic case, consequences instead of right or wrong</td></tr>
+      <tr><td>5 Prompt workshop</td><td>Combine building blocks, live preview</td><td>Sense of achievement, a pattern to use right away</td></tr>
+      <tr><td>6 Knowledge check</td><td>4 questions with explanations</td><td>Consolidation, evidence for documentation</td></tr>
+      <tr><td>7 Transfer</td><td>Personal action plan</td><td>Bridge to everyday work</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Evaluation</h2>
+  <p>Planned, based on Kirkpatrick’s four levels:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Level</th><th>Measure</th></tr></thead>
+    <tbody>
+      <tr><td>Reaction</td><td>Two questions at the end: usefulness for my job, clarity</td></tr>
+      <tr><td>Learning</td><td>Knowledge check results, analysis per question via the LMS</td></tr>
+      <tr><td>Behaviour</td><td>Reminder after 4 weeks with a question about the transfer plan; feedback from data protection</td></tr>
+      <tr><td>Results</td><td>Use of the approved AI tool, fewer AI-related data protection incidents</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section>
+  <h2>Implementation in a company</h2>
+  <ul class="goals">
+    <li><b>Technology:</b> This work sample is a web prototype. For live use, it would need to be rebuilt in the company’s authoring tool and provided as a SCORM package for the LMS.</li>
+    <li><b>Accessibility:</b> Keyboard operation, clear contrast, no information by colour alone (the traffic light always has text), subtitles for any later videos.</li>
+    <li><b>Coordination:</b> Involve data protection, IT security and the works council early, because tools and possibly learner data are concerned.</li>
+    <li><b>Maintenance:</b> AI tools change quickly, so keep the content modular and review it every six months.</li>
+    <li><b>Next steps:</b> Follow-up modules for individual departments (e.g. HR, sales), a prompt collection on the intranet, regular “AI office hours”.</li>
+  </ul>
+</section>
+<section>
+  <h2>How I approach new learning content</h2>
+  <p>Clarify needs, agree objectives with the department, test a prototype early (e.g. with 5 employees), revise, roll out, evaluate. I estimate 4 to 6 working days for a module of this size, including coordination.</p>
+  <p class="small">This is an estimate, not a measurement, and depends heavily on how much coordination is needed.</p>
+</section>
+</div>
+</template>
+
+<script>
+{
+const S=[
+ {n:"Start",t:"Start"},
+ {n:"Limits",t:"What AI can do"},
+ {n:"Data",t:"Data traffic light"},
+ {n:"Case",t:"Case study"},
+ {n:"Prompt",t:"Prompt workshop"},
+ {n:"Check",t:"Knowledge check"},
+ {n:"Transfer",t:"Transfer"}
+];
+const LIMITS=[
+ ["It invents convincing facts","Language models calculate likely sequences of words. They can produce figures, quotations or sources that do not exist (known as hallucinations). Example: a study is cited with author and year, but there is no such study."],
+ ["It doesn’t know what applies in your company","The tool only knows internal processes, current prices or new rules if you provide them. Its answers sound confident anyway. Always check statements about deadlines, law and internal rules at the source."],
+ ["It picks up bias from its training data","AI can repeat stereotypes, for example about professions or in the wording of job adverts. Read texts about people especially critically before you use them."]
+];
+const AMP=[
+ ["Shortening a press release that has already been published","g","Publicly available content is not a problem."],
+ ["Improving a customer email with name, address and contract number","r","Personal data does not belong in public AI services. Tip: replace the data with placeholders such as [customer], and it becomes yellow or green."],
+ ["Creating an outline for internal training, without internal details","g","General tasks without confidential details are fine."],
+ ["Summarising team minutes that contain names and sick leave","r","Under the GDPR, health data is specially protected. It has no place in AI tools."],
+ ["Turning next quarter’s internal sales figures into a table","y","Confidential business data only in the approved company tool, and only if the policy allows it."],
+ ["Analysing anonymous survey results from a team of 4","y","In small groups, answers can often be traced back to individuals. Only in the approved tool, and with care."]
+];
+const LBL={g:["Green","var(--g)"],y:["Yellow","var(--y)"],r:["Red","var(--r)"]};
+const CASE=[
+ {q:"Your head of department wants a summary of a 40-page report by tomorrow. The AI tool produces a good summary in seconds. It says: “73% of companies plan to double their training budgets for AI.” What do you do?",
+  a:[["I forward the summary straight away. It sounds plausible.","no","Risky. The figure is striking and unchecked. Once it is in a presentation, it becomes a “fact”. You are responsible for the result, not the tool."],
+     ["I look for the 73% in the original report before I pass anything on.","ok","Exactly right. Always check striking figures, names and quotations at the source. The rest of the summary still saves you a lot of time."],
+     ["I’d rather read all 40 pages myself and leave AI out of it.","mid","Safe, but more work than necessary. AI is allowed to help. What matters is the checking step, not avoiding the tool."]]},
+ {q:"You can’t find the 73% in the report. It only says: “Many companies want to invest more in AI training.” What next?",
+  a:[["I round down and write “around 70%”. That’s about right.","no","Unfortunately not. The figure has no basis, not even rounded. This is a typical hallucination."],
+     ["I delete the figure, use the statement from the report and add a note: “Summary created with AI support and checked.”","ok","Excellent. You correct the mistake and make it clear how the text was produced, so your manager can judge the result properly."],
+     ["I ask the AI whether the figure is correct.","mid","Understandable, but not reliable. The tool may confirm its own claim or invent a new source. The original is what counts."]]}
+];
+const BL=[
+ ["rolle","Role","You are an experienced assistant in the learning and development team.",15],
+ ["kontext","Context","We are inviting 12 colleagues to a half-day workshop on “Giving feedback”. Date: 14 January, 9 am to 1 pm, room 2.04.",30],
+ ["aufgabe","Task","Write a friendly invitation email.",25],
+ ["format","Format","No more than 120 words, suggest a subject line, informal tone, three short paragraphs.",20],
+ ["grenze","Limits","Do not invent any workshop content that is not given here. Mark open points with [check].",10]
+];
+const QZ=[
+ ["Which statement about AI answers is true?",["If an answer cites sources, it has been checked.","AI can give wrong information that sounds confident.","Newer tools no longer make mistakes."],1,"AI answers can be fluent and still wrong. Sources can be invented too."],
+ ["You want AI to improve a reply to a complaint. What is the best first step?",["Replace the name and customer number with placeholders.","Paste in the whole email so the context is right.","Print the email and have someone retype it."],0,"With placeholders the content stays usable, but personal data stays out."],
+ ["What does not belong in a good prompt?",["The format you want","A clear role and the context","Confidential data from a personnel file"],2,"Format, role and context improve the result. Confidential personnel data has no place in a prompt."],
+ ["Who is responsible for an AI-generated text that you pass on?",["The provider of the AI tool","I am","Nobody, because it was generated automatically"],1,"Whoever passes on a text is responsible for it. AI is a tool, not an authority."]
+];
+let st={step:0,max:0,open:[],amp:{},cs:{},bl:{rolle:0,kontext:0,aufgabe:1,format:0,grenze:0},qz:{},plan:""};
+try{const d=JSON.parse(localStorage.getItem("ki-wbt-en")||"null");if(d)st=Object.assign(st,d)}catch(e){}
+const save=()=>{try{localStorage.setItem("ki-wbt-en",JSON.stringify(st))}catch(e){}};
+const V=document.getElementById("view"),R=document.getElementById("rail");
+const done=i=>[true,st.open.length===3,Object.keys(st.amp).length===AMP.length,Object.keys(st.cs).length===CASE.length,BL.filter(b=>st.bl[b[0]]).length>=4,Object.keys(st.qz).length===QZ.length,true][i];
+
+function rail(){
+ const k=location.hash==="#konzept";
+ R.style.display=k?"none":"";
+ R.innerHTML=S.map((s,i)=>`<li><button data-go="${i}" data-n="${i+1}" class="${i<=st.max&&done(i)&&i!==st.step?"done":""}" ${i===st.step?'aria-current="step"':""} ${i>st.max?"disabled":""}>${i+1} ${s.n}</button></li>`).join("");
+ document.getElementById("t-modul").setAttribute("aria-current",k?"false":"page");
+ document.getElementById("t-konzept").setAttribute("aria-current",k?"page":"false");
+}
+const navBar=(ok,label)=>`<div class="nav"><button class="btn ghost" data-act="back" ${st.step===0?"disabled":""}>Back</button><button class="btn" data-act="next" ${ok?"":"disabled"}>${label||"Next"}</button></div>`;
+
+const hero=`<svg viewBox="0 0 520 380" role="img" aria-label="Chat window of an AI tool with a check mark">
+ <rect x="20" y="24" width="460" height="320" rx="22" fill="var(--card2)"/>
+ <rect x="44" y="52" width="412" height="264" rx="14" fill="#0e0e10" stroke="var(--line)"/>
+ <circle cx="66" cy="74" r="6" fill="var(--r)"/><circle cx="86" cy="74" r="6" fill="var(--y)"/><circle cx="106" cy="74" r="6" fill="var(--g)"/>
+ <rect x="210" y="104" width="222" height="44" rx="12" fill="var(--ink)"/><rect x="226" y="120" width="150" height="10" rx="5" fill="var(--bg)" opacity=".8"/>
+ <rect x="68" y="166" width="262" height="96" rx="12" fill="var(--card)" stroke="var(--line)"/>
+ <rect x="86" y="184" width="200" height="10" rx="5" fill="#52525b"/><rect x="86" y="204" width="222" height="10" rx="5" fill="#52525b"/><rect x="86" y="224" width="120" height="10" rx="5" fill="var(--r)" opacity=".8"/><rect x="214" y="224" width="70" height="10" rx="5" fill="#52525b"/>
+ <circle cx="400" cy="262" r="46" fill="var(--accent)"/><path d="M380 262l14 14 26-30" fill="none" stroke="var(--bg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="68" y="282" width="250" height="18" rx="9" fill="none" stroke="var(--line)"/>
+</svg>`;
+
+const views=[
+ ()=>`<div class="stage"><div><div class="kicker">Welcome</div><h2>Work faster with AI without taking risks</h2><p class="lead">AI tools write texts, summarise reports and provide ideas. In this module you practise doing this safely, using cases from everyday work.</p><p><b>After about 12 minutes you can:</b></p><ul class="goals"><li>recognise typical mistakes in AI answers,</li><li>decide which data may go into an AI tool,</li><li>check results before you pass them on,</li><li>write a good prompt for a task of your own.</li></ul><p class="small">Your progress is saved in this browser. You can pause at any time.</p></div><div class="hero">${hero}</div></div>${navBar(true,"Let’s start")}`,
+ ()=>`<div class="stage"><div><div class="kicker">Chapter 2 · Know the limits · approx. 2 min</div><h2>Sounds right, but isn’t always right</h2><p class="lead">AI tools are good at wording, structuring and summarising. There are still three weaknesses you should know.</p><p>Open all three cards to continue.</p></div><div><div class="cards">${LIMITS.map((l,i)=>`<div class="card ${st.open.includes(i)?"open":""}"><button data-card="${i}" aria-expanded="${st.open.includes(i)}"><span>${l[0]}</span><span aria-hidden="true">${st.open.includes(i)?"–":"+"}</span></button><div class="body"><p>${l[1]}</p></div></div>`).join("")}</div><div class="count" aria-live="polite">${st.open.length} of 3 opened</div></div></div>${navBar(done(1))}`,
+ ()=>`<div class="stage"><div><div class="kicker">Chapter 3 · The data traffic light · approx. 2 min</div><h2>What may go into an AI tool?</h2><p class="lead">Before you paste anything, ask yourself: what data does it contain?</p><div class="legend"><div><span class="dot" style="background:var(--g)"></span><span><b>Green:</b> public or general. Fine in any tool.</span></div><div><span class="dot" style="background:var(--y)"></span><span><b>Yellow:</b> internal or confidential. Only in the approved company tool.</span></div><div><span class="dot" style="background:var(--r)"></span><span><b>Red:</b> personal or particularly sensitive data. Do not enter.</span></div></div><p class="small">Sort all six cases. Correct: ${AMP.filter((a,i)=>st.amp[i]===a[1]).length} of ${Object.keys(st.amp).length}</p></div><div class="panel">${AMP.map((a,i)=>{const p=st.amp[i];return `<div class="item"><p>${a[0]}</p><div class="lights" role="group" aria-label="Classification">${["g","y","r"].map(c=>`<button data-amp="${i}" data-c="${c}" class="${p===c?"picked":""}" aria-pressed="${p===c}"><span class="dot" style="background:${LBL[c][1]}"></span>${LBL[c][0]}</button>`).join("")}</div>${p?`<div class="fb ${p===a[1]?"ok":"no"}" role="status">${p===a[1]?"Correct.":"Not quite. The right answer is "+LBL[a[1]][0]+"."} ${a[2]}</div>`:""}</div>`}).join("")}</div></div>${navBar(done(2))}`,
+ ()=>{let h="";for(let i=0;i<CASE.length;i++){if(i>0&&st.cs[i-1]===undefined)break;const c=CASE[i],s=st.cs[i];h+=`<div class="panel" style="margin-bottom:14px"><div class="qn">Decision ${i+1} of ${CASE.length}</div><p>${c.q}</p><div class="choice">${c.a.map((a,j)=>`<button data-cs="${i}" data-j="${j}" class="${s===j?"sel":""}" aria-pressed="${s===j}">${a[0]}</button>`).join("")}</div>${s!==undefined?`<div class="fb ${c.a[s][1]}" role="status">${c.a[s][2]}${c.a[s][1]!=="ok"?" Feel free to try another answer.":""}</div>`:""}</div>`}
+  return `<div class="stage"><div><div class="kicker">Chapter 4 · Case study · approx. 3 min</div><h2>The figure that sounds too good</h2><p class="lead">You work in learning and development at Example Ltd. Make two decisions.</p><div class="mail"><b>From: Head of Department</b>Can you summarise the main points of the report “Training 2026” for me by tomorrow? I need them for the budget meeting. Thanks!</div><p class="small">Fictional case for practice.</p></div><div>${h}</div></div>${navBar(done(3))}`},
+ ()=>{const on=BL.filter(b=>st.bl[b[0]]),q=on.reduce((a,b)=>a+b[3],0);const verdict=q>=90?"Very good. The tool knows its role, what this is about and what you expect.":q>=60?"Usable already. One or two more building blocks will make the result fit much better.":"Too thin. The tool has to guess, and you have to rework the result.";
+  return `<div class="stage"><div><div class="kicker">Chapter 5 · Prompt workshop · approx. 2 min</div><h2>Good results start with good instructions</h2><p class="lead">A prompt is like briefing a new colleague: the clearer, the better.</p><p>Switch on building blocks and watch the prompt grow. You need at least four to continue.</p><p class="small">The five blocks: role, context, task, format, limits.</p></div><div class="panel"><div class="blocks">${BL.map(b=>`<label><input type="checkbox" data-bl="${b[0]}" ${st.bl[b[0]]?"checked":""}>${b[1]}</label>`).join("")}</div><div class="prompt" aria-live="polite">${on.length?on.map(b=>b[2]).join("\n\n"):"Choose at least one building block."}</div><div class="meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${q}" aria-label="Prompt quality"><i style="width:${q}%"></i></div><div class="mrow"><span>Prompt quality</span><b>${q}%</b></div><div class="fb ${q>=90?"ok":q>=60?"mid":"no"}">${verdict}</div></div></div>${navBar(done(4))}`},
+ ()=>`<div class="stage"><div><div class="kicker">Chapter 6 · Knowledge check · approx. 2 min</div><h2>Four questions to finish</h2><p class="lead">Every question is explained straight away. You can change your answer.</p><p class="small">Answered: ${Object.keys(st.qz).length} of ${QZ.length}</p></div><div>${QZ.map((q,i)=>{const s=st.qz[i];return `<div class="panel" style="margin-bottom:12px"><div class="qn">Question ${i+1}</div><p><b>${q[0]}</b></p><div class="choice">${q[1].map((o,j)=>`<button data-qz="${i}" data-j="${j}" class="${s===j?"sel":""}" aria-pressed="${s===j}">${o}</button>`).join("")}</div>${s!==undefined?`<div class="fb ${s===q[2]?"ok":"no"}" role="status">${s===q[2]?"Correct.":"Not quite."} ${q[3]}</div>`:""}</div>`}).join("")}</div></div>${navBar(done(5),"Finish")}`,
+ ()=>{const sc=QZ.filter((q,i)=>st.qz[i]===q[2]).length,am=AMP.filter((a,i)=>st.amp[i]===a[1]).length;
+  return `<div class="stage"><div><div class="kicker">Chapter 7 · Done</div><h2>Your result</h2><div class="score">${sc}/${QZ.length}</div><p>questions correct in the knowledge check · Data traffic light: ${am} of ${AMP.length} sorted correctly</p><div class="rules"><div><b>Check</b><br>Always check figures, names and quotations at the source.</div><div><b>Protect</b><br>No personal data in public tools.</div><div><b>Label</b><br>Make it clear where AI has helped.</div></div></div><div class="panel"><h3>Your transfer plan</h3><p>Where will you use AI in the next two weeks, and what will you check? Write down one specific task.</p><label for="plan" class="small">My task and my checking step</label><textarea id="plan" placeholder="For example: have the team meeting minutes summarised, replace names with roles first, compare the decisions with my notes.">${(st.plan||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" data-act="copy">Copy plan</button><button class="btn ghost" data-act="reset">Restart module</button></div><p class="small" id="msg" aria-live="polite" style="margin-top:10px"></p></div></div>${navBar(false,"End")}`}
+];
+
+function render(){
+ rail();
+ if(location.hash==="#konzept"){V.innerHTML=document.getElementById("konzept").innerHTML;return}
+ V.innerHTML=views[st.step]();
+}
+function go(i){st.step=i;st.max=Math.max(st.max,i);save();render();window.scrollTo({top:0})}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go!==undefined){if(location.hash==="#konzept")history.replaceState(null,"","#modul");go(+d.go);return}
+ if(d.act==="next"&&st.step<S.length-1)return go(st.step+1);
+ if(d.act==="back"&&st.step>0)return go(st.step-1);
+ if(d.card!==undefined){const i=+d.card;if(!st.open.includes(i))st.open.push(i);else st.open=st.open.filter(x=>x!==i);save();render();return}
+ if(d.amp!==undefined){st.amp[d.amp]=d.c;save();render();return}
+ if(d.cs!==undefined){st.cs[d.cs]=+d.j;save();render();return}
+ if(d.qz!==undefined){st.qz[d.qz]=+d.j;save();render();return}
+ if(d.act==="copy"){const t=document.getElementById("plan").value;navigator.clipboard?.writeText("My AI transfer plan: "+t).then(()=>{document.getElementById("msg").textContent="Copied."},()=>{document.getElementById("msg").textContent="Copying is not possible. Please select the text and copy it."});return}
+ if(d.act==="reset"){st={step:0,max:0,open:[],amp:{},cs:{},bl:{rolle:0,kontext:0,aufgabe:1,format:0,grenze:0},qz:{},plan:""};save();render();return}
+});
+document.addEventListener("change",e=>{const c=e.target;if(c.dataset.bl){st.bl[c.dataset.bl]=c.checked?1:0;save();render()}});
+document.addEventListener("input",e=>{if(e.target.id==="plan"){st.plan=e.target.value;save()}});
+window.addEventListener("hashchange",render);
+render();
+}
+</script>
+</body>
+</html>

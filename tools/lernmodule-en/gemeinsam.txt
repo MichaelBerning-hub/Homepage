@@ -1,0 +1,52 @@
+<html lang="de">
+=> <html lang="en">
+aria-label="Michael Berning – zur Startseite"
+=> aria-label="Michael Berning – home"
+<a class="mb-logo" href="https://berningai.com/"
+=> <a class="mb-logo" href="https://berningai.com/en/"
+<a class="mb-home" href="https://berningai.com/">← Startseite</a>
+=> <a class="mb-home" href="https://berningai.com/en/">← Home</a>
+<a class="mb-btn" href="https://berningai.com/#kontakt">Kontakt</a>
+=> <a class="mb-btn" href="https://berningai.com/en/#kontakt">Contact</a>
+<a class="mb-btn" href="/education/#kontakt">Kontakt</a>
+=> <a class="mb-btn" href="/education/en/#kontakt">Contact</a>
+aria-label="Sprache"
+=> aria-label="Language"
+<nav><a href="https://berningai.com/">Startseite</a><a href="/education/">Berning Education</a><a href="https://berningai.com/berning-ai/">Berning AI</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav>
+=> <nav><a href="https://berningai.com/en/">Home</a><a href="/education/en/">Berning Education</a><a href="https://berningai.com/berning-ai/en/">Berning AI</a><a href="/quellen/en/">Links &amp; sources</a><a href="/impressum">Legal notice (German)</a><a href="/datenschutz">Privacy (German)</a></nav>
+aria-label="Ansicht"
+=> aria-label="View"
+aria-label="Kapitel"
+=> aria-label="Chapters"
+>Lernmodul</a>
+=> >Module</a>
+>Didaktisches Konzept</a>
+=> >Learning design</a>
+Zurück</button>
+=> Back</button>
+${label||"Weiter"}
+=> ${label||"Next"}
+<h2>Konzept in einem Satz</h2>
+=> <h2>The concept in one sentence</h2>
+<h2>Lernziele</h2>
+=> <h2>Learning objectives</h2>
+<h2>Didaktisches Design</h2>
+=> <h2>Learning design</h2>
+<th>Kapitel</th><th>Methode</th>
+=> <th>Chapter</th><th>Method</th>
+"Los geht’s"
+=> "Let’s start"
+<div class="qn">Entscheidung ${i+1} von ${CASE.length}</div>
+=> <div class="qn">Decision ${i+1} of ${CASE.length}</div>
+<h2>Vier Fragen zum Abschluss</h2>
+=> <h2>Four questions to finish</h2>
+Beantwortet: ${Object.keys(st.qz).length} von ${QZ.length}
+=> Answered: ${Object.keys(st.qz).length} of ${QZ.length}
+<div class="qn">Frage ${i+1}</div>
+=> <div class="qn">Question ${i+1}</div>
+<h2>Ihr Ergebnis</h2>
+=> <h2>Your result</h2>
+Kopieren nicht möglich. Bitte Text markieren und kopieren.
+=> Copying is not possible. Please select the text and copy it.
+textContent="Kopiert."
+=> textContent="Copied."

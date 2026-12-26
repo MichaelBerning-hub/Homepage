@@ -1,0 +1,334 @@
+KI sicher im Arbeitsalltag nutzen – Lernmodul | Michael Berning
+=> Using AI safely at work – learning module | Michael Berning
+Interaktives Lernmodul (ca. 12 Min.) zur sicheren Nutzung von KI am Arbeitsplatz: Daten-Ampel, Praxisfall, Prompt-Werkstatt, Wissenscheck. Mit didaktischem Konzept. Arbeitsprobe von Michael Berning.
+=> Interactive learning module (approx. 12 min) on using AI safely at work: data traffic light, case study, prompt workshop, knowledge check. Includes the learning design. Work sample by Michael Berning.
+<small>KI sicher nutzen</small>
+=> <small>Using AI safely</small>
+E-Learning · Arbeitsprobe
+=> E-learning · work sample
+<h1>KI sicher im Arbeitsalltag nutzen</h1>
+=> <h1>Using AI safely at work</h1>
+Lernmodul für alle Mitarbeitenden · ca. 12 Minuten · Konzept und Umsetzung: Michael Berning
+=> Learning module for all employees · approx. 12 minutes · concept and build: Michael Berning
+Beispielmodul für die fiktive „Beispiel GmbH“. Die Inhalte sind allgemein gehalten; verbindlich ist jeweils die KI-Richtlinie des eigenen Unternehmens. Der Lernfortschritt wird nur in Ihrem Browser gespeichert.
+=> Sample module for a fictional company, “Example Ltd”. Prototype, not yet tested with learners. The content is general; your own company’s AI policy always takes precedence. Your progress is stored only in your browser.
+Ein 12-minütiges, szenariobasiertes Micro-Learning, das alle Mitarbeitenden befähigt, generative KI im Job nützlich und regelkonform einzusetzen. Es ist der Einstieg in ein Qualifizierungspaket, das Unternehmen hilft, die KI-Kompetenz ihrer Mitarbeitenden zu fördern, wie es Art. 4 der EU-KI-Verordnung vorsieht (geändert durch Verordnung (EU) 2026/1744), und die Schulung zu dokumentieren.
+=> A 12-minute, scenario-based micro-learning module designed to help all employees use generative AI at work productively and within the rules. It is the first step in a training package that helps companies support the AI literacy of their staff, as set out in Art. 4 of the EU AI Act (amended by Regulation (EU) 2026/1744), and document the training.
+<b>Zielgruppe</b>Alle Mitarbeitenden, ohne Vorwissen
+=> <b>Audience</b>All employees, no prior knowledge
+<b>Dauer</b>ca. 12 Min., in Etappen nutzbar
+=> <b>Duration</b>approx. 12 min, can be done in stages
+<b>Format</b>WBT, responsiv, Web-Prototyp
+=> <b>Format</b>Web-based, responsive prototype
+<b>Methode</b>Szenarien, Sofort-Feedback, Transfer
+=> <b>Method</b>Scenarios, instant feedback, transfer
+Ausgangslage und Bedarf
+=> Background and needs
+Viele Beschäftigte nutzen KI-Tools bereits, oft ohne klare Regeln. Typische Risiken sind ungeprüfte Fehlinformationen und personenbezogene oder vertrauliche Daten in öffentlichen Diensten. Gleichzeitig sollen Unternehmen, die KI einsetzen, die KI-Kompetenz ihrer Mitarbeitenden fördern (Art. 4 EU-KI-Verordnung, geändert durch Verordnung (EU) 2026/1744).
+=> Many employees already use AI tools, often without clear rules. Typical risks are unchecked misinformation and personal or confidential data in public services. At the same time, companies that use AI are expected to support the AI literacy of their staff (Art. 4 EU AI Act, amended by Regulation (EU) 2026/1744).
+Annahme für diese Arbeitsprobe: Das Unternehmen hat ein freigegebenes KI-Tool und eine KI-Richtlinie. Im echten Projekt würde ich den Bedarf vorab mit einer Kurzumfrage und Gesprächen mit Fachbereichen, Datenschutz und Betriebsrat klären.
+=> Assumption for this work sample: the company has an approved AI tool and an AI policy. In a real project I would first clarify needs with a short survey and conversations with departments, data protection and the works council.
+Nach dem Modul können die Teilnehmenden …
+=> After the module, participants can …
+<th>Lernziel</th><th>Stufe</th><th>Wo geübt</th>
+=> <th>Objective</th><th>Level</th><th>Practised in</th>
+<td>drei typische Schwächen generativer KI benennen</td><td>Wissen</td><td>Kapitel 2</td>
+=> <td>name three typical weaknesses of generative AI</td><td>Remember</td><td>Chapter 2</td>
+<td>Daten nach dem Ampelprinzip einordnen, bevor sie in ein KI-Tool gelangen</td><td>Anwenden</td><td>Kapitel 3</td>
+=> <td>classify data using the traffic light before it goes into an AI tool</td><td>Apply</td><td>Chapter 3</td>
+<td>KI-Ergebnisse vor der Weitergabe prüfen und kennzeichnen</td><td>Bewerten</td><td>Kapitel 4</td>
+=> <td>check and label AI results before passing them on</td><td>Evaluate</td><td>Chapter 4</td>
+<td>einen strukturierten Prompt für eine eigene Aufgabe formulieren</td><td>Erschaffen</td><td>Kapitel 5 und 7</td>
+=> <td>write a structured prompt for a task of their own</td><td>Create</td><td>Chapters 5 and 7</td>
+Das Modul folgt dem Prinzip „erst handeln, dann Feedback“: Jede Einheit endet mit einer Entscheidung, die sofort erklärt wird. Fehler sind ausdrücklich erlaubt und werden als Lernanlass genutzt. Theorie kommt nur so viel vor, wie die nächste Entscheidung braucht.
+=> The module follows the principle “act first, then get feedback”: every unit ends with a decision that is explained straight away. Mistakes are explicitly allowed and used as an opportunity to learn. There is only as much theory as the next decision requires.
+<th>Begründung</th>
+=> <th>Rationale</th>
+<td>1 Start</td><td>Lernziele, Zeitangabe</td><td>Orientierung, Relevanz klar machen</td>
+=> <td>1 Start</td><td>Objectives, time needed</td><td>Orientation, making relevance clear</td>
+<td>2 Grenzen</td><td>Aufklappkarten mit Alltagsbeispielen</td><td>Aktive Erkundung statt Textwand</td>
+=> <td>2 Limits</td><td>Fold-out cards with everyday examples</td><td>Active exploration instead of a wall of text</td>
+<td>3 Daten-Ampel</td><td>Zuordnungsübung, 6 Fälle</td><td>Eine einfache Faustregel, die im Alltag hängen bleibt</td>
+=> <td>3 Data traffic light</td><td>Sorting task, 6 cases</td><td>A simple rule of thumb that is easy to remember</td>
+<td>4 Szenario</td><td>Verzweigte Entscheidung</td><td>Realistischer Fall, Konsequenzen statt richtig/falsch</td>
+=> <td>4 Scenario</td><td>Two linked decisions</td><td>Realistic case, consequences instead of right or wrong</td>
+<td>5 Prompt-Werkstatt</td><td>Bausteine kombinieren, Live-Vorschau</td><td>Erfolgserlebnis, sofort nutzbares Muster</td>
+=> <td>5 Prompt workshop</td><td>Combine building blocks, live preview</td><td>Sense of achievement, a pattern to use right away</td>
+<td>6 Wissenscheck</td><td>4 Fragen mit Erklärung</td><td>Sicherung, Nachweis für die Dokumentation</td>
+=> <td>6 Knowledge check</td><td>4 questions with explanations</td><td>Consolidation, evidence for documentation</td>
+<td>7 Transfer</td><td>Persönlicher Umsetzungsplan</td><td>Brücke in den Arbeitsalltag</td>
+=> <td>7 Transfer</td><td>Personal action plan</td><td>Bridge to everyday work</td>
+Angelehnt an die vier Ebenen nach Kirkpatrick:
+=> Planned, based on Kirkpatrick’s four levels:
+<th>Ebene</th><th>Messung</th>
+=> <th>Level</th><th>Measure</th>
+<td>Reaktion</td><td>Zwei Fragen am Ende: Nutzen für meinen Job, Verständlichkeit</td>
+=> <td>Reaction</td><td>Two questions at the end: usefulness for my job, clarity</td>
+<td>Lernen</td><td>Ergebnis im Wissenscheck, Auswertung pro Frage über das LMS</td>
+=> <td>Learning</td><td>Knowledge check results, analysis per question via the LMS</td>
+<td>Verhalten</td><td>Erinnerung nach 4 Wochen mit Frage zum Transferplan; Rückmeldungen aus dem Datenschutz</td>
+=> <td>Behaviour</td><td>Reminder after 4 weeks with a question about the transfer plan; feedback from data protection</td>
+<td>Ergebnis</td><td>Nutzung des freigegebenen KI-Tools, weniger Datenschutzvorfälle mit KI-Bezug</td>
+=> <td>Results</td><td>Use of the approved AI tool, fewer AI-related data protection incidents</td>
+Umsetzung im Unternehmen
+=> Implementation in a company
+<b>Technik:</b> Diese Arbeitsprobe ist als Web-Prototyp gebaut. Für den Betrieb würde ich sie im eingesetzten Autorentool (z. B. Articulate Rise oder Storyline) umsetzen und als SCORM-Paket ins LMS stellen.
+=> <b>Technology:</b> This work sample is a web prototype. For live use, it would need to be rebuilt in the company’s authoring tool and provided as a SCORM package for the LMS.
+<b>Barrierearm:</b> Tastaturbedienung, klare Kontraste, keine reinen Farbinformationen (Ampel immer mit Text), Untertitel bei späteren Videos.
+=> <b>Accessibility:</b> Keyboard operation, clear contrast, no information by colour alone (the traffic light always has text), subtitles for any later videos.
+<b>Abstimmung:</b> Datenschutz, IT-Sicherheit und Betriebsrat früh einbinden, da es um Tools und ggf. Lernstandsdaten geht.
+=> <b>Coordination:</b> Involve data protection, IT security and the works council early, because tools and possibly learner data are concerned.
+<b>Pflege:</b> KI-Tools ändern sich schnell. Inhalte deshalb modular halten und halbjährlich prüfen.
+=> <b>Maintenance:</b> AI tools change quickly, so keep the content modular and review it every six months.
+<b>Ausbau:</b> Vertiefungsmodule für einzelne Bereiche (z. B. HR, Vertrieb), Prompt-Sammlung im Intranet, Austauschformat „KI-Sprechstunde“.
+=> <b>Next steps:</b> Follow-up modules for individual departments (e.g. HR, sales), a prompt collection on the intranet, regular “AI office hours”.
+Mein Vorgehen bei neuen Lernangeboten
+=> How I approach new learning content
+Bedarf klären, Lernziele mit dem Fachbereich festlegen, Prototyp früh testen (z. B. mit 5 Mitarbeitenden), überarbeiten, ausrollen, evaluieren. Den Aufwand für ein Modul dieser Größe schätze ich auf 4 bis 6 Arbeitstage inklusive Abstimmungen.
+=> Clarify needs, agree objectives with the department, test a prototype early (e.g. with 5 employees), revise, roll out, evaluate. I estimate 4 to 6 working days for a module of this size, including coordination.
+Die Aufwandsschätzung ist eine Einschätzung, keine Messung, und hängt stark vom Abstimmungsbedarf ab.
+=> This is an estimate, not a measurement, and depends heavily on how much coordination is needed.
+{n:"Grenzen",t:"Was KI kann"}
+=> {n:"Limits",t:"What AI can do"}
+{n:"Ampel",t:"Daten-Ampel"}
+=> {n:"Data",t:"Data traffic light"}
+{n:"Fall",t:"Praxisfall"}
+=> {n:"Case",t:"Case study"}
+{n:"Prompt",t:"Prompt-Werkstatt"}
+=> {n:"Prompt",t:"Prompt workshop"}
+{n:"Check",t:"Wissenscheck"}
+=> {n:"Check",t:"Knowledge check"}
+{n:"Transfer",t:"Abschluss"}
+=> {n:"Transfer",t:"Transfer"}
+Sie erfindet überzeugend klingende Fakten
+=> It invents convincing facts
+Sprachmodelle berechnen wahrscheinliche Wortfolgen. Sie können Zahlen, Zitate oder Quellen erzeugen, die es nicht gibt (sogenannte Halluzinationen). Beispiel: Eine Studie wird mit Autor und Jahr genannt, existiert aber nicht.
+=> Language models calculate likely sequences of words. They can produce figures, quotations or sources that do not exist (known as hallucinations). Example: a study is cited with author and year, but there is no such study.
+Sie weiß nicht, was in Ihrem Unternehmen gilt
+=> It doesn’t know what applies in your company
+Interne Abläufe, aktuelle Preise oder neue Regeln kennt das Tool nur, wenn Sie sie mitgeben. Antworten wirken trotzdem sicher. Prüfen Sie Aussagen zu Fristen, Recht und internen Regeln immer an der Quelle.
+=> The tool only knows internal processes, current prices or new rules if you provide them. Its answers sound confident anyway. Always check statements about deadlines, law and internal rules at the source.
+Sie übernimmt Verzerrungen aus ihren Trainingsdaten
+=> It picks up bias from its training data
+KI kann Klischees wiederholen, etwa bei Berufsbildern oder Formulierungen in Stellenanzeigen. Lesen Sie Texte über Menschen besonders kritisch, bevor Sie sie verwenden.
+=> AI can repeat stereotypes, for example about professions or in the wording of job adverts. Read texts about people especially critically before you use them.
+Eine bereits veröffentlichte Pressemitteilung kürzer formulieren lassen
+=> Shortening a press release that has already been published
+Öffentlich zugängliche Inhalte sind unkritisch.
+=> Publicly available content is not a problem.
+Eine Kunden-E-Mail mit Name, Anschrift und Vertragsnummer verbessern lassen
+=> Improving a customer email with name, address and contract number
+Personenbezogene Daten gehören nicht in öffentliche KI-Dienste. Tipp: Daten durch Platzhalter wie [Kunde] ersetzen, dann ist es Gelb oder Grün.
+=> Personal data does not belong in public AI services. Tip: replace the data with placeholders such as [customer], and it becomes yellow or green.
+Eine Gliederung für eine interne Schulung erstellen lassen, ohne Interna
+=> Creating an outline for internal training, without internal details
+Allgemeine Aufgaben ohne vertrauliche Details sind unbedenklich.
+=> General tasks without confidential details are fine.
+Ein Teamprotokoll mit Namen und Krankmeldungen zusammenfassen lassen
+=> Summarising team minutes that contain names and sick leave
+Gesundheitsdaten zählen nach DSGVO zu den besonders geschützten Daten. Sie haben in KI-Tools nichts zu suchen.
+=> Under the GDPR, health data is specially protected. It has no place in AI tools.
+Interne Umsatzzahlen des nächsten Quartals in eine Tabelle umwandeln lassen
+=> Turning next quarter’s internal sales figures into a table
+Vertrauliche Geschäftsdaten nur im freigegebenen Unternehmens-Tool und nur, wenn die Richtlinie es erlaubt.
+=> Confidential business data only in the approved company tool, and only if the policy allows it.
+Anonyme Umfrageergebnisse eines Teams mit 4 Personen auswerten lassen
+=> Analysing anonymous survey results from a team of 4
+Bei kleinen Gruppen lassen sich Antworten oft einzelnen Personen zuordnen. Nur im freigegebenen Tool und mit Vorsicht.
+=> In small groups, answers can often be traced back to individuals. Only in the approved tool, and with care.
+["Grün","var(--g)"],y:["Gelb","var(--y)"],r:["Rot","var(--r)"]
+=> ["Green","var(--g)"],y:["Yellow","var(--y)"],r:["Red","var(--r)"]
+Ihre Abteilungsleitung bittet bis morgen um eine Zusammenfassung eines 40-seitigen Fachberichts. Das KI-Tool liefert in Sekunden eine gute Zusammenfassung. Darin steht: „73 % der Unternehmen planen, ihre Weiterbildungsbudgets für KI zu verdoppeln.“ Was tun Sie?
+=> Your head of department wants a summary of a 40-page report by tomorrow. The AI tool produces a good summary in seconds. It says: “73% of companies plan to double their training budgets for AI.” What do you do?
+Ich leite die Zusammenfassung direkt weiter. Sie klingt schlüssig.
+=> I forward the summary straight away. It sounds plausible.
+Riskant. Die Zahl ist auffällig und ungeprüft. Landet sie in einer Präsentation, wird sie zur „Tatsache“. Sie bleiben für das Ergebnis verantwortlich, nicht das Tool.
+=> Risky. The figure is striking and unchecked. Once it is in a presentation, it becomes a “fact”. You are responsible for the result, not the tool.
+Ich suche die 73 % im Originalbericht, bevor ich etwas weitergebe.
+=> I look for the 73% in the original report before I pass anything on.
+Genau richtig. Auffällige Zahlen, Namen und Zitate prüfen Sie immer an der Quelle. Der Rest der Zusammenfassung spart Ihnen trotzdem viel Zeit.
+=> Exactly right. Always check striking figures, names and quotations at the source. The rest of the summary still saves you a lot of time.
+Ich lese lieber alle 40 Seiten selbst und lasse die KI weg.
+=> I’d rather read all 40 pages myself and leave AI out of it.
+Sicher, aber unnötig aufwendig. KI darf entlasten. Entscheidend ist der Prüfschritt, nicht der Verzicht.
+=> Safe, but more work than necessary. AI is allowed to help. What matters is the checking step, not avoiding the tool.
+Sie finden die 73 % nicht im Bericht. Dort steht nur: „Viele Unternehmen wollen mehr in KI-Weiterbildung investieren.“ Wie geht es weiter?
+=> You can’t find the 73% in the report. It only says: “Many companies want to invest more in AI training.” What next?
+Ich runde ab und schreibe „rund 70 %“. Das kommt ungefähr hin.
+=> I round down and write “around 70%”. That’s about right.
+Leider nein. Die Zahl hat keine Grundlage, auch gerundet nicht. Das ist eine typische Halluzination.
+=> Unfortunately not. The figure has no basis, not even rounded. This is a typical hallucination.
+Ich streiche die Zahl, übernehme die Aussage aus dem Bericht und vermerke: „Zusammenfassung mit KI-Unterstützung erstellt und geprüft.“
+=> I delete the figure, use the statement from the report and add a note: “Summary created with AI support and checked.”
+Vorbildlich. Sie korrigieren den Fehler und machen transparent, wie der Text entstanden ist. So kann Ihre Leitung das Ergebnis richtig einordnen.
+=> Excellent. You correct the mistake and make it clear how the text was produced, so your manager can judge the result properly.
+Ich frage die KI, ob die Zahl stimmt.
+=> I ask the AI whether the figure is correct.
+Verständlich, aber nicht verlässlich. Das Tool kann die eigene Angabe bestätigen oder eine neue Quelle erfinden. Maßstab ist das Original.
+=> Understandable, but not reliable. The tool may confirm its own claim or invent a new source. The original is what counts.
+"Rolle","Du bist eine erfahrene Assistenz im Team Personalentwicklung."
+=> "Role","You are an experienced assistant in the learning and development team."
+"Kontext","Wir laden 12 Kolleginnen und Kollegen zu einem halbtägigen Workshop „Feedback geben“ ein. Termin: 14. Januar, 9 bis 13 Uhr, Raum 2.04."
+=> "Context","We are inviting 12 colleagues to a half-day workshop on “Giving feedback”. Date: 14 January, 9 am to 1 pm, room 2.04."
+"Aufgabe","Schreibe eine freundliche Einladungs-E-Mail."
+=> "Task","Write a friendly invitation email."
+"Format","Maximal 120 Wörter, Betreffzeile vorschlagen, Du-Form, drei kurze Absätze."
+=> "Format","No more than 120 words, suggest a subject line, informal tone, three short paragraphs."
+"Grenzen","Erfinde keine Inhalte zum Workshop, die hier nicht stehen. Markiere offene Punkte mit [prüfen]."
+=> "Limits","Do not invent any workshop content that is not given here. Mark open points with [check]."
+Welche Aussage über KI-Antworten stimmt?
+=> Which statement about AI answers is true?
+Wenn eine Antwort Quellen nennt, ist sie geprüft.
+=> If an answer cites sources, it has been checked.
+KI kann sicher formulierte, aber falsche Angaben machen.
+=> AI can give wrong information that sounds confident.
+Neuere Tools machen keine Fehler mehr.
+=> Newer tools no longer make mistakes.
+KI-Antworten können flüssig und trotzdem falsch sein. Quellenangaben können ebenfalls erfunden sein.
+=> AI answers can be fluent and still wrong. Sources can be invented too.
+Sie möchten eine Beschwerde-Mail verbessern lassen. Was ist der beste erste Schritt?
+=> You want AI to improve a reply to a complaint. What is the best first step?
+Name und Kundennummer durch Platzhalter ersetzen.
+=> Replace the name and customer number with placeholders.
+Die Mail komplett einfügen, damit der Kontext stimmt.
+=> Paste in the whole email so the context is right.
+Die Mail ausdrucken und abtippen lassen.
+=> Print the email and have someone retype it.
+Mit Platzhaltern bleibt der Inhalt nutzbar, personenbezogene Daten bleiben aber draußen.
+=> With placeholders the content stays usable, but personal data stays out.
+Was gehört nicht in einen guten Prompt?
+=> What does not belong in a good prompt?
+Das gewünschte Format
+=> The format you want
+Eine klare Rolle und der Kontext
+=> A clear role and the context
+Vertrauliche Daten aus der Personalakte
+=> Confidential data from a personnel file
+Format, Rolle und Kontext verbessern das Ergebnis. Vertrauliche Personaldaten haben im Prompt nichts zu suchen.
+=> Format, role and context improve the result. Confidential personnel data has no place in a prompt.
+Wer ist für einen mit KI erstellten Text verantwortlich, den Sie weitergeben?
+=> Who is responsible for an AI-generated text that you pass on?
+Der Anbieter des KI-Tools
+=> The provider of the AI tool
+"Ich selbst"
+=> "I am"
+Niemand, weil es automatisch erzeugt wurde
+=> Nobody, because it was generated automatically
+Wer einen Text weitergibt, verantwortet ihn. KI ist ein Werkzeug, keine Instanz.
+=> Whoever passes on a text is responsible for it. AI is a tool, not an authority.
+"ki-wbt"
+=> "ki-wbt-en"
+aria-label="Chatfenster eines KI-Tools mit Prüfhaken"
+=> aria-label="Chat window of an AI tool with a check mark"
+<div class="kicker">Willkommen</div><h2>Mit KI schneller arbeiten, ohne Risiken einzugehen</h2>
+=> <div class="kicker">Welcome</div><h2>Work faster with AI without taking risks</h2>
+KI-Tools schreiben Texte, fassen Berichte zusammen und liefern Ideen. In diesem Modul üben Sie an Fällen aus dem Arbeitsalltag, wie Sie das sicher tun.
+=> AI tools write texts, summarise reports and provide ideas. In this module you practise doing this safely, using cases from everyday work.
+Nach etwa 12 Minuten können Sie:
+=> After about 12 minutes you can:
+typische Fehler von KI-Antworten erkennen,
+=> recognise typical mistakes in AI answers,
+entscheiden, welche Daten in ein KI-Tool dürfen,
+=> decide which data may go into an AI tool,
+Ergebnisse prüfen, bevor Sie sie weitergeben,
+=> check results before you pass them on,
+einen guten Prompt für Ihre eigene Aufgabe schreiben.
+=> write a good prompt for a task of your own.
+Ihr Fortschritt wird in diesem Browser gespeichert. Sie können jederzeit pausieren.
+=> Your progress is saved in this browser. You can pause at any time.
+Kapitel 2 · Grenzen kennen · ca. 2 Min.
+=> Chapter 2 · Know the limits · approx. 2 min
+Klingt richtig, ist aber nicht immer richtig
+=> Sounds right, but isn’t always right
+KI-Tools sind stark beim Formulieren, Strukturieren und Zusammenfassen. Drei Schwächen sollten Sie trotzdem kennen.
+=> AI tools are good at wording, structuring and summarising. There are still three weaknesses you should know.
+Öffnen Sie alle drei Karten, um weiterzugehen.
+=> Open all three cards to continue.
+${st.open.length} von 3 geöffnet
+=> ${st.open.length} of 3 opened
+Kapitel 3 · Die Daten-Ampel · ca. 2 Min.
+=> Chapter 3 · The data traffic light · approx. 2 min
+Was darf in ein KI-Tool?
+=> What may go into an AI tool?
+Bevor Sie etwas einfügen, fragen Sie sich: Welche Daten stecken darin?
+=> Before you paste anything, ask yourself: what data does it contain?
+<b>Grün:</b> öffentlich oder allgemein. In jedem Tool unbedenklich.
+=> <b>Green:</b> public or general. Fine in any tool.
+<b>Gelb:</b> intern oder vertraulich. Nur im freigegebenen Unternehmens-Tool.
+=> <b>Yellow:</b> internal or confidential. Only in the approved company tool.
+<b>Rot:</b> personenbezogene oder besonders sensible Daten. Nicht eingeben.
+=> <b>Red:</b> personal or particularly sensitive data. Do not enter.
+Ordnen Sie alle sechs Fälle ein. Richtig: ${AMP.filter((a,i)=>st.amp[i]===a[1]).length} von ${Object.keys(st.amp).length}
+=> Sort all six cases. Correct: ${AMP.filter((a,i)=>st.amp[i]===a[1]).length} of ${Object.keys(st.amp).length}
+aria-label="Einordnung"
+=> aria-label="Classification"
+"Richtig.":"Nicht ganz, richtig wäre "+LBL
+=> "Correct.":"Not quite. The right answer is "+LBL
+ Probieren Sie gern eine andere Antwort.
+=>  Feel free to try another answer.
+Kapitel 4 · Praxisfall · ca. 3 Min.
+=> Chapter 4 · Case study · approx. 3 min
+Die Zahl, die zu gut klingt
+=> The figure that sounds too good
+Sie sind Sachbearbeiterin oder Sachbearbeiter in der Personalentwicklung der Beispiel GmbH. Treffen Sie zwei Entscheidungen.
+=> You work in learning and development at Example Ltd. Make two decisions.
+<b>Von: Abteilungsleitung</b>Kannst du mir bis morgen die wichtigsten Punkte aus dem Bericht „Weiterbildung 2026“ zusammenfassen? Ich brauche sie für die Budgetrunde. Danke!
+=> <b>From: Head of Department</b>Can you summarise the main points of the report “Training 2026” for me by tomorrow? I need them for the budget meeting. Thanks!
+Fiktiver Fall zu Übungszwecken.
+=> Fictional case for practice.
+Sehr gut. Das Tool weiß, wer es ist, worum es geht und was Sie erwarten.
+=> Very good. The tool knows its role, what this is about and what you expect.
+Schon brauchbar. Ein, zwei Bausteine mehr machen das Ergebnis deutlich passgenauer.
+=> Usable already. One or two more building blocks will make the result fit much better.
+Zu dünn. Das Tool muss raten, und Sie müssen nacharbeiten.
+=> Too thin. The tool has to guess, and you have to rework the result.
+Kapitel 5 · Prompt-Werkstatt · ca. 2 Min.
+=> Chapter 5 · Prompt workshop · approx. 2 min
+Gute Ergebnisse beginnen mit einer guten Anweisung
+=> Good results start with good instructions
+Ein Prompt ist wie ein Arbeitsauftrag an eine neue Kollegin: Je klarer, desto besser.
+=> A prompt is like briefing a new colleague: the clearer, the better.
+Schalten Sie Bausteine zu und beobachten Sie, wie der Prompt wächst. Für das Weitergehen brauchen Sie mindestens vier Bausteine.
+=> Switch on building blocks and watch the prompt grow. You need at least four to continue.
+Merkhilfe: <b>R</b>olle, <b>K</b>ontext, <b>A</b>ufgabe, <b>F</b>ormat, <b>G</b>renzen.
+=> The five blocks: role, context, task, format, limits.
+Wählen Sie mindestens einen Baustein.
+=> Choose at least one building block.
+aria-label="Qualität des Prompts"
+=> aria-label="Prompt quality"
+<span>Qualität des Prompts</span><b>${q} %</b>
+=> <span>Prompt quality</span><b>${q}%</b>
+Kapitel 6 · Wissenscheck · ca. 2 Min.
+=> Chapter 6 · Knowledge check · approx. 2 min
+Jede Frage wird sofort erklärt. Sie können Ihre Antwort ändern.
+=> Every question is explained straight away. You can change your answer.
+"Richtig.":"Nicht ganz."
+=> "Correct.":"Not quite."
+"Zum Abschluss"
+=> "Finish"
+Kapitel 7 · Geschafft
+=> Chapter 7 · Done
+Fragen im Wissenscheck richtig · Daten-Ampel: ${am} von ${AMP.length} richtig eingeordnet
+=> questions correct in the knowledge check · Data traffic light: ${am} of ${AMP.length} sorted correctly
+<b>Prüfen</b><br>Zahlen, Namen und Zitate immer an der Quelle prüfen.
+=> <b>Check</b><br>Always check figures, names and quotations at the source.
+<b>Schützen</b><br>Keine personenbezogenen Daten in öffentliche Tools.
+=> <b>Protect</b><br>No personal data in public tools.
+<b>Kennzeichnen</b><br>Transparent machen, wo KI geholfen hat.
+=> <b>Label</b><br>Make it clear where AI has helped.
+Ihr Transferplan
+=> Your transfer plan
+Wo setzen Sie KI in den nächsten zwei Wochen ein, und was prüfen Sie dabei? Notieren Sie eine konkrete Aufgabe.
+=> Where will you use AI in the next two weeks, and what will you check? Write down one specific task.
+Meine Aufgabe und mein Prüfschritt
+=> My task and my checking step
+Zum Beispiel: Protokoll vom Teammeeting zusammenfassen lassen, vorher Namen durch Rollen ersetzen, Beschlüsse mit meinen Notizen abgleichen.
+=> For example: have the team meeting minutes summarised, replace names with roles first, compare the decisions with my notes.
+Plan kopieren
+=> Copy plan
+Modul neu starten
+=> Restart module
+"Ende"
+=> "End"
+"Mein KI-Transferplan: "
+=> "My AI transfer plan: "

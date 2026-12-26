@@ -84,10 +84,10 @@ ROWS = [
   ("Erasmus-Studium an der Universidad de Valladolid.", "Erasmus studies at the Universidad de Valladolid, Spain.", "Estudios Erasmus en la Universidad de Valladolid.")),
  ("r", "", ("BAMF-Zulassung als Lehrkraft in Integrationskursen", "BAMF approval as a teacher in integration courses", "Acreditación de la BAMF como docente en cursos de integración"), "", ""),
  ("h", ("Arbeitsproben", "Selected work", "Trabajos seleccionados")),
- ("b", ("Die Öko-Ambulanz starten (2026, Prototyp)", "Die Öko-Ambulanz starten (2026, prototype, in German)", "Die Öko-Ambulanz starten (2026, prototipo, en alemán)"),
-  ("15-minütiges Selbstlernmodul für Lehrende, noch nicht mit Nutzenden erprobt.", "15-minute self-study module for educators, not yet tested with users.", "Módulo de autoaprendizaje de 15 minutos para docentes, aún no probado con usuarios."), "/oekoambulanz/selbstlernmodul/"),
- ("b", ("KI sicher nutzen (2026, Prototyp)", "Using AI safely (2026, prototype, in German)", "Usar la IA con seguridad (2026, prototipo, en alemán)"),
-  ("Klickbares Lernmodul für den Arbeitsalltag, noch nicht erprobt.", "Interactive learning module for the workplace, not yet tested.", "Módulo interactivo para el trabajo diario, aún no probado."), "/education/ki-sicher-nutzen/"),
+ ("b", ("Die Öko-Ambulanz starten (2026, Prototyp)", "Starting the Eco-Ambulance (2026, prototype)", "Die Öko-Ambulanz starten (2026, prototipo, en alemán)"),
+  ("15-minütiges Selbstlernmodul für Lehrende, noch nicht mit Nutzenden erprobt.", "15-minute self-study module for educators, not yet tested with users.", "Módulo de autoaprendizaje de 15 minutos para docentes, aún no probado con usuarios."), ("/oekoambulanz/selbstlernmodul/", "/oekoambulanz/selbstlernmodul/en/", "/oekoambulanz/selbstlernmodul/")),
+ ("b", ("KI sicher nutzen (2026, Prototyp)", "Using AI safely (2026, prototype)", "Usar la IA con seguridad (2026, prototipo, en alemán)"),
+  ("Klickbares Lernmodul für den Arbeitsalltag, noch nicht erprobt.", "Interactive learning module for the workplace, not yet tested.", "Módulo interactivo para el trabajo diario, aún no probado."), ("/education/ki-sicher-nutzen/", "/education/ki-sicher-nutzen/en/", "/education/ki-sicher-nutzen/")),
  ("b", ("Lern-Apps für Deutschkurse (2026, Demo und Prototyp)", "Learning apps for German courses (2026, demo and prototype)", "Apps para cursos de alemán (2026, demo y prototipo)"),
   ("Idee, Konzept und Umsetzung mit KI-Coding-Werkzeugen.", "Idea, concept and build with AI coding tools.", "Idea, concepto y desarrollo con herramientas de programación con IA."), "https://app.michaelberning.com/demo"),
  ("b", ("Handreichung LandYOUs (2016, Mitverfasser)", "Teacher’s handbook LandYOUs (2016, co-author)", "Guía didáctica LandYOUs (2016, coautor)"),
@@ -118,7 +118,8 @@ def build(n):
             ort = f"<i>{t(v[2])}</i>" if t(v[2]) else ""
             out.append(f'<div class="r"><div class="d">{t(v[0])}</div><div><b>{t(v[1])}</b>{ort}{t(v[3])}</div></div>')
         else:
-            url = v[2] and (v[2] if v[2].startswith("http") else S + v[2])
+            link = v[2] if isinstance(v[2], str) or not v[2] else v[2][n]  # ein Link für alle Sprachen oder einer je Sprache
+            url = link and (link if link.startswith("http") else S + link)
             kopf = f'<a href="{url}">{t(v[0])}</a>' if url else t(v[0])
             out.append(f'<div class="b"><b>{kopf}:</b> {t(v[1])}</div>')
     foto = (ROOT / "assets/img/michael-berning-linkedin.jpg").as_uri()

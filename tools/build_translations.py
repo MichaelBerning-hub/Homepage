@@ -44,7 +44,7 @@ RAW = [
 # Ganze Textknoten und Attributwerte: Deutsch -> (Spanisch, Englisch)
 TEXT = {
     'Zum Inhalt springen': ('Ir al contenido', 'Skip to content'),
-    'Verfügbar in Vollzeit ab Januar 2027': ('Disponible a jornada completa desde enero de 2027', 'Available full-time from January 2027'),
+    'Verfügbar ab Januar 2027, Vollzeit oder Teilzeit': ('Disponible desde enero de 2027, a jornada completa o parcial', 'Available from January 2027, full-time or part-time'),
     '· Lingen (Ems), remote &amp; hybrid': ('· Lingen (Ems), remoto e híbrido', '· Lingen (Ems), remote &amp; hybrid'),
     'Digitales Lernen · KI · Bildung': ('Aprendizaje digital · IA · Educación', 'Digital Learning · AI · Education'),
     'Über mich': ('Sobre mí', 'About me'),
@@ -85,7 +85,7 @@ TEXT = {
     'auch:': ('también:', 'also:'),
     'Digitales Bildungsmanagement, Bildungsprojektkoordination': ('gestión educativa digital, coordinación de proyectos educativos', 'digital education management, education project coordination'),
     'Verfügbarkeit': ('Disponibilidad', 'Availability'),
-    'Vollzeit, ab Januar 2027': ('Jornada completa, desde enero de 2027', 'Full-time, from January 2027'),
+    'Vollzeit oder Teilzeit, ab Januar 2027': ('Jornada completa o parcial, desde enero de 2027', 'Full-time or part-time, from January 2027'),
     'Arbeitsort': ('Lugar de trabajo', 'Location'),
     'Lingen (Ems) und Umgebung, remote deutschlandweit, hybrid oder an anderen Orten nach Absprache':
         ('Lingen (Ems) y alrededores, remoto en toda Alemania, híbrido u otros lugares previo acuerdo',

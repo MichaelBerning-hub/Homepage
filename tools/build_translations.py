@@ -28,22 +28,22 @@ RAW = [
     ('href="/quellen/"', 'href="/quellen/es/"', 'href="/quellen/en/"'),
     ('href="/education/"', 'href="/education/es/"', 'href="/education/en/"'),
     ('href="/education/#arbeitsproben"', 'href="/education/es/#arbeitsproben"', 'href="/education/en/#arbeitsproben"'),
-    ('/lebenslauf_michael_berning.pdf?v=20261216', '/curriculum_michael_berning_es.pdf?v=20261216', '/cv_michael_berning_en.pdf?v=20261216'),
+    ('/lebenslauf_michael_berning.pdf?v=20261226', '/curriculum_michael_berning_es.pdf?v=20261226', '/cv_michael_berning_en.pdf?v=20261226'),
     ('Michael Berning: KI-Trainer und Learning Designer für Bildung und Weiterbildung. Digitale Lernangebote, KI-Workshops und Bildungsprojekte. Lingen (Ems), remote und hybrid.',
      'Michael Berning: formador en IA y learning designer para la educación y la formación continua. Ofertas de aprendizaje digitales, talleres de IA y proyectos educativos. Lingen (Ems), remoto e híbrido.',
      'Michael Berning: AI trainer and learning designer for education and further training. Digital learning, AI workshops and education projects. Lingen (Ems), remote and hybrid.'),
     ('Michael Berning – KI-Trainer &amp; Learning Designer für Bildung und Weiterbildung',
      'Michael Berning – Formador en IA y learning designer para la educación y la formación continua',
      'Michael Berning – AI Trainer &amp; Learning Designer for Education and Further Training'),
-    ('Lernangebote digital und mit KI gestalten, Bildungsprojekte koordinieren, KI-Workshops durchführen.',
-     'Diseñar ofertas de aprendizaje digitales y con IA, coordinar proyectos educativos, impartir talleres de IA.',
-     'Designing digital and AI-supported learning, coordinating education projects, running AI workshops.'),
+    ('Lernangebote digital und mit KI gestalten, Bildungsprojekte koordinieren, KI-Workshops konzipieren.',
+     'Diseñar ofertas de aprendizaje digitales y con IA, coordinar proyectos educativos, diseñar talleres de IA.',
+     'Digital and AI-supported learning design, education project coordination, AI workshop design.'),
 ]
 
 # Ganze Textknoten und Attributwerte: Deutsch -> (Spanisch, Englisch)
 TEXT = {
     'Zum Inhalt springen': ('Ir al contenido', 'Skip to content'),
-    'Verfügbar für eine Festanstellung ab sofort': ('Disponible para un puesto fijo de inmediato', 'Available for a permanent position now'),
+    'Verfügbar in Vollzeit ab Januar 2027': ('Disponible a jornada completa desde enero de 2027', 'Available full-time from January 2027'),
     '· Lingen (Ems), remote &amp; hybrid': ('· Lingen (Ems), remoto e híbrido', '· Lingen (Ems), remote &amp; hybrid'),
     'Digitales Lernen · KI · Bildung': ('Aprendizaje digital · IA · Educación', 'Digital Learning · AI · Education'),
     'Über mich': ('Sobre mí', 'About me'),
@@ -84,11 +84,11 @@ TEXT = {
     'auch:': ('también:', 'also:'),
     'Digitales Bildungsmanagement, Bildungsprojektkoordination': ('gestión educativa digital, coordinación de proyectos educativos', 'digital education management, education project coordination'),
     'Verfügbarkeit': ('Disponibilidad', 'Availability'),
-    'Festanstellung, ab sofort': ('Puesto fijo, de inmediato', 'Permanent position, available now'),
+    'Vollzeit, ab Januar 2027': ('Jornada completa, desde enero de 2027', 'Full-time, from January 2027'),
     'Arbeitsort': ('Lugar de trabajo', 'Location'),
-    'Lingen (Ems) und Umgebung, remote deutschlandweit, hybrid in Großstädten nach Absprache':
-        ('Lingen (Ems) y alrededores, remoto en toda Alemania, híbrido en grandes ciudades previo acuerdo',
-         'Lingen (Ems) and surrounding area, remote across Germany, hybrid in larger cities by arrangement'),
+    'Lingen (Ems) und Umgebung, remote deutschlandweit, hybrid oder an anderen Orten nach Absprache':
+        ('Lingen (Ems) y alrededores, remoto en toda Alemania, híbrido u otros lugares previo acuerdo',
+         'Lingen (Ems) and surrounding area, remote across Germany, hybrid or other locations by arrangement'),
     'Abschlüsse': ('Titulaciones', 'Qualifications'),
     'M.Ed. Biologie &amp; Spanisch · BAMF-zugelassener Dozent DaF/DaZ · IHK-Lehrgang KI-Manager (Abschluss geplant für Januar 2027)':
         ('M.Ed. Biología y Español · Profesor de alemán acreditado por la BAMF · Curso IHK de AI Manager (finalización prevista para enero de 2027)',
@@ -124,9 +124,9 @@ TEXT = {
     'Master of Education (2015) und Bachelor of Arts (2013) in Biologie und Spanisch, Universität Osnabrück': ('Master of Education (2015) y Bachelor of Arts (2013) en Biología y Español, Universidad de Osnabrück', 'Master of Education (2015) and Bachelor of Arts (2013) in Biology and Spanish, Osnabrück University'),
     'Alle Referenzen': ('Todas las referencias', 'All references'),
     'Bildungsmanagement &amp; DaF/DaZ': ('Gestión educativa y alemán como lengua extranjera', 'Education Management &amp; German as a Second Language'),
-    'Sprach- und Qualifizierungskurse nach BAMF-Vorgaben koordiniert und als BAMF-zugelassener Dozent unterrichtet, auch live online.':
-        ('He coordinado cursos de idiomas y de cualificación según las normas de la BAMF y he dado clase como profesor acreditado por la BAMF, también en línea en directo.',
-         'Coordinated language and qualification courses to BAMF rules and taught as a BAMF-approved teacher, including live online.'),
+    'Sprach- und Qualifizierungskurse nach BAMF-Vorgaben koordiniert und als BAMF-zugelassener Dozent unterrichtet, in Kursen von A1 bis B2.':
+        ('He coordinado cursos de idiomas y de cualificación según las normas de la BAMF y he dado clase como profesor acreditado por la BAMF, en cursos de A1 a B2.',
+         'Coordinated language and qualification courses to BAMF rules and taught as a BAMF-approved teacher, in courses from A1 to B2.'),
     'Eine Auswahl. Bei jedem Eintrag steht, was': ('Una selección. En cada entrada se indica', 'A selection. Each entry states what'),
     'meine Rolle': ('mi papel', 'my role'),
     'war.': ('en el proyecto.', 'was.'),
@@ -159,9 +159,9 @@ TEXT = {
     'Alle Projekte und Lernangebote': ('Todos los proyectos y ofertas', 'All projects and learning offers'),
     'KI als Werkzeug. Nicht als Ersatz.': ('La IA como herramienta. No como sustituto.', 'AI as a tool. Not a replacement.'),
     'Lassen Sie uns sprechen.': ('Hablemos.', 'Let’s talk.'),
-    'Offen für Stellen in und um Lingen (Ems), Remote-Stellen deutschlandweit und – nach Absprache – hybride Stellen in Großstädten. Ebenso für Gespräche über digitales Lernen und KI in der Bildung.':
-        ('Abierto a puestos en Lingen (Ems) y alrededores, puestos remotos en toda Alemania y, previo acuerdo, puestos híbridos en grandes ciudades. También a conversaciones sobre aprendizaje digital e IA en la educación.',
-         'Open to positions in and around Lingen (Ems), remote positions across Germany and – by arrangement – hybrid positions in larger cities. Also happy to talk about digital learning and AI in education.'),
+    'Offen für Stellen in und um Lingen (Ems), Remote-Stellen deutschlandweit und – nach Absprache – hybride Stellen oder andere Orte. Ebenso für Gespräche über digitales Lernen und KI in der Bildung.':
+        ('Abierto a puestos en Lingen (Ems) y alrededores, puestos remotos en toda Alemania y, previo acuerdo, puestos híbridos u otros lugares. También a conversaciones sobre aprendizaje digital e IA en la educación.',
+         'Open to positions in and around Lingen (Ems), remote positions across Germany and – by arrangement – hybrid positions or other locations. Also happy to talk about digital learning and AI in education.'),
     'E-Mail schreiben': ('Escribir un correo', 'Send an email'),
     'Links &amp; Quellen': ('Enlaces y fuentes', 'Links &amp; sources'),
     'Interner Bereich': ('Área interna', 'Internal area'),

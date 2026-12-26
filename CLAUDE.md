@@ -33,6 +33,7 @@ Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert
 | `node fetch-fonts.mjs` | Schriften neu laden |
 | `python3 tools/build_translations.py` | Startseiten `en/`, `es/` und Profile `en/profile/`, `es/perfil/` erzeugen |
 | `python3 tools/build_berning_ai.py` | Berning AI auf Englisch und Spanisch erzeugen |
+| `python3 tools/build_cv.py` | Lebensläufe (PDF) auf Deutsch, Englisch und Spanisch aus einer Quelle erzeugen |
 | `python3 tools/build_ratgeber.py` | Ratgeber-Seiten aus Markdown bauen |
 
 ## Regeln

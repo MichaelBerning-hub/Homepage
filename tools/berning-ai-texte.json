@@ -44,10 +44,6 @@
    "Dos ofertas en preparación: primero probar, después introducir",
    "Two offers in development: test first, then introduce"
   ],
-  "Geplant ist: Sie starten mit dem Firmenpilot für ein Team. Wenn er trägt, folgt die KI-Einführung im Team. Beides ist noch nicht buchbar.": [
-   "Está previsto así: usted empieza con el piloto para un equipo. Si resulta útil, sigue la introducción de la IA en el equipo. Ninguna de las dos ofertas se puede reservar todavía.",
-   "The plan: you start with the company pilot for one team. If it proves useful, the next step is introducing AI in the team. Neither can be booked yet."
-  ],
   "<b>Für wen:</b> Büro-, Verwaltungs- und kaufmännische Teams in kleinen und mittleren Unternehmen, die ein KI-Werkzeug nutzen dürfen oder einführen wollen.<br><b>Nicht für:</b> die technische Einführung oder Programmierung von Software, Rechtsberatung und Schulungen ohne Bezug zu einer Aufgabe aus dem Arbeitsalltag.": [
    "<b>Para quién:</b> equipos de oficina, administración y gestión comercial de pequeñas y medianas empresas que pueden usar una herramienta de IA o quieren introducirla.<br><b>No es para:</b> la implantación técnica o la programación de software, el asesoramiento jurídico ni formaciones sin relación con una tarea del trabajo diario.",
    "<b>Who it is for:</b> office, administrative and commercial teams in small and medium-sized companies that are allowed to use an AI tool or want to introduce one.<br><b>Not for:</b> technical implementation or programming of software, legal advice, or training unrelated to a task from everyday work."
@@ -63,10 +59,6 @@
   "Der Firmenpilot": [
    "El piloto para empresas",
    "The company pilot"
-  ],
-  "Pilotworkshop · 2 Stunden · noch nicht buchbar": [
-   "Taller piloto · 2 horas · todavía no reservable",
-   "Pilot workshop · 2 hours · not bookable yet"
   ],
   "KI im Büroalltag – ein Team, ein Arbeitsablauf": [
    "IA en la oficina: un equipo, un proceso",
@@ -112,10 +104,6 @@
    "No se cobra IVA conforme al artículo 19 de la ley alemana del IVA (§ 19 UStG).",
    "No VAT is charged in accordance with section 19 of the German VAT Act (§ 19 UStG)."
   ],
-  "<b>Noch nicht buchbar.</b> Der Firmenpilot ist im Aufbau. Sobald er startet, steht es hier.": [
-   "<b>Todavía no reservable.</b> El piloto para empresas está en preparación. En cuanto empiece, lo indicaré aquí.",
-   "<b>Not bookable yet.</b> The company pilot is in development. As soon as it starts, you will read it here."
-  ],
   "Symbolbild, mit KI erstellt": [
    "Imagen ilustrativa, creada con IA",
    "Illustrative image, created with AI"
@@ -160,10 +148,6 @@
    "Si la plantilla funciona en el día a día y su equipo quiere más, hablamos de la introducción en la reunión de seguimiento. Quien desee más acompañamiento después puede añadir un <a href=\"#quartalspakete\">paquete trimestral</a> (previsto desde 2.900 € por equipo, se descuenta el precio del piloto).",
    "If the template proves itself in everyday work and your team wants more, we discuss the introduction in the follow-up talk. Teams that want further support after that can add a <a href=\"#quartalspakete\">quarterly package</a> (planned from €2,900 per team, the pilot price is credited)."
   ],
-  "<span class=\"meta\">4–6 Wochen · Begleitung · geplant ab 1.900 € pro Team · noch nicht buchbar</span>": [
-   "<span class=\"meta\">4–6 semanas · acompañamiento · previsto desde 1.900 € por equipo · todavía no reservable</span>",
-   "<span class=\"meta\">4–6 weeks · support · planned from €1,900 per team · not bookable yet</span>"
-  ],
   "KI-Einführung im Team": [
    "Introducción de la IA en el equipo",
    "Introducing AI in the team"
@@ -188,17 +172,9 @@
    "Cada taller sigue un desarrollo basado en las ciencias del aprendizaje.",
    "Every workshop follows a process grounded in the science of learning."
   ],
-  "<b>Noch nicht buchbar.</b> Alle hier beschriebenen Formate, der Impulsvortrag und die Quartalspakete sind im Aufbau. Das gilt auch für die Beschreibungen im PDF.": [
-   "<b>Todavía no reservable.</b> Todos los formatos descritos aquí, la charla y los paquetes trimestrales están en preparación. Lo mismo vale para las descripciones del PDF.",
-   "<b>Not bookable yet.</b> All formats described here, the keynote talk and the quarterly packages are in development. The same applies to the descriptions in the PDF."
-  ],
   "Weitere Formate, Impulsvortrag und Quartalspakete ansehen": [
    "Ver otros formatos, charla introductoria y paquetes trimestrales",
    "See further formats, keynote talk and quarterly packages"
-  ],
-  "<b>Für Netzwerke und Veranstaltungen:</b> Impulsvortrag „KI im Büro – was wirklich Zeit spart“ (60 Min.), zum Beispiel für IHK-Runden oder Unternehmerstammtische. Ebenfalls im Aufbau, noch nicht buchbar.": [
-   "<b>Para redes y eventos:</b> charla «IA en la oficina: qué ahorra tiempo de verdad» (60 min), por ejemplo para encuentros de cámaras de comercio o de empresarios. También en preparación, todavía no reservable.",
-   "<b>For networks and events:</b> keynote talk “AI in the office – what really saves time” (60 min.), for example for chamber of commerce meetings or business networking groups. Also in development, not bookable yet."
   ],
   "Für Ausbildende in Ihrem Betrieb: <a href=\"/education/angebote/ki-kompetenz-workshops/#erwachsenenbildung\">KI in der Ausbildung (3 Std.)</a>. Arbeitsaufträge für Auszubildende so gestalten, dass sie mit KI selbst denken und lernen.": [
    "Para quienes forman a aprendices en su empresa: <a href=\"/education/angebote/ki-kompetenz-workshops/#erwachsenenbildung\">IA en la formación profesional (3 h, en alemán)</a>. Diseñar tareas para que los aprendices piensen y aprendan por sí mismos con la IA.",
@@ -207,10 +183,6 @@
   "Verankern im Unternehmen": [
    "Consolidar la IA en la empresa",
    "Embedding AI in the company"
-  ],
-  "<span class=\"meta\">2 × ½ Tag, Befähigen · noch nicht buchbar</span>": [
-   "<span class=\"meta\">2 × ½ día, capacitar · todavía no reservable</span>",
-   "<span class=\"meta\">2 × ½ day, enabling · not bookable yet</span>"
   ],
   "KI-Champions ausbilden": [
    "Formar a AI champions",
@@ -223,10 +195,6 @@
   "Ergebnis: Champions mit eigenem Methodenkoffer und einem Plan, wie sie ihr Team unterstützen.": [
    "Resultado: champions con su propio repertorio de métodos y un plan de apoyo a su equipo.",
    "Result: champions with their own set of methods and a plan for how they support their team."
-  ],
-  "<span class=\"meta\">3 Std., Verankern · noch nicht buchbar</span>": [
-   "<span class=\"meta\">3 h, consolidar · todavía no reservable</span>",
-   "<span class=\"meta\">3 hrs, embedding · not bookable yet</span>"
   ],
   "KI-Regeln und Verantwortung": [
    "Reglas de IA y responsabilidad",
@@ -244,10 +212,6 @@
    "No es asesoramiento jurídico; si es necesario, consulte a sus asesores jurídicos o de protección de datos.",
    "Not legal advice; if necessary, consult your data protection or legal advisers."
   ],
-  "<span class=\"meta\">½ Tag, Strategie · noch nicht buchbar</span>": [
-   "<span class=\"meta\">½ día, estrategia · todavía no reservable</span>",
-   "<span class=\"meta\">½ day, strategy · not bookable yet</span>"
-  ],
   "KI-Strategie entwickeln": [
    "Desarrollar una estrategia de IA",
    "Developing an AI strategy"
@@ -263,10 +227,6 @@
   "Weitere Formate": [
    "Otros formatos",
    "Further formats"
-  ],
-  "<span class=\"meta\">½ Tag, Orientieren, Bewerten · noch nicht buchbar</span>": [
-   "<span class=\"meta\">½ día, orientar, valorar · todavía no reservable</span>",
-   "<span class=\"meta\">½ day, orientation, assessment · not bookable yet</span>"
   ],
   "KI-Vorhaben finden und bewerten": [
    "Encontrar y valorar proyectos de IA",
@@ -284,10 +244,6 @@
    "Elaborado como taller de 180 minutos para oficina y administración: <a href=\"/berning-ai/use-case-werkstatt/\">Taller de casos de uso (en alemán)</a>.",
    "Fully developed as a 180-minute workshop for office and administration: <a href=\"/berning-ai/use-case-werkstatt/\">Use case workshop (in German)</a>."
   ],
-  "<span class=\"meta\">3–4 Std., Einstieg · noch nicht buchbar</span>": [
-   "<span class=\"meta\">3–4 h, iniciación · todavía no reservable</span>",
-   "<span class=\"meta\">3–4 hrs, getting started · not bookable yet</span>"
-  ],
   "KI im Arbeitsalltag": [
    "La IA en el trabajo diario",
    "AI in everyday work"
@@ -304,10 +260,6 @@
    "Más breve y centrado en un único proceso: el <a href=\"#pilot\">piloto para empresas</a> (2 h).",
    "Shorter and tailored to a single workflow: the <a href=\"#pilot\">company pilot</a> (2 hrs)."
   ],
-  "<span class=\"meta\">½ Tag, EU-KI-Verordnung · noch nicht buchbar</span>": [
-   "<span class=\"meta\">½ día, Reglamento europeo de IA · todavía no reservable</span>",
-   "<span class=\"meta\">½ day, EU AI Act · not bookable yet</span>"
-  ],
   "KI-Kompetenz für Mitarbeitende": [
    "Alfabetización en IA para el personal",
    "AI literacy for employees"
@@ -319,10 +271,6 @@
   "Ergebnis: Teamregeln, eine kurze Praxisaufgabe als Kompetenznachweis und eine Teilnahmebestätigung. Teilnahme allein ist noch kein Nachweis.": [
    "Resultado: reglas de equipo, una breve tarea práctica como prueba de competencia y una confirmación de asistencia. La asistencia por sí sola todavía no es una prueba.",
    "Result: team rules, a short practical task as evidence of competence and a confirmation of attendance. Attendance alone is not yet evidence."
-  ],
-  "<span class=\"meta\">3 Std., Praxis · noch nicht buchbar</span>": [
-   "<span class=\"meta\">3 h, práctica · todavía no reservable</span>",
-   "<span class=\"meta\">3 hrs, practice · not bookable yet</span>"
   ],
   "Prompt-Werkstatt": [
    "Taller de prompts",
@@ -336,10 +284,6 @@
    "Resultado: una biblioteca de prompts del equipo, con cada plantilla probada y acompañada de su finalidad e indicación de revisión.",
    "Result: the team’s own prompt library, every template tested and labelled with its purpose and checking instructions."
   ],
-  "<span class=\"meta\">2 Std., Auswählen · noch nicht buchbar</span>": [
-   "<span class=\"meta\">2 h, selección · todavía no reservable</span>",
-   "<span class=\"meta\">2 hrs, selection · not bookable yet</span>"
-  ],
   "Werkzeuge verantwortungsvoll auswählen": [
    "Elegir herramientas con responsabilidad",
    "Choosing tools responsibly"
@@ -352,10 +296,6 @@
    "Resultado: una lista de criterios y una preselección justificada.",
    "Result: a list of criteria and a reasoned shortlist."
   ],
-  "<span class=\"meta\">Workshop oder Beratung, Personalentwicklung · noch nicht buchbar</span>": [
-   "<span class=\"meta\">Taller o asesoramiento, desarrollo de personal · todavía no reservable</span>",
-   "<span class=\"meta\">Workshop or consulting, staff development · not bookable yet</span>"
-  ],
   "KI-Qualifizierung planen": [
    "Planificar la capacitación en IA",
    "Planning AI training"
@@ -367,10 +307,6 @@
   "Ergebnis: ein Qualifizierungsplan für das Unternehmen mit Nachweisen je Rolle.": [
    "Resultado: un plan de capacitación para la empresa con pruebas por función.",
    "Result: a training plan for the company with evidence for each role."
-  ],
-  "<span class=\"meta\">3 Termine, Begleitung · noch nicht buchbar</span>": [
-   "<span class=\"meta\">3 sesiones, acompañamiento · todavía no reservable</span>",
-   "<span class=\"meta\">3 sessions, support · not bookable yet</span>"
   ],
   "KI-Projektwerkstatt": [
    "Taller de proyectos de IA",
@@ -560,10 +496,6 @@
    "Todos los precios son previstos y por equipo, sin IVA conforme al artículo 19 de la ley alemana del IVA (§ 19 UStG). Después de un piloto para empresas, descuento su precio de un paquete trimestral. Para los formatos de taller individuales todavía no indico precio, porque la duración y la preparación dependen de su equipo y de sus tareas.",
    "All prices are planned prices per team, without VAT in accordance with section 19 of the German VAT Act (§ 19 UStG). After a company pilot, I credit the pilot price towards a quarterly package. For the individual workshop formats I do not quote a price yet, because duration and preparation depend on your team and your tasks."
   ],
-  "<b>Noch nicht buchbar.</b> Die KI-Quartalspakete sind im Aufbau.": [
-   "<b>Todavía no reservable.</b> Los paquetes trimestrales de IA están en preparación.",
-   "<b>Not bookable yet.</b> The quarterly AI packages are in development."
-  ],
   "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">Sie arbeiten in der Bildung? Zu den Formaten für Schulen, Lernende und die Erwachsenenbildung.</a>": [
    "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">¿Trabaja en educación? Ir a las ofertas para escuelas, estudiantes y educación de adultos.</a>",
    "<span id=\"bereiche\"></span><a href=\"https://berningai.com/education/#formate-bildung\">Do you work in education? Go to the offers for schools, learners and adult education.</a>"
@@ -575,10 +507,6 @@
   "Ich lebe in Lingen (Ems) und arbeite mit Unternehmen und Organisationen im Emsland, in der Grafschaft Bentheim, im Raum Osnabrück und bundesweit online. Workshops gebe ich auf Deutsch, Englisch und Spanisch.": [
    "Vivo en Lingen (Ems) y trabajo con empresas y organizaciones en Emsland, Grafschaft Bentheim y la zona de Osnabrück, y online en toda Alemania. Imparto los talleres en alemán, inglés y español.",
    "I live in Lingen (Ems) and work with companies and organisations in Emsland, in Grafschaft Bentheim, in the Osnabrück area and online across Germany. I run workshops in German, English and Spanish."
-  ],
-  "<b>Im Aufbau:</b> Die Angebote von Berning AI sind noch nicht buchbar. Das Anfrageformular schalte ich frei, sobald es losgeht.": [
-   "<b>En preparación:</b> las ofertas de Berning AI todavía no se pueden reservar. Activaré el formulario de solicitud en cuanto empiece.",
-   "<b>In development:</b> Berning AI’s offers cannot be booked yet. I will open the enquiry form as soon as things start."
   ],
   "Firmenpilot anfragen": [
    "Solicitar el piloto para empresas",
@@ -791,6 +719,70 @@
   "Berning AI, Lingen (Ems), berningai.com/berning-ai. KI als Werkzeug für Ihren Vorsprung. Das Beispiel dient der Veranschaulichung.": [
    "Berning AI, Lingen (Ems), berningai.com/berning-ai/es. La IA como herramienta para su ventaja. El ejemplo es ilustrativo.",
    "Berning AI, Lingen (Ems), berningai.com/berning-ai/en. AI as a tool to give you the edge. The example is for illustration."
+  ],
+  "<span class=\"meta\">4–6 Wochen · Begleitung · geplant ab 1.900 € pro Team</span>": [
+   "<span class=\"meta\">4–6 semanas · acompañamiento · previsto desde 1.900 € por equipo</span>",
+   "<span class=\"meta\">4–6 weeks · support · planned from €1,900 per team</span>"
+  ],
+  "<span class=\"meta\">2 × ½ Tag, Befähigen</span>": [
+   "<span class=\"meta\">2 × ½ día, capacitar</span>",
+   "<span class=\"meta\">2 × ½ day, enabling</span>"
+  ],
+  "<span class=\"meta\">3 Std., Verankern</span>": [
+   "<span class=\"meta\">3 h, consolidar</span>",
+   "<span class=\"meta\">3 hrs, embedding</span>"
+  ],
+  "<span class=\"meta\">½ Tag, Strategie</span>": [
+   "<span class=\"meta\">½ día, estrategia</span>",
+   "<span class=\"meta\">½ day, strategy</span>"
+  ],
+  "<span class=\"meta\">½ Tag, Orientieren, Bewerten</span>": [
+   "<span class=\"meta\">½ día, orientar, valorar</span>",
+   "<span class=\"meta\">½ day, orientation, assessment</span>"
+  ],
+  "<span class=\"meta\">3–4 Std., Einstieg</span>": [
+   "<span class=\"meta\">3–4 h, iniciación</span>",
+   "<span class=\"meta\">3–4 hrs, getting started</span>"
+  ],
+  "<span class=\"meta\">½ Tag, EU-KI-Verordnung</span>": [
+   "<span class=\"meta\">½ día, Reglamento europeo de IA</span>",
+   "<span class=\"meta\">½ day, EU AI Act</span>"
+  ],
+  "<span class=\"meta\">3 Std., Praxis</span>": [
+   "<span class=\"meta\">3 h, práctica</span>",
+   "<span class=\"meta\">3 hrs, practice</span>"
+  ],
+  "<span class=\"meta\">2 Std., Auswählen</span>": [
+   "<span class=\"meta\">2 h, selección</span>",
+   "<span class=\"meta\">2 hrs, selection</span>"
+  ],
+  "<span class=\"meta\">Workshop oder Beratung, Personalentwicklung</span>": [
+   "<span class=\"meta\">Taller o asesoramiento, desarrollo de personal</span>",
+   "<span class=\"meta\">Workshop or consulting, staff development</span>"
+  ],
+  "<span class=\"meta\">3 Termine, Begleitung</span>": [
+   "<span class=\"meta\">3 sesiones, acompañamiento</span>",
+   "<span class=\"meta\">3 sessions, support</span>"
+  ],
+  "Geplant ist: Sie starten mit dem Firmenpilot für ein Team. Wenn er trägt, folgt die KI-Einführung im Team.": [
+   "Está previsto así: usted empieza con el piloto para un equipo. Si resulta útil, sigue la introducción de la IA en el equipo.",
+   "The plan: you start with the company pilot for one team. If it proves useful, the next step is introducing AI in the team."
+  ],
+  "Pilotworkshop · 2 Stunden": [
+   "Taller piloto · 2 horas",
+   "Pilot workshop · 2 hours"
+  ],
+  "<b>Im Aufbau:</b> alle hier beschriebenen Formate, der Impulsvortrag und die Quartalspakete, auch im PDF.": [
+   "<b>En preparación:</b> todos los formatos descritos aquí, la charla y los paquetes trimestrales, también en el PDF.",
+   "<b>In development:</b> all formats described here, the keynote talk and the quarterly packages, also in the PDF."
+  ],
+  "<b>Für Netzwerke und Veranstaltungen:</b> Impulsvortrag „KI im Büro – was wirklich Zeit spart“ (60 Min.), zum Beispiel für IHK-Runden oder Unternehmerstammtische. Ebenfalls im Aufbau.": [
+   "<b>Para redes y eventos:</b> charla «IA en la oficina: qué ahorra tiempo de verdad» (60 min), por ejemplo para encuentros de cámaras de comercio o de empresarios. También en preparación.",
+   "<b>For networks and events:</b> keynote talk “AI in the office – what really saves time” (60 min.), for example for chamber of commerce meetings or business networking groups. Also in development."
+  ],
+  "<b>Pilotteam werden:</b> Schreiben Sie mir, wenn Ihr Team eines der ersten sein möchte. Ich melde mich, sobald es losgeht.": [
+   "<b>Ser equipo piloto:</b> escríbame si su equipo quiere ser uno de los primeros. Le aviso en cuanto empiece.",
+   "<b>Become a pilot team:</b> write to me if your team would like to be one of the first. I will get in touch as soon as things start."
   ]
  },
  "attribute": {

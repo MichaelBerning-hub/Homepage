@@ -227,7 +227,7 @@ START = {
     'Sprache': ('Idioma', 'Language'),
     'Über mich': ('Sobre mí', 'About me'),
     'Kontakt': ('Contacto', 'Contact'),
-    'KI als Werkzeug für Ihren Vorsprung': ('La IA como herramienta para su ventaja', 'AI as a tool to give you the edge'),
+    'KI richtig einsetzen. In Bildung und im Unternehmen.': ('Usar bien la IA. En la educación y en la empresa.', 'Using AI well. In education and in business.'),
     'Ich bin Master of Education und arbeite seit 2016 in der Bildung: an Schulen, in der Erwachsenenbildung und als BAMF-Dozent. Mein Schwerpunkt ist heute KI im Arbeitsalltag und im Lernen. Wählen Sie Ihren Bereich:':
         ('Tengo un Master of Education y trabajo en educación desde 2016: en escuelas, en la educación de adultos y como profesor de alemán acreditado por la BAMF. Hoy me centro en la IA en el trabajo diario y en el aprendizaje. Elija su área:',
          'I hold a Master of Education and have worked in education since 2016: in schools, in adult education and as a BAMF-approved teacher of German as a second language. My focus today is AI in everyday work and in learning. Choose your area:'),

@@ -17,7 +17,7 @@ Berning AI steht für KI-Prozessoptimierung bei kleinen und mittleren Unternehme
 - Seiten: `/` (keine Weiche mehr), `/ki-prozessoptimierung/` (mit KI-Potenzialcheck `#potenzialcheck`), `/ki-agenten-automatisierung/`, `/ki-schulungen-bildung/`, `/ueber-mich/` (für Kunden; `/profil/` bleibt das Bewerbungsprofil), `/kontakt/`. Gemeinsames CSS: `assets/css/start.css`, zusätzlich zu `site.css`. Kopf und Fuß stehen in jeder Datei, Änderungen am Menü also in allen sechs Dateien machen.
 - Die fünf Unterseiten gibt es nur auf Deutsch. `/en/` und `/es/` werden aus `index.html` erzeugt, ihr Menü führt zu Abschnitten der Startseite, der Kontakt läuft dort per E-Mail.
 - Formular Erstgespräch: `/kontakt/anfrage` (Worker, `KF_FIELDS`), gleicher Spam-Schutz und gleicher E-Mail-Weg wie das Firmenpilot-Formular.
-- Offen für Anfragen: Erstgespräch (kostenlos) und Potenzialcheck (Pilotangebot, noch ohne Preis). Firmenpilot, Workshops und Quartalspakete bleiben „im Aufbau“.
+- Offen für Anfragen: Erstgespräch (kostenlos) und Potenzialcheck (Pilotangebot, 290 € pro Arbeitsablauf, online; Erstgespräch 30 Minuten, Antwort in drei Werktagen). Firmenpilot, Workshops und Quartalspakete bleiben „im Aufbau“.
 - Keine Referenzen, Ersparnisse oder Agenten-Erfolge behaupten, solange nichts belegt ist.
 - Das Imagevideo steht jetzt auf `/ueber-mich/`, auf `/en/` und `/es/` nicht mehr.
 

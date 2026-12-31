@@ -317,8 +317,6 @@ START = {
     'Weiter zu Berning AI': ('Ir a Berning AI', 'Continue to Berning AI'),
     'Für Schulen, Lehrkräfte und Bildungsträger': ('Para escuelas, docentes y entidades de formación', 'For schools, teachers and education providers'),
     'Fortbildungen, KI-Begleitung und kostenlose Materialien, damit Lernende mit KI mehr lernen statt weniger.': ('Formación, acompañamiento en IA y materiales gratuitos, para que el alumnado aprenda más con la IA, no menos.', 'Training, AI support and free materials, so that learners learn more with AI, not less.'),
-    'Sie arbeiten in der Bildung?': ('¿Trabaja en educación?', 'Do you work in education?'),
-    'Für Schulen, Lehrkräfte und Bildungsträger gibt es einen eigenen Bereich mit Fortbildungen, KI-Begleitung und kostenlosen Materialien: Berning Education.': ('Para escuelas, docentes y entidades de formación hay un área propia con formación, acompañamiento en IA y materiales gratuitos: Berning Education.', 'Schools, teachers and education providers have their own area with training, AI support and free materials: Berning Education.'),
     'Zu Berning Education': ('Ir a Berning Education', 'Go to Berning Education'),
     'Erzählen Sie mir kurz, welche Aufgabe Sie Zeit kostet. Ich arbeite im Emsland, in der Grafschaft Bentheim, im Raum Osnabrück und bundesweit online.': ('Cuénteme brevemente qué tarea le quita tiempo. Trabajo en Emsland, Grafschaft Bentheim y la zona de Osnabrück, y online en toda Alemania.', 'Tell me briefly which task costs you time. I work in Emsland, Grafschaft Bentheim and the Osnabrück area, and online across Germany.'),
     'E-Mail:': ('Correo electrónico:', 'Email:'),

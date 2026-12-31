@@ -241,7 +241,7 @@ START = {
     'Fußzeile': ('Pie de página', 'Footer'),
     'Erstgespräch': ('Contacto', 'Contact'),
     'Kontakt': ('Contacto', 'Contact'),
-    'KI-Prozessoptimierung für kleine und mittlere Unternehmen': ('Optimización de procesos con IA para pequeñas y medianas empresas', 'AI process optimisation for small and medium-sized companies'),
+    'KI-Prozessoptimierung für Unternehmen und Bildungsträger': ('Optimización de procesos con IA para empresas y entidades de formación', 'AI process optimisation for companies and education providers'),
     'Weniger Routine. Mehr Zeit für das Wesentliche.': ('Menos rutina. Más tiempo para lo esencial.', 'Less routine. More time for what matters.'),
     'Ich analysiere Arbeitsabläufe, identifiziere sinnvolle KI-Potenziale und entwickle praktische Lösungen, die Unternehmen und Bildungseinrichtungen im Alltag entlasten sollen.': ('Analizo procesos de trabajo, identifico usos razonables de la IA y desarrollo soluciones prácticas pensadas para aliviar el día a día de empresas y centros educativos.', 'I analyse workflows, identify sensible uses of AI and develop practical solutions designed to ease everyday work in companies and education.'),
     'Kostenloses Erstgespräch vereinbaren': ('Concertar una primera conversación gratuita', 'Arrange a free initial call'),

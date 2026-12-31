@@ -29,7 +29,7 @@
 <section class="hero solo">
 <p class="eyebrow">Kontakt</p>
 <h1>Kostenloses Erst&shy;gespräch vereinbaren</h1>
-<p class="lead">Schreiben Sie kurz, welche Aufgabe Sie Zeit kostet. Ich melde mich innerhalb von zwei Werktagen und schlage einen Termin vor. Das Gespräch ist unverbindlich.</p>
+<p class="lead">Schreiben Sie kurz, welche Aufgabe Sie Zeit kostet. Ich melde mich innerhalb von drei Werktagen und schlage einen Termin vor. Das Gespräch dauert etwa 30 Minuten und ist unverbindlich.</p>
 <p class="small">Lieber direkt? Telefon <a href="tel:+4915253335603">0152 53335603</a> oder E-Mail <a href="mailto:kontakt@michaelberning.com?subject=Erstgespr%C3%A4ch%20Berning%20AI">kontakt@michaelberning.com</a></p>
 </section>
 
@@ -62,7 +62,7 @@
 <section>
 <h2>Was dann passiert</h2>
 <ol class="steps">
-<li><b>Ich melde mich</b><span>Innerhalb von zwei Werktagen erhalten Sie einen Terminvorschlag.</span></li>
+<li><b>Ich melde mich</b><span>Innerhalb von drei Werktagen erhalten Sie einen Terminvorschlag.</span></li>
 <li><b>Wir sprechen</b><span>Sie schildern den Ablauf, ich stelle Fragen. Vorbereiten müssen Sie nichts.</span></li>
 <li><b>Sie entscheiden</b><span>Wenn es passt, erhalten Sie ein schriftliches Angebot mit Umfang und Preis. Wenn nicht, sage ich es Ihnen.</span></li>
 </ol>
@@ -71,7 +71,7 @@
 <footer class="mb-footer"><div class="mb-wrap"><span>© Michael Berning · Berning AI · Lingen (Ems)</span><nav aria-label="Fußzeile"><a href="/kontakt/">Kontakt</a><a href="/education/">Berning Education</a><a href="/berning-ai/">Firmenpilot</a><a href="/berning-ai/referenzen/">Zertifikate</a><a href="/quellen/">Links &amp; Quellen</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></div></footer>
 <script>(function(){var f=document.getElementById("kontakt-form"),st=document.getElementById("k-status");if(!f)return;
 function zeige(t,art){st.textContent=t;st.className="status "+art}
-if(/[?&]anfrage=ok\b/.test(location.search))zeige("Vielen Dank, Ihre Anfrage ist angekommen. Ich melde mich innerhalb von zwei Werktagen.","ok");
+if(/[?&]anfrage=ok\b/.test(location.search))zeige("Vielen Dank, Ihre Anfrage ist angekommen. Ich melde mich innerhalb von drei Werktagen.","ok");
 if(!window.fetch)return;var btn=f.querySelector("button[type=submit]"),tel=document.getElementById("k-tel");
 f.addEventListener("submit",function(e){e.preventDefault();var g=f.querySelector("input[name=gespraech]:checked");tel.required=!!g&&g.value==="Telefon";var bad=null;
 [].slice.call(f.elements).forEach(function(el){if(!el.name||el.name==="website")return;var ok=el.checkValidity();if(el.type!=="radio"&&el.type!=="checkbox"&&el.type!=="hidden")el.setAttribute("aria-invalid",ok?"false":"true");if(!ok&&!bad)bad=el});

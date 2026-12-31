@@ -45,6 +45,6 @@
 
   // Erfolgreich gesendete Anfrage (der Server leitet danach auf ?anfrage=ok weiter).
   if (/[?&]anfrage=ok\b/.test(location.search)) {
-    window.posthog.capture('anfrage_gesendet', { formular: 'firmenpilot' });
+    window.posthog.capture('anfrage_gesendet', { formular: location.pathname.indexOf('/kontakt') === 0 ? 'erstgespraech' : 'firmenpilot' });
   }
 })();

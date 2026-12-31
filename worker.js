@@ -226,7 +226,7 @@ function hideBaiLinks(res, requestUrl) {
 }
 
 
-// ── Anfrageformular Firmenpilot (/berning-ai/anfrage) ─────────────────────────
+// ── Anfrageformulare: Firmenpilot (/berning-ai/anfrage) und Erstgespräch (/kontakt/anfrage) ──
 // Sendet die Anfrage über die Cloudflare-Bindung KONTAKT (send_email) als E-Mail.
 // Empfänger steht im Secret ANFRAGE_TO (eine in Email Routing bestätigte Zieladresse),
 // Absender ist formular@michaelberning.com, Antworten gehen per Reply-To an die anfragende Person.
@@ -237,6 +237,14 @@ const AF_FIELDS = [
   ['aufgabe', 'Wiederkehrende Aufgabe', true, 2000], ['zeitraum', 'Bevorzugter Zeitraum', true, 160],
   ['format', 'Online oder vor Ort', true, 20], ['nachricht', 'Weitere Hinweise', false, 2000],
 ];
+// Kontaktseite (seit 31.12.2026, nur Deutsch): kostenloses Erstgespräch
+const KONTAKTFORM = '/kontakt/anfrage';
+const KF_FIELDS = [
+  ['name', 'Ihr Name', true, 120], ['firma', 'Unternehmen oder Einrichtung', false, 160], ['email', 'E-Mail', true, 200],
+  ['telefon', 'Telefon', false, 60], ['thema', 'Worum geht es?', true, 60], ['aufgabe', 'Aufgabe oder Frage', true, 2000],
+  ['gespraech', 'Telefon oder Video', true, 20], ['termin', 'Wann passt es Ihnen?', false, 160],
+];
+const KF_THEMEN = ['KI-Potenzialcheck', 'Agenten und Automatisierung', 'Schulung für ein Team', 'Angebot für eine Bildungseinrichtung', 'Etwas anderes'];
 // Spam-Schutz: Cloudflare Turnstile. Ist das Secret TURNSTILE_SECRET gesetzt, muss jede Anfrage
 // ein gültiges Turnstile-Token mitbringen. Den Websiteschlüssel (Secret TURNSTILE_SITEKEY) setzt der Worker
 // beim Ausliefern von /berning-ai/ in die Seite ein. Ohne beide Secrets schützen nur Honeypot, Zeitprüfung und Link-Grenze.
@@ -273,7 +281,7 @@ const withFormGuards = (res, env) => {
 };
 // Sprachfassungen der Seite (/berning-ai/en/, /berning-ai/es/): Das versteckte Feld „sprache“ steuert die
 // Rückmeldungen an die anfragende Person. Die E-Mail an Michael bleibt deutsch und nennt die Sprache.
-const AF_SEITEN = ['/berning-ai/', '/berning-ai/index.html', '/berning-ai/en/', '/berning-ai/en/index.html', '/berning-ai/es/', '/berning-ai/es/index.html'];
+const AF_SEITEN = ['/kontakt/', '/kontakt/index.html', '/berning-ai/', '/berning-ai/index.html', '/berning-ai/en/', '/berning-ai/en/index.html', '/berning-ai/es/', '/berning-ai/es/index.html'];
 const AF_SPRACHE = { de: 'Deutsch', en: 'Englisch', es: 'Spanisch' };
 const AF_LABEL = {
   en: { name: 'Your name', firma: 'Company', email: 'Email', telefon: 'Phone', team: 'Team or department', groesse: 'Number of people', aufgabe: 'Recurring task', zeitraum: 'Preferred period', format: 'Online or on site', nachricht: 'Anything else' },
@@ -298,25 +306,27 @@ const urlCount = s => (String(s).match(/https?:\/\/|www\./gi) || []).length;
 const b64 = s => { const b = new TextEncoder().encode(s); let t = ''; for (const c of b) t += String.fromCharCode(c); return btoa(t); };
 const oneLine = s => String(s).replace(/[\r\n]+/g, ' ').trim();
 
-async function anfrage(request, env) {
+async function anfrage(request, env, kontakt = false) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   let sp = 'de';
+  const seite = () => kontakt ? '/kontakt/' : `/berning-ai/${sp === 'de' ? '' : sp + '/'}`;
   const reply = (ok, fehler, status) => wantsJson
     ? new Response(JSON.stringify(ok ? { ok: true } : { ok: false, fehler }), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } })
-    : (ok ? Response.redirect(new URL(`/berning-ai/${sp === 'de' ? '' : sp + '/'}?anfrage=ok#anfrage`, request.url), 303)
-          : new Response(`<!doctype html><html lang="${sp}"><meta charset="utf-8"><title>${AF_TEXT[sp].titel} | Berning AI</title><p>${esc(fehler)}</p><p><a href="/berning-ai/${sp === 'de' ? '' : sp + '/'}#anfrage">${AF_TEXT[sp].zurueck}</a></p>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    : (ok ? Response.redirect(new URL(`${seite()}?anfrage=ok#anfrage`, request.url), 303)
+          : new Response(`<!doctype html><html lang="${sp}"><meta charset="utf-8"><title>${AF_TEXT[sp].titel} | Berning AI</title><p>${esc(fehler)}</p><p><a href="${seite()}#anfrage">${AF_TEXT[sp].zurueck}</a></p>`, { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
   if (request.method !== 'POST') return new Response('Nur POST', { status: 405, headers: { Allow: 'POST' } });
   let form;
   try { form = await request.formData(); } catch { return reply(false, AF_TEXT.de.lesen, 400); }
   const gewaehlt = (form.get('sprache') || '').toString();
-  if (Object.hasOwn(AF_SPRACHE, gewaehlt)) sp = gewaehlt;
+  if (!kontakt && Object.hasOwn(AF_SPRACHE, gewaehlt)) sp = gewaehlt;
   const T = AF_TEXT[sp];
   if ((form.get('website') || '').toString().trim()) return reply(true, null, 200); // Honeypot: Bots bekommen „ok“, es wird nichts gesendet
   const t = Number((form.get('t') || '').toString());
   if (!t) return reply(false, T.neu, 400);
   if (Date.now() - t < AF_MIN_MS) return reply(true, null, 200); // zu schnell für einen Menschen: „ok“, es wird nichts gesendet
   const v = {};
-  for (const [key, label, required, max] of AF_FIELDS) {
+  const felder = kontakt ? KF_FIELDS : AF_FIELDS;
+  for (const [key, label, required, max] of felder) {
     const val = (form.get(key) || '').toString().trim();
     const feld = AF_LABEL[sp]?.[key] || label;
     if (required && !val) return reply(false, T.fehlt(feld), 400);
@@ -324,20 +334,28 @@ async function anfrage(request, env) {
     v[key] = val;
   }
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v.email)) return reply(false, T.email, 400);
-  if (!/^\d{1,4}$/.test(v.groesse) || +v.groesse < 1) return reply(false, T.zahl, 400);
-  if (!['Online', 'Vor Ort', 'Noch offen'].includes(v.format)) return reply(false, T.format, 400);
+  if (kontakt) {
+    if (!KF_THEMEN.includes(v.thema)) return reply(false, 'Bitte wählen Sie ein Thema aus.', 400);
+    if (!['Telefon', 'Video', 'Egal'].includes(v.gespraech)) return reply(false, 'Bitte wählen Sie Telefon, Video oder beides.', 400);
+    if (v.gespraech === 'Telefon' && !v.telefon) return reply(false, 'Bitte geben Sie für ein Telefonat Ihre Telefonnummer an.', 400);
+  } else {
+    if (!/^\d{1,4}$/.test(v.groesse) || +v.groesse < 1) return reply(false, T.zahl, 400);
+    if (!['Online', 'Vor Ort', 'Noch offen'].includes(v.format)) return reply(false, T.format, 400);
+  }
   if (v.aufgabe.length < 10) return reply(false, T.aufgabe, 400);
   if (form.get('datenschutz') !== 'ja') return reply(false, T.ds, 400);
-  if (urlCount(v.aufgabe) + urlCount(v.nachricht) > 2) return reply(false, T.links, 400);
+  if (urlCount(v.aufgabe) + urlCount(v.nachricht || v.termin || '') > 2) return reply(false, T.links, 400);
   if (env.TURNSTILE_SECRET && !(await turnstileOk((form.get('cf-turnstile-response') || '').toString(), request, env))) {
     return reply(false, T.check, 400);
   }
   if (!env.KONTAKT || !env.ANFRAGE_TO) return reply(false, T.aus, 503);
 
   const from = 'formular@michaelberning.com';
-  const subject = `Anfrage Firmenpilot: ${oneLine(v.firma)} (${oneLine(v.name)})`;
+  const subject = kontakt
+    ? `Anfrage Erstgespräch: ${oneLine(v.thema)} (${oneLine(v.name)})`
+    : `Anfrage Firmenpilot: ${oneLine(v.firma)} (${oneLine(v.name)})`;
   const text = 'Neue Anfrage über das Formular auf berningai.com\n\n' +
-    AF_FIELDS.map(([k, label]) => `${label}: ${v[k] || '–'}`).join('\n') +
+    felder.map(([k, label]) => `${label}: ${v[k] || '–'}`).join('\n') +
     `\nSprache der Seite: ${AF_SPRACHE[sp]}\n\nEingegangen: ${new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })}\nAntworten Sie direkt auf diese E-Mail, die Antwort geht an ${oneLine(v.email)}.\n`;
   const raw = [
     `From: "Berning AI Formular" <${from}>`, `To: <${env.ANFRAGE_TO}>`, `Reply-To: ${oneLine(v.email)}`,
@@ -362,6 +380,7 @@ export default {
     if (moved) return moved;
     const { pathname } = url;
     if (pathname === ANFRAGE) return anfrage(request, env);
+    if (pathname === KONTAKTFORM) return anfrage(request, env, true);
     if (pathname === '/berning-ai/trainer' || pathname.startsWith(TRAINER)) return trainerArea(request, env, pathname);
     if (BAI_OFFLINE && baiHidden(pathname)) {
       return new Response(request.method === 'HEAD' ? null : PAUSED, { status: 200, headers: {

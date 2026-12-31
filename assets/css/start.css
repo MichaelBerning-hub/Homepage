@@ -21,7 +21,9 @@ main section>p,.prose{max-width:68ch}
 .mb-nav a[aria-current]{color:#fff!important}
 .mb-nav a[aria-current]::after{width:100%}
 .mnav{display:none}
-@media (max-width:1000px){
+.mb-header .mb-wrap{max-width:1320px}
+.mb-header .mb-nav{gap:18px}
+@media (max-width:1230px){
   .mb-header .mb-nav{display:none}
   .mb-header .mb-wrap{height:64px;flex-wrap:nowrap;padding:0 18px;gap:12px}
   .mnav{display:block}

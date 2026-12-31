@@ -28,10 +28,6 @@
    "Antes acordamos juntos en qué notará usted la utilidad, por ejemplo en el tiempo de trabajo o en las correcciones necesarias. A las cuatro semanas lo comprobamos en la reunión de seguimiento.",
    "Beforehand, we agree together how you will recognise the benefit, for example by processing time or the amount of rework. After four weeks, we check it in the follow-up talk."
   ],
-  "<b>Im Aufbau:</b> Firmenpilot und Workshops sind noch nicht buchbar. Schon möglich ist ein <a href=\"/kontakt/\">kostenloses Erstgespräch</a>, zum Beispiel zum <a href=\"/ki-prozessoptimierung/#potenzialcheck\">KI-Potenzialcheck</a>.": [
-   "<b>En preparación:</b> el piloto para empresas y los talleres todavía no se pueden reservar. Ya es posible una <a href=\"/kontakt/\">primera conversación gratuita</a> (formulario en alemán), por ejemplo sobre el <a href=\"/ki-prozessoptimierung/#potenzialcheck\">análisis de potencial de IA</a> (en alemán).",
-   "<b>In development:</b> the company pilot and the workshops cannot be booked yet. What you can already do is arrange a <a href=\"/kontakt/\">free initial call</a> (form in German), for example about the <a href=\"/ki-prozessoptimierung/#potenzialcheck\">AI potential check</a> (in German)."
-  ],
   "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Prompt-Guide herunterladen (PDF, kostenlos)</a> <a class=\"link2\" href=\"#pilot\">Geplanten Ablauf ansehen</a>": [
    "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Descargar la guía de prompts (PDF en alemán, gratis)</a> <a class=\"link2\" href=\"#pilot\">Ver el desarrollo previsto</a>",
    "<a class=\"cta\" href=\"/education/prompt-guide/gut-prompten-in-10-schritten.pdf?v=20261219\" target=\"_blank\" rel=\"noopener\">Download the prompt guide (PDF in German, free)</a> <a class=\"link2\" href=\"#pilot\">See the planned process</a>"
@@ -783,6 +779,10 @@
   "<b>Pilotteam werden:</b> Schreiben Sie mir, wenn Ihr Team eines der ersten sein möchte. Ich melde mich, sobald es losgeht.": [
    "<b>Ser equipo piloto:</b> escríbame si su equipo quiere ser uno de los primeros. Le aviso en cuanto empiece.",
    "<b>Become a pilot team:</b> write to me if your team would like to be one of the first. I will get in touch as soon as things start."
+  ],
+  "<b>Im Aufbau:</b> Firmenpilot und Workshops sind noch nicht buchbar. Schon möglich ist ein <a href=\"/kontakt/\">kostenloses Erstgespräch</a>, zum Beispiel zum <a href=\"/ki-prozessoptimierung/#potenzialcheck\">KI-Potenzialcheck</a>. So hängt beides zusammen: Der Potenzialcheck zeigt, welcher Arbeitsablauf sich für KI eignet. Im Firmenpilot erprobt Ihr Team KI dann genau an diesem Ablauf.": [
+   "<b>En preparación:</b> el piloto para empresas y los talleres todavía no se pueden reservar. Ya es posible una <a href=\"/kontakt/\">primera conversación gratuita</a> (formulario en alemán), por ejemplo sobre el <a href=\"/ki-prozessoptimierung/#potenzialcheck\">análisis de potencial de IA</a> (en alemán). Así se relacionan: el análisis de potencial muestra qué proceso de trabajo se presta a la IA. En el piloto para empresas, su equipo prueba la IA justo en ese proceso.",
+   "<b>In development:</b> the company pilot and the workshops cannot be booked yet. What you can already do is arrange a <a href=\"/kontakt/\">free initial call</a> (form in German), for example about the <a href=\"/ki-prozessoptimierung/#potenzialcheck\">AI potential check</a> (in German). How the two fit together: the potential check shows which workflow is suited to AI. In the company pilot, your team then tries out AI on exactly that workflow."
   ]
  },
  "attribute": {

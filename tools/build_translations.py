@@ -24,7 +24,7 @@ RAW = [
     (f'<meta property="og:url" content="{BASE}/profil/">', f'<meta property="og:url" content="{BASE}/es/perfil/">', f'<meta property="og:url" content="{BASE}/en/profile/">'),
     ('<meta property="og:locale" content="de_DE">', '<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_GB">'),
     ('href="/"', 'href="/es/"', 'href="/en/"'),
-    ('href="https://berningai.com/berning-ai/"', 'href="https://berningai.com/berning-ai/es/"', 'href="https://berningai.com/berning-ai/en/"'),
+    ('<a class="more" href="https://berningai.com/">', '<a class="more" href="https://berningai.com/es/">', '<a class="more" href="https://berningai.com/en/">'),
     ('href="/quellen/"', 'href="/quellen/es/"', 'href="/quellen/en/"'),
     ('href="/education/ki-sicher-nutzen/"', 'href="/education/ki-sicher-nutzen/"', 'href="/education/ki-sicher-nutzen/en/"'),
     ('href="/education/"', 'href="/education/es/"', 'href="/education/en/"'),
@@ -141,11 +141,11 @@ TEXT = {
     'meine Rolle': ('mi papel', 'my role'),
     'war.': ('en el proyecto.', 'was.'),
     'Eigenes Angebot · im Aufbau · 2026': ('Oferta propia · en construcción · 2026', 'Own business · in development · 2026'),
-    'KI-Workshops für Unternehmen, Bildungsträger und Organisationen, vom Einstieg bis zur KI-Kompetenz nach Art. 4 der EU-KI-Verordnung. Gearbeitet wird mit Aufgaben aus dem eigenen Arbeitsalltag.':
-        ('Talleres de IA para empresas, centros de formación y organizaciones, desde la iniciación hasta la competencia en IA según el art. 4 del Reglamento europeo de IA. Se trabaja con tareas del propio día a día laboral.',
-         'AI workshops for companies, education providers and organisations, from first steps to AI literacy under Art. 4 of the EU AI Act. Participants work on tasks from their own daily work.'),
+    'KI-Prozessoptimierung für kleine und mittlere Unternehmen: Arbeitsabläufe analysieren, KI-Potenziale prüfen und Teams schulen, bis zur KI-Kompetenz nach Art. 4 der EU-KI-Verordnung. Gearbeitet wird mit Aufgaben aus dem eigenen Arbeitsalltag.':
+        ('Optimización de procesos con IA para pequeñas y medianas empresas: analizar procesos de trabajo, evaluar el potencial de la IA y formar a los equipos, hasta la competencia en IA según el art. 4 del Reglamento europeo de IA. Se trabaja con tareas del propio día a día laboral.',
+         'AI process optimisation for small and medium-sized companies: analysing workflows, assessing where AI can help and training teams, up to AI literacy under Art. 4 of the EU AI Act. Participants work on tasks from their own daily work.'),
     'Meine Rolle:': ('Mi papel:', 'My role:'),
-    'Konzept, Workshop-Formate, Folien und Arbeitsblätter': ('concepto, formatos de taller, diapositivas y fichas', 'concept, workshop formats, slides and worksheets'),
+    'Konzept, KI-Potenzialcheck, Workshop-Formate, Folien und Arbeitsblätter': ('concepto, análisis de potencial de IA, formatos de taller, diapositivas y fichas', 'concept, AI potential check, workshop formats, slides and worksheets'),
     'Zur Seite': ('Ir a la página', 'Go to page'),
     'Workshop-Formate': ('Formatos de taller', 'Workshop formats'),
     'Konzept': ('Concepto', 'Concept'),
@@ -224,6 +224,7 @@ START_RAW = [
     ('<a href="/kontakt/">Kontakt</a>', '<a href="#kontakt">Kontakt</a>'),
     ('class="b1" href="/kontakt/"', 'class="b1" href="mailto:kontakt@michaelberning.com?subject=Primera%20conversaci%C3%B3n%20gratuita"', 'class="b1" href="mailto:kontakt@michaelberning.com?subject=Free%20initial%20call"'),
     ('href="/ueber-mich/"', 'href="/es/perfil/"', 'href="/en/profile/"'),
+    ('href="/profil/"', 'href="/es/perfil/"', 'href="/en/profile/"'),
     ('href="/berning-ai/"', 'href="/berning-ai/es/"', 'href="/berning-ai/en/"'),
     ('href="/education/"', 'href="/education/es/"', 'href="/education/en/"'),
     ('href="/quellen/"', 'href="/quellen/es/"', 'href="/quellen/en/"'),
@@ -231,6 +232,7 @@ START_RAW = [
 
 # Textknoten und Attribute der Startseite: Deutsch -> (Spanisch, Englisch)
 START = {
+    'Für Arbeitgeber: Profil und Lebenslauf': ('Para empleadores: perfil y currículum', 'For employers: profile and CV'),
     'Zum Inhalt springen': ('Ir al contenido', 'Skip to content'),
     'Berning AI, zur Startseite': ('Berning AI, inicio', 'Berning AI, home'),
     'Hauptmenü': ('Menú principal', 'Main menu'),

@@ -58,3 +58,5 @@ Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert
 
 ## Persönlicher Stil (seit 01.01.2027)
 Die Startseite (DE/EN/ES) und die fünf Unterseiten nutzen zusätzlich `assets/css/home.css` (`<main class="home">`): freigestelltes Porträt, zweifarbige Überschriften (`<span class="z">` = grauer Teil), Themenauswahl ohne JavaScript, Zeitleiste, Arbeitsproben, Fragen, Fuß mit Spalten. Der Fuß steht in jeder Datei. Ändert sich ein Text der deutschen Startseite, den Eintrag in `tools/build_translations.py` mit ändern und das Skript ausführen. Der Würfel aus dem Logo gehört groß in jeden Einstieg (Wunsch Migo, 01.01.2027): `assets/img/wuerfel.svg`, eingebunden über `home.css`.
+
+**Angleichung der älteren Seiten (seit 01.01.2027):** `site.css` setzt Überschriften nicht mehr in Großbuchstaben (gilt für alle Seiten mit `site.css`), `.z` in h1/h2 = grauer Teil, Klasse `.wuerfel` für den Würfel. Den Würfel tragen auch `/education/` (DE/EN/ES, statt des alten Lernwirksam-Logos) und `/berning-ai/` (vor „Berning AI“). Das Profil hat eigene Regeln im `<style>`-Block, dort ebenfalls ohne Großbuchstaben.

@@ -1,9 +1,5 @@
 {
  "text": {
-  "<span><b>Michael Berning</b><small>Berning AI</small></span></a><span class=\"mb-nav\"></span>": [
-   "<span><b>Michael Berning</b><small>Berning AI</small></span></a><span class=\"mb-nav\"></span>",
-   "<span><b>Michael Berning</b><small>Berning AI</small></span></a><span class=\"mb-nav\"></span>"
-  ],
   "<a class=\"mb-home\" href=\"/profil/\">Über mich</a><a class=\"mb-btn\" href=\"#kontakt\">Kontakt</a>": [
    "<a class=\"mb-home\" href=\"/profil/\">Sobre mí</a><a class=\"mb-btn\" href=\"#kontakt\">Contacto</a>",
    "<a class=\"mb-home\" href=\"/profil/\">About me</a><a class=\"mb-btn\" href=\"#kontakt\">Contact</a>"
@@ -680,14 +676,6 @@
    "Para compartir: <a href=\"/assets/projekte/berning-ai-praesentation.pdf?v=20261224\" target=\"_blank\" rel=\"noopener\">Presentación breve (PDF en alemán, 10 diapositivas)</a> · <a href=\"/assets/projekte/berning-ai-konzept.pdf?v=20261214\" target=\"_blank\" rel=\"noopener\">Concepto (PDF en alemán, 9 páginas)</a>",
    "To pass on: <a href=\"/assets/projekte/berning-ai-praesentation.pdf?v=20261224\" target=\"_blank\" rel=\"noopener\">Short presentation (PDF in German, 10 slides)</a> · <a href=\"/assets/projekte/berning-ai-konzept.pdf?v=20261214\" target=\"_blank\" rel=\"noopener\">Concept (PDF in German, 9 pages)</a>"
   ],
-  "<span>© 2026 Michael Berning · Lingen (Ems)</span>": [
-   "<span>© 2026 Michael Berning · Lingen (Ems)</span>",
-   "<span>© 2026 Michael Berning · Lingen (Ems)</span>"
-  ],
-  "<a href=\"/berning-ai/\">Berning AI</a><a href=\"/profil/\">Über mich</a><a href=\"/education/\">Berning Education</a><a href=\"/berning-ai/referenzen/\">Referenzen</a><a href=\"/quellen/\">Links &amp; Quellen</a><a href=\"/berning-ai/material/\">Interner Bereich</a><a href=\"/impressum\">Impressum</a><a href=\"/datenschutz\">Datenschutz</a>": [
-   "<a href=\"/berning-ai/\">Berning AI</a><a href=\"/profil/\">Sobre mí</a><a href=\"/education/\">Berning Education</a><a href=\"/berning-ai/referenzen/\">Referencias (en alemán)</a><a href=\"/quellen/\">Enlaces y fuentes</a><a href=\"/berning-ai/material/\">Área interna (en alemán)</a><a href=\"/impressum\">Aviso legal (en alemán)</a><a href=\"/datenschutz\">Privacidad (en alemán)</a>",
-   "<a href=\"/berning-ai/\">Berning AI</a><a href=\"/profil/\">About me</a><a href=\"/education/\">Berning Education</a><a href=\"/berning-ai/referenzen/\">References (in German)</a><a href=\"/quellen/\">Links &amp; sources</a><a href=\"/berning-ai/material/\">Internal area (in German)</a><a href=\"/impressum\">Legal notice (in German)</a><a href=\"/datenschutz\">Privacy (in German)</a>"
-  ],
   "Der Firmenpilot in 40 Sekunden": [
    "El piloto para empresas en 40 segundos",
    "The company pilot in 40 seconds"
@@ -783,6 +771,26 @@
   "<b>Im Aufbau:</b> Firmenpilot und Workshops sind noch nicht buchbar. Schon möglich ist ein <a href=\"/kontakt/\">kostenloses Erstgespräch</a>, zum Beispiel zum <a href=\"/ki-prozessoptimierung/#potenzialcheck\">KI-Potenzialcheck</a>. So hängt beides zusammen: Der Potenzialcheck zeigt, welcher Arbeitsablauf sich für KI eignet. Im Firmenpilot erprobt Ihr Team KI dann genau an diesem Ablauf.": [
    "<b>En preparación:</b> el piloto para empresas y los talleres todavía no se pueden reservar. Ya es posible una <a href=\"/kontakt/\">primera conversación gratuita</a> (formulario en alemán), por ejemplo sobre el <a href=\"/ki-prozessoptimierung/#potenzialcheck\">análisis de potencial de IA</a> (en alemán). Así se relacionan: el análisis de potencial muestra qué proceso de trabajo se presta a la IA. En el piloto para empresas, su equipo prueba la IA justo en ese proceso.",
    "<b>In development:</b> the company pilot and the workshops cannot be booked yet. What you can already do is arrange a <a href=\"/kontakt/\">free initial call</a> (form in German), for example about the <a href=\"/ki-prozessoptimierung/#potenzialcheck\">AI potential check</a> (in German). How the two fit together: the potential check shows which workflow is suited to AI. In the company pilot, your team then tries out AI on exactly that workflow."
+  ],
+  "<span><b>Berning AI</b><small>Michael Berning</small></span></a><span class=\"mb-nav\"></span>": [
+   "<span><b>Berning AI</b><small>Michael Berning</small></span></a><span class=\"mb-nav\"></span>",
+   "<span><b>Berning AI</b><small>Michael Berning</small></span></a><span class=\"mb-nav\"></span>"
+  ],
+  "<b>Angebot</b><a href=\"/ki-prozessoptimierung/\">Prozessoptimierung</a><a href=\"/ki-agenten-automatisierung/\">Agenten &amp; Automatisierung</a><a href=\"/ki-schulungen-bildung/\">Schulungen &amp; Bildung</a><a href=\"/berning-ai/\">Firmenpilot</a><a href=\"/education/\">Berning Education</a>": [
+   "<b>Oferta</b><a href=\"/ki-prozessoptimierung/\">Optimización de procesos (en alemán)</a><a href=\"/ki-agenten-automatisierung/\">Agentes y automatización (en alemán)</a><a href=\"/ki-schulungen-bildung/\">Formación y educación (en alemán)</a><a href=\"/berning-ai/\">Piloto para empresas</a><a href=\"/education/\">Berning Education</a>",
+   "<b>Services</b><a href=\"/ki-prozessoptimierung/\">Process optimisation (in German)</a><a href=\"/ki-agenten-automatisierung/\">Agents and automation (in German)</a><a href=\"/ki-schulungen-bildung/\">Training and education (in German)</a><a href=\"/berning-ai/\">Company pilot</a><a href=\"/education/\">Berning Education</a>"
+  ],
+  "<b>Michael Berning</b><a href=\"/ueber-mich/\">Über mich</a><a href=\"/profil/\">Für Arbeitgeber: Profil und Lebenslauf</a><a href=\"/berning-ai/referenzen/\">Zertifikate</a><a href=\"/quellen/\">Links &amp; Quellen</a><a href=\"/berning-ai/material/\">Interner Bereich</a>": [
+   "<b>Michael Berning</b><a href=\"/profil/\">Sobre mí</a><a href=\"/profil/\">Para empleadores: perfil y currículum</a><a href=\"/berning-ai/referenzen/\">Certificados (en alemán)</a><a href=\"/quellen/\">Enlaces y fuentes</a><a href=\"/berning-ai/material/\">Área interna</a>",
+   "<b>Michael Berning</b><a href=\"/profil/\">About me</a><a href=\"/profil/\">For employers: profile and CV</a><a href=\"/berning-ai/referenzen/\">Certificates (in German)</a><a href=\"/quellen/\">Links &amp; sources</a><a href=\"/berning-ai/material/\">Internal area</a>"
+  ],
+  "<b>Kontakt</b><a href=\"/kontakt/\">Erstgespräch</a><a href=\"https://www.linkedin.com/in/michael-berning-01328186/\">LinkedIn</a><a href=\"https://www.instagram.com/berningai/\">Instagram</a>": [
+   "<b>Contacto</b><a href=\"mailto:kontakt@michaelberning.com\">Contacto</a><a href=\"https://www.linkedin.com/in/michael-berning-01328186/\">LinkedIn</a><a href=\"https://www.instagram.com/berningai/\">Instagram</a>",
+   "<b>Contact</b><a href=\"mailto:kontakt@michaelberning.com\">Contact</a><a href=\"https://www.linkedin.com/in/michael-berning-01328186/\">LinkedIn</a><a href=\"https://www.instagram.com/berningai/\">Instagram</a>"
+  ],
+  "<span>© Michael Berning · Berning AI · Lingen (Ems)</span><a href=\"/impressum\">Impressum</a><a href=\"/datenschutz\">Datenschutz</a>": [
+   "<span>© Michael Berning · Berning AI · Lingen (Ems)</span><a href=\"/impressum\">Aviso legal</a><a href=\"/datenschutz\">Privacidad</a>",
+   "<span>© Michael Berning · Berning AI · Lingen (Ems)</span><a href=\"/impressum\">Legal notice</a><a href=\"/datenschutz\">Privacy</a>"
   ]
  },
  "attribute": {
@@ -885,6 +893,14 @@
   "Startbildschirm des Entscheidungsszenarios „Wir brauchen eine KI-Schulung! Oder?“": [
    "Pantalla inicial del escenario de decisión «¡Necesitamos una formación en IA! ¿O no?» (en alemán)",
    "Start screen of the decision scenario “We need AI training! Or do we?” (in German)"
+  ],
+  "Angebot": [
+   "Oferta",
+   "Services"
+  ],
+  "Kontakt": [
+   "Contacto",
+   "Contact"
   ]
  }
 }

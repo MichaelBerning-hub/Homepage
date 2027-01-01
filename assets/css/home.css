@@ -33,6 +33,7 @@
 .wahl input:checked+label{background:#f4f4f5;color:#0a0a0a;border-color:#f4f4f5}
 .wahl input:focus-visible+label{outline:2px solid var(--mb-accent);outline-offset:3px}
 .antworten{grid-column:2;grid-row:1/span 5;width:100%;display:grid;border:1px solid var(--mb-line);border-radius:24px;background:var(--mb-card);padding:32px}
+.wahl .klein{grid-column:1;margin:8px 0 0 4px;color:#a1a1aa;font-size:.95rem}.wahl .klein a{color:#f4f4f5;text-decoration:underline;text-underline-offset:3px}
 .antwort{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:28px;visibility:hidden;opacity:0;transition:opacity .25s}
 #w-ablauf:checked~.antworten .a-ablauf,#w-routine:checked~.antworten .a-routine,#w-team:checked~.antworten .a-team,#w-kurs:checked~.antworten .a-kurs{visibility:visible;opacity:1}
 .home .gross{margin:0;font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.45}

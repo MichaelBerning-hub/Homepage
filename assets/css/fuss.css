@@ -1,0 +1,12 @@
+/* Fuß mit Spalten für ältere Seiten (Berning Education, Firmenpilot, Profil), seit 01.01.2027.
+   Gleiches Aussehen wie der Fuß der Startseite (home.css). Variablen hier, damit das Profil ohne site.css auskommt. */
+.mb-footer.fuss{--mb-bg2:#0e0e10;--mb-line:#2a2a2f;--mb-muted:#a1a1aa;--mb-sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  all:unset;box-sizing:border-box;display:block;border-top:1px solid var(--mb-line);background:var(--mb-bg2);color:var(--mb-muted);font-family:var(--mb-sans);font-size:.88rem;margin:0;padding:40px 0 28px}
+.mb-footer.fuss .mb-wrap{box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}
+.mb-footer.fuss a{color:#d4d4d8;text-decoration:none}.mb-footer.fuss a:hover{color:#fff}
+.mb-footer.fuss nav{display:grid;gap:4px;justify-items:start}
+.mb-footer.fuss nav b{color:#fff;font-size:1rem;margin-bottom:4px}
+.mb-footer.fuss nav a{padding:5px 0}
+.mb-footer.fuss .unten{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;padding-top:20px;border-top:1px solid var(--mb-line)}
+.mb-footer.fuss .unten span{margin-right:auto}
+@media (max-width:620px){.mb-footer.fuss .mb-wrap{grid-template-columns:minmax(0,1fr);gap:26px}.mb-footer.fuss nav a{padding:9px 0}}

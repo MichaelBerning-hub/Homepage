@@ -249,6 +249,10 @@ const KF_THEMEN = ['KI-Potenzialcheck', 'Agenten und Automatisierung', 'Schulung
 // ein gültiges Turnstile-Token mitbringen. Den Websiteschlüssel (Secret TURNSTILE_SITEKEY) setzt der Worker
 // beim Ausliefern von /berning-ai/ in die Seite ein. Ohne beide Secrets schützen nur Honeypot, Zeitprüfung und Link-Grenze.
 const TS_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+// Turnstile greift nur, wenn beide Schlüssel wie echte Turnstile-Schlüssel aussehen (beginnen mit 0x4).
+// Ein Tippfehler im Dashboard (z. B. der Text „Site Key“) schaltet Turnstile so ab, statt das Formular zu sperren.
+const TS_KEY = /^0x4[A-Za-z0-9_-]{10,}$/;
+const tsAktiv = env => TS_KEY.test(env.TURNSTILE_SITEKEY || '') && TS_KEY.test(env.TURNSTILE_SECRET || '');
 async function turnstileOk(token, request, env) {
   if (!token) return false;
   const body = new FormData();
@@ -259,6 +263,12 @@ async function turnstileOk(token, request, env) {
   try {
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
     const d = await r.json();
+    const codes = d['error-codes'] || [];
+    // Falscher geheimer Schlüssel ist ein Einrichtungsfehler, kein Spam: nicht sperren, nur melden.
+    if (codes.includes('invalid-input-secret') || codes.includes('missing-input-secret')) {
+      console.error('Turnstile: geheimer Schlüssel ungültig, Prüfung übersprungen');
+      return true;
+    }
     return d.success === true;
   } catch (e) {
     console.error('Turnstile-Prüfung fehlgeschlagen', e && e.message);
@@ -271,7 +281,7 @@ const AF_MIN_MS = 4000;
 const withFormGuards = (res, env) => {
   const rw = new HTMLRewriter()
     .on('#af-t', { element(el) { el.setAttribute('value', String(Date.now())); } });
-  if (env.TURNSTILE_SITEKEY) rw
+  if (tsAktiv(env)) rw
     .on('#af-turnstile', { element(el) { el.setAttribute('class', 'cf-turnstile'); el.setAttribute('data-sitekey', env.TURNSTILE_SITEKEY); } })
     .on('head', { element(el) { el.append(`<script src="${TS_SCRIPT}" async defer></script>`, { html: true }); } });
   const out = rw.transform(res);
@@ -345,7 +355,7 @@ async function anfrage(request, env, kontakt = false) {
   if (v.aufgabe.length < 10) return reply(false, T.aufgabe, 400);
   if (form.get('datenschutz') !== 'ja') return reply(false, T.ds, 400);
   if (urlCount(v.aufgabe) + urlCount(v.nachricht || v.termin || '') > 2) return reply(false, T.links, 400);
-  if (env.TURNSTILE_SECRET && !(await turnstileOk((form.get('cf-turnstile-response') || '').toString(), request, env))) {
+  if (tsAktiv(env) && !(await turnstileOk((form.get('cf-turnstile-response') || '').toString(), request, env))) {
     return reply(false, T.check, 400);
   }
   if (!env.KONTAKT || !env.ANFRAGE_TO) return reply(false, T.aus, 503);

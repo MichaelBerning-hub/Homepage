@@ -11,7 +11,10 @@ html{background:var(--mb-bg)}
 body{background:var(--mb-bg)!important;color:var(--mb-text);font-family:var(--mb-sans)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(50% 40% at 85% 0%,rgba(255,106,19,.16),transparent 70%),radial-gradient(40% 40% at 0% 100%,rgba(99,102,241,.10),transparent 70%)}
-main h1,main h2{font-family:var(--mb-display);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;font-weight:700}
+main h1,main h2{font-family:var(--mb-display);text-transform:none;letter-spacing:-.02em;line-height:1.06;font-weight:700}
+main h1 .z,main h2 .z{display:block;color:#8f8f99}
+/* Würfel aus dem Logo im Einstieg der älteren Seiten (seit 01.01.2027) */
+.wuerfel{display:inline-block;width:64px;height:auto;vertical-align:middle}
 main h1{font-size:clamp(2rem,5vw,3.6rem)}
 main h3{font-family:var(--mb-display);letter-spacing:.01em}
 ::selection{background:var(--mb-accent);color:#0a0a0a}

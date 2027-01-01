@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 54" width="480" height="540">
+<defs>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8a3d"/><stop offset="1" stop-color="#f05a05"/></linearGradient>
+<linearGradient id="r" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#c8420f"/><stop offset="1" stop-color="#7d2405"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd0a8"/><stop offset="1" stop-color="#ff9d57"/></linearGradient>
+<radialGradient id="i"><stop stop-color="#fff3e2"/><stop offset=".55" stop-color="#ffb35f"/><stop offset="1" stop-color="#e65a0a"/></radialGradient>
+</defs>
+<style>.k{animation:k 5s ease-in-out infinite}@keyframes k{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}@media (prefers-reduced-motion:reduce){.k{animation:none}}</style>
+<path d="M8 27 24 18 40 27 24 36Z" fill="url(#i)"/>
+<path d="M8 27 24 36V52L8 43Z" fill="url(#l)"/>
+<path d="M40 27 24 36V52L40 43Z" fill="url(#r)"/>
+<g class="k"><path d="M8 16V18.2L24 27.2V25Z" fill="#ff8a3d"/><path d="M40 16V18.2L24 27.2V25Z" fill="#c8420f"/><path d="M24 7 40 16 24 25 8 16Z" fill="url(#d)"/></g>
+</svg>

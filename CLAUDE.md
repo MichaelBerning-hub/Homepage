@@ -56,5 +56,5 @@ Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert
 - Texte auf Deutsch; Übersetzungen nach Änderungen neu erzeugen.
 - **Skills ansprechen:** Vor einer Aufgabe darauf hinweisen, wenn ein verfügbarer Skill helfen kann (z. B. `humanizer` für Texte, `website-launch-check` vor dem Veröffentlichen, `frontend-design`/`impeccable` für Gestaltung, `pdf`/`pptx`/`docx` für Dokumente), und Michael entscheiden lassen, ob er genutzt wird.
 
-## Startseite, persönlicher Aufbau (seit 01.01.2027)
-Die deutsche Startseite nutzt zusätzlich `assets/css/home.css` (freigestelltes Porträt, Zahlen, Themenauswahl ohne JavaScript, Zeitleiste, Arbeitsproben, Fragen, Spaltenfuß). `/en/` und `/es/` haben noch den alten Aufbau. Vor dem nächsten Lauf von `tools/build_translations.py` müssen die neuen Texte dort ergänzt werden, sonst bricht das Skript ab.
+## Persönlicher Stil (seit 01.01.2027)
+Die Startseite (DE/EN/ES) und die fünf Unterseiten nutzen zusätzlich `assets/css/home.css` (`<main class="home">`): freigestelltes Porträt, zweifarbige Überschriften (`<span class="z">` = grauer Teil), Themenauswahl ohne JavaScript, Zeitleiste, Arbeitsproben, Fragen, Fuß mit Spalten. Der Fuß steht in jeder Datei. Ändert sich ein Text der deutschen Startseite, den Eintrag in `tools/build_translations.py` mit ändern und das Skript ausführen. Der Würfel aus dem Logo gehört groß in jeden Einstieg (Wunsch Migo, 01.01.2027): `assets/img/wuerfel.svg`, eingebunden über `home.css`.

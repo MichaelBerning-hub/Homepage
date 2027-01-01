@@ -55,3 +55,6 @@ Cloudflare Worker `homepage` (`wrangler.jsonc`, `worker.js`). Der Worker liefert
 - Weiterleitungen in `_redirects`, Sicherheitsheader in `_headers`.
 - Texte auf Deutsch; Übersetzungen nach Änderungen neu erzeugen.
 - **Skills ansprechen:** Vor einer Aufgabe darauf hinweisen, wenn ein verfügbarer Skill helfen kann (z. B. `humanizer` für Texte, `website-launch-check` vor dem Veröffentlichen, `frontend-design`/`impeccable` für Gestaltung, `pdf`/`pptx`/`docx` für Dokumente), und Michael entscheiden lassen, ob er genutzt wird.
+
+## Startseite, persönlicher Aufbau (Entwurf 01.01.2027)
+Die deutsche Startseite nutzt zusätzlich `assets/css/home.css` (Hinweisleiste, Porträt, Zahlen, Wegweiser, Zeitleiste, Arbeitsproben, Fragen, Spaltenfuß). `/en/` und `/es/` haben noch den alten Aufbau. Vor dem nächsten Lauf von `tools/build_translations.py` müssen die neuen Texte dort ergänzt werden, sonst bricht das Skript ab.

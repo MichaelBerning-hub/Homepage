@@ -16,6 +16,10 @@ BASE = "https://berningai.com"
 
 # Feste Ersetzungen im Quelltext: (Deutsch, Spanisch, Englisch)
 RAW = [
+    # Fuß mit Spalten (seit 01.01.2027), als Ganzes ersetzt
+    ('<footer class="mb-footer fuss"><div class="mb-wrap">\n<nav aria-label="Angebot"><b>Angebot</b><a href="/ki-prozessoptimierung/">Prozessoptimierung</a><a href="/ki-agenten-automatisierung/">Agenten &amp; Automatisierung</a><a href="/ki-schulungen-bildung/">Schulungen &amp; Bildung</a><a href="/berning-ai/">Firmenpilot</a><a href="/education/">Berning Education</a></nav>\n<nav aria-label="Michael Berning"><b>Michael Berning</b><a href="/ueber-mich/">Über mich</a><a href="/profil/">Für Arbeitgeber: Profil und Lebenslauf</a><a href="/berning-ai/referenzen/">Zertifikate</a><a href="/quellen/">Links &amp; Quellen</a><a href="/berning-ai/material/">Interner Bereich</a></nav>\n<nav aria-label="Kontakt"><b>Kontakt</b><a href="/kontakt/">Erstgespräch</a><a href="https://www.linkedin.com/in/michael-berning-01328186/">LinkedIn</a><a href="https://www.instagram.com/berningai/">Instagram</a></nav>\n<p class="unten"><span>© Michael Berning · Berning AI · Lingen (Ems)</span><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></p>\n</div></footer>',
+     '<footer class="mb-footer fuss"><div class="mb-wrap">\n<nav aria-label="Oferta"><b>Oferta</b><a href="/ki-prozessoptimierung/">Optimización de procesos (en alemán)</a><a href="/ki-agenten-automatisierung/">Agentes y automatización (en alemán)</a><a href="/ki-schulungen-bildung/">Formación y educación (en alemán)</a><a href="/berning-ai/es/">Piloto para empresas</a><a href="/education/es/">Berning Education</a></nav>\n<nav aria-label="Michael Berning"><b>Michael Berning</b><a href="/es/perfil/">Sobre mí</a><a href="/es/perfil/">Para empleadores: perfil y currículum</a><a href="/berning-ai/referenzen/">Certificados (en alemán)</a><a href="/quellen/es/">Enlaces y fuentes</a><a href="/berning-ai/material/">Área interna</a></nav>\n<nav aria-label="Contacto"><b>Contacto</b><a href="mailto:kontakt@michaelberning.com">Contacto</a><a href="https://www.linkedin.com/in/michael-berning-01328186/">LinkedIn</a><a href="https://www.instagram.com/berningai/">Instagram</a></nav>\n<p class="unten"><span>© Michael Berning · Berning AI · Lingen (Ems)</span><a href="/impressum">Aviso legal</a><a href="/datenschutz">Privacidad</a></p>\n</div></footer>',
+     '<footer class="mb-footer fuss"><div class="mb-wrap">\n<nav aria-label="Services"><b>Services</b><a href="/ki-prozessoptimierung/">Process optimisation (in German)</a><a href="/ki-agenten-automatisierung/">Agents and automation (in German)</a><a href="/ki-schulungen-bildung/">Training and education (in German)</a><a href="/berning-ai/en/">Company pilot</a><a href="/education/en/">Berning Education</a></nav>\n<nav aria-label="Michael Berning"><b>Michael Berning</b><a href="/en/profile/">About me</a><a href="/en/profile/">For employers: profile and CV</a><a href="/berning-ai/referenzen/">Certificates (in German)</a><a href="/quellen/en/">Links &amp; sources</a><a href="/berning-ai/material/">Internal area</a></nav>\n<nav aria-label="Contact"><b>Contact</b><a href="mailto:kontakt@michaelberning.com">Contact</a><a href="https://www.linkedin.com/in/michael-berning-01328186/">LinkedIn</a><a href="https://www.instagram.com/berningai/">Instagram</a></nav>\n<p class="unten"><span>© Michael Berning · Berning AI · Lingen (Ems)</span><a href="/impressum">Legal notice</a><a href="/datenschutz">Privacy</a></p>\n</div></footer>'),
     ('<html lang="de">', '<html lang="es">', '<html lang="en">'),
     ('<div class="lang" aria-label="Sprache"><a href="./" aria-current="true">DE</a><a href="/es/perfil/" lang="es" hreflang="es">ES</a><a href="/en/profile/" lang="en" hreflang="en">EN</a></div>',
      '<div class="lang" aria-label="Idioma"><a href="https://berningai.com/profil/" lang="de" hreflang="de">DE</a><a href="./" aria-current="true">ES</a><a href="/en/profile/" lang="en" hreflang="en">EN</a></div>',
@@ -25,7 +29,6 @@ RAW = [
     ('<meta property="og:locale" content="de_DE">', '<meta property="og:locale" content="es_ES">', '<meta property="og:locale" content="en_GB">'),
     ('href="/"', 'href="/es/"', 'href="/en/"'),
     ('<a class="more" href="https://berningai.com/">', '<a class="more" href="https://berningai.com/es/">', '<a class="more" href="https://berningai.com/en/">'),
-    ('href="/quellen/"', 'href="/quellen/es/"', 'href="/quellen/en/"'),
     ('href="/education/ki-sicher-nutzen/"', 'href="/education/ki-sicher-nutzen/"', 'href="/education/ki-sicher-nutzen/en/"'),
     ('href="/education/"', 'href="/education/es/"', 'href="/education/en/"'),
     ('href="/education/#arbeitsproben"', 'href="/education/es/#arbeitsproben"', 'href="/education/en/#arbeitsproben"'),
@@ -234,6 +237,8 @@ START_RAW = [
 
 # Textknoten und Attribute der Startseite: Deutsch -> (Spanisch, Englisch)
 START = {
+    'Noch unsicher, ob KI bei Ihnen hilft?': ('¿Aún no sabe si la IA le ayuda?', 'Not sure yet whether AI can help you?'),
+    'KI-Selbstcheck in 2 Minuten': ('Autoevaluación de IA en 2 minutos (en alemán)', '2-minute AI self-check (in German)'),
     'Für Arbeitgeber: Profil und Lebenslauf': ('Para empleadores: perfil y currículum', 'For employers: profile and CV'),
     'Zum Inhalt springen': ('Ir al contenido', 'Skip to content'),
     'Berning AI, zur Startseite': ('Berning AI, inicio', 'Berning AI, home'),
